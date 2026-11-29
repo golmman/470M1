@@ -255,6 +255,11 @@ fn the_source_guard_holds() {
     walk_sources(&root, &mut files);
     assert!(!files.is_empty());
     for path in files {
+        // A `tests.rs` beside its module is `#[cfg(test)] mod tests;` by
+        // construction (the `dfpn` tree), so all of it is test code.
+        if path.file_name().is_some_and(|name| name == "tests.rs") {
+            continue;
+        }
         let source = fs::read_to_string(&path).expect("source");
         let code = source.split("#[cfg(test)]").next().expect("a prefix");
         assert!(

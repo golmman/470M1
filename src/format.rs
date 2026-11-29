@@ -91,6 +91,34 @@ pub struct Header {
 /// The move of every attacker position a proof proves, by hash.
 pub type Strategy = HashMap<u64, Option<Move>>;
 
+/// Where a walk's winning moves come from: the search's proof table through
+/// a closure, a table-backed source, or (with `proof-db`) a store. Every
+/// implementation returns the move the walk must play in an attacker position,
+/// or `None` when it has none; the walk checks legality and the format's order.
+pub trait ProofSource {
+    /// The winning move for an attacker position, if one is recorded.
+    fn winning_move(&mut self, pos: &Position) -> Option<Move>;
+}
+
+/// A closure over the search's proofs is a source.
+impl<F: FnMut(&Position) -> Option<Move>> ProofSource for F {
+    fn winning_move(&mut self, pos: &Position) -> Option<Move> {
+        (self)(pos)
+    }
+}
+
+/// A closure, wrapped so that it is a `ProofSource` by a concrete impl: Rust
+/// cannot infer a closure's signature through the blanket impl above, so the
+/// closure-taking `walk`/`encode` keep their call sites and hand the walk this
+/// wrapper. A store calls `walk_source`/`encode_source` directly.
+struct Closure<F>(F);
+
+impl<F: FnMut(&Position) -> Option<Move>> ProofSource for Closure<F> {
+    fn winning_move(&mut self, pos: &Position) -> Option<Move> {
+        (self.0)(pos)
+    }
+}
+
 /// How a game stands for the attacker.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum State {
@@ -310,15 +338,17 @@ impl<C: Chooser> Walk<C> {
     }
 }
 
-/// The search's moves, written as their indices.
-struct FromSearch<F> {
-    source: F,
+/// The source's moves, written as their indices.
+struct FromSearch<S: ProofSource> {
+    source: S,
     indices: Vec<u32>,
 }
 
-impl<F: FnMut(&Position) -> Option<Move>> Chooser for FromSearch<F> {
+impl<S: ProofSource> Chooser for FromSearch<S> {
     fn choose(&mut self, pos: &Position, moves: &[Move]) -> Result<usize, Error> {
-        let m = (self.source)(pos)
+        let m = self
+            .source
+            .winning_move(pos)
             .ok_or_else(|| Error::Walk(format!("no winning move recorded for {}", pos.to_fen())))?;
         let index = moves.iter().position(|legal| *legal == m).ok_or_else(|| {
             Error::Move(format!(
@@ -362,7 +392,16 @@ pub fn encode(
     attacker: Color,
     source: impl FnMut(&Position) -> Option<Move>,
 ) -> Result<(Header, Vec<u8>), Error> {
-    let (header, indices) = walk(root, attacker, source)?;
+    encode_source(root, attacker, Closure(source))
+}
+
+/// `encode` for any proof source: a proof table, a closure's, or a store's.
+pub fn encode_source(
+    root: &Position,
+    attacker: Color,
+    source: impl ProofSource,
+) -> Result<(Header, Vec<u8>), Error> {
+    let (header, indices) = walk_source(root, attacker, source)?;
     let bytes = file(&header, &indices)?;
     Ok((header, bytes))
 }
@@ -374,6 +413,15 @@ pub fn walk(
     root: &Position,
     attacker: Color,
     source: impl FnMut(&Position) -> Option<Move>,
+) -> Result<(Header, Vec<u32>), Error> {
+    walk_source(root, attacker, Closure(source))
+}
+
+/// `walk` for any proof source.
+pub fn walk_source(
+    root: &Position,
+    attacker: Color,
+    source: impl ProofSource,
 ) -> Result<(Header, Vec<u32>), Error> {
     let board = root.clone();
     let mut walk = Walk {
@@ -592,8 +640,8 @@ pub fn strategy(header: &Header, indices: &[u32]) -> Result<(Position, Color, St
 #[cfg(test)]
 pub(crate) mod tests {
     use super::{
-        Header, State, decode, encode, encode_jsonl, is_capture, judge, number, strategy,
-        won_at_once,
+        Header, ProofSource, State, decode, encode, encode_jsonl, is_capture, judge, number,
+        strategy, walk, walk_source, won_at_once,
     };
     use crate::board::Move;
     use crate::board::Position;
@@ -676,6 +724,68 @@ pub(crate) mod tests {
         assert_eq!(
             decode(&bad).err().map(|error| error.to_string()).as_deref(),
             Some("a bad attacker")
+        );
+    }
+
+    /// A proof source backed by a table, as the store will be.
+    struct TableSource {
+        moves: std::collections::HashMap<u64, Option<Move>>,
+    }
+
+    impl ProofSource for TableSource {
+        fn winning_move(&mut self, pos: &Position) -> Option<Move> {
+            self.moves.get(&pos.hash()).copied().flatten()
+        }
+    }
+
+    fn small_strategy() -> (
+        Position,
+        Color,
+        std::collections::HashMap<u64, Option<Move>>,
+    ) {
+        let (_, bytes) = encode_jsonl(SMALL).unwrap();
+        let (header, indices) = decode(&bytes).unwrap().unwrap();
+        strategy(&header, &indices).unwrap()
+    }
+
+    /// The seam's contract: a closure and a table-backed source are
+    /// interchangeable, and a source that has no move or an illegal one is
+    /// the walk's error, never a written proof.
+    #[test]
+    fn every_proof_source_gives_the_same_indices() {
+        let (root, attacker, moves) = small_strategy();
+        let (by_closure, closure_indices) = walk(&root, attacker, |pos| {
+            moves.get(&pos.hash()).copied().flatten()
+        })
+        .unwrap();
+        let source = TableSource { moves };
+        let (by_table, table_indices) = walk_source(&root, attacker, source).unwrap();
+        assert_eq!(closure_indices, table_indices);
+        assert_eq!(by_closure.moves, by_table.moves);
+        assert_eq!(by_closure.positions, by_table.positions);
+        assert_eq!(by_closure.root, by_table.root);
+        assert_eq!(by_closure.attacker, by_table.attacker);
+    }
+
+    #[test]
+    fn an_exhausted_source_is_a_walk_error() {
+        let (root, attacker, _) = small_strategy();
+        let error = walk(&root, attacker, |_| None).err();
+        assert!(
+            matches!(&error, Some(super::Error::Walk(message))
+                if message.starts_with("no winning move recorded for ")),
+            "{error:?}"
+        );
+    }
+
+    #[test]
+    fn an_illegal_move_is_a_move_error() {
+        let (root, attacker, _) = small_strategy();
+        let error = walk(&root, attacker, |_| Some(Move::default())).err();
+        assert!(
+            matches!(&error, Some(super::Error::Move(message))
+                if message.starts_with("the recorded move is not legal in ")),
+            "{error:?}"
         );
     }
 

@@ -1,0 +1,237 @@
+//! Depth-first proof-number search (df-pn, Nagai 2002) for Atomic wins: the
+//! search, its tables and its three seams.
+//!
+//! The tree, by responsibility: `solve` enters and `shorten` iterates; `mid`
+//! is the descent; `expand` and `evaluate` score a position's moves into
+//! children; `simulate` and `replay` replay proofs; `mates` settles them and
+//! `record` keeps them; `memory` is the tables and `numbers` their arithmetic;
+//! `tick` is the clock; `guide`, `budget` and, in `format`, `ProofSource` are
+//! the seams; `tests` holds the contract tests. `Dfpn`'s fields stay private
+//! to this module, so every child module reaches them; a method one module
+//! calls from another is `pub(super)`, which stops at `dfpn` and never widens
+//! the crate's surface.
+//!
+//! Provenance: adapted from provari `v0.1.0` (`src/dfpn.rs`): tablebase,
+//! network, provability-model, progress and sampling code removed; the hand
+//! guide and the single-threaded search remain. This tree is the plan 5 split
+//! of that one file. See `PROVENANCE.md`.
+//!
+//! Every position has a proof number, how many unsettled leaves must still be
+//! won to win it, and a disproof number, how many must fail to refute it. The
+//! search always descends into the child that looks cheapest to settle, within
+//! thresholds that keep it depth-first, and uses the 1+ε trick against
+//! thrashing. Explosions in one move, either way, are settled without a search,
+//! and so are checks and double threats after which every defence lets the
+//! king be exploded.
+//! Forcing attacker moves start cheaper than quiet ones, so they are tried
+//! first while the quiet ones stay available: a check starts at its number of
+//! evasions that survive, and a threat to explode the king cheaper the more
+//! ways it threatens, unless its piece is cheap to blow up, and a plain move
+//! whose piece is cheap to blow up starts dearer than the others. Defences
+//! unlikely to refute start harder to refute, and ties go to the moves that
+//! proved or refuted most so far (the history heuristic). When a defence is
+//! proven, its proof is replayed on the other defences (Kawano's simulation),
+//! which proves those it also answers. So is a threat: when a defender
+//! position not in check is first expanded, a win the attacker would have at
+//! once if the defender passed is replayed on every defence, and only those
+//! that parry it stay open.
+//!
+//! A position keeps its children's numbers while it is searched and updates
+//! only the child it searched. Children are scored from their moves' effects;
+//! a child position is built only to descend into it. The attacker's plain
+//! moves, quiet ones that neither check nor threaten, wait together as one
+//! child, scored only when the search first wants one of them (as
+//! KomoringHeights delays expansions): most positions never want one. When
+//! they are scored, the guide's evaluation of the position scales their
+//! starting numbers together.
+//!
+//! Each expanded position is evaluated once, by a hand-crafted evaluation, or
+//! not at all when no guide is asked for, and its prospects for the attacker,
+//! as a step from behind to ahead, scale its new children's starting numbers
+//! (EF-PN, Winands and Schadd): lines that look winnable start cheaper to
+//! prove and harder to refute.
+//!
+//! Positions are keyed without the 50-move counter, so that move orders share
+//! their work. A proof records its length in attacker moves and the highest
+//! counter it holds at, and only a proof that is shorter or holds further
+//! joins it, so lengths shrink along every line of a proof and none can repeat
+//! a position. Proofs that come out the same whenever worked out again, such
+//! as an explosion at once, are not kept. Repeating a position of the current
+//! line, the 50-move limit, and stalemate count as draws. A refutation that
+//! relies on a repetition applies only while the repeated position is on the
+//! line, and one that relies on the 50-move limit only from the same counter
+//! upward.
+
+use std::cmp::Reverse;
+use std::collections::TryReserveError;
+
+use crate::clock::Instant;
+
+use crate::board::{Effect, Move, Position};
+use crate::moves::{self, Mover};
+use crate::progress::{Noop, Observer, Progress};
+use crate::proofs::{Proof, Proofs};
+use crate::search::Key;
+use crate::table::{self, Known, Table};
+use crate::types::{BitboardExt, Color, Role};
+use crate::{Status, status};
+
+mod budget;
+mod evaluate;
+mod expand;
+mod guide;
+mod mates;
+mod memory;
+mod mid;
+mod numbers;
+mod record;
+mod replay;
+mod simulate;
+mod solve;
+mod tick;
+
+use budget::Budget;
+pub use guide::{Guide, Hand, NoGuide};
+pub use memory::{proofs_needed, split};
+pub use solve::Shortening;
+use tick::PROGRESS_EVERY;
+
+use numbers::{
+    ANY_LINE, Child, EVASIONS, HANGING, INFINITY, LOST, Numbers, QUIET, THREAT, UNLIKELY, Value,
+    WEAK_THREAT, combine, scale, share, widen,
+};
+
+/// The highest 50-move counter at which the game goes on.
+const LAST: u32 = 99;
+
+pub struct Dfpn<G: Guide = Hand, O: Observer = Noop> {
+    attacker: Color,
+    guide: G,
+    table: Table,
+    /// The proven positions, in a fixed amount of memory. A proof that comes
+    /// out the same whenever it is worked out again (`recomputed`) is not
+    /// kept: the attacker exploding the king at once, the defender mated, or
+    /// a defence after which every move lets the king be exploded. The search
+    /// spots those whenever it scores the move leading there, and proofs
+    /// leave out the explosions for the checkers to find. Once the proofs
+    /// first fill, a mate in one is not kept either (`drop_mates`).
+    proofs: Proofs,
+    path: Vec<u64>,
+    /// How often each attacker move, by piece and destination, proved a
+    /// position, and how often each defence refuted one.
+    attack_history: Vec<u32>,
+    defense_history: Vec<u32>,
+
+    /// Each depth's children, kept between expansions to spare allocations.
+    buffers: Vec<Vec<Child>>,
+    /// The legal moves being scored, the expanded position's or its passed
+    /// position's, with their effects and whether the filter may hold their
+    /// children.
+    scratch: Vec<(Move, Effect, bool)>,
+    /// The line of a replay (`simulate`), kept between replays.
+    line: Vec<u64>,
+    /// One bit, by hash, for each position on the line that the moves being
+    /// scored could repeat (`mark_repetitions`): a clear bit spares
+    /// `repeated` its walk back along the line.
+    repetitions: [u64; 16],
+    /// When to stop: the deadline, the counters' limits and the stop flag.
+    budget: Budget,
+    /// The proofs filled their memory, which stopped the search.
+    full: bool,
+    /// Whether the proofs keep mates in one: until they first fill, when they
+    /// drop them so that the search goes on (`drop_mates`).
+    mates_kept: bool,
+    /// The tie-break seed, spread over all bits; 0 for none.
+    seed: u64,
+    /// When the search started, for progress's elapsed time.
+    started: Instant,
+    /// The next wall tick that samples progress.
+    next_progress: Instant,
+    /// The root's current numbers, from its latest combine; reset by `solve`.
+    live_root: Option<(u32, u32)>,
+    /// The pass `shorten` is running, for progress.
+    iteration: Option<u32>,
+    observer: O,
+    /// Whether the attacker is to move at the root, which tells the line's
+    /// attacker moves from its plies.
+    root_attacking: bool,
+    pub nodes: u64,
+    /// Child evaluations, the deterministic mechanism counter.
+    pub evals: u64,
+    /// Expanded positions.
+    pub expansions: u64,
+    /// The root's proof and disproof numbers when the search last stopped.
+    pub root_numbers: Option<(u32, u32)>,
+}
+
+/// A move's place in the history tables: its piece and destination.
+fn history_index(pos: &Position, m: Move) -> usize {
+    let role = pos.role_at(m.from()).map_or(0, |role| role as usize);
+    role * 64 + m.to() as usize
+}
+
+impl<G: Guide, O: Observer> Dfpn<G, O> {
+    /// As `new`, unless the memory cannot be had.
+    pub fn try_new(
+        root: &Position,
+        guide: G,
+        deadline: Instant,
+        (table_mb, proofs_mb): (usize, usize),
+        observer: O,
+    ) -> Result<Dfpn<G, O>, TryReserveError> {
+        let started = Instant::now();
+        Ok(Dfpn {
+            attacker: root.turn(),
+            guide,
+            table: Table::new(table_mb)?,
+            proofs: Proofs::new(proofs_mb)?,
+            path: Vec::new(),
+            attack_history: vec![0; 7 * 64],
+            defense_history: vec![0; 7 * 64],
+
+            buffers: Vec::new(),
+            scratch: Vec::new(),
+            line: Vec::new(),
+            repetitions: [0; 16],
+            budget: Budget::new(deadline),
+            full: false,
+            mates_kept: true,
+            seed: 0,
+            started,
+            next_progress: started + PROGRESS_EVERY,
+            live_root: None,
+            iteration: None,
+            observer,
+            root_attacking: true,
+            nodes: 0,
+            evals: 0,
+            expansions: 0,
+            root_numbers: None,
+        })
+    }
+
+    /// Perturbs the search's tie-breaks: among children with equal deciding
+    /// numbers and equal history, the seed picks one by a hash of its
+    /// position. 0 leaves every tie as it was.
+    pub fn set_seed(&mut self, seed: u64) {
+        self.seed = seed.wrapping_mul(0xD1B5_4A32_D192_ED03);
+    }
+
+    /// The winning move for an attacker position, for reading the proof back:
+    /// once the proofs have dropped their mates in one, a mate in one found
+    /// again.
+    pub fn winning_move(&self, pos: &Position, key: &Key) -> Option<Move> {
+        match self.proof_at(key.0, key.1) {
+            Some(proof) => proof.m,
+            None => self.dropped_mate(pos),
+        }
+    }
+
+    /// Whether the search stopped because its proofs filled their memory.
+    pub fn proofs_full(&self) -> bool {
+        self.full
+    }
+}
+
+#[cfg(test)]
+mod tests;

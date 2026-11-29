@@ -10,8 +10,10 @@
 [report3](report3.md), typed errors per layer, no `Result<_, String>`
 outside tests, guard 0.9782, `core` `Ir` −0.000001%. `F4` is done:
 [plan4](plan4.md) → [report4](report4.md), progress at wall ticks, guard
-0.9950 on the deciding rerun, `core` `Ir` +0.2808%. `F5a` is next:
-[plan5](plan5.md); `F5a`–`F7` open.
+0.9950 on the deciding rerun, `core` `Ir` +0.2808%. `F5a` is done:
+[plan5](plan5.md) → [report5](report5.md), the `dfpn` tree and the
+`Guide`/`Budget`/`ProofSource` seams, guard 0.9967, `core` `Ir` +0.1693%.
+`F5b` is next; `F5b`–`F7` open.
 
 ## Goal
 

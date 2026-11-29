@@ -6,7 +6,7 @@ use std::path::Path;
 use std::time::{Duration, Instant};
 
 use atomic470mi::check::check_proof;
-use atomic470mi::dfpn::{Dfpn, Guide};
+use atomic470mi::dfpn::{Dfpn, Hand};
 use atomic470mi::progress::Noop;
 use atomic470mi::{format, position};
 
@@ -34,7 +34,7 @@ fn prove(fen: &str, seconds: u64) -> (Option<u32>, Vec<u8>) {
     let root = position(fen).unwrap();
     let mut search = Dfpn::try_new(
         &root,
-        Guide::Hand,
+        Hand,
         Instant::now() + Duration::from_secs(seconds),
         (32, 32),
         Noop,

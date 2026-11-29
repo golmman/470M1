@@ -5,7 +5,7 @@
 use std::time::{Duration, Instant};
 
 use atomic470mi::check::check_proof;
-use atomic470mi::dfpn::{self, Dfpn, Guide};
+use atomic470mi::dfpn::{self, Dfpn, Hand};
 use atomic470mi::progress::Noop;
 use atomic470mi::{format, position};
 
@@ -44,7 +44,7 @@ fn run(fen: &str) -> Run {
     let (table, proof_mb) = dfpn::split(192, needed);
     let mut search = Dfpn::try_new(
         &root,
-        Guide::Hand,
+        Hand,
         Instant::now() + Duration::from_secs(10),
         (table, proof_mb),
         Noop,

@@ -25,7 +25,8 @@ licence. A copied file keeps its upstream copyright and licence notice.
 | --- | --- | --- | --- | --- |
 | `src/table.rs` | provari `v0.1.0` `src/table.rs` | `daf99ebff66e6d0defd7bcc8c717ecd849174ec08f4024bd3b8cab439a8c3226` | 2026-11-17 | adapted: provenance header; single-threaded table only |
 | `src/proofs.rs` | provari `v0.1.0` `src/proofs.rs` | `7526e614980d43e94524021e5bf86beaafeb0120447258ac0aa38bab0337348c` | 2026-11-17 | adapted: provenance header; single-threaded proof table only |
-| `src/dfpn.rs` | provari `v0.1.0` `src/dfpn.rs` | `ab14aef938e98d59eefc865b74124d10f822959cfca7ff624c6d44200644875f` | 2026-11-17 | adapted: tablebase, network, model, progress and sampling removed; hand guide and single-threaded DF-PN kept |
+| `src/dfpn/` (was `src/dfpn.rs`) | provari `v0.1.0` `src/dfpn.rs` | `ab14aef938e98d59eefc865b74124d10f822959cfca7ff624c6d44200644875f` | 2026-11-17 | adapted: tablebase, network, model, progress and sampling removed; hand guide and single-threaded DF-PN kept. Split by plan 5 (2026-11-29) into 15 files, each with a `Provenance:` line; no code re-copied |
+| `src/dfpn/*.rs` | provari `v0.1.0` `src/dfpn.rs` | `ab14aef938e98d59eefc865b74124d10f822959cfca7ff624c6d44200644875f` | 2026-11-29 | split row: `budget`, `evaluate`, `expand`, `guide`, `mates`, `memory`, `mid`, `numbers`, `record`, `replay`, `simulate`, `solve`, `tick`, `mod`, `tests`; a move of the adapted file, not a re-copy |
 | `src/search.rs` | provari `v0.1.0` `src/search.rs` | `ecee17115f66adbf4f40347865695fc907282575ccf992458f4b6a6aa0d49ec6` | 2026-11-17 | adapted: tablebase code removed |
 | `src/eval.rs` | provari `v0.1.0` `src/eval.rs` | `8952fec24000d7f37e242e7af4732ed694684878199e6a5eaa3a0a3a0828571a` | 2026-11-17 | adapted: provenance header |
 | `src/clock.rs` | provari `v0.1.0` `src/clock.rs` | `46d0134bf254f66741bd37306c00cd485e06f357a0e5ae74d191f437db893f83` | 2026-11-17 | adapted: provenance header |

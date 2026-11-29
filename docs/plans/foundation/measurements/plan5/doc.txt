@@ -1,0 +1,5 @@
+cargo doc --no-deps
+ Documenting atomic470mi v0.1.0 (/workspace/470M1)
+    Checking atomic470mi v0.1.0 (/workspace/470M1)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.39s
+   Generated /workspace/470M1/target/doc/atomic470mi/index.html and 1 other file

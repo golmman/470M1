@@ -1,0 +1,51 @@
+{
+  "step": "step5",
+  "binary": "/tmp/470M1-plan5-bin/step5",
+  "cachegrind": {
+    "Ir": 6007178876,
+    "found": true,
+    "mate": 14,
+    "nodes": 350430,
+    "child_evals": 3896430,
+    "expansions": 191557,
+    "base_Ir": 5997024154,
+    "delta": 0.0016932934967799351
+  },
+  "guard": [
+    {
+      "cell": "core",
+      "found": true,
+      "mate": 14,
+      "nodes": 350430,
+      "child_evals": 3896430,
+      "expansions": 191557,
+      "ms": 494,
+      "proof_sha256": "714723211c7a024663881606b621b250234c83b92df9290ab3311396e0cb54b3",
+      "proof_matches_plan4": true
+    },
+    {
+      "cell": "1eb80b92f92c",
+      "found": true,
+      "mate": 18,
+      "nodes": 68692,
+      "child_evals": 904368,
+      "expansions": 53237,
+      "ms": 113,
+      "proof_sha256": "32ffb30d96ccb172d406faeee0c8f1c33c31b4bb2944bb463ca9ba89b9918684",
+      "proof_matches_plan4": true
+    },
+    {
+      "cell": "db6a741c723f",
+      "found": true,
+      "mate": 20,
+      "nodes": 3553009,
+      "child_evals": 44828946,
+      "expansions": 2487550,
+      "ms": 5219,
+      "proof_sha256": "50f062de2a67b1dd1191a1a12d4064ee9d143441f17ee94819ee34138aafd5d0",
+      "proof_matches_plan4": true
+    }
+  ],
+  "counters_match_step1": true,
+  "proofs_match_plan4": true
+}

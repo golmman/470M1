@@ -83,7 +83,7 @@ flags + config file -> ProveConfig -> Position (rules)
 
 | Module | Size | Layer | Conformance |
 | --- | ---: | --- | --- |
-| `dfpn.rs` | 79 KB | search | too large: driver, numbers, hand guide, simulation, null replay, memory, progress and mates in one file |
+| `dfpn/` | 15 files, ≤ 9.6 KB each | search | conforming (plan 5): `solve`, `mid`, `expand`, `evaluate`, `simulate`, `replay`, `mates`, `record`, `memory`, `numbers`, `tick`, and the seams `guide`, `budget`, `tests` |
 | `check.rs` | 57 KB | checker | too large; entry is `check_paths` + `CheckOptions`, no parsing or printing |
 | `moves.rs` | 36 KB | rules | too large: `Mover`, explosion facts and material rules |
 | `format.rs` | 28 KB | proof | large; walk and encoding mixed; `save` moved to `app::write` |
@@ -94,8 +94,13 @@ flags + config file -> ProveConfig -> Position (rules)
 
 Cross-cutting gaps: library `String` errors are retired — every layer has
 its own error enum with `Display` and `std::error::Error` (plan 3).
-Progress logging exists (plan 4): `Dfpn<O: Observer = Noop>` samples a
-`Progress` at its 1 s wall tick, and `app::log` alone formats it for stderr.
+Progress logging exists (plan 4): `Dfpn<G: Guide = Hand, O: Observer = Noop>`
+samples a `Progress` at its 1 s wall tick, and `app::log` alone formats it for
+stderr. Three seams are built (plan 5): `Guide` (a trait, monomorphised;
+`Hand` and `NoGuide`), `Budget` (a value: deadline, node and evaluation
+limits, move limit, stop flag) and `ProofSource` (a trait over a closure or a
+table; `walk`/`encode` keep their closure signature through `Closure`). The
+proof table itself is still single-threaded.
 Eleven panic-like sites remain outside tests, all
 `expect("invariant: ...")`: `board` 3, `moves` 6, `check` 1,
 `app/commands/bench` 1. The twelfth was the panicking `Dfpn::new`, which
@@ -104,9 +109,6 @@ plan 3 removed; the old "~90" counted test code.
 **Indicative splits** (the `foundation` plans derive the final cut from the
 code):
 
-- `dfpn/`: `search` (solve, mid, children), `numbers` (values, combine,
-  thresholds), `guide` (band, evaluate), `simulate` (simulation, null-threat
-  replay), `memory` (lookup, store, filter, proofs, split), `mates`.
 - `check/`: `compact`, `jsonl`, `rules` (shakmaty helpers), `walk`; argument
   parsing moves to app.
 - `moves/`: `mover`, `explosion`, `material`.

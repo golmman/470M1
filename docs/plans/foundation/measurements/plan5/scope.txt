@@ -1,0 +1,13 @@
+PROVENANCE.md
+docs/architecture.md
+docs/plans/README.md
+docs/plans/foundation/initiative.md
+src/app/commands/prove.rs
+src/dfpn.rs
+src/format.rs
+tests/bench_cells.rs
+tests/errors.rs
+tests/prover.rs
+docs/plans/foundation/measurements/plan5/
+docs/plans/foundation/report5.md
+src/dfpn/

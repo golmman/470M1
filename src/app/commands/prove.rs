@@ -19,7 +19,21 @@ const UNBOUNDED: Duration = Duration::from_secs(60 * 60 * 24 * 365);
 
 pub(crate) fn run(file: &ConfigFile, args: &ProveArgs, log: Level) -> Result<Status, Error> {
     let config = config::prove(file, args, log);
-    let shown = config_value(&config)?;
+    // The guide is a type parameter of the search, not a value it branches on:
+    // each arm monomorphises the same body.
+    match config.guide {
+        Guide::Hand => prove_with(dfpn::Hand, &config, args),
+        Guide::None => prove_with(dfpn::NoGuide, &config, args),
+    }
+}
+
+/// `run`'s body, for one guide: the search and the proof it writes.
+fn prove_with<G: dfpn::Guide>(
+    guide: G,
+    config: &config::ProveConfig,
+    args: &ProveArgs,
+) -> Result<Status, Error> {
+    let shown = config_value(config)?;
     let root = position(&args.fen).map_err(Error::Position)?;
     if let Some(path) = &config.proofs {
         write::check_target(path)?;
@@ -33,10 +47,6 @@ pub(crate) fn run(file: &ConfigFile, args: &ProveArgs, log: Level) -> Result<Sta
             )
             .ok_or_else(|| Error::Usage(format!("--seconds is too large: {}", seconds.0)))?,
         None => started + UNBOUNDED,
-    };
-    let guide = match config.guide {
-        Guide::Hand => dfpn::Guide::Hand,
-        Guide::None => dfpn::Guide::None,
     };
     let needed = dfpn::proofs_needed(config.seconds.map(|s| s.0), None);
     let (table, proof_mb) = dfpn::split(config.memory.0, needed);
