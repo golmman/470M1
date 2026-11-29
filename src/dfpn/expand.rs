@@ -89,12 +89,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
     /// where it is scored, so nothing needs the position's evaluation. Apart
     /// from `children`, so that searches without a limit run the same code.
     #[inline(never)]
-    pub(super) fn last_children(
-        &mut self,
-        pos: &Position,
-        mover: &Mover,
-        children: &mut Vec<Child>,
-    ) {
+    fn last_children(&mut self, pos: &Position, mover: &Mover, children: &mut Vec<Child>) {
         let mut legal = std::mem::take(&mut self.scratch);
         legal.clear();
         let filtering = self.table.filtering();

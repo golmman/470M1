@@ -102,7 +102,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
 
     /// The defender's side of `simulate`, with `remaining` attacker moves
     /// left.
-    pub(super) fn simulate_defences(
+    fn simulate_defences(
         &mut self,
         pos: &Position,
         guide: &Position,
@@ -195,7 +195,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
     }
 
     /// Whether a position is on the search's line or the replay's.
-    pub(super) fn on_line(&self, hash: u64, line: &[u64]) -> bool {
+    fn on_line(&self, hash: u64, line: &[u64]) -> bool {
         self.path.contains(&hash) || line.contains(&hash)
     }
 }

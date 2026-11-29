@@ -12,7 +12,7 @@ use super::*;
 pub(super) const PROGRESS_EVERY: Duration = Duration::from_secs(1);
 /// The clusters one progress sample reads; an integer percentage needs no
 /// more, and the filter's own estimate keeps the full sample.
-pub(super) const PROGRESS_TABLE_CLUSTERS: usize = 4096;
+const PROGRESS_TABLE_CLUSTERS: usize = 4096;
 
 impl<G: Guide, O: Observer> Dfpn<G, O> {
     pub(super) fn tick(&mut self) {
@@ -33,7 +33,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
     }
 
     /// The snapshot a wall tick hands the observer.
-    pub(super) fn progress(&self, now: Instant) -> Progress {
+    fn progress(&self, now: Instant) -> Progress {
         Progress {
             elapsed: now.duration_since(self.started),
             nodes: self.nodes,

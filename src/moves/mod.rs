@@ -2,8 +2,8 @@
 //! (`src/moves.rs`): per-position move precomputation and legality; tablebase,
 //! NNUE, model, web and UCI code removed. This tree is plan 6's split of that
 //! one file; see `PROVENANCE.md`. `Mover`'s fields stay private here, so every
-//! child module reaches them; a helper one module calls from another is
-//! `pub(super)`, which stops at `moves` and never widens the crate's surface.
+//! child module reaches them; a helper stays private unless a sibling uses it,
+//! and then `pub(super)` stops at `moves` and never widens the crate's surface.
 //! What the search needs to know of each move of a position, worked out from
 //! the position and the move as Atomic-Stockfish works it out, without
 //! playing it: legality, checks, and whether either side could then explode

@@ -166,7 +166,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
     /// Drops the mates in one from the proofs, so that the search goes on once
     /// they fill: from then on it keeps none (`keep_attacker`), and works each
     /// out again where it needs one (`recomputed`).
-    pub(super) fn drop_mates(&mut self) {
+    fn drop_mates(&mut self) {
         self.mates_kept = false;
         self.proofs.drop_mates();
     }

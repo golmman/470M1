@@ -46,7 +46,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
 
     /// Whether the proofs or the table may hold a child: its hash for the
     /// proofs, its key for the table.
-    pub(super) fn seen(&self, hash: u64, key: u64) -> bool {
+    fn seen(&self, hash: u64, key: u64) -> bool {
         self.table.may_hold(hash) || (key != hash && self.table.may_hold(key))
     }
 
@@ -76,7 +76,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
 
     /// Starts loading the filter's words for a child: for its hash, and for
     /// its key under a limit on moves.
-    pub(super) fn prefetch_seen(&self, hash: u64, remaining: u32) {
+    fn prefetch_seen(&self, hash: u64, remaining: u32) {
         self.table.prefetch_filter(hash);
         let key = self.key(hash, remaining);
         if key != hash {
@@ -194,9 +194,9 @@ pub fn proofs_needed(seconds: Option<f64>, nodes: Option<u64>) -> usize {
 
 /// Proof memory a search may need for each second of its time limit and each
 /// node of its budget, at 12 bytes a proof.
-pub(super) const PROOF_MB_A_SECOND: f64 = 1.5;
-pub(super) const PROOF_BYTES_A_NODE: u64 = 3;
+const PROOF_MB_A_SECOND: f64 = 1.5;
+const PROOF_BYTES_A_NODE: u64 = 3;
 
 /// The most megabytes one table may take: no allocation reaches `isize::MAX`
 /// bytes, which on 32-bit targets such as WebAssembly is 2 GB.
-pub(super) const MOST_ONE: usize = isize::MAX as usize >> 20;
+const MOST_ONE: usize = isize::MAX as usize >> 20;

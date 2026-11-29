@@ -29,8 +29,8 @@ unchanged.
 
 `src/moves/mod.rs` keeps the theory `//!`, `Mover` and its fields, `new`,
 `check_squares` and the free-function re-exports. Sibling modules reach the
-private fields; helpers a sibling calls are `pub(super)`, which stops at
-`moves`. The cut, non-test bytes:
+private fields; helpers stay private unless a sibling uses them, then they are
+`pub(super)`, which stops at `moves`. The cut, non-test bytes:
 
 | Module | Bytes | Owns |
 | --- | ---: | --- |
@@ -135,10 +135,11 @@ same-binary run-to-run difference at ≈ 7e-8 of 6e9.
   `Closure` sit above the walk in the old file while `FromSearch`/`FromFile`
   sit below it; `source.rs` therefore owns both halves and `walk.rs` imports
   the two choosers. No code moved between them.
-- **`pub(super)` was needed on helpers, not fields.** As in plan 5, fields
-  declared in `moves/mod.rs` are visible to every child; only methods and
-  free functions called across modules widened, and only to `moves` or
-  `format`.
+- **`pub(super)` was used on cross-module helpers, not fields.** As in plan 5,
+  fields declared in `moves/mod.rs` are visible to every child; the rule is
+  private unless a sibling uses it, so only methods and free functions called
+  across modules are `pub(super)`, and only to `moves` or `format`. Audit 1
+  confirmed the plan-6 surface is clean.
 - **The noisy cell moved.** In this row `core` (1.0404) was the outlier, not
   `1eb80b92f92c` (0.9896); the geomean still passes and `Ir` shows no cost.
   Report coverage and per-cell spread beside the geomean, as plan 5 did.

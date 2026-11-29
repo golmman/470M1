@@ -7,9 +7,9 @@
 //! `record` keeps them; `memory` is the tables and `numbers` their arithmetic;
 //! `tick` is the clock; `guide`, `budget` and, in `format`, `ProofSource` are
 //! the seams; `tests` holds the contract tests. `Dfpn`'s fields stay private
-//! to this module, so every child module reaches them; a method one module
-//! calls from another is `pub(super)`, which stops at `dfpn` and never widens
-//! the crate's surface.
+//! to this module, so every child module reaches them; a method or constant
+//! stays private unless a sibling uses it, and then `pub(super)` stops at
+//! `dfpn` and never widens the crate's surface.
 //!
 //! Provenance: adapted from provari `v0.1.0` (`src/dfpn.rs`): tablebase,
 //! network, provability-model, progress and sampling code removed; the hand

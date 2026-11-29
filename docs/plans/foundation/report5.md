@@ -128,11 +128,13 @@ gate. Same-binary `Ir` runs differ by ~100 instructions in 6e9 (2e-8).
   resolution is `Closure<F>` + `walk_source`/`encode_source`: the plan's
   "call sites unchanged" holds, and the store uses the source-taking entry
   point. This is a Rust limitation, not a seam cost.
-- **`pub(super)` was needed on methods, not fields.** `Dfpn` is declared in
-  `dfpn/mod.rs`, so its private fields are visible to every child module;
-  leaving them private is narrower than `pub(super)` (which at depth 1 means
-  the whole crate). One file's method called from another is `pub(super)`,
-  which stops at `dfpn`. `mod.rs`'s header says so.
+- **`pub(super)` belongs on cross-module helpers, not fields.** `Dfpn` is
+  declared in `dfpn/mod.rs`, so its private fields are visible to every child
+  module; leaving them private is narrower than `pub(super)` (which at depth 1
+  means the whole crate). The rule is private unless a sibling uses it; then
+  `pub(super)` stops at `dfpn`. Audit 1 found this split had over-widened
+  seven methods and four constants, since narrowed; `mod.rs`'s header states
+  the rule.
 - **Two extra modules and one merge.** `evaluate` and `record` were split
   from `expand`/`mates` to keep every file under 10 KB, and `replay` sits
   apart from `simulate`; the plan called its module table indicative. The
