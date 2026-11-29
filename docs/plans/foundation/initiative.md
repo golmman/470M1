@@ -10,7 +10,8 @@
 [report3](report3.md), typed errors per layer, no `Result<_, String>`
 outside tests, guard 0.9782, `core` `Ir` −0.000001%. `F4` is done:
 [plan4](plan4.md) → [report4](report4.md), progress at wall ticks, guard
-0.9950 on the deciding rerun, `core` `Ir` +0.2808%. `F5`–`F7` next.
+0.9950 on the deciding rerun, `core` `Ir` +0.2808%. `F5a` is next:
+[plan5](plan5.md); `F5a`–`F7` open.
 
 ## Goal
 
@@ -62,6 +63,10 @@ edge), F4, F5, F6, F7. The plan session may regroup items into plans.
 writes) and F3 are plan 2; the library error enums and the `expect`
 invariant audit are plan 3. `check`'s argument parsing moved from F6 into
 plan 2: clap owns every flag.
+
+**Regrouping (plan 5):** F5 splits — `F5a` is the `dfpn` tree and the
+`Guide`/`Budget`/`ProofSource` seams ([plan5](plan5.md)); `F5b` is `moves`
+and `format` in a later plan. `main.rs` already conforms.
 
 ## Risks
 
