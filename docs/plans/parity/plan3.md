@@ -16,7 +16,7 @@ a tuning plan.
 ## Context
 
 - Read [`initiative.md`](initiative.md), [`decisions.md`](decisions.md),
-  [`gotchas.md`](gotchas.md), `report2.md` and the plan2 measurements.
+  [`gotchas.md`](../../gotchas.md), `report2.md` and the plan2 measurements.
 - The reference is re-measured in the same session. The bench set, metric and
   reading rules are in [`../../bench.md`](../../bench.md).
 - The candidate is the plan2 binary. No new search formulation, no

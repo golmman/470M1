@@ -21,7 +21,7 @@ row, not a speed claim.
 ## Context
 
 - Read [`initiative.md`](initiative.md), [`decisions.md`](decisions.md),
-  [`gotchas.md`](gotchas.md), [`report3.md`](report3.md),
+  [`gotchas.md`](../../gotchas.md), [`report3.md`](report3.md),
   [`kill-review1.md`](kill-review1.md) and [`../../bench.md`](../../bench.md).
 - Kill review 1 found `P5` met on the product default (seed 0, geomean 0.947,
   all three cells `< 1.0`, 9/9 accepted). It cancelled backlog item 6

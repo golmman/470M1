@@ -7,7 +7,7 @@
 //!
 //! Adapted from provari `bceb1ee1faf7d9cf2422eb89c931be69ae30619d`
 //! (`src/main.rs`): tablebase, NNUE/model, web and UCI commands removed; the
-//! search commands are stubs or reference-side only.
+//! search commands are the product commands and only `bench` is reference-side.
 
 mod app;
 

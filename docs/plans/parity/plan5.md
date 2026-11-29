@@ -29,7 +29,7 @@ only Phase 0 and report; do not close the initiative or open `movegen`.
 - D11: `movegen` starts only after `P5` is recorded; the checker stays on
   shakmaty and shares no code with the prover.
 - Read [`initiative.md`](initiative.md), [`decisions.md`](decisions.md),
-  [`gotchas.md`](gotchas.md), [`report4.md`](report4.md),
+  [`gotchas.md`](../../gotchas.md), [`report4.md`](report4.md),
   [`kill-review1.md`](kill-review1.md),
   [`../movegen/initiative.md`](../movegen/initiative.md) and
   [`../../bench.md`](../../bench.md).

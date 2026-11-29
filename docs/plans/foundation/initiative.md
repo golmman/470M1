@@ -2,22 +2,16 @@
 
 ## Status
 
-**In progress (2026-11-29)**, `PD4`. `F1` (bench v2) is done:
-[plan1](plan1.md) → [report1](report1.md), first matched row 3.104 and guard
-1.023. `F3` and the app half of `F2` are done: [plan2](plan2.md) →
-[report2](report2.md), cand/old guard 1.0078 on the rerun, `core` `Ir`
-+0.003%. The library half of `F2` is done: [plan3](plan3.md) →
-[report3](report3.md), typed errors per layer, no `Result<_, String>`
-outside tests, guard 0.9782, `core` `Ir` −0.000001%. `F4` is done:
-[plan4](plan4.md) → [report4](report4.md), progress at wall ticks, guard
-0.9950 on the deciding rerun, `core` `Ir` +0.2808%. `F5a` is done:
-[plan5](plan5.md) → [report5](report5.md), the `dfpn` tree and the
-`Guide`/`Budget`/`ProofSource` seams, guard 0.9967, `core` `Ir` +0.1693%.
-`F5b` is done: [plan6](plan6.md) → [report6](report6.md), the `moves`
-and `format` trees, guard 1.0092, `core` `Ir` −0.0000040%. `F6` is done:
-[plan7](plan7.md) → [report7](report7.md), the workspace and
-`atomic470mi-check` crate, guard rerun 0.9461, `core` `Ir` +0.0000690%.
-`F5` is complete; `F7` open.
+**Closed (2026-11-29)**, `PD4`. All items `F1`–`F7` are done: bench v2
+([report1](report1.md)); configuration and errors
+([report2](report2.md), [report3](report3.md)); logging
+([report4](report4.md)); the module split ([report5](report5.md),
+[report6](report6.md)); the checker crate ([report7](report7.md)); closure
+([plan8](plan8.md) → [report8](report8.md)). The three closure audits found
+no correctness defect. Carried into the next plan: `C1` legacy file-size
+debt and `C2` the `serde_json` pin exception ([audit2](../../audits/audit2.md));
+one process change, the guard-wall gate for counter-identical refactors
+([audit4](../../audits/audit4.md)). History below.
 
 ## Goal
 
@@ -60,7 +54,7 @@ initiatives.
 | F4 | **Logging** | `Observer`/`Progress` at clock ticks, stderr logger, levels, `-q`/`-v`; trajectory-neutrality test |
 | F5 | **Module split** | `dfpn`, `moves`, `format`, `main` per `architecture.md`; `Guide`, `Budget`, `ProofSource` seams with contract tests; `instructions:u` per step |
 | F6 | **Checker crate** | workspace with `atomic470mi-check` (shakmaty only); `check.rs` split; argument parsing moves to app |
-| F7 | **Closure** | the three audits, a closing report, status line |
+| F7 | **Closure** | the three audits, a closing report, status line — **done** (plan 8; [audit2](../../audits/audit2.md), [audit3](../../audits/audit3.md), [audit4](../../audits/audit4.md), [report8](report8.md)) |
 
 Suggested order: F1 (measurement only, gives the baseline), F2 + F3 (the CLI
 edge), F4, F5, F6, F7. The plan session may regroup items into plans.
@@ -74,6 +68,19 @@ plan 2: clap owns every flag.
 `Guide`/`Budget`/`ProofSource` seams ([plan5](plan5.md)); `F5b` is `moves`
 and `format` in a later plan, done in [plan6](plan6.md). `main.rs` already
 conforms.
+
+## History
+
+| Date | Session | Result |
+| --- | --- | --- |
+| 2026-11-24 | plan1 / F1 | bench v2; ledger rows 3.104 matched (9/20) and 1.023 guard (3/3), goal distance 2.971 ([report1](report1.md)) |
+| 2026-11-27 | plan2 / F3 + F2 edge | config, exit codes, atomic writes; no ledger row; guard 1.0078 on the allowed rerun, `core` `Ir` +0.003% ([report2](report2.md)) |
+| 2026-11-28 | plan3 / F2 library | typed errors per layer; no ledger row; guard 0.9782, `core` `Ir` −0.000001% ([report3](report3.md)) |
+| 2026-11-29 | plan4 / F4 | progress at wall ticks; no ledger row; guard 0.9950 on the allowed rerun, `core` `Ir` +0.2808% ([report4](report4.md)) |
+| 2026-11-29 | plan5 / F5a | `dfpn` tree and `Guide`/`Budget`/`ProofSource`; no ledger row; guard 0.9967, `core` `Ir` +0.1693% ([report5](report5.md)) |
+| 2026-11-29 | plan6 / F5b | `moves` and `format` trees; no ledger row; guard 1.0092, `core` `Ir` −0.0000040% ([report6](report6.md)) |
+| 2026-11-29 | plan7 / F6 | workspace and `atomic470mi-check`; no ledger row; guard rerun 0.9461, `core` `Ir` +0.0000690% ([report7](report7.md)) |
+| 2026-11-29 | plan8 / F7 | three audits, documentation fixes and closure; no ledger row ([report8](report8.md)) |
 
 ## Risks
 

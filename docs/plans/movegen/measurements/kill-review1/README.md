@@ -5,7 +5,7 @@
 12 product (`470MI@e3c237e` working tree, `8d807f21…`), the plan 2 reference
 (`470m1@2f629fd` rebuilt in `/tmp/plan12`, `71fff646…`), provari `v0.4.0`
 (`bceb1ee`). **Not a ledger row:** this is a decomposition probe for
-[`kill-review1.md`](../kill-review1.md), not a new stack and not a new cap
+[`kill-review1.md`](../../kill-review1.md), not a new stack and not a new cap
 (`docs/bench.md` rules 1 and 6). No source, pin or checker change.
 
 ## Files

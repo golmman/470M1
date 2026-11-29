@@ -169,7 +169,9 @@ cell is in the set.
 ## Ledger
 
 **Convention.** The ledger is a **results history**: one row per executed
-plan, each with the budget it was measured at. `Cap` is part of the result, so
+plan, each with the budget it was measured at. A refactor-only guard row that
+proves counters, `child_evals` and `.pvr` bytes unchanged is **not** a ledger
+row; it lives in the plan's report and `measurements/planN/`. `Cap` is part of the result, so
 `censored` always means "not claimed at this cap". A factor itself needs no
 budget — it is `candidate wall / the row's reference wall`, and the reference
 is re-measured per row inside its own cap. Decisions append no row.

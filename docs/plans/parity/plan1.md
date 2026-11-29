@@ -17,7 +17,7 @@ reproduce the reference side of the three bench cells.
 ## Context
 
 - Read [`initiative.md`](initiative.md), [`decisions.md`](decisions.md) and
-  [`gotchas.md`](gotchas.md) first.
+  [`gotchas.md`](../../gotchas.md) first.
 - The parity reference is provari `v0.4.0` at
   `bceb1ee1faf7d9cf2422eb89c931be69ae30619d`.
 - The repository is GPL-3.0-or-later. provari code may be copied/adapted with

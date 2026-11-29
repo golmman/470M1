@@ -14,7 +14,7 @@ claimed proof accepted by our checker and `provari check`.
 ## Context
 
 - Read [`initiative.md`](initiative.md), [`decisions.md`](decisions.md) and
-  [`gotchas.md`](gotchas.md) first.
+  [`gotchas.md`](../../gotchas.md) first.
 - plan1 provides the crate, rules layer, proof format, checker, `line`,
   bench harness and oracle.
 - The parity reference is provari `v0.4.0` at `bceb1ee`. The search is DF-PN
