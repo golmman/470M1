@@ -1,0 +1,15 @@
+[package]
+name = "atomic470mi"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "An Atomic chess win prover: rules, search, proof and walk"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+atomic-movegen = { version = "=2.11.0", features = ["unsafe-optimizations"] }
+serde_json = "1"
+zstd = { version = "=0.13.3", default-features = false }
+
+[dev-dependencies]
+atomic470mi-check = { path = "../atomic470mi-check" }

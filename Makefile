@@ -9,10 +9,10 @@ M1 := docs/plans/foundation/measurements/plan1
 N ?= 1
 
 test: lint licence
-	cargo test
+	cargo test --workspace
 
 test-full: test
-	cargo test -- --ignored
+	cargo test --workspace -- --ignored
 	$(MAKE) unsafe-feature
 	$(MAKE) veto
 
@@ -20,17 +20,17 @@ licence:
 	scripts/licence.sh
 
 lint:
-	cargo fmt --check
-	cargo clippy --all-targets -- -D warnings
+	cargo fmt --all --check
+	cargo clippy --workspace --all-targets -- -D warnings
 
 fmt:
-	cargo fmt
+	cargo fmt --all
 
 clippy:
-	cargo clippy --all-targets -- -D warnings
+	cargo clippy --workspace --all-targets -- -D warnings
 
 doc:
-	cargo doc --no-deps
+	cargo doc --workspace --no-deps
 
 unsafe-feature:
 	scripts/unsafe_feature_gate.sh

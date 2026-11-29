@@ -5,10 +5,10 @@ use std::fs;
 use std::path::Path;
 use std::time::{Duration, Instant};
 
-use atomic470mi::check::check_proof;
 use atomic470mi::dfpn::{Dfpn, Hand};
 use atomic470mi::progress::Noop;
 use atomic470mi::{format, position};
+use atomic470mi_check::check_proof;
 
 fn rows(name: &str) -> Vec<(String, String, String)> {
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))

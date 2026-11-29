@@ -25,11 +25,31 @@ name = "atomic470mi"
 version = "0.1.0"
 dependencies = [
  "atomic-movegen",
+ "atomic470mi-check",
+ "serde_json",
+ "zstd",
+]
+
+[[package]]
+name = "atomic470mi-app"
+version = "0.1.0"
+dependencies = [
+ "atomic-movegen",
+ "atomic470mi",
+ "atomic470mi-check",
  "clap",
  "serde",
  "serde_json",
  "shakmaty",
  "toml",
+]
+
+[[package]]
+name = "atomic470mi-check"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "shakmaty",
  "zstd",
 ]
 

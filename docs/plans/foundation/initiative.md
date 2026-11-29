@@ -14,8 +14,10 @@ outside tests, guard 0.9782, `core` `Ir` −0.000001%. `F4` is done:
 [plan5](plan5.md) → [report5](report5.md), the `dfpn` tree and the
 `Guide`/`Budget`/`ProofSource` seams, guard 0.9967, `core` `Ir` +0.1693%.
 `F5b` is done: [plan6](plan6.md) → [report6](report6.md), the `moves`
-and `format` trees, guard 1.0092, `core` `Ir` −0.0000040%. `F5` is complete;
-`F6`–`F7` open.
+and `format` trees, guard 1.0092, `core` `Ir` −0.0000040%. `F6` is done:
+[plan7](plan7.md) → [report7](report7.md), the workspace and
+`atomic470mi-check` crate, guard rerun 0.9461, `core` `Ir` +0.0000690%.
+`F5` is complete; `F7` open.
 
 ## Goal
 

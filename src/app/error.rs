@@ -7,7 +7,8 @@ use std::io;
 use std::path::PathBuf;
 
 use atomic470mi::board::FenError;
-use atomic470mi::{check, format, lines};
+use atomic470mi::{format, lines};
+use atomic470mi_check as check;
 
 /// A command's failure; `exit_code` is the process code it maps to.
 #[derive(Debug)]

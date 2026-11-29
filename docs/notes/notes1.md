@@ -226,3 +226,7 @@ Audit the `pub(super)` surface added by `foundation` plans 5–6.
 ---
 
 Implement audit1 F1–F2: remove the 11 unnecessary `pub(super)` markers in `src/dfpn/{expand,simulate,memory,tick,record}.rs`, run `cargo test`, verify no API or counter change, and update the `mod.rs/report` wording.
+
+---
+
+execute the F7 closure for foundation: run the code/architecture, documentation and workflow audits per docs/workflow.md, write docs/audits/ findings, close foundation with a report, update docs/plans/README.md and initiative.md; do not change code except audit fixes approved by the findings.

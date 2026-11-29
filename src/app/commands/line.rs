@@ -3,7 +3,8 @@
 use std::fs;
 
 use atomic470mi::board::{Color, Position};
-use atomic470mi::{check, format, lines};
+use atomic470mi::{format, lines};
+use atomic470mi_check as check;
 
 use crate::app::cli::LineArgs;
 use crate::app::commands::{config_value, print_line};

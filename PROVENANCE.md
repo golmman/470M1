@@ -23,21 +23,22 @@ licence. A copied file keeps its upstream copyright and licence notice.
 
 | Destination | Source | Source sha256 | Date | Mode |
 | --- | --- | --- | --- | --- |
-| `src/table.rs` | provari `v0.1.0` `src/table.rs` | `daf99ebff66e6d0defd7bcc8c717ecd849174ec08f4024bd3b8cab439a8c3226` | 2026-11-17 | adapted: provenance header; single-threaded table only |
-| `src/proofs.rs` | provari `v0.1.0` `src/proofs.rs` | `7526e614980d43e94524021e5bf86beaafeb0120447258ac0aa38bab0337348c` | 2026-11-17 | adapted: provenance header; single-threaded proof table only |
-| `src/dfpn/` (was `src/dfpn.rs`) | provari `v0.1.0` `src/dfpn.rs` | `ab14aef938e98d59eefc865b74124d10f822959cfca7ff624c6d44200644875f` | 2026-11-17 | adapted: tablebase, network, model, progress and sampling removed; hand guide and single-threaded DF-PN kept. Split by plan 5 (2026-11-29) into 15 files, each with a `Provenance:` line; no code re-copied |
-| `src/dfpn/*.rs` | provari `v0.1.0` `src/dfpn.rs` | `ab14aef938e98d59eefc865b74124d10f822959cfca7ff624c6d44200644875f` | 2026-11-29 | split row: `budget`, `evaluate`, `expand`, `guide`, `mates`, `memory`, `mid`, `numbers`, `record`, `replay`, `simulate`, `solve`, `tick`, `mod`, `tests`; a move of the adapted file, not a re-copy |
-| `src/search.rs` | provari `v0.1.0` `src/search.rs` | `ecee17115f66adbf4f40347865695fc907282575ccf992458f4b6a6aa0d49ec6` | 2026-11-17 | adapted: tablebase code removed |
-| `src/eval.rs` | provari `v0.1.0` `src/eval.rs` | `8952fec24000d7f37e242e7af4732ed694684878199e6a5eaa3a0a3a0828571a` | 2026-11-17 | adapted: provenance header |
-| `src/clock.rs` | provari `v0.1.0` `src/clock.rs` | `46d0134bf254f66741bd37306c00cd485e06f357a0e5ae74d191f437db893f83` | 2026-11-17 | adapted: provenance header |
-| `src/board.rs` | provari `src/board.rs` | `71c091d16b640cefba5e2a1d2acf6ad67eefcec89cf1cf547a4b57b92cb7c33a` | 2026-11-17 | adapted: provenance header; tablebase/NNUE/model/web/UCI absent upstream |
-| `src/moves/` (was `src/moves.rs`) | provari `src/moves.rs` | `43c5f687b0719ec82b691e4bc277399f023a3a75645f676077c700e60d3e0612` | 2026-11-17 | adapted: provenance header. Split by plan 6 (2026-11-29) into 9 files, each with a `Provenance:` line; no code re-copied |
-| `src/format/` (was `src/format.rs`) | provari `src/format.rs` | `fbdfeb9ab16c2db75787bfee2040ffd31dde6c3e6e36ea97caf64ad038bec90a` | 2026-11-17 | adapted: tablebase verdicts removed; header `tablebases > 0` refused by the walk. Split by plan 6 (2026-11-29) into 9 files, each with a `Provenance:` line; no code re-copied |
-| `src/moves/*.rs` | provari `src/moves.rs` | `43c5f687b0719ec82b691e4bc277399f023a3a75645f676077c700e60d3e0612` | 2026-11-29 | split row: `check`, `explosion`, `exposure`, `map`, `material`, `mod`, `rules`, `tests`, `threat`; a move of the adapted file, not a re-copy |
-| `src/format/*.rs` | provari `src/format.rs` | `fbdfeb9ab16c2db75787bfee2040ffd31dde6c3e6e36ea97caf64ad038bec90a` | 2026-11-29 | split row: `decode`, `encode`, `error`, `jsonl`, `mod`, `order`, `source`, `tests`, `walk`; a move of the adapted file, not a re-copy |
-| `src/walk.rs` | provari `src/walk.rs` | `d01949496dcda9cce727c62b48d25eec6fd85e86e0bf889a0f15aa6a20979229` | 2026-11-17 | adapted: tablebase verdicts removed; status/hash from this crate |
-| `src/lines.rs` | provari `src/lines.rs` | `7d2fa8c507453393b7dd523aa7804fc6b696db6cb26f6f4ff1ea37e4250b46a7` | 2026-11-17 | adapted: tablebase branches removed |
-| `src/check.rs` | provari `src/check.rs` | `f35ba263cfa614df1a0dd89faee478905abb44e23e546ee9d66742be2186e232` | 2026-11-17 | adapted: shakmaty-syzygy and all tablebase code removed; `tablebases > 0` is unchecked |
+| `crates/atomic470mi/src/table.rs` | provari `v0.1.0` `src/table.rs` | `daf99ebff66e6d0defd7bcc8c717ecd849174ec08f4024bd3b8cab439a8c3226` | 2026-11-17 | adapted: provenance header; single-threaded table only |
+| `crates/atomic470mi/src/proofs.rs` | provari `v0.1.0` `src/proofs.rs` | `7526e614980d43e94524021e5bf86beaafeb0120447258ac0aa38bab0337348c` | 2026-11-17 | adapted: provenance header; single-threaded proof table only |
+| `crates/atomic470mi/src/dfpn/` (was `src/dfpn.rs`) | provari `v0.1.0` `src/dfpn.rs` | `ab14aef938e98d59eefc865b74124d10f822959cfca7ff624c6d44200644875f` | 2026-11-17 | adapted: tablebase, network, model, progress and sampling removed; hand guide and single-threaded DF-PN kept. Split by plan 5 (2026-11-29) into 15 files, each with a `Provenance:` line; no code re-copied |
+| `crates/atomic470mi/src/dfpn/*.rs` | provari `v0.1.0` `src/dfpn.rs` | `ab14aef938e98d59eefc865b74124d10f822959cfca7ff624c6d44200644875f` | 2026-11-29 | split row: `budget`, `evaluate`, `expand`, `guide`, `mates`, `memory`, `mid`, `numbers`, `record`, `replay`, `simulate`, `solve`, `tick`, `mod`, `tests`; a move of the adapted file, not a re-copy |
+| `crates/atomic470mi/src/search.rs` | provari `v0.1.0` `src/search.rs` | `ecee17115f66adbf4f40347865695fc907282575ccf992458f4b6a6aa0d49ec6` | 2026-11-17 | adapted: tablebase code removed |
+| `crates/atomic470mi/src/eval.rs` | provari `v0.1.0` `src/eval.rs` | `8952fec24000d7f37e242e7af4732ed694684878199e6a5eaa3a0a3a0828571a` | 2026-11-17 | adapted: provenance header |
+| `crates/atomic470mi/src/clock.rs` | provari `v0.1.0` `src/clock.rs` | `46d0134bf254f66741bd37306c00cd485e06f357a0e5ae74d191f437db893f83` | 2026-11-17 | adapted: provenance header |
+| `crates/atomic470mi/src/board.rs` | provari `src/board.rs` | `71c091d16b640cefba5e2a1d2acf6ad67eefcec89cf1cf547a4b57b92cb7c33a` | 2026-11-17 | adapted: provenance header; tablebase/NNUE/model/web/UCI absent upstream |
+| `crates/atomic470mi/src/moves/` (was `src/moves.rs`) | provari `src/moves.rs` | `43c5f687b0719ec82b691e4bc277399f023a3a75645f676077c700e60d3e0612` | 2026-11-17 | adapted: provenance header. Split by plan 6 (2026-11-29) into 9 files, each with a `Provenance:` line; no code re-copied |
+| `crates/atomic470mi/src/format/` (was `src/format.rs`) | provari `src/format.rs` | `fbdfeb9ab16c2db75787bfee2040ffd31dde6c3e6e36ea97caf64ad038bec90a` | 2026-11-17 | adapted: tablebase verdicts removed; header `tablebases > 0` refused by the walk. Split by plan 6 (2026-11-29) into 9 files, each with a `Provenance:` line; no code re-copied |
+| `crates/atomic470mi/src/moves/*.rs` | provari `src/moves.rs` | `43c5f687b0719ec82b691e4bc277399f023a3a75645f676077c700e60d3e0612` | 2026-11-29 | split row: `check`, `explosion`, `exposure`, `map`, `material`, `mod`, `rules`, `tests`, `threat`; a move of the adapted file, not a re-copy |
+| `crates/atomic470mi/src/format/*.rs` | provari `src/format.rs` | `fbdfeb9ab16c2db75787bfee2040ffd31dde6c3e6e36ea97caf64ad038bec90a` | 2026-11-29 | split row: `decode`, `encode`, `error`, `jsonl`, `mod`, `order`, `source`, `tests`, `walk`; a move of the adapted file, not a re-copy |
+| `crates/atomic470mi/src/walk.rs` | provari `src/walk.rs` | `d01949496dcda9cce727c62b48d25eec6fd85e86e0bf889a0f15aa6a20979229` | 2026-11-17 | adapted: tablebase verdicts removed; status/hash from this crate |
+| `crates/atomic470mi/src/lines.rs` | provari `src/lines.rs` | `7d2fa8c507453393b7dd523aa7804fc6b696db6cb26f6f4ff1ea37e4250b46a7` | 2026-11-17 | adapted: tablebase branches removed |
+| `crates/atomic470mi-check/src/` | provari `src/check.rs` | `f35ba263cfa614df1a0dd89faee478905abb44e23e546ee9d66742be2186e232` | 2026-11-17 | adapted: shakmaty-syzygy and all tablebase code removed; `tablebases > 0` is unchecked. Moved to its own crate and split by plan 7 (2026-11-29) into 10 non-test files under `crates/atomic470mi-check/src/`; no code re-copied |
+| `crates/atomic470mi-check/src/*.rs` | provari `src/check.rs` | `f35ba263cfa614df1a0dd89faee478905abb44e23e546ee9d66742be2186e232` | 2026-11-29 | split row: `lib`, `error`, `limits`, `run`, `compact`, `jsonl`, `rules`, `checker`, `walk/mod`, `walk/prove`, `tests`; a move of the adapted file, not a re-copy |
 | `docs/proof-format.md` | provari `FORMAT.md` | `9c005510ffec4423e05fe9a1cedf795ef834abdf2e709d7ccebfc1fcd069587d` | 2026-11-17 | adapted: provenance note; tablebase verdicts are not supported by this checker |
 | `tests/fixtures/veto.tsv` | atomi `tests/fixtures/veto.tsv` | `34a23421fb0d3d35ed8b8fdcd63d50cc1f0a18bf37315cc503f60ac56c36dba9` | 2026-11-17 | verbatim |
 | `tests/fixtures/never_prove.tsv` | atomi `tests/fixtures/never_prove.tsv` | `3568aad7d9cf44066dc7ab4be2366405687456fc5c239eebb38786ce2f5a6900` | 2026-11-17 | verbatim |
@@ -62,5 +63,9 @@ Not committed; fetched by `data/fetch.sh` (network and model) and
   except `deep-win.pvr`, generated by this crate's prover in plan2.
 - `tests/fixtures/controls/core-truncated.pvr` — a damaged copy of
   `proofs/core.pvr`, generated here.
+- `crates/atomic470mi-check/tests/fixtures/{small.jsonl,small.pvr,small-defended.pvr}`
+  — written here from `format::tests::{SMALL, small_defended}` before the
+  checker left the prover crate (plan 7); static checker fixtures, not copied
+  from an external source.
 - `docs/plans/parity/measurements/plan1/` — parsed reference measurements and
   the adapted driver; no raw transcripts or oracle artifacts.

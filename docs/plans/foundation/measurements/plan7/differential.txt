@@ -1,0 +1,11 @@
+   Compiling atomic470mi-check v0.1.0 (/workspace/470M1/crates/atomic470mi-check)
+   Compiling atomic470mi-app v0.1.0 (/workspace/470M1)
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.69s
+     Running tests/differential.rs (target/debug/build/atomic470mi-app/8ac033e89a7e3f56/out/differential-8ac033e89a7e3f56)
+
+running 1 test
+DIFFERENTIAL {"label":"full","fen_accepted":84,"fen_rejected":11,"positions":27088,"legal_moves":540383,"child_keys":540383,"explosions":72131,"explosion_skipped_decided":6684,"explosion_mismatches":0,"explosion_ep_mismatches":0,"explosion_other_mismatches":0,"exposes_mismatches":0,"exposes_ep_mismatches":0,"exposes_other_mismatches":0,"node_explosion_mismatches":0,"node_explosion_ep_mismatches":0,"node_explosion_other_mismatches":0,"material_exempt":642,"ep_child":87,"ep_threats_verdicts":0,"ep_threats_difference":0,"key_mismatches":0,"games":392,"plies":26612,"playout_nodes":26612,"mismatches":0}
+test rules_differential_full ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 1.84s
+

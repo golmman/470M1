@@ -7,9 +7,9 @@ use std::io;
 use std::path::{Path, PathBuf};
 
 use atomic470mi::board::{Color, FenError, Flaw};
-use atomic470mi::check::{self, CheckOptions, Rejection};
 use atomic470mi::walk;
 use atomic470mi::{format, lines, position, search};
+use atomic470mi_check::{self as check, CheckOptions, Rejection};
 use serde_json::{Value, json};
 
 /// One snapshot per variant: the Display text a driver or a test may match.
@@ -250,9 +250,15 @@ fn position_delegates_to_the_rules_error() {
 /// every `expect` is a stated invariant.
 #[test]
 fn the_source_guard_holds() {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let mut files = Vec::new();
-    walk_sources(&root, &mut files);
+    for tree in [
+        "src",
+        "crates/atomic470mi/src",
+        "crates/atomic470mi-check/src",
+    ] {
+        walk_sources(&root.join(tree), &mut files);
+    }
     assert!(!files.is_empty());
     for path in files {
         // A `tests.rs` beside its module is `#[cfg(test)] mod tests;` by

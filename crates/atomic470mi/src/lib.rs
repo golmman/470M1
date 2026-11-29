@@ -11,7 +11,6 @@
 //! differential.
 
 pub mod board;
-pub mod check;
 pub mod clock;
 pub mod dfpn;
 pub mod eval;

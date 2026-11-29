@@ -69,18 +69,20 @@ read-only `git`.
 
 ## Commands
 
-- `cargo test` — fast unit and integration tests.
+- `cargo test --workspace` — fast unit and integration tests.
 - `make test` — lint (`fmt`, `clippy -D warnings`), licence gate, fast tests.
 - `make test-full` — plus slow tests, the `unsafe-feature` gate and the veto.
-- `make doc` — `cargo doc --no-deps`.
+- `make doc` — `cargo doc --workspace --no-deps`.
 - `make oracle` — build the pinned provari oracle under `/tmp/470M1-oracle`.
 - `make veto` — our checker plus `provari check` on the proof fixtures.
 - `make bench` — run the bench driver.
 
 ## Layout
 
-`src/` prover library and CLI (module map in
-[`architecture.md`](docs/architecture.md#as-built-map-2026-11-24)), `tests/`
-integration tests and fixtures, `bench/` corpus and driver, `scripts/`
-gates and oracle build, `docs/plans/<initiative>/` plans, reports and
-measurements, `docs/notes/` the owner's notebook (not normative).
+Root `src/main.rs` + `src/app/` and `tests/` are the `470MI` binary and its
+integration tests; `crates/atomic470mi/` is the prover library;
+`crates/atomic470mi-check/` is the shakmaty-only checker. Module map:
+[`architecture.md`](docs/architecture.md#as-built-map-2026-11-29). `bench/`
+corpus and driver, `scripts/` gates and oracle build,
+`docs/plans/<initiative>/` plans, reports and measurements, `docs/notes/`
+the owner's notebook (not normative).

@@ -33,11 +33,11 @@ How `470MI` is built and how it must grow. Rules for writing the code are in
 | app | CLI, config, logging, errors, exit codes, bench driver | `main`, `cli`, `config`, `log`, `error`, `bench` | all of the above, checker |
 | checker | independent verification | `check` | shakmaty, serde_json, zstd |
 
-**Crate boundary (target).** A Cargo workspace makes the boundaries
+**Crate boundary (as built, plan 7).** A Cargo workspace makes the boundaries
 compile-time facts: `atomic470mi` (prover library: rules, search, proof,
-store), `atomic470mi-check` (checker library, shakmaty only) and the `470MI`
-binary (app), which depends on both. The source-reading independence test
-stays as a second guard.
+store), `atomic470mi-check` (checker library, shakmaty only) and
+`atomic470mi-app` (the `470MI` binary and its CLI), which depends on both.
+The source-reading independence test stays as a second guard.
 
 ## Seams
 
@@ -81,12 +81,15 @@ flags + config file -> ProveConfig -> Position (rules)
 
 ## As-built map (2026-11-29)
 
+Workspace (plan 7): app at the root (`src/main.rs`, `src/app/`, `tests/`),
+prover at `crates/atomic470mi/src/`, checker at `crates/atomic470mi-check/src/`.
+
 | Module | Size | Layer | Conformance |
 | --- | ---: | --- | --- |
 | `dfpn/` | 15 files, ≤ 9.6 KB each | search | conforming (plan 5): `solve`, `mid`, `expand`, `evaluate`, `simulate`, `replay`, `mates`, `record`, `memory`, `numbers`, `tick`, and the seams `guide`, `budget`, `tests` |
-| `check.rs` | 57 KB | checker | too large; entry is `check_paths` + `CheckOptions`, no parsing or printing |
 | `moves/` | 9 files, ≤ 6.4 KB each | rules | conforming (plan 6): `mod` (`Mover`, construction, `check_squares`), `rules`, `check`, `exposure`, `threat`, `explosion`, `material`, `map`, `tests` |
 | `format/` | 9 files, ≤ 9.6 KB each | proof | conforming (plan 6): `mod` (public surface, `Header`, `Strategy`), `error`, `source`, `order`, `walk`, `encode`, `decode`, `jsonl`, `tests`; `save` moved to `app::write` |
+| `atomic470mi-check` | 11 files, ≤ 7.2 KB each | checker | conforming (plan 7): `lib` (docs, `VERSION`, `FIELDS`), `error`, `limits`, `run`, `compact`, `jsonl`, `rules`, `checker`, `walk/mod`, `walk/prove`, `tests`; surface is `CheckOptions`, `check_paths`, `check_proof`, `Error`, `Rejection` |
 | `app/` | — | app | conforming: `cli` (clap), `values`, `config`, `log`, `error`, `write`, `commands/{prove,check,line,bench}` |
 | `table.rs`, `proofs.rs`, `lines.rs`, `board.rs` | 17–18 KB | — | — |
 | `main.rs` | ≤ 10 KB | app | entry only: parse, dispatch, print the error, exit |
@@ -106,9 +109,5 @@ Eleven panic-like sites remain outside tests, all
 `app/commands/bench` 1. The twelfth was the panicking `Dfpn::new`, which
 plan 3 removed; the old "~90" counted test code.
 
-**Indicative splits** (the `foundation` plans derive the final cut from the
-code):
-
-- `check/`: `compact`, `jsonl`, `rules` (shakmaty helpers), `walk`; argument
-  parsing moves to app.
-- `main.rs` -> `cli`, `config`, `log`, `error`, `commands/{prove,check,line,bench}`.
+The `foundation` splits are complete: `main` is `app`, the prover trees are
+`dfpn`/`moves`/`format`, and the checker is its own crate with the cut above.

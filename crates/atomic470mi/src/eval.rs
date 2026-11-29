@@ -207,7 +207,7 @@ mod tests {
 
     fn corpus_fens() -> Vec<String> {
         let mut fens = Vec::new();
-        for row in include_str!("../tests/fixtures/veto.tsv").lines() {
+        for row in include_str!("../../../tests/fixtures/veto.tsv").lines() {
             let mut fields = row.split('\t');
             let _name = fields.next();
             if let Some(fen) = fields.next()
@@ -217,7 +217,7 @@ mod tests {
                 fens.push(fen.to_owned());
             }
         }
-        for row in include_str!("../tests/fixtures/never_prove.tsv").lines() {
+        for row in include_str!("../../../tests/fixtures/never_prove.tsv").lines() {
             let mut fields = row.split('\t');
             let _name = fields.next();
             if let Some(fen) = fields.next()
@@ -228,7 +228,7 @@ mod tests {
             }
         }
         let corpus: serde_json::Value =
-            serde_json::from_str(include_str!("../bench/corpus.json")).expect("corpus.json");
+            serde_json::from_str(include_str!("../../../bench/corpus.json")).expect("corpus.json");
         fens.push(corpus["core"]["fen"].as_str().expect("core FEN").to_owned());
         for cell in corpus["sample20"].as_array().expect("sample20") {
             fens.push(cell["fen"].as_str().expect("sample FEN").to_owned());

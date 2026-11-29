@@ -1,0 +1,196 @@
+# Plan 7 scope
+
+## git status --short
+ M AGENTS.md
+ M Cargo.lock
+ M Cargo.toml
+ M Makefile
+ M PROVENANCE.md
+ M docs/architecture.md
+ M docs/plans/README.md
+ M docs/plans/foundation/initiative.md
+ M src/app/commands/check.rs
+ M src/app/commands/line.rs
+ M src/app/error.rs
+ D src/board.rs
+ D src/check.rs
+ D src/clock.rs
+ D src/dfpn/budget.rs
+ D src/dfpn/evaluate.rs
+ D src/dfpn/expand.rs
+ D src/dfpn/guide.rs
+ D src/dfpn/mates.rs
+ D src/dfpn/memory.rs
+ D src/dfpn/mid.rs
+ D src/dfpn/mod.rs
+ D src/dfpn/numbers.rs
+ D src/dfpn/record.rs
+ D src/dfpn/replay.rs
+ D src/dfpn/simulate.rs
+ D src/dfpn/solve.rs
+ D src/dfpn/tests.rs
+ D src/dfpn/tick.rs
+ D src/eval.rs
+ D src/format/decode.rs
+ D src/format/encode.rs
+ D src/format/error.rs
+ D src/format/jsonl.rs
+ D src/format/mod.rs
+ D src/format/order.rs
+ D src/format/source.rs
+ D src/format/tests.rs
+ D src/format/walk.rs
+ D src/lib.rs
+ D src/lines.rs
+ D src/moves/check.rs
+ D src/moves/explosion.rs
+ D src/moves/exposure.rs
+ D src/moves/map.rs
+ D src/moves/material.rs
+ D src/moves/mod.rs
+ D src/moves/rules.rs
+ D src/moves/tests.rs
+ D src/moves/threat.rs
+ D src/progress.rs
+ D src/proofs.rs
+ D src/search.rs
+ D src/table.rs
+ D src/types.rs
+ D src/walk.rs
+ M tests/bench_cells.rs
+ M tests/checker.rs
+ M tests/errors.rs
+ M tests/prover.rs
+?? crates/
+?? docs/plans/foundation/measurements/plan7/
+?? docs/plans/foundation/report7.md
+
+## Cargo.lock diff
+ Cargo.lock | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+diff --git a/Cargo.lock b/Cargo.lock
+index 94ded38..21bcf8a 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -25,11 +25,31 @@ name = "atomic470mi"
+ version = "0.1.0"
+ dependencies = [
+  "atomic-movegen",
++ "atomic470mi-check",
++ "serde_json",
++ "zstd",
++]
++
++[[package]]
++name = "atomic470mi-app"
++version = "0.1.0"
++dependencies = [
++ "atomic-movegen",
++ "atomic470mi",
++ "atomic470mi-check",
+  "clap",
+  "serde",
+  "serde_json",
+  "shakmaty",
+  "toml",
++]
++
++[[package]]
++name = "atomic470mi-check"
++version = "0.1.0"
++dependencies = [
++ "serde_json",
++ "shakmaty",
+  "zstd",
+ ]
+ 
+
+## moved/added source files (non-test bytes)
+6569 crates/atomic470mi-check/src/checker.rs
+7125 crates/atomic470mi-check/src/compact.rs
+1638 crates/atomic470mi-check/src/error.rs
+1981 crates/atomic470mi-check/src/jsonl.rs
+3325 crates/atomic470mi-check/src/lib.rs
+2158 crates/atomic470mi-check/src/limits.rs
+2007 crates/atomic470mi-check/src/rules.rs
+5904 crates/atomic470mi-check/src/run.rs
+12682 crates/atomic470mi-check/src/tests.rs
+5754 crates/atomic470mi-check/src/walk/mod.rs
+5392 crates/atomic470mi-check/src/walk/prove.rs
+18201 crates/atomic470mi/src/board.rs
+1698 crates/atomic470mi/src/clock.rs
+4944 crates/atomic470mi/src/dfpn/budget.rs
+6637 crates/atomic470mi/src/dfpn/evaluate.rs
+5632 crates/atomic470mi/src/dfpn/expand.rs
+4260 crates/atomic470mi/src/dfpn/guide.rs
+5132 crates/atomic470mi/src/dfpn/mates.rs
+8050 crates/atomic470mi/src/dfpn/memory.rs
+7450 crates/atomic470mi/src/dfpn/mid.rs
+9977 crates/atomic470mi/src/dfpn/mod.rs
+8872 crates/atomic470mi/src/dfpn/numbers.rs
+6512 crates/atomic470mi/src/dfpn/record.rs
+4326 crates/atomic470mi/src/dfpn/replay.rs
+7632 crates/atomic470mi/src/dfpn/simulate.rs
+3403 crates/atomic470mi/src/dfpn/solve.rs
+9466 crates/atomic470mi/src/dfpn/tests.rs
+1770 crates/atomic470mi/src/dfpn/tick.rs
+10641 crates/atomic470mi/src/eval.rs
+2826 crates/atomic470mi/src/format/decode.rs
+2566 crates/atomic470mi/src/format/encode.rs
+1700 crates/atomic470mi/src/format/error.rs
+1906 crates/atomic470mi/src/format/jsonl.rs
+1633 crates/atomic470mi/src/format/mod.rs
+2467 crates/atomic470mi/src/format/order.rs
+2990 crates/atomic470mi/src/format/source.rs
+15632 crates/atomic470mi/src/format/tests.rs
+8881 crates/atomic470mi/src/format/walk.rs
+4439 crates/atomic470mi/src/lib.rs
+17141 crates/atomic470mi/src/lines.rs
+2916 crates/atomic470mi/src/moves/check.rs
+2551 crates/atomic470mi/src/moves/explosion.rs
+3387 crates/atomic470mi/src/moves/exposure.rs
+2356 crates/atomic470mi/src/moves/map.rs
+3363 crates/atomic470mi/src/moves/material.rs
+6095 crates/atomic470mi/src/moves/mod.rs
+2299 crates/atomic470mi/src/moves/rules.rs
+9426 crates/atomic470mi/src/moves/tests.rs
+6361 crates/atomic470mi/src/moves/threat.rs
+3539 crates/atomic470mi/src/progress.rs
+16856 crates/atomic470mi/src/proofs.rs
+10017 crates/atomic470mi/src/search.rs
+17536 crates/atomic470mi/src/table.rs
+7817 crates/atomic470mi/src/types.rs
+4206 crates/atomic470mi/src/walk.rs
+
+## root app source files
+4667 src/app/cli.rs
+4165 src/app/commands/bench.rs
+1126 src/app/commands/check.rs
+2581 src/app/commands/line.rs
+913 src/app/commands/mod.rs
+5329 src/app/commands/prove.rs
+7805 src/app/config.rs
+5720 src/app/error.rs
+8379 src/app/log.rs
+1541 src/app/mod.rs
+9205 src/app/values.rs
+4086 src/app/write.rs
+1067 src/main.rs
+
+## checker fixtures
+total 12
+-rw-r--r--. 1 root root 187 Nov 29 13:24 small-defended.pvr
+-rw-r--r--. 1 root root 651 Nov 29 13:24 small.jsonl
+-rw-r--r--. 1 root root 170 Nov 29 13:24 small.pvr
+
+## make targets
+12:	cargo test --workspace
+15:	cargo test --workspace -- --ignored
+23:	cargo fmt --all --check
+24:	cargo clippy --workspace --all-targets -- -D warnings
+27:	cargo fmt --all
+30:	cargo clippy --workspace --all-targets -- -D warnings
+33:	cargo doc --workspace --no-deps
+64:	cargo build --release
+70:	cargo build --release
+77:	cargo build --release

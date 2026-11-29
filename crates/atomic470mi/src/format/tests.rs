@@ -11,6 +11,7 @@ use super::{
 use crate::board::Move;
 use crate::board::Position;
 use crate::types::{Color, Role, castle_king_to, castle_side};
+use serde_json::{Value, json};
 
 #[cfg(test)]
 fn state(pos: &Position, attacker: Color) -> State {
@@ -226,4 +227,161 @@ fn orders_and_judges_consistently() {
             }
         }
     }
+}
+
+/// The stack of a test's walking thread.
+const STACK: usize = 64 << 20;
+
+/// A compact proof's header and moves, to tamper with, and back.
+fn parts(bytes: &[u8]) -> (Value, Vec<u8>) {
+    let end = bytes.iter().position(|&byte| byte == b'\n').unwrap();
+    let moves = zstd::bulk::decompress(&bytes[end + 1..], 1 << 20).unwrap();
+    (serde_json::from_slice(&bytes[..end]).unwrap(), moves)
+}
+
+fn assemble(header: &Value, moves: &[u8]) -> Vec<u8> {
+    let mut bytes = header.to_string().into_bytes();
+    bytes.push(b'\n');
+    bytes.extend(zstd::bulk::compress(moves, 3).unwrap());
+    bytes
+}
+
+/// Damaged versions of real proofs: the checker answers each without
+/// panicking, and accepts one only where this reader walks it too; where
+/// only the reader does, the checker must have found what only it looks
+/// for. The checker's damaged-proof test was moved here from
+/// `check.rs` by plan 7, because the comparison needs both sides.
+fn checker_fuzz(proofs: &[Vec<u8>], tries: usize) -> (usize, usize) {
+    let mut seed = 0x853c_49e6_748f_ea9b_u64;
+    let mut next = || {
+        seed = seed
+            .wrapping_mul(6_364_136_223_846_793_005)
+            .wrapping_add(1_442_695_040_888_963_407);
+        (seed >> 33) as usize
+    };
+    let only_the_checker = [
+        "a line repeats",
+        "a line can repeat",
+        "cannot check",
+        "data after the zstd frame",
+    ];
+    let mut accepted = 0;
+    for done in 0..tries {
+        if tries >= 2_000 && done % 2_000 == 0 {
+            eprintln!("{done} of {tries}, {accepted} accepted");
+        }
+        let base = &proofs[next() % proofs.len()];
+        let (header, moves) = parts(base);
+        let counted = |moves: &[u8]| {
+            let mut changed = header.clone();
+            changed["positions"] = json!(moves.len());
+            assemble(&changed, moves)
+        };
+        let bytes = match next() % 9 {
+            0 => {
+                let mut bytes = base.clone();
+                let at = next() % bytes.len();
+                bytes[at] ^= 1 << (next() % 8);
+                bytes
+            }
+            1 => base[..next() % base.len()].to_vec(),
+            2 if !moves.is_empty() => {
+                let mut changed = moves.clone();
+                let at = next() % changed.len();
+                changed[at] = (next() % 48) as u8;
+                assemble(&header, &changed)
+            }
+            3 if !moves.is_empty() => {
+                let mut fewer = moves.clone();
+                fewer.remove(next() % moves.len());
+                counted(&fewer)
+            }
+            4 => {
+                let mut more = moves.clone();
+                more.insert(next() % (moves.len() + 1), (next() % 8) as u8);
+                counted(&more)
+            }
+            5 => {
+                let mut changed = header.clone();
+                let claimed = changed["moves"].as_u64().unwrap();
+                changed["moves"] = json!(claimed.saturating_sub(1));
+                assemble(&changed, &moves)
+            }
+            6 if moves.len() > 1 => {
+                let mut swapped = moves.clone();
+                swapped.swap(next() % moves.len(), next() % moves.len());
+                assemble(&header, &swapped)
+            }
+            7 => {
+                let mut changed = header.clone();
+                match next() % 3 {
+                    0 => changed["attacker"] = json!("white"),
+                    1 => changed["attacker"] = json!("black"),
+                    _ => {
+                        changed.as_object_mut().unwrap().remove("attacker");
+                    }
+                }
+                assemble(&changed, &moves)
+            }
+            _ => {
+                let mut changed = header.clone();
+                let root = changed["root"].as_str().unwrap();
+                let root = if root.contains(" w ") {
+                    root.replacen(" w ", " b ", 1)
+                } else {
+                    root.replacen(" b ", " w ", 1)
+                };
+                changed["root"] = json!(root);
+                assemble(&changed, &moves)
+            }
+        };
+        // Each walk in a thread with the stack it has in use.
+        let (checked, read) = std::thread::scope(|scope| {
+            let checking = std::thread::Builder::new()
+                .stack_size(STACK)
+                .spawn_scoped(scope, || {
+                    let line = atomic470mi_check::check_proof("damaged", &bytes);
+                    if line["valid"].as_bool() == Some(true) {
+                        Ok(())
+                    } else {
+                        Err(line["error"].as_str().unwrap_or("").to_owned())
+                    }
+                })
+                .unwrap();
+            let reading = std::thread::Builder::new()
+                .stack_size(STACK)
+                .spawn_scoped(scope, || match decode(&bytes) {
+                    Ok(Some((header, moves))) => strategy(&header, &moves).is_ok(),
+                    _ => false,
+                })
+                .unwrap();
+            (checking.join().unwrap(), reading.join().unwrap())
+        });
+        match (&checked, read) {
+            (Ok(_), true) => accepted += 1,
+            (Ok(_), false) => panic!("the checker accepts what the reader cannot walk"),
+            (Err(error), true) => {
+                assert!(
+                    only_the_checker
+                        .iter()
+                        .any(|start| error.starts_with(start)),
+                    "only the reader accepts: {error}"
+                );
+            }
+            (Err(_), false) => {}
+        }
+    }
+    (tries, accepted)
+}
+
+#[test]
+fn the_checker_answers_damaged_proofs_as_the_reader_does() {
+    let (_, small) = encode_jsonl(SMALL).unwrap();
+    let proofs = [small, small_defended().1];
+    let (tries, accepted) = checker_fuzz(&proofs, 400);
+    // Some changed moves still prove the win, if otherwise.
+    assert!(
+        accepted > 0 && accepted < tries / 2,
+        "{accepted} of {tries}"
+    );
 }
