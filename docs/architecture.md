@@ -85,8 +85,8 @@ flags + config file -> ProveConfig -> Position (rules)
 | --- | ---: | --- | --- |
 | `dfpn/` | 15 files, ≤ 9.6 KB each | search | conforming (plan 5): `solve`, `mid`, `expand`, `evaluate`, `simulate`, `replay`, `mates`, `record`, `memory`, `numbers`, `tick`, and the seams `guide`, `budget`, `tests` |
 | `check.rs` | 57 KB | checker | too large; entry is `check_paths` + `CheckOptions`, no parsing or printing |
-| `moves.rs` | 36 KB | rules | too large: `Mover`, explosion facts and material rules |
-| `format.rs` | 28 KB | proof | large; walk and encoding mixed; `save` moved to `app::write` |
+| `moves/` | 9 files, ≤ 6.4 KB each | rules | conforming (plan 6): `mod` (`Mover`, construction, `check_squares`), `rules`, `check`, `exposure`, `threat`, `explosion`, `material`, `map`, `tests` |
+| `format/` | 9 files, ≤ 9.6 KB each | proof | conforming (plan 6): `mod` (public surface, `Header`, `Strategy`), `error`, `source`, `order`, `walk`, `encode`, `decode`, `jsonl`, `tests`; `save` moved to `app::write` |
 | `app/` | — | app | conforming: `cli` (clap), `values`, `config`, `log`, `error`, `write`, `commands/{prove,check,line,bench}` |
 | `table.rs`, `proofs.rs`, `lines.rs`, `board.rs` | 17–18 KB | — | — |
 | `main.rs` | ≤ 10 KB | app | entry only: parse, dispatch, print the error, exit |
@@ -111,5 +111,4 @@ code):
 
 - `check/`: `compact`, `jsonl`, `rules` (shakmaty helpers), `walk`; argument
   parsing moves to app.
-- `moves/`: `mover`, `explosion`, `material`.
 - `main.rs` -> `cli`, `config`, `log`, `error`, `commands/{prove,check,line,bench}`.

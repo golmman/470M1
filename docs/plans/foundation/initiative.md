@@ -2,7 +2,7 @@
 
 ## Status
 
-**In progress (2026-11-28)**, `PD4`. `F1` (bench v2) is done:
+**In progress (2026-11-29)**, `PD4`. `F1` (bench v2) is done:
 [plan1](plan1.md) → [report1](report1.md), first matched row 3.104 and guard
 1.023. `F3` and the app half of `F2` are done: [plan2](plan2.md) →
 [report2](report2.md), cand/old guard 1.0078 on the rerun, `core` `Ir`
@@ -13,7 +13,9 @@ outside tests, guard 0.9782, `core` `Ir` −0.000001%. `F4` is done:
 0.9950 on the deciding rerun, `core` `Ir` +0.2808%. `F5a` is done:
 [plan5](plan5.md) → [report5](report5.md), the `dfpn` tree and the
 `Guide`/`Budget`/`ProofSource` seams, guard 0.9967, `core` `Ir` +0.1693%.
-`F5b` is next; `F5b`–`F7` open.
+`F5b` is done: [plan6](plan6.md) → [report6](report6.md), the `moves`
+and `format` trees, guard 1.0092, `core` `Ir` −0.0000040%. `F5` is complete;
+`F6`–`F7` open.
 
 ## Goal
 
@@ -68,7 +70,8 @@ plan 2: clap owns every flag.
 
 **Regrouping (plan 5):** F5 splits — `F5a` is the `dfpn` tree and the
 `Guide`/`Budget`/`ProofSource` seams ([plan5](plan5.md)); `F5b` is `moves`
-and `format` in a later plan. `main.rs` already conforms.
+and `format` in a later plan, done in [plan6](plan6.md). `main.rs` already
+conforms.
 
 ## Risks
 

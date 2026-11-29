@@ -1,0 +1,26 @@
+src/moves.rs (deleted)
+src/format.rs (deleted)
+src/format/decode.rs
+src/format/encode.rs
+src/format/error.rs
+src/format/jsonl.rs
+src/format/mod.rs
+src/format/order.rs
+src/format/source.rs
+src/format/tests.rs
+src/format/walk.rs
+src/moves/check.rs
+src/moves/explosion.rs
+src/moves/exposure.rs
+src/moves/map.rs
+src/moves/material.rs
+src/moves/mod.rs
+src/moves/rules.rs
+src/moves/tests.rs
+src/moves/threat.rs
+PROVENANCE.md
+docs/architecture.md
+docs/plans/README.md
+docs/plans/foundation/initiative.md
+docs/plans/foundation/report6.md
+docs/plans/foundation/measurements/plan6/
