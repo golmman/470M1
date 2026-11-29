@@ -9,10 +9,11 @@ use crate::app::cli::LineArgs;
 use crate::app::commands::{config_value, print_line};
 use crate::app::config::{self, ConfigFile};
 use crate::app::error::Error;
+use crate::app::log::Level;
 use crate::app::{Status, write};
 
-pub(crate) fn run(file: &ConfigFile, args: &LineArgs) -> Result<Status, Error> {
-    let config = config::line(file, args);
+pub(crate) fn run(file: &ConfigFile, args: &LineArgs, log: Level) -> Result<Status, Error> {
+    let config = config::line(file, args, log);
     let shown = config_value(&config)?;
     if let Some(path) = &config.pgn {
         write::check_target(path)?;

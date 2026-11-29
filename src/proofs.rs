@@ -254,6 +254,11 @@ impl Proofs {
         self.used
     }
 
+    /// The share of slots taken, for progress.
+    pub fn fill(&self) -> f64 {
+        self.taken() as f64 / self.entries.len() as f64
+    }
+
     /// The keys of every position held, for rebuilding a filter.
     pub fn keys(&self) -> impl Iterator<Item = u64> + '_ {
         self.entries

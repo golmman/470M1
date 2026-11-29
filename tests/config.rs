@@ -317,8 +317,7 @@ fn prove_defaults_with_no_flags_at_all() {
     // A mate in 1 finishes at once in text mode; the `config:` line is the
     // defaults table, spelled out.
     const MATE1: &str = "6rk/8/8/8/8/8/8/6QK w - - 0 1";
-    const WANT: &str =
-        "config: evals=none guide=hand json=false memory=192 proofs=none seconds=none seed=0";
+    const WANT: &str = "config: evals=none guide=hand json=false log=info memory=192 proofs=none seconds=none seed=0";
     for file in [None, Some(DEFAULTS)] {
         let mut args = vec!["prove", MATE1];
         if let Some(file) = file {
@@ -339,6 +338,7 @@ fn defaults_match_the_table() {
     for file in [None, Some(DEFAULTS)] {
         let prove = effective("prove", file, &[]);
         for (key, want) in [
+            ("log", json!("info")),
             ("seconds", Value::Null),
             ("memory", json!(192)),
             ("guide", json!("hand")),
@@ -351,11 +351,15 @@ fn defaults_match_the_table() {
         let check = effective("check", file, &[]);
         assert_eq!(
             check,
-            json!({"workers": 1, "seconds": null, "compact_only": false}),
+            json!({"workers": 1, "seconds": null, "compact_only": false, "log": "info"}),
             "{file:?}"
         );
         let line = effective("line", file, &[]);
-        assert_eq!(line, json!({"pgn": null, "until": null}), "{file:?}");
+        assert_eq!(
+            line,
+            json!({"pgn": null, "until": null, "log": "info"}),
+            "{file:?}"
+        );
 
         // Bench with no flags beyond --out: `provari` comes from PATH.
         let out = tmp(&format!("defaults-{}.out", file.is_some() as usize));
@@ -388,7 +392,7 @@ fn defaults_match_the_table() {
             bench,
             json!({
                 "out": out, "reference": "provari", "seconds": 10.0,
-                "memory": 192, "guide": "hand", "repeats": 3,
+                "memory": 192, "guide": "hand", "repeats": 3, "log": "info",
             }),
             "{file:?}"
         );

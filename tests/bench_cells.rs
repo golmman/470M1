@@ -6,6 +6,7 @@ use std::time::{Duration, Instant};
 
 use atomic470mi::check::check_proof;
 use atomic470mi::dfpn::{self, Dfpn, Guide};
+use atomic470mi::progress::Noop;
 use atomic470mi::{format, position};
 
 const CELLS: [(&str, &str); 3] = [
@@ -46,6 +47,7 @@ fn run(fen: &str) -> Run {
         Guide::Hand,
         Instant::now() + Duration::from_secs(10),
         (table, proof_mb),
+        Noop,
     )
     .unwrap();
     let mate = search.solve(&root);

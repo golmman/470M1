@@ -5,6 +5,7 @@ use std::path::PathBuf;
 
 use clap::{Args, Parser, Subcommand};
 
+use crate::app::log::Level;
 use crate::app::values::{Evals, Guide, Megabytes, Repeats, Seconds, Until, Workers};
 
 const AFTER_HELP: &str = "\
@@ -27,6 +28,20 @@ pub(crate) struct Cli {
     /// a TOML file of per-command settings
     #[arg(long, global = true, value_name = "FILE")]
     pub(crate) config: Option<PathBuf>,
+    /// the stderr log level
+    #[arg(
+        long,
+        global = true,
+        value_name = "LEVEL",
+        conflicts_with_all = ["quiet", "verbose"]
+    )]
+    pub(crate) log: Option<Level>,
+    /// log errors only
+    #[arg(short = 'q', long, global = true, conflicts_with_all = ["log", "verbose"])]
+    pub(crate) quiet: bool,
+    /// log debug lines too
+    #[arg(short = 'v', long, global = true, conflicts_with_all = ["log", "quiet"])]
+    pub(crate) verbose: bool,
     #[command(subcommand)]
     pub(crate) command: Command,
 }

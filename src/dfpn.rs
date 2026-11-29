@@ -57,11 +57,13 @@
 
 use std::cmp::Reverse;
 use std::collections::TryReserveError;
+use std::time::Duration;
 
 use crate::clock::Instant;
 
 use crate::board::{Effect, Move, Position};
 use crate::moves::{self, Mover};
+use crate::progress::{Noop, Observer, Progress};
 use crate::proofs::{Proof, Proofs};
 use crate::search::Key;
 use crate::table::{self, Known, Table};
@@ -99,6 +101,11 @@ const GROUP: u64 = 0x2545_f491_4f6c_dd1d;
 const EF_A: u32 = 10;
 const EF_B: u32 = 5;
 const HAND_DECISIVE: i32 = 500;
+/// How often a running search samples its progress, at the wall tick.
+const PROGRESS_EVERY: Duration = Duration::from_secs(1);
+/// The clusters one progress sample reads; an integer percentage needs no
+/// more, and the filter's own estimate keeps the full sample.
+const PROGRESS_TABLE_CLUSTERS: usize = 4096;
 
 /// What guides the search's starting numbers.
 #[derive(Clone, Copy)]
@@ -178,7 +185,7 @@ pub struct Shortening {
     pub shortest: bool,
 }
 
-pub struct Dfpn {
+pub struct Dfpn<O: Observer = Noop> {
     attacker: Color,
     guide: Guide,
     table: Table,
@@ -222,6 +229,15 @@ pub struct Dfpn {
     seed: u64,
     /// The most attacker moves a win may take, if limited.
     most: Option<u32>,
+    /// When the search started, for progress's elapsed time.
+    started: Instant,
+    /// The next wall tick that samples progress.
+    next_progress: Instant,
+    /// The root's current numbers, from its latest combine; reset by `solve`.
+    live_root: Option<(u32, u32)>,
+    /// The pass `shorten` is running, for progress.
+    iteration: Option<u32>,
+    observer: O,
     /// Whether the attacker is to move at the root, which tells the line's
     /// attacker moves from its plies.
     root_attacking: bool,
@@ -235,14 +251,16 @@ pub struct Dfpn {
     pub root_numbers: Option<(u32, u32)>,
 }
 
-impl Dfpn {
+impl<O: Observer> Dfpn<O> {
     /// As `new`, unless the memory cannot be had.
     pub fn try_new(
         root: &Position,
         guide: Guide,
         deadline: Instant,
         (table_mb, proofs_mb): (usize, usize),
-    ) -> Result<Dfpn, TryReserveError> {
+        observer: O,
+    ) -> Result<Dfpn<O>, TryReserveError> {
+        let started = Instant::now();
         Ok(Dfpn {
             attacker: root.turn(),
             guide,
@@ -263,6 +281,11 @@ impl Dfpn {
             mates_kept: true,
             seed: 0,
             most: None,
+            started,
+            next_progress: started + PROGRESS_EVERY,
+            live_root: None,
+            iteration: None,
+            observer,
             root_attacking: true,
             nodes: 0,
             evals: 0,
@@ -297,6 +320,8 @@ impl Dfpn {
 
     /// How many attacker moves the proven win takes, if one is found in time.
     pub fn solve(&mut self, root: &Position) -> Option<u32> {
+        // A new pass must not show the previous pass's root numbers.
+        self.live_root = None;
         // The search settles a position that has ended before reaching it;
         // a root that has ended, such as a sampled defender position, is
         // settled here, for the attacker as set.
@@ -342,6 +367,7 @@ impl Dfpn {
         while length > 1 {
             self.set_most(length - 1);
             passes += 1;
+            self.iteration = Some(passes);
             match self.solve(root) {
                 Some(shorter) => {
                     length = shorter;
@@ -437,6 +463,9 @@ impl Dfpn {
         let mut opened = None;
         let (value, best) = loop {
             let (value, best, second) = combine(&children, attacking, self.seed);
+            if depth == 0 {
+                self.live_root = Some((value.numbers.proof, value.numbers.disproof));
+            }
             let numbers = value.numbers;
             if numbers.proof == 0
                 || numbers.disproof == 0
@@ -1574,11 +1603,36 @@ impl Dfpn {
 
     fn tick(&mut self) {
         self.nodes += 1;
-        if self.nodes >= self.limit
-            || self.evals >= self.eval_limit
-            || (self.nodes.is_multiple_of(1024) && Instant::now() >= self.deadline)
-        {
+        let stop = self.nodes >= self.limit || self.evals >= self.eval_limit;
+        if stop {
             self.stopped = true;
+        }
+        if !stop && self.nodes.is_multiple_of(1024) {
+            let now = Instant::now();
+            if now >= self.deadline {
+                self.stopped = true;
+            } else if now >= self.next_progress {
+                self.next_progress = now + PROGRESS_EVERY;
+                if self.observer.active() {
+                    let progress = self.progress(now);
+                    self.observer.progress(&progress);
+                }
+            }
+        }
+    }
+
+    /// The snapshot a wall tick hands the observer.
+    fn progress(&self, now: Instant) -> Progress {
+        Progress {
+            elapsed: now.duration_since(self.started),
+            nodes: self.nodes,
+            evals: self.evals,
+            expansions: self.expansions,
+            root: self.live_root,
+            table_fill: self.table.fill_sample(PROGRESS_TABLE_CLUSTERS),
+            proofs_fill: self.proofs.fill(),
+            proofs_full: self.full,
+            iteration: self.iteration,
         }
     }
 }
@@ -1826,6 +1880,8 @@ mod tests {
     use std::time::{Duration, Instant};
 
     use super::{Child, Dfpn, Guide, INFINITY, Numbers, Value, combine, share, widen};
+    use crate::board::Position;
+    use crate::progress::{Noop, Observer, Progress};
 
     fn child_at(hash: u64, proof: u32, disproof: u32) -> Child {
         Child {
@@ -1891,6 +1947,7 @@ mod tests {
             Guide::Hand,
             Instant::now() + Duration::from_secs(10),
             (16, 16),
+            Noop,
         )
         .expect("the test's memory");
         search.set_seed(seed);
@@ -1938,6 +1995,7 @@ mod tests {
                 Guide::Hand,
                 Instant::now() + Duration::from_secs(10),
                 (16, 16),
+                Noop,
             )
             .expect("the test's memory");
             search.set_seed(seed);
@@ -1961,6 +2019,7 @@ mod tests {
             Guide::None,
             Instant::now() + Duration::from_secs(1),
             (1, 1),
+            Noop,
         )
         .expect("the test's memory");
         let hash = root.hash();
@@ -1978,6 +2037,7 @@ mod tests {
             Guide::Hand,
             Instant::now() + Duration::from_secs(1),
             (1, 1),
+            Noop,
         )
         .expect("the test's memory");
         assert_eq!(search.solve(&root), None);
@@ -1993,6 +2053,7 @@ mod tests {
             Guide::Hand,
             Instant::now() + Duration::from_secs(10),
             (16, 16),
+            Noop,
         )
         .expect("the test's memory");
         assert_eq!(search.solve(&root), Some(14));
@@ -2006,6 +2067,95 @@ mod tests {
         assert_eq!(checked["valid"], true, "{checked}");
     }
 
+    #[derive(Default)]
+    struct Recorder {
+        events: Vec<Progress>,
+    }
+
+    impl Observer for Recorder {
+        fn progress(&mut self, progress: &Progress) {
+            self.events.push(*progress);
+        }
+    }
+
+    fn core_root() -> Position {
+        crate::position("r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1")
+            .unwrap()
+    }
+
+    #[test]
+    fn a_running_search_samples_progress() {
+        let root = core_root();
+        let mut search = Dfpn::try_new(
+            &root,
+            Guide::Hand,
+            Instant::now() + Duration::from_secs(10),
+            (16, 16),
+            Recorder::default(),
+        )
+        .expect("the test's memory");
+        // The first wall tick is due now.
+        search.next_progress = search.started;
+        search.set_limit(5_000);
+        search.solve(&root);
+        assert!(search.nodes > 1024);
+        assert!(!search.observer.events.is_empty());
+        assert!(search.observer.events[0].nodes >= 1024);
+    }
+
+    #[test]
+    fn a_second_progress_tick_waits_a_second() {
+        let root = core_root();
+        let mut search = Dfpn::try_new(
+            &root,
+            Guide::Hand,
+            Instant::now() + Duration::from_secs(10),
+            (16, 16),
+            Recorder::default(),
+        )
+        .expect("the test's memory");
+        search.next_progress = search.started;
+        search.nodes = 1023;
+        search.tick();
+        assert_eq!(search.observer.events.len(), 1);
+        search.nodes = 2047;
+        search.tick();
+        assert_eq!(search.observer.events.len(), 1);
+    }
+
+    #[test]
+    fn noop_asks_for_no_sample() {
+        let root = core_root();
+        let mut search = Dfpn::try_new(
+            &root,
+            Guide::Hand,
+            Instant::now() + Duration::from_secs(10),
+            (16, 16),
+            Noop,
+        )
+        .expect("the test's memory");
+        search.next_progress = search.started;
+        search.nodes = 1023;
+        search.tick();
+        assert!(!search.observer.active());
+    }
+
+    #[test]
+    fn solve_resets_the_live_root() {
+        let root = crate::position("4k3/8/8/8/8/8/4P3/4K3 w - - 100 80").unwrap();
+        let mut search = Dfpn::try_new(
+            &root,
+            Guide::Hand,
+            Instant::now() + Duration::from_secs(1),
+            (1, 1),
+            Noop,
+        )
+        .expect("the test's memory");
+        search.live_root = Some((7, 9));
+        assert_eq!(search.solve(&root), None);
+        assert_eq!(search.live_root, None);
+    }
+
     #[test]
     fn a_known_loss_is_not_proved() {
         let root =
@@ -2016,6 +2166,7 @@ mod tests {
             Guide::Hand,
             Instant::now() + Duration::from_secs(2),
             (16, 16),
+            Noop,
         )
         .expect("the test's memory");
         assert_eq!(search.solve(&root), None);

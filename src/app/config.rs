@@ -9,6 +9,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::app::cli::{BenchArgs, CheckArgs, LineArgs, ProveArgs};
 use crate::app::error::Error;
+use crate::app::log::Level;
 use crate::app::values::{Evals, Guide, Megabytes, Repeats, Seconds, Until, Workers};
 
 /// A `--config` file: one optional table per command, keys as the flags
@@ -16,6 +17,7 @@ use crate::app::values::{Evals, Guide, Megabytes, Repeats, Seconds, Until, Worke
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct ConfigFile {
+    log: Option<LogTable>,
     prove: Option<ProveTable>,
     check: Option<CheckTable>,
     line: Option<LineTable>,
@@ -38,12 +40,25 @@ impl ConfigFile {
     /// The empty file: no tables, so flags and defaults decide.
     fn empty() -> ConfigFile {
         ConfigFile {
+            log: None,
             prove: None,
             check: None,
             line: None,
             bench: None,
         }
     }
+}
+
+/// `[log]`: the level every command shares.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct LogTable {
+    level: Option<Level>,
+}
+
+/// The file's log level, which a flag overrides.
+pub(crate) fn level(file: &ConfigFile) -> Option<Level> {
+    file.log.as_ref().and_then(|table| table.level)
 }
 
 /// The file or the empty file.
@@ -97,6 +112,7 @@ struct BenchTable {
 #[derive(Serialize)]
 pub(crate) struct ProveConfig {
     pub(crate) seconds: Option<Seconds>,
+    pub(crate) log: Level,
     pub(crate) memory: Megabytes,
     pub(crate) guide: Guide,
     pub(crate) proofs: Option<PathBuf>,
@@ -109,6 +125,7 @@ impl Default for ProveConfig {
     fn default() -> Self {
         ProveConfig {
             seconds: None,
+            log: Level::Info,
             memory: Megabytes(192),
             guide: Guide::Hand,
             proofs: None,
@@ -122,6 +139,7 @@ impl Default for ProveConfig {
 #[derive(Serialize)]
 pub(crate) struct CheckConfig {
     pub(crate) workers: Workers,
+    pub(crate) log: Level,
     pub(crate) seconds: Option<Seconds>,
     pub(crate) compact_only: bool,
 }
@@ -130,6 +148,7 @@ impl Default for CheckConfig {
     fn default() -> Self {
         CheckConfig {
             workers: Workers(1),
+            log: Level::Info,
             seconds: None,
             compact_only: false,
         }
@@ -139,12 +158,14 @@ impl Default for CheckConfig {
 #[derive(Default, Serialize)]
 pub(crate) struct LineConfig {
     pub(crate) pgn: Option<PathBuf>,
+    pub(crate) log: Level,
     pub(crate) until: Option<Until>,
 }
 
 #[derive(Serialize)]
 pub(crate) struct BenchConfig {
     pub(crate) out: Option<PathBuf>,
+    pub(crate) log: Level,
     pub(crate) reference: PathBuf,
     pub(crate) seconds: Seconds,
     pub(crate) memory: Megabytes,
@@ -156,6 +177,7 @@ impl Default for BenchConfig {
     fn default() -> Self {
         BenchConfig {
             out: None,
+            log: Level::Info,
             reference: PathBuf::from(std::env::var("PROVARI").unwrap_or_else(|_| "provari".into())),
             seconds: Seconds(10.0),
             memory: Megabytes(192),
@@ -166,11 +188,12 @@ impl Default for BenchConfig {
 }
 
 /// flag.or(file).unwrap_or(default), per field; booleans switch on.
-pub(crate) fn prove(file: &ConfigFile, args: &ProveArgs) -> ProveConfig {
+pub(crate) fn prove(file: &ConfigFile, args: &ProveArgs, log: Level) -> ProveConfig {
     let table = file.prove.as_ref();
     let default = ProveConfig::default();
     ProveConfig {
         seconds: args.seconds.or(table.and_then(|t| t.seconds)),
+        log,
         memory: args
             .memory
             .or(table.and_then(|t| t.memory))
@@ -189,7 +212,7 @@ pub(crate) fn prove(file: &ConfigFile, args: &ProveArgs) -> ProveConfig {
     }
 }
 
-pub(crate) fn check(file: &ConfigFile, args: &CheckArgs) -> CheckConfig {
+pub(crate) fn check(file: &ConfigFile, args: &CheckArgs, log: Level) -> CheckConfig {
     let table = file.check.as_ref();
     let default = CheckConfig::default();
     CheckConfig {
@@ -202,23 +225,26 @@ pub(crate) fn check(file: &ConfigFile, args: &CheckArgs) -> CheckConfig {
             || table
                 .and_then(|t| t.compact_only)
                 .unwrap_or(default.compact_only),
+        log,
     }
 }
 
-pub(crate) fn line(file: &ConfigFile, args: &LineArgs) -> LineConfig {
+pub(crate) fn line(file: &ConfigFile, args: &LineArgs, log: Level) -> LineConfig {
     let table = file.line.as_ref();
     LineConfig {
         pgn: args.pgn.clone().or(table.and_then(|t| t.pgn.clone())),
+        log,
         until: args.until.or(table.and_then(|t| t.until)),
     }
 }
 
 /// `out` may come from the file; with neither it is a usage error.
-pub(crate) fn bench(file: &ConfigFile, args: &BenchArgs) -> Result<BenchConfig, Error> {
+pub(crate) fn bench(file: &ConfigFile, args: &BenchArgs, log: Level) -> Result<BenchConfig, Error> {
     let table = file.bench.as_ref();
     let default = BenchConfig::default();
     let config = BenchConfig {
         out: args.out.clone().or(table.and_then(|t| t.out.clone())),
+        log,
         reference: args
             .reference
             .clone()

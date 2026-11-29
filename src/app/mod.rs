@@ -5,6 +5,7 @@ pub(crate) mod cli;
 mod commands;
 mod config;
 mod error;
+mod log;
 mod values;
 mod write;
 
@@ -12,6 +13,7 @@ use clap::Parser;
 
 pub(crate) use cli::Cli;
 pub(crate) use error::Error;
+use log::Level;
 
 /// What a command decided: success or "not shown valid" (exit 0 or 1).
 pub(crate) enum Status {
@@ -28,11 +30,19 @@ pub(crate) fn parse() -> Result<Cli, clap::Error> {
 /// Runs the parsed command.
 pub(crate) fn run(cli: Cli) -> Result<Status, Error> {
     let file = config::load(cli.config.as_deref())?;
+    // default < `[log] level` < flag; clap refuses a combination of flags.
+    let level = if cli.quiet {
+        Level::Error
+    } else if cli.verbose {
+        Level::Debug
+    } else {
+        cli.log.or(config::level(&file)).unwrap_or_default()
+    };
     match cli.command {
-        cli::Command::Prove(args) => commands::prove::run(&file, &args),
-        cli::Command::Bench(args) => commands::bench::run(&file, &args),
-        cli::Command::Check(args) => commands::check::run(&file, &args),
-        cli::Command::Line(args) => commands::line::run(&file, &args),
+        cli::Command::Prove(args) => commands::prove::run(&file, &args, level),
+        cli::Command::Bench(args) => commands::bench::run(&file, &args, level),
+        cli::Command::Check(args) => commands::check::run(&file, &args, level),
+        cli::Command::Line(args) => commands::line::run(&file, &args, level),
         cli::Command::Version => {
             commands::print_line(&format!("470MI {}", env!("CARGO_PKG_VERSION")))?;
             Ok(Status::Ok)

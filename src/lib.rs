@@ -18,6 +18,7 @@ pub mod eval;
 pub mod format;
 pub mod lines;
 pub mod moves;
+pub mod progress;
 pub mod proofs;
 pub mod search;
 pub mod table;

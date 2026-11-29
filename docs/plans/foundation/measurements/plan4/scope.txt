@@ -1,0 +1,50 @@
+# scope
+
+Changed paths (git status --porcelain):
+ M docs/architecture.md
+ M docs/plans/README.md
+ M docs/plans/foundation/initiative.md
+ M src/app/cli.rs
+ M src/app/commands/bench.rs
+ M src/app/commands/check.rs
+ M src/app/commands/line.rs
+ M src/app/commands/prove.rs
+ M src/app/config.rs
+ M src/app/mod.rs
+ M src/dfpn.rs
+ M src/lib.rs
+ M src/proofs.rs
+ M src/table.rs
+ M tests/bench_cells.rs
+ M tests/config.rs
+ M tests/fixtures/config/defaults.toml
+ M tests/prover.rs
+?? docs/plans/foundation/measurements/plan4/
+?? docs/plans/foundation/report4.md
+?? src/app/log.rs
+?? src/progress.rs
+?? tests/logging.rs
+
+Cargo.toml/Cargo.lock diff:
+(empty above)
+
+Tracked diff stat:
+ docs/architecture.md                |  21 ++---
+ docs/plans/README.md                |   2 +-
+ docs/plans/foundation/initiative.md |   4 +-
+ src/app/cli.rs                      |  15 ++++
+ src/app/commands/bench.rs           |   5 +-
+ src/app/commands/check.rs           |   5 +-
+ src/app/commands/line.rs            |   5 +-
+ src/app/commands/prove.rs           |  21 +++--
+ src/app/config.rs                   |  34 +++++++-
+ src/app/mod.rs                      |  18 +++-
+ src/dfpn.rs                         | 165 ++++++++++++++++++++++++++++++++++--
+ src/lib.rs                          |   1 +
+ src/proofs.rs                       |   5 ++
+ src/table.rs                        |   8 +-
+ tests/bench_cells.rs                |   2 +
+ tests/config.rs                     |  14 +--
+ tests/fixtures/config/defaults.toml |   3 +
+ tests/prover.rs                     |   2 +
+ 18 files changed, 284 insertions(+), 46 deletions(-)

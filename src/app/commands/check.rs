@@ -8,9 +8,10 @@ use crate::app::cli::CheckArgs;
 use crate::app::commands::{config_value, print_line};
 use crate::app::config::{self, ConfigFile};
 use crate::app::error::Error;
+use crate::app::log::Level;
 
-pub(crate) fn run(file: &ConfigFile, args: &CheckArgs) -> Result<Status, Error> {
-    let config = config::check(file, args);
+pub(crate) fn run(file: &ConfigFile, args: &CheckArgs, log: Level) -> Result<Status, Error> {
+    let config = config::check(file, args, log);
     let shown = config_value(&config)?;
     let options = CheckOptions {
         workers: config.workers.0,

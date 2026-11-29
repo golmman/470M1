@@ -7,6 +7,7 @@ use std::time::{Duration, Instant};
 
 use atomic470mi::check::check_proof;
 use atomic470mi::dfpn::{Dfpn, Guide};
+use atomic470mi::progress::Noop;
 use atomic470mi::{format, position};
 
 fn rows(name: &str) -> Vec<(String, String, String)> {
@@ -36,6 +37,7 @@ fn prove(fen: &str, seconds: u64) -> (Option<u32>, Vec<u8>) {
         Guide::Hand,
         Instant::now() + Duration::from_secs(seconds),
         (32, 32),
+        Noop,
     )
     .expect("the test's memory");
     let moves = search.solve(&root);

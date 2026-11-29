@@ -201,7 +201,13 @@ impl Table {
     /// The share of slots taken, from up to 65,536 clusters spread over the
     /// table.
     pub fn fill(&self) -> f64 {
-        let step = (self.clusters.len() / 65_536).max(1);
+        self.fill_sample(65_536)
+    }
+
+    /// `fill` from up to `most` clusters: the progress log accepts a coarser
+    /// sample than the filter's rebuild estimate.
+    pub(crate) fn fill_sample(&self, most: usize) -> f64 {
+        let step = (self.clusters.len() / most).max(1);
         let sampled = self.clusters.iter().step_by(step);
         let (taken, slots) = sampled.fold((0, 0), |(taken, slots), cluster| {
             let held = cluster.slots.iter().filter(|slot| slot.check != 0).count();

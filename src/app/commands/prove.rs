@@ -10,14 +10,15 @@ use crate::app::cli::ProveArgs;
 use crate::app::commands::{config_value, print_line};
 use crate::app::config::{self, ConfigFile};
 use crate::app::error::Error;
+use crate::app::log::{self, Level, Logger};
 use crate::app::values::Guide;
 use crate::app::{Status, write};
 
 /// The unbounded deadline an absent `--seconds` stands for.
 const UNBOUNDED: Duration = Duration::from_secs(60 * 60 * 24 * 365);
 
-pub(crate) fn run(file: &ConfigFile, args: &ProveArgs) -> Result<Status, Error> {
-    let config = config::prove(file, args);
+pub(crate) fn run(file: &ConfigFile, args: &ProveArgs, log: Level) -> Result<Status, Error> {
+    let config = config::prove(file, args, log);
     let shown = config_value(&config)?;
     let root = position(&args.fen).map_err(Error::Position)?;
     if let Some(path) = &config.proofs {
@@ -39,8 +40,10 @@ pub(crate) fn run(file: &ConfigFile, args: &ProveArgs) -> Result<Status, Error> 
     };
     let needed = dfpn::proofs_needed(config.seconds.map(|s| s.0), None);
     let (table, proof_mb) = dfpn::split(config.memory.0, needed);
-    let mut search =
-        dfpn::Dfpn::try_new(&root, guide, deadline, (table, proof_mb)).map_err(Error::Memory)?;
+    let mut logger = Logger::new(config.log, "prove");
+    logger.debug(&format!("searching {}", args.fen));
+    let mut search = dfpn::Dfpn::try_new(&root, guide, deadline, (table, proof_mb), &mut logger)
+        .map_err(Error::Memory)?;
     search.set_seed(config.seed);
     if let Some(evals) = config.evals {
         search.set_eval_limit(evals.0);
@@ -87,6 +90,10 @@ pub(crate) fn run(file: &ConfigFile, args: &ProveArgs) -> Result<Status, Error> 
     if search.proofs_full() && moves.is_none() {
         result["error"] = json!("the proofs filled their memory: give more --memory");
     }
+    let (nodes, evals, root_numbers) = (search.nodes, search.evals, search.root_numbers);
+    drop(search);
+    logger.info(&log::summary_message(mate, nodes, evals));
+    logger.debug(&log::root_message(root_numbers));
     if config.json {
         print_line(&result.to_string())?;
     } else {
@@ -95,18 +102,18 @@ pub(crate) fn run(file: &ConfigFile, args: &ProveArgs) -> Result<Status, Error> 
             print_line(&format!(
                 "win in {} attacker moves, {} nodes, {} ms",
                 mate.unwrap_or(0),
-                search.nodes,
+                nodes,
                 elapsed
             ))?;
         } else if result.get("refuted").and_then(Value::as_bool) == Some(true) {
             print_line(&format!(
                 "no win: refuted after {} nodes, {} ms",
-                search.nodes, elapsed
+                nodes, elapsed
             ))?;
         } else {
             print_line(&format!(
                 "no win found after {} nodes, {} ms",
-                search.nodes, elapsed
+                nodes, elapsed
             ))?;
         }
     }

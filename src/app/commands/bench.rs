@@ -14,10 +14,11 @@ use crate::app::cli::BenchArgs;
 use crate::app::commands::config_value;
 use crate::app::config::{self, ConfigFile};
 use crate::app::error::Error;
+use crate::app::log::Level;
 use crate::app::{Status, write};
 
-pub(crate) fn run(file: &ConfigFile, args: &BenchArgs) -> Result<Status, Error> {
-    let config = config::bench(file, args)?;
+pub(crate) fn run(file: &ConfigFile, args: &BenchArgs, log: Level) -> Result<Status, Error> {
+    let config = config::bench(file, args, log)?;
     let out = config
         .out
         .clone()

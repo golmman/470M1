@@ -1,6 +1,9 @@
 # Every default the app holds, spelled out. Absent keys are absent in the
 # resolved config too (JSON null), so they appear here only as comments.
 
+[log]
+level = "info"
+
 [prove]
 # seconds: absent — the search is unbounded
 memory = 192

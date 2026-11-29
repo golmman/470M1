@@ -8,7 +8,9 @@
 [report2](report2.md), cand/old guard 1.0078 on the rerun, `core` `Ir`
 +0.003%. The library half of `F2` is done: [plan3](plan3.md) →
 [report3](report3.md), typed errors per layer, no `Result<_, String>`
-outside tests, guard 0.9782, `core` `Ir` −0.000001%. `F4`–`F7` next.
+outside tests, guard 0.9782, `core` `Ir` −0.000001%. `F4` is done:
+[plan4](plan4.md) → [report4](report4.md), progress at wall ticks, guard
+0.9950 on the deciding rerun, `core` `Ir` +0.2808%. `F5`–`F7` next.
 
 ## Goal
 
