@@ -230,3 +230,8 @@ Implement audit1 F1–F2: remove the 11 unnecessary `pub(super)` markers in `src
 ---
 
 execute the F7 closure for foundation: run the code/architecture, documentation and workflow audits per docs/workflow.md, write docs/audits/ findings, close foundation with a report, update docs/plans/README.md and initiative.md; do not change code except audit fixes approved by the findings.
+
+---
+
+Last sessions we finished the `foundation` initiative and executed several audits.
+Help me with the open decisions and the next steps.
