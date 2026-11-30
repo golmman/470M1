@@ -24,7 +24,8 @@ justification in the code and a finding in the next code audit.
 
 - **Size.** Source files stay under ~10 KB of non-test code. Larger needs a
   header line saying why; "copied upstream, kept whole" is not a reason past
-  the next code audit.
+  the next code audit. An oversized file is split by the first plan that
+  changes it (`PD14`).
 - **Coupling.** `pub(crate)` by default; `pub` only for the binary, the
   integration tests or the docs. Struct fields are private unless the type is
   plain data. No module cycles.

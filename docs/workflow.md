@@ -51,9 +51,14 @@ Other documents link to the home instead of repeating it. `README.md` and
 (correctness first, then tests, then measurements) with pre-registered
 pass/fail rules; the report as its last task.
 
-**A report states:** the plan's goal and whether it was met; results with
-evidence paths; scope changes; problems; open parts; missing tests; next
-steps.
+**A report states:** the plan's goal and whether it was met; elapsed time;
+results with evidence paths; scope changes; problems; open parts; missing
+tests; next steps.
+
+**Refactor gates (`PD14`).** A change that must keep counters and `.pvr`
+bytes gates on `instructions:u`, counters and proof bytes; its guard wall is
+a diagnostic. A change that can move the tree or per-node cost keeps the wall
+gate.
 
 ## Audits
 

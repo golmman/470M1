@@ -25,7 +25,7 @@ below; a factor compares only within one column, cap and `N`.
 | --- | --- | --- | --- |
 | `guard` | provari `--guide hand --threads 1` | `470MI --guide hand` | yes; the historical 1.000 side |
 | `matched-v1` | provari `--guide model`, one thread, no tablebases | `470MI --guide hand` | yes; equal features apart from the learned guide |
-| `goal-v1` | `matched-v1` plus `--threads N --tablebases 3-4-5` | as `matched-v1` | reference coverage only: our checker cannot check tablebase verdicts |
+| `goal-v1` | `matched-v1` plus `--threads N --tablebases 3-4-5` | as `matched-v1` | yes at the row's `N`; a candidate without tablebases writes no tablebase verdict, so both checkers check it (`PD14`) |
 
 The guard column is the historical ledger; every row before `foundation`
 plan1 belongs to it and is not rewritten. `goal-v1` sizes the distance to the
@@ -126,6 +126,8 @@ runs the eight calibration cells three times each; `r(N)` is the geomean of
 the per-cell median walls. The choice is the largest `N` with
 `r(N)/r(1) <= 0.8` and `r(N)/r(prev) <= 0.9`, else `N = 1`. `P`, `Nmax`,
 every `r(N)` and the choice are recorded per row; `N` is part of a row.
+**Suspended for `beat-provari` (`PD13`, 2026-11-30):** its rows use `N = 1`;
+report 1's calibration never proved a cell, so the rule cannot pick `N > 1`.
 
 ## Names and ids (read this first)
 
@@ -134,7 +136,7 @@ of them is a git commit**.
 
 | Kind | Example | Meaning |
 | --- | --- | --- |
-| Cell short name | `core`, `easy-win`, `deep-win` | use this in prose, plans, reports and ledger rows; defined in [The bench set](#the-bench-set) |
+| Cell short name | `core`, `easy-win`, `deep-win` | use this in prose, plans, reports and ledger rows; defined in [Protocol and set](#protocol-and-set) |
 | Cell id | `1eb80b92f92c` | provari's record id in its corpus file — **not** a git hash: the first 12 hex of `sha256(FEN)` at the pinned commit, unique inside that file. Tooling and `corpus.json` key by it |
 | Commit pin | `470MI@<sha>`, `provari-v0.4.0` | a real commit: the oracle build, or the tree a row was measured at; full sha in the [pins](#pins) table |
 

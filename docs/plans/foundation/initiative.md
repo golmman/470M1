@@ -11,7 +11,8 @@
 no correctness defect. Carried into the next plan: `C1` legacy file-size
 debt and `C2` the `serde_json` pin exception ([audit2](../../audits/audit2.md));
 one process change, the guard-wall gate for counter-identical refactors
-([audit4](../../audits/audit4.md)). History below.
+([audit4](../../audits/audit4.md)). All three resolved by
+[`PD14`](../../decisions.md#pd14--foundation-carry-overs) (2026-11-30). History below.
 
 ## Goal
 

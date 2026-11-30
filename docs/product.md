@@ -32,7 +32,7 @@ Milestones are the stops on the way to the goal. Initiatives complete them
 
 | Milestone | Done when |
 | --- | --- |
-| `beat-provari` | `strong` geomean `< 1.0` against the reference, coverage `>=` the reference's, `held-out` not worse, every claim accepted |
+| `beat-provari` | `strong` geomean `< 1.0` against the reference at `--threads 1` ([`PD13`](decisions.md#pd13--threads-for-beat-provari)), coverage `>=` the reference's, `held-out` not worse, every claim accepted |
 | `proof-db` | a durable proof database à la `atomic_solver`: runs add to it, it survives restarts and crashes, it exports checkable `.pvr`; warm and cold runs are reported apart |
 | `nf3-d6` | a `.pvr` for the position after `1. Nf3 d6` (g1f3 d7d6), White to move, accepted by both checkers |
 | `start` | a `.pvr` for the starting position, White to move, accepted by both checkers |
@@ -75,3 +75,4 @@ The goal factor is tightened only by a goal-change row, typically after
 | 2026-11-17 | `parity`: geomean `<= 1.0` vs provari `--guide hand`, 3 cells, 10 s | owner, `parity` |
 | 2026-11-18 | `movegen`: shakmaty out of the prover, no bench regression | owner, `MD1` |
 | 2026-11-24 | fastest prover; goal `<= 0.5` vs full-feature provari at equal threads; milestones `beat-provari`, `proof-db`, `nf3-d6`, `start` | owner PRD, `PD1` |
+| 2026-11-30 | `beat-provari` is measured at `N = 1` on both sides; reference stays provari `v0.5.0` until a re-pin plan | owner, `PD12`, `PD13` |

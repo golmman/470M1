@@ -17,6 +17,9 @@ binds only that initiative.
 | PD9 | Configuration and CLI | `clap` + `serde` + `toml`; one typed config per command |
 | PD10 | Error model | typed errors per layer; exit codes mapped only in the binary |
 | PD11 | Documentation structure | standing docs in `docs/`; initiatives hold only initiative state |
+| PD12 | Reference pin and proof format | hold provari `v0.5.0` and `.pvr` v1; re-pin plan on or after 2026-12-07 |
+| PD13 | Threads for `beat-provari` | `N = 1` on both sides; `parallel` serves the opening milestones |
+| PD14 | `foundation` carry-overs | refactor wall gate a diagnostic; elapsed time; split when touched; pin `serde_json`; `goal-v1` books |
 
 ## PD1 — Reference and goal metric
 
@@ -32,6 +35,7 @@ claim algorithmic, not a core count. Three hand-selected cells cannot tell a
 general lever from a lucky one (atomi's held-out lesson).
 **Consequences.** `foundation` re-pins the oracle and defines `strong`,
 `held-out` and `N` in `bench.md`. Earlier rows are not rewritten.
+Amended by `PD12` (pin) and `PD13` (`N`).
 
 ## PD2 — Determinism
 
@@ -112,6 +116,33 @@ file + rename).
 `product.md`, `decisions.md`, `architecture.md`, `guidelines.md`,
 `workflow.md`, `gotchas.md`, `bench.md`, `proof-format.md`. Status lives only
 in `docs/plans/README.md` and each `initiative.md`. Supersedes `D12`.
+
+## PD12 — Reference pin and proof format
+
+**Resolution (2026-11-30).** provari `v0.6.0` (tagged 2026-11-30) writes
+`.pvr` v2, no longer reads v1 and drops `--features bundled`. Reference and
+veto stay at `v0.5.0`; v1 stays the claim format (`D5`). An owner-triggered
+re-pin plan, not before 2026-12-07 (seven-day rule), measures the release
+against `v0.5.0` on matched `strong` and decides v2 for encoder and checker.
+**Why.** A day-one re-pin would block `guided` on a format port; the Atomic
+network and model digests are unchanged.
+
+## PD13 — Threads for `beat-provari`
+
+**Resolution (2026-11-30).** `beat-provari` rows run both sides at
+`--threads 1`; the calibration rule, which never proved a cell on report 1's
+host, is suspended for them. Amends `PD1` and `PD4`.
+**Why.** Owner: an algorithmic claim first.
+**Consequences.** `parallel` serves `nf3-d6`/`start`. The `guided` port
+closes the matched gap; `< 1.0` needs a lever beyond it.
+
+## PD14 — `foundation` carry-overs
+
+**Resolution (2026-11-30).** Audits 2 and 4: (W2) refactor gates in
+`workflow.md`; (W1) reports state elapsed time; (C1) an oversized file is
+split by the first plan that changes it, `table`/`proofs` by `parallel`;
+(C2) `guided` plan 1 pins `serde_json`. `goal-v1` books factors for a
+candidate without tablebases: its proofs carry no tablebase verdict.
 
 ## Carried forward from closed initiatives
 

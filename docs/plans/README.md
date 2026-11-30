@@ -15,9 +15,9 @@ The single home of initiative status. Goal and milestones:
 
 | Milestone | Planned initiatives (`PD4`) |
 | --- | --- |
-| `beat-provari` | `foundation` -> `guided` (learned guide) -> `parallel` (shared-table threads) |
+| `beat-provari` | `foundation` -> `guided` (learned guide), at `N = 1` (`PD13`); a provari re-pin plan inside it, not before 2026-12-07 (`PD12`) |
 | `proof-db` | `proof-db` |
-| `nf3-d6` | an openings initiative on `parallel` + `proof-db` |
+| `nf3-d6` | `parallel` (shared-table threads), then an openings initiative on `parallel` + `proof-db` |
 | `start` | continues `nf3-d6` |
 
 Initiatives after `foundation` are candidates, not commitments; their
