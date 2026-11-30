@@ -8,7 +8,7 @@ use std::time::Instant;
 
 use serde_json::{Value, json};
 
-use atomic470mi::position;
+use atomic_470m1::position;
 
 use crate::app::cli::BenchArgs;
 use crate::app::commands::config_value;

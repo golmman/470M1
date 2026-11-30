@@ -6,9 +6,9 @@ use std::fmt;
 use std::io;
 use std::path::PathBuf;
 
-use atomic470mi::board::FenError;
-use atomic470mi::{format, guide, lines};
-use atomic470mi_check as check;
+use atomic_470m1::board::FenError;
+use atomic_470m1::{format, guide, lines};
+use atomic_470m1_check as check;
 
 /// A command's failure; `exit_code` is the process code it maps to.
 #[derive(Debug)]
@@ -125,7 +125,7 @@ impl std::error::Error for Error {
 #[cfg(test)]
 mod tests {
     use super::Error;
-    use atomic470mi::{format, lines};
+    use atomic_470m1::{format, lines};
     use std::io;
     use std::path::PathBuf;
 

@@ -6,10 +6,10 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
-use atomic470mi::board::{Color, FenError, Flaw};
-use atomic470mi::walk;
-use atomic470mi::{format, lines, position, search};
-use atomic470mi_check::{self as check, CheckOptions, Rejection};
+use atomic_470m1::board::{Color, FenError, Flaw};
+use atomic_470m1::walk;
+use atomic_470m1::{format, lines, position, search};
+use atomic_470m1_check::{self as check, CheckOptions, Rejection};
 use serde_json::{Value, json};
 
 /// One snapshot per variant: the Display text a driver or a test may match.
@@ -254,8 +254,8 @@ fn the_source_guard_holds() {
     let mut files = Vec::new();
     for tree in [
         "src",
-        "crates/atomic470mi/src",
-        "crates/atomic470mi-check/src",
+        "crates/atomic-470m1/src",
+        "crates/atomic-470m1-check/src",
     ] {
         walk_sources(&root.join(tree), &mut files);
     }

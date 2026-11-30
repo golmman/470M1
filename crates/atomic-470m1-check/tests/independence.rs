@@ -14,7 +14,7 @@ fn the_checker_does_not_import_the_prover() {
     assert!(!files.is_empty());
     for path in files {
         let source = fs::read_to_string(&path).expect("source");
-        for name in ["atomic470mi", "atomic_movegen"] {
+        for name in ["atomic_470m1", "atomic_movegen"] {
             assert!(
                 !source.contains(name),
                 "{}: the checker names {name}",

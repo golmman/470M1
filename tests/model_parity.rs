@@ -7,7 +7,7 @@
 
 use std::path::Path;
 
-use atomic470mi::guide::{FEATURES, Model, Network, Transformed};
+use atomic_470m1::guide::{FEATURES, Model, Network, Transformed};
 
 fn fixture() -> serde_json::Value {
     serde_json::from_str(include_str!("fixtures/model-parity.json")).expect("the parity fixture")
@@ -29,7 +29,7 @@ fn network_and_model_match_the_pinned_source() {
     let document = fixture();
     for case in document["cases"].as_array().expect("cases") {
         let fen = case["fen"].as_str().expect("fen");
-        let pos = atomic470mi::position(fen).unwrap_or_else(|error| panic!("{fen}: {error}"));
+        let pos = atomic_470m1::position(fen).unwrap_or_else(|error| panic!("{fen}: {error}"));
         let value = network.evaluate(&pos).expect("value");
         assert_eq!(
             value,
@@ -38,7 +38,7 @@ fn network_and_model_match_the_pinned_source() {
         );
         let layer = network.evaluate_layer(&pos).expect("layer");
         assert_eq!(hex(&layer), case["layer"].as_str().unwrap(), "{fen}: layer");
-        let mut accumulator = atomic470mi::guide::Accumulator::default();
+        let mut accumulator = atomic_470m1::guide::Accumulator::default();
         network.refresh(&pos, &mut accumulator).expect("refresh");
         let mut transformed = Transformed::default();
         network.transform(&accumulator, &pos, &mut transformed);

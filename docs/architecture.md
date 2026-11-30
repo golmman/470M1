@@ -33,11 +33,13 @@ How `470MI` is built and how it must grow. Rules for writing the code are in
 | app | CLI, config, logging, errors, exit codes, bench driver | `main`, `cli`, `config`, `log`, `error`, `bench` | all of the above, checker |
 | checker | independent verification | `check` | shakmaty, serde_json, zstd |
 
-**Crate boundary (as built, plan 7).** A Cargo workspace makes the boundaries
-compile-time facts: `atomic470mi` (prover library: rules, search, proof,
-store), `atomic470mi-check` (checker library, shakmaty only) and
-`atomic470mi-app` (the `470MI` binary and its CLI), which depends on both.
-The source-reading independence test stays as a second guard.
+**Crate boundary (as built, plan 7; renamed by plan 2).** A Cargo workspace
+makes the boundaries compile-time facts: `atomic-470m1` (prover library: rules,
+search, proof, store), `atomic-470m1-check` (checker library, shakmaty only)
+and `atomic-470m1-app` (the `470MI` binary and its CLI), which depends on both.
+Each package is `atomic-` plus the repository string, verbatim (`PD15`); Cargo
+derives the lib targets `atomic_470m1` and `atomic_470m1_check`. The
+source-reading independence test stays as a second guard.
 
 ## Seams
 
@@ -82,7 +84,7 @@ flags + config file -> ProveConfig -> Position (rules)
 ## As-built map (2026-11-29)
 
 Workspace (plan 7): app at the root (`src/main.rs`, `src/app/`, `tests/`),
-prover at `crates/atomic470mi/src/`, checker at `crates/atomic470mi-check/src/`.
+prover at `crates/atomic-470m1/src/`, checker at `crates/atomic-470m1-check/src/`.
 
 | Module | Size | Layer | Conformance |
 | --- | ---: | --- | --- |
@@ -90,7 +92,7 @@ prover at `crates/atomic470mi/src/`, checker at `crates/atomic470mi-check/src/`.
 | `guide/` | 13 files, ≤ 8.9 KB each | search | conforming (guided plan 1): `model`, `nnue/{mod,format,shared,board,inputs,threats,accumulator,rows,update,transform,stacks}` |
 | `moves/` | 9 files, ≤ 6.4 KB each | rules | conforming (plan 6): `mod` (`Mover`, construction, `check_squares`), `rules`, `check`, `exposure`, `threat`, `explosion`, `material`, `map`, `tests` |
 | `format/` | 9 files, ≤ 9.6 KB each | proof | conforming (plan 6): `mod` (public surface, `Header`, `Strategy`), `error`, `source`, `order`, `walk`, `encode`, `decode`, `jsonl`, `tests`; `save` moved to `app::write` |
-| `atomic470mi-check` | 11 files, ≤ 7.2 KB each | checker | conforming (plan 7): `lib` (docs, `VERSION`, `FIELDS`), `error`, `limits`, `run`, `compact`, `jsonl`, `rules`, `checker`, `walk/mod`, `walk/prove`, `tests`; surface is `CheckOptions`, `check_paths`, `check_proof`, `Error`, `Rejection` |
+| `atomic-470m1-check` | 11 files, ≤ 7.2 KB each | checker | conforming (plan 7): `lib` (docs, `VERSION`, `FIELDS`), `error`, `limits`, `run`, `compact`, `jsonl`, `rules`, `checker`, `walk/mod`, `walk/prove`, `tests`; surface is `CheckOptions`, `check_paths`, `check_proof`, `Error`, `Rejection` |
 | `app/` | — | app | conforming: `cli` (clap), `values`, `config`, `log`, `error`, `write`, `commands/{prove,check,line,bench}` |
 | `table.rs`, `proofs.rs`, `lines.rs`, `board.rs` | 17–18 KB | — | — |
 | `main.rs` | ≤ 10 KB | app | entry only: parse, dispatch, print the error, exit |

@@ -1,7 +1,7 @@
 //! `check PROOF...`: verifies proofs with the independent checker and
 //! prints one verdict line each, `config` added.
 
-use atomic470mi_check::{self as check, CheckOptions};
+use atomic_470m1_check::{self as check, CheckOptions};
 
 use crate::app::Status;
 use crate::app::cli::CheckArgs;

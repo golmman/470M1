@@ -4,7 +4,7 @@ use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
 
-use atomic470mi::{dfpn, format, guide, position};
+use atomic_470m1::{dfpn, format, guide, position};
 
 use crate::app::cli::ProveArgs;
 use crate::app::commands::{config_value, print_line};

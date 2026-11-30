@@ -2,9 +2,9 @@
 
 use std::fs;
 
-use atomic470mi::board::{Color, Position};
-use atomic470mi::{format, lines};
-use atomic470mi_check as check;
+use atomic_470m1::board::{Color, Position};
+use atomic_470m1::{format, lines};
+use atomic_470m1_check as check;
 
 use crate::app::cli::LineArgs;
 use crate::app::commands::{config_value, print_line};
@@ -55,7 +55,7 @@ pub(crate) fn run(file: &ConfigFile, args: &LineArgs, log: Level) -> Result<Stat
 }
 
 /// Reads a compact or JSON-lines proof into its root, attacker and moves.
-fn read_moves(bytes: &[u8]) -> Result<(Position, Color, atomic470mi::walk::Moves), Error> {
+fn read_moves(bytes: &[u8]) -> Result<(Position, Color, atomic_470m1::walk::Moves), Error> {
     if let Some((header, indices)) = format::decode(bytes).map_err(Error::Proof)? {
         return format::strategy(&header, &indices).map_err(Error::Proof);
     }

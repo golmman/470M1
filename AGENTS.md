@@ -80,8 +80,8 @@ read-only `git`.
 ## Layout
 
 Root `src/main.rs` + `src/app/` and `tests/` are the `470MI` binary and its
-integration tests; `crates/atomic470mi/` is the prover library;
-`crates/atomic470mi-check/` is the shakmaty-only checker. Module map:
+integration tests; `crates/atomic-470m1/` is the prover library;
+`crates/atomic-470m1-check/` is the shakmaty-only checker. Module map:
 [`architecture.md`](docs/architecture.md#as-built-map-2026-11-29). `bench/`
 corpus and driver, `scripts/` gates and oracle build,
 `docs/plans/<initiative>/` plans, reports and measurements, `docs/notes/`

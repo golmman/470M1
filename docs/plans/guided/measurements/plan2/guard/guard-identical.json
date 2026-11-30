@@ -1,0 +1,75 @@
+{
+  "baseline_sha256": "4a740d950687c19475d8eb82c03d1213039b28811f968c89a20d704c61ee4d92",
+  "candidate_sha256": "dd99f0f2d1eefcd9b931409e936f1860489f91b8f12f41035ec94a04f315065b",
+  "rows": [
+    {
+      "id": "core",
+      "fen": "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+      "base": {
+        "mate": 14,
+        "nodes": 350430,
+        "child_evals": 3896430,
+        "expansions": 191557,
+        "proof_sha256": "714723211c7a024663881606b621b250234c83b92df9290ab3311396e0cb54b3"
+      },
+      "cand": {
+        "mate": 14,
+        "nodes": 350430,
+        "child_evals": 3896430,
+        "expansions": 191557,
+        "proof_sha256": "714723211c7a024663881606b621b250234c83b92df9290ab3311396e0cb54b3"
+      },
+      "checks": {
+        "ours_exit": 0,
+        "provari_exit": 0
+      },
+      "identical": true
+    },
+    {
+      "id": "1eb80b92f92c",
+      "fen": "rnbq1b1r/pp1p1kpp/2p1pp1n/8/3PP1P1/2N2N2/PPP2P1P/R1BQKB1R w KQ - 0 1",
+      "base": {
+        "mate": 18,
+        "nodes": 68692,
+        "child_evals": 904368,
+        "expansions": 53237,
+        "proof_sha256": "32ffb30d96ccb172d406faeee0c8f1c33c31b4bb2944bb463ca9ba89b9918684"
+      },
+      "cand": {
+        "mate": 18,
+        "nodes": 68692,
+        "child_evals": 904368,
+        "expansions": 53237,
+        "proof_sha256": "32ffb30d96ccb172d406faeee0c8f1c33c31b4bb2944bb463ca9ba89b9918684"
+      },
+      "checks": {
+        "ours_exit": 0,
+        "provari_exit": 0
+      },
+      "identical": true
+    },
+    {
+      "id": "db6a741c723f",
+      "fen": "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+      "base": {
+        "mate": 20,
+        "nodes": 3553009,
+        "child_evals": 44828946,
+        "expansions": 2487550,
+        "proof_sha256": "50f062de2a67b1dd1191a1a12d4064ee9d143441f17ee94819ee34138aafd5d0"
+      },
+      "cand": {
+        "mate": 20,
+        "nodes": 3553009,
+        "child_evals": 44828946,
+        "expansions": 2487550,
+        "proof_sha256": "50f062de2a67b1dd1191a1a12d4064ee9d143441f17ee94819ee34138aafd5d0"
+      },
+      "checks": {
+        "ours_exit": 0,
+        "provari_exit": 0
+      },
+      "identical": true
+    }
+  ]
+}

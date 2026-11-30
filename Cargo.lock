@@ -15,28 +15,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"
 
 [[package]]
-name = "atomic-movegen"
-version = "2.11.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "46b5519a627865f4288aefe4d9b738ae19b4b7cd35d6584a7ff90035c799602d"
-
-[[package]]
-name = "atomic470mi"
+name = "atomic-470m1"
 version = "0.1.0"
 dependencies = [
+ "atomic-470m1-check",
  "atomic-movegen",
- "atomic470mi-check",
  "serde_json",
  "zstd",
 ]
 
 [[package]]
-name = "atomic470mi-app"
+name = "atomic-470m1-app"
 version = "0.1.0"
 dependencies = [
+ "atomic-470m1",
+ "atomic-470m1-check",
  "atomic-movegen",
- "atomic470mi",
- "atomic470mi-check",
  "clap",
  "serde",
  "serde_json",
@@ -45,13 +39,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "atomic470mi-check"
+name = "atomic-470m1-check"
 version = "0.1.0"
 dependencies = [
  "serde_json",
  "shakmaty",
  "zstd",
 ]
+
+[[package]]
+name = "atomic-movegen"
+version = "2.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "46b5519a627865f4288aefe4d9b738ae19b4b7cd35d6584a7ff90035c799602d"
 
 [[package]]
 name = "autocfg"

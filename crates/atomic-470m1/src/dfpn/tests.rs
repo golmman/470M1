@@ -134,7 +134,7 @@ fn a_seed_does_not_change_a_proof() {
             search.winning_move(pos, &key)
         })
         .unwrap();
-        let checked = atomic470mi_check::check_proof("core", &bytes);
+        let checked = atomic_470m1_check::check_proof("core", &bytes);
         assert_eq!(checked["valid"], true, "seed {seed}: {checked}");
     }
 }
@@ -191,7 +191,7 @@ fn proves_core_and_writes_a_checked_proof() {
     })
     .unwrap();
     assert_eq!(header.moves, 14);
-    let checked = atomic470mi_check::check_proof("core", &bytes);
+    let checked = atomic_470m1_check::check_proof("core", &bytes);
     assert_eq!(checked["valid"], true, "{checked}");
 }
 

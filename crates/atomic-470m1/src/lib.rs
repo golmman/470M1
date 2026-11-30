@@ -2,7 +2,7 @@
 //!
 //! The crate supplies the rules helpers, the compact proof format, a proof
 //! walk, the hand-guided DF-PN search and the `line` viewer. The independent
-//! checker is its own crate, `atomic470mi-check`; the app in `main.rs`
+//! checker is its own crate, `atomic-470m1-check`; the app in `main.rs`
 //! exposes `prove`, `check`, `line` and `bench`.
 //!
 //! Adapted from provari `bceb1ee1faf7d9cf2422eb89c931be69ae30619d`

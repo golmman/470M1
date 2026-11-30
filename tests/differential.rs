@@ -14,16 +14,16 @@
 use std::collections::BTreeSet;
 use std::fmt::Write as _;
 
+use atomic_470m1::board::{Color, Move as OurMove, Position as OurPosition, Role, Square};
+use atomic_470m1::moves::{self, Mover};
+use atomic_470m1::types::{
+    BitboardExt, attacks as our_attacks, castle_king_to, castle_rook_to, castle_side, piece_of,
+};
+use atomic_470m1::{ending, position};
 use atomic_movegen::{
     Board, EnPassantMode as TheirEp, FenPolicy, Move as TheirMove, NO_PIECE, Outcome, StateInfo,
     TerminalReason, movegen,
 };
-use atomic470mi::board::{Color, Move as OurMove, Position as OurPosition, Role, Square};
-use atomic470mi::moves::{self, Mover};
-use atomic470mi::types::{
-    BitboardExt, attacks as our_attacks, castle_king_to, castle_rook_to, castle_side, piece_of,
-};
-use atomic470mi::{ending, position};
 use shakmaty::fen::Fen;
 use shakmaty::{CastlingMode, Position as _, Setup as ShakSetup, uci::UciMove, variant::Atomic};
 

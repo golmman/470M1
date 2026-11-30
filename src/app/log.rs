@@ -8,7 +8,7 @@ use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-use atomic470mi::progress::{Observer, Progress};
+use atomic_470m1::progress::{Observer, Progress};
 
 use crate::app::values::ValueError;
 
@@ -188,7 +188,7 @@ fn percent(fill: f64) -> String {
 #[cfg(test)]
 mod tests {
     use super::{Level, Logger, Observer, line, progress_message, root_message, summary_message};
-    use atomic470mi::progress::Progress;
+    use atomic_470m1::progress::Progress;
     use std::time::Duration;
 
     fn sample() -> Progress {

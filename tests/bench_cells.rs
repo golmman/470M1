@@ -4,10 +4,10 @@
 
 use std::time::{Duration, Instant};
 
-use atomic470mi::dfpn::{self, Dfpn, Hand};
-use atomic470mi::progress::Noop;
-use atomic470mi::{format, position};
-use atomic470mi_check::check_proof;
+use atomic_470m1::dfpn::{self, Dfpn, Hand};
+use atomic_470m1::progress::Noop;
+use atomic_470m1::{format, position};
+use atomic_470m1_check::check_proof;
 
 const CELLS: [(&str, &str); 3] = [
     (

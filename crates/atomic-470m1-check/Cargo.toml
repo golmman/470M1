@@ -1,5 +1,5 @@
 [package]
-name = "atomic470mi-check"
+name = "atomic-470m1-check"
 version = "0.1.0"
 edition = "2024"
 publish = false

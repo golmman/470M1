@@ -7,7 +7,7 @@
 use std::fs;
 use std::path::Path;
 
-use atomic470mi_check::check_proof;
+use atomic_470m1_check::check_proof;
 
 #[test]
 fn accepts_every_pinned_proof_fixture() {

@@ -1,5 +1,5 @@
 [package]
-name = "atomic470mi-app"
+name = "atomic-470m1-app"
 version = "0.1.0"
 edition = "2024"
 publish = false
@@ -11,12 +11,12 @@ name = "470MI"
 path = "src/main.rs"
 
 [workspace]
-members = ["crates/atomic470mi", "crates/atomic470mi-check"]
+members = ["crates/atomic-470m1", "crates/atomic-470m1-check"]
 resolver = "3"
 
 [dependencies]
-atomic470mi = { path = "crates/atomic470mi" }
-atomic470mi-check = { path = "crates/atomic470mi-check" }
+atomic-470m1 = { path = "crates/atomic-470m1" }
+atomic-470m1-check = { path = "crates/atomic-470m1-check" }
 clap = { version = "4.6.8", default-features = false, features = ["std", "derive", "help", "usage", "error-context"] }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "=1.0.154"

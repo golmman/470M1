@@ -1,7 +1,7 @@
 # Plan 2 — C3: the crate name true to the repository
 
 **Item:** C3 ([`initiative.md`](initiative.md)). **Session:** plan → execution.
-**Status:** proposed (2026-11-30). **Successor:** [`report2.md`](report2.md).
+**Status:** executed 2026-11-30; goal met, no bench row. **Report:** [`report2.md`](report2.md).
 
 ## Goal
 

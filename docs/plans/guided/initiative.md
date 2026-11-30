@@ -121,3 +121,4 @@ it.
 | Date | Session | Result |
 | --- | --- | --- |
 | 2026-11-30 | plan1 | port landed bit-exact; guard 0.944, matched strong 3.435 (19/20), held-out 3.334, goal distance 3.430, port stop 1.86 s. Gate 6 fails at >1.5 (expected); L1/L2 next ([report1](report1.md)) |
+| 2026-11-30 | plan2 | `C3`: packages renamed `atomic-470m1`/`-check`/`-app` (`PD15`); counters and `.pvr` identical, no row ([report2](report2.md)) |

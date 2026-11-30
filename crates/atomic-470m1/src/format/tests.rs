@@ -340,7 +340,7 @@ fn checker_fuzz(proofs: &[Vec<u8>], tries: usize) -> (usize, usize) {
             let checking = std::thread::Builder::new()
                 .stack_size(STACK)
                 .spawn_scoped(scope, || {
-                    let line = atomic470mi_check::check_proof("damaged", &bytes);
+                    let line = atomic_470m1_check::check_proof("damaged", &bytes);
                     if line["valid"].as_bool() == Some(true) {
                         Ok(())
                     } else {
