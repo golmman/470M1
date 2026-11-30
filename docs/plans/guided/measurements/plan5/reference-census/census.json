@@ -1,0 +1,319 @@
+{
+  "session": "guided plan5 follow-up",
+  "status": "diagnostic only; not a booked row: one run per binary, no repeats; tick counts matched, trajectories differ (table geometry), so shares are the comparison and Ir/tick is indicative",
+  "host": "237ca30af7ae",
+  "oracle": {
+    "source": "aiorla/provari",
+    "commit": "b87d179c01ef8eae92a8ae93e4ca8b3df924dd71",
+    "pin": "v0.5.0, external process, never committed",
+    "binary": "/tmp/470M1-oracle/provari/target/release/provari",
+    "sha256": "3cd1a4ecf4aed82ca3b37f1e4a5af55d9457a0b1f4b44dfb8cb5abebe7118842",
+    "version": "provari 0.5.0, with its network and model built in"
+  },
+  "command": "valgrind --tool=callgrind <oracle> prove <fen> --guide model --threads 1 --memory 192 --nodes 13559",
+  "mapping": "plan4 census/apportion.json, translated to provari's symbols; a function is charged to the first rule matching its name. Our child check lives in child_effect_with_occupancy (generation); provari's in checked_after, reported under both readings.",
+  "cells": {
+    "core": {
+      "fen": "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+      "reference": {
+        "instructions": 407230183,
+        "categories": {
+          "child generation": 110166131,
+          "movegen legality": 86754997,
+          "numbers/iteration": 53713585,
+          "guide": 117088201,
+          "allocator/libc": 29719391,
+          "table probe/store": 5919232,
+          "proof/walk": 2866315,
+          "unattributed/app": 1002331
+        },
+        "shares": {
+          "child generation": 0.2705,
+          "movegen legality": 0.213,
+          "numbers/iteration": 0.1319,
+          "guide": 0.2875,
+          "allocator/libc": 0.073,
+          "table probe/store": 0.0145,
+          "proof/walk": 0.007,
+          "unattributed/app": 0.0025
+        },
+        "children_and_legality": {
+          "instructions": 196921128,
+          "share": 0.4836,
+          "with_checked_after_as_generation": {
+            "generation_share": 0.3423,
+            "legality_share": 0.1413
+          }
+        },
+        "top": [
+          {
+            "function": "???:<provari::board::Position>::effect'2",
+            "instructions": 32081176
+          },
+          {
+            "function": "???:<provari::board::Position>::checked_after",
+            "instructions": 29228160
+          },
+          {
+            "function": "???:<provari::dfpn::Dfpn>::evaluate'2",
+            "instructions": 28798487
+          },
+          {
+            "function": "???:provari::nnue::sfnnv20::change_rows'2",
+            "instructions": 24731239
+          },
+          {
+            "function": "???:<provari::nnue::legacy::Reader>::many::<1, i8>'2",
+            "instructions": 23485382
+          },
+          {
+            "function": "???:<provari::board::Position>::pseudo_legal'2",
+            "instructions": 21424264
+          },
+          {
+            "function": "???:<provari::nnue::Network>::transform_for",
+            "instructions": 17465615
+          },
+          {
+            "function": "???:<provari::moves::Mover>::plain",
+            "instructions": 13991950
+          },
+          {
+            "function": "???:__libc_malloc2'2",
+            "instructions": 12968637
+          },
+          {
+            "function": "???:__memset_zva64",
+            "instructions": 12853650
+          },
+          {
+            "function": "???:<provari::moves::Mover>::exposes",
+            "instructions": 12159218
+          },
+          {
+            "function": "???:<provari::dfpn::Dfpn>::features",
+            "instructions": 12024560
+          },
+          {
+            "function": "???:<provari::dfpn::Dfpn>::mid'2",
+            "instructions": 12016789
+          },
+          {
+            "function": "???:<provari::board::Position>::legal",
+            "instructions": 11549094
+          },
+          {
+            "function": "???:provari::nnue::sfnnv20::first_layer_dotprod",
+            "instructions": 11125193
+          },
+          {
+            "function": "???:<provari::moves::Mover>::gives_check",
+            "instructions": 9225463
+          },
+          {
+            "function": "???:provari::nnue::sfnnv20::later_layers_dotprod",
+            "instructions": 8426463
+          },
+          {
+            "function": "???:<provari::board::Position>::legal'2",
+            "instructions": 8349224
+          },
+          {
+            "function": "???:<provari::moves::Mover>::exposes'2",
+            "instructions": 7755959
+          },
+          {
+            "function": "???:<provari::board::Position>::play'2",
+            "instructions": 7601763
+          }
+        ]
+      },
+      "ours": {
+        "instructions": 498839387,
+        "categories": {
+          "guide: first layer": 51899033,
+          "guide: transform": 34255559,
+          "guide: dense stacks": 66191995,
+          "child generation": 143401643,
+          "allocator/libc": 29051826,
+          "guide: model step": 26981575,
+          "numbers/iteration": 40768355,
+          "table probe/store": 18920048,
+          "movegen legality": 79983004,
+          "proof/walk": 3971750,
+          "unattributed": 2708251,
+          "app/startup": 706348
+        },
+        "shares": {
+          "guide: first layer": 0.104,
+          "guide: transform": 0.0687,
+          "guide: dense stacks": 0.1327,
+          "child generation": 0.2875,
+          "allocator/libc": 0.0582,
+          "guide: model step": 0.0541,
+          "numbers/iteration": 0.0817,
+          "table probe/store": 0.0379,
+          "movegen legality": 0.1603,
+          "proof/walk": 0.008,
+          "unattributed": 0.0054,
+          "app/startup": 0.0014
+        },
+        "children_and_legality": {
+          "share": 0.4478
+        },
+        "source": "plan4/census/apportion.json"
+      }
+    },
+    "18985b7b1ff9": {
+      "fen": "rnbqk1nr/p2pp2p/2p3p1/1p2Pp2/3P4/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 1",
+      "reference": {
+        "instructions": 439079682,
+        "categories": {
+          "child generation": 123114969,
+          "numbers/iteration": 66649601,
+          "guide": 139063795,
+          "movegen legality": 70000970,
+          "allocator/libc": 29710389,
+          "table probe/store": 7578767,
+          "proof/walk": 1973241,
+          "unattributed/app": 987950
+        },
+        "shares": {
+          "child generation": 0.2804,
+          "numbers/iteration": 0.1518,
+          "guide": 0.3167,
+          "movegen legality": 0.1594,
+          "allocator/libc": 0.0677,
+          "table probe/store": 0.0173,
+          "proof/walk": 0.0045,
+          "unattributed/app": 0.0023
+        },
+        "children_and_legality": {
+          "instructions": 193115939,
+          "share": 0.4398,
+          "with_checked_after_as_generation": {
+            "generation_share": 0.3148,
+            "legality_share": 0.125
+          }
+        },
+        "top": [
+          {
+            "function": "???:<provari::board::Position>::effect'2",
+            "instructions": 35976932
+          },
+          {
+            "function": "???:<provari::dfpn::Dfpn>::evaluate'2",
+            "instructions": 35613657
+          },
+          {
+            "function": "???:provari::nnue::sfnnv20::change_rows'2",
+            "instructions": 31168778
+          },
+          {
+            "function": "???:<provari::nnue::legacy::Reader>::many::<1, i8>'2",
+            "instructions": 23485382
+          },
+          {
+            "function": "???:<provari::nnue::Network>::transform_for",
+            "instructions": 21930245
+          },
+          {
+            "function": "???:<provari::moves::Mover>::plain",
+            "instructions": 19324759
+          },
+          {
+            "function": "???:<provari::board::Position>::pseudo_legal'2",
+            "instructions": 17823899
+          },
+          {
+            "function": "???:<provari::dfpn::Dfpn>::mid'2",
+            "instructions": 15671880
+          },
+          {
+            "function": "???:<provari::board::Position>::checked_after",
+            "instructions": 15099695
+          },
+          {
+            "function": "???:<provari::moves::Mover>::exposes",
+            "instructions": 15070425
+          },
+          {
+            "function": "???:<provari::dfpn::Dfpn>::features",
+            "instructions": 14236708
+          },
+          {
+            "function": "???:provari::nnue::sfnnv20::first_layer_dotprod",
+            "instructions": 13211937
+          },
+          {
+            "function": "???:__libc_malloc2'2",
+            "instructions": 12967951
+          },
+          {
+            "function": "???:__memset_zva64",
+            "instructions": 12854581
+          },
+          {
+            "function": "???:<provari::moves::Mover>::gives_check",
+            "instructions": 11150733
+          },
+          {
+            "function": "???:provari::nnue::sfnnv20::later_layers_dotprod",
+            "instructions": 10580469
+          },
+          {
+            "function": "???:<provari::moves::Mover>::exposes'2",
+            "instructions": 8160275
+          },
+          {
+            "function": "???:<provari::moves::Mover>::threats'2",
+            "instructions": 7286791
+          },
+          {
+            "function": "???:<provari::nnue::sfnnv20::Network>::follow'2",
+            "instructions": 7096909
+          },
+          {
+            "function": "???:shakmaty::attacks::attacks",
+            "instructions": 7010284
+          }
+        ]
+      },
+      "ours": {
+        "instructions": 449945588,
+        "categories": {
+          "guide: first layer": 51788575,
+          "guide: transform": 33259001,
+          "guide: dense stacks": 59683258,
+          "child generation": 119798217,
+          "allocator/libc": 28092111,
+          "numbers/iteration": 39807025,
+          "table probe/store": 18643403,
+          "guide: model step": 25685189,
+          "movegen legality": 67687775,
+          "proof/walk": 2245803,
+          "unattributed": 2548876,
+          "app/startup": 706355
+        },
+        "shares": {
+          "guide: first layer": 0.1151,
+          "guide: transform": 0.0739,
+          "guide: dense stacks": 0.1326,
+          "child generation": 0.2663,
+          "allocator/libc": 0.0624,
+          "numbers/iteration": 0.0885,
+          "table probe/store": 0.0414,
+          "guide: model step": 0.0571,
+          "movegen legality": 0.1504,
+          "proof/walk": 0.005,
+          "unattributed": 0.0057,
+          "app/startup": 0.0016
+        },
+        "children_and_legality": {
+          "share": 0.4167
+        },
+        "source": "plan4/census/apportion.json"
+      }
+    }
+  }
+}

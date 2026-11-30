@@ -123,3 +123,13 @@ counters, mates and `.pvr` sha256 identical on all 8 × 3 (`tree-pin/`).
   question, and plan 4's row stands at **1.5924** (19/20).
 - L1 (placement) still has no memory-neutral slot; L3 (inference cost) is the
   next node-cost lever after the tree, per the initiative's own order.
+
+## Addendum (2026-12-01)
+
+The 44.8% is not ours. On the same two census cells the reference pays
+**48.4%** (`core`) and **44.0%** (`18985…`) in child generation plus
+legality, so the share is the search's shape, not a duplicate to remove. The
+only per-node gap left against the reference is the guide (35.95% vs 28.75%
+on `core`), which is L3. Diagnostic, one run each: no verdict above changes,
+no row is booked. Evidence:
+[`measurements/plan5/reference-census/`](measurements/plan5/reference-census/README.md).

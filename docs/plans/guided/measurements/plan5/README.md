@@ -15,6 +15,7 @@ the plan-4 tree is reproduced exactly.
 | `instructions.json` | `core` callgrind for the baseline and the three implemented routes, same command and instrumentation |
 | `probe-counts.json` | call counts per expansion on `core` and `18985b7b1ff9` from a `/tmp` instrumented build |
 | `probe.py` | the counters/mates/`.pvr` helper copied from plan4 |
+| `reference-census/` | the same two cells profiled in the pinned oracle: children+legality is 48.4% / 44.0% against our 44.8% / 41.7%; diagnostic, no repeats |
 
 Instruction command, both sides built `CARGO_PROFILE_RELEASE_DEBUG=1
 --features bundled-data`:

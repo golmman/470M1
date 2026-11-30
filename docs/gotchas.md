@@ -74,6 +74,11 @@ or measurement code. Moved from `plans/parity/` (product-wide, `PD11`).
 - **Wall is the product metric; counters are the mechanism metric.** A
   counter cut that does not move the wall is a mechanism finding, not a speed
   win.
+- **A census share is not a lever.** Before planning to remove a share,
+  profile the reference on the same cell: the `core` census's 44.8%
+  children+legality is 48.4% in the reference, so it is the search's shape,
+  not our duplicate work
+  ([`plan5/reference-census`](plans/guided/measurements/plan5/reference-census/README.md)).
 - **A measurement states its blind spots.** No plan may treat the previous
   instrument's field of view as the list of levers.
 - **Proof length is a companion column.** Record our length beside the
