@@ -1,0 +1,250 @@
+{
+  "profile": "callgrind instructions (self cost), no --json, --evals 200000, --guide model, binary built CARGO_PROFILE_RELEASE_DEBUG=1 --features bundled-data",
+  "blind_spot": "instructions only: no cache misses, branch misses or wall time; self cost, so an inlined callee is charged to its own file and a libc leaf keeps no caller unless the caller tree names it. The allocator share is therefore a named residual, not a bucket.",
+  "mapping": {
+    "guide: first layer": "refresh/update/threats/accumulator, `change_rows`, `follow`, `sum_threats`",
+    "guide: transform": "`transform_for`",
+    "guide: dense stacks": "`output_for`",
+    "guide: model step": "`ModelGuide::step`, the two layer dots and its libc math (`logf`/`powf`/`expf`)",
+    "child generation": "`pseudo_legal`, `Mover::plain|material|threats|connectable|new`, `Position::play`, `Board::child_effect_with_occupancy`, `blast_casualties`, `populate_state`, `child_view`, `PositionView::checkers`; `dfpn/expand.rs`, `moves/{explosion,map,mod,threat,material}.rs`, `board.rs`, `types.rs`",
+    "movegen legality": "`Mover::legal`, `legal_in`, `gives_check`, `Mover::exposes`, `attackers_to`; `moves/check.rs`",
+    "numbers/iteration": "`Dfpn::evaluate|read_filter|on_line|simulate|mid|exposed|recomputed|solve|record`, `numbers::combine`, `numbers::scale`; `dfpn/*.rs` apart from expand/memory/model_guide",
+    "table probe/store": "`table.rs` (incl. `RawVecInner::grow_exact`), `dfpn/memory.rs` prefetch, `Dfpn::store`",
+    "proof/walk": "`proofs.rs`, `record_proof`, `keep_attacker`, `replay_threat`",
+    "app/startup": "`src/app/`, `main.rs`, clap, toml, serde",
+    "allocator/libc": "libc `malloc`/`calloc`/`memcpy`/`memset` and Rust allocator inlined copies whose caller the self-cost table cannot see",
+    "unattributed": "below the classification rules (0.5%); mostly generic slice/pointer helpers"
+  },
+  "cells": {
+    "core": {
+      "fen": "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+      "total": 498839387,
+      "guide_ir": 179328162,
+      "guide_share": 0.3595,
+      "search_rules_app_share": 0.6405,
+      "categories": {
+        "guide: first layer": {
+          "ir": 51899033,
+          "share": 0.104
+        },
+        "guide: transform": {
+          "ir": 34255559,
+          "share": 0.0687
+        },
+        "guide: dense stacks": {
+          "ir": 66191995,
+          "share": 0.1327
+        },
+        "child generation": {
+          "ir": 143401643,
+          "share": 0.2875
+        },
+        "allocator/libc": {
+          "ir": 29051826,
+          "share": 0.0582
+        },
+        "guide: model step": {
+          "ir": 26981575,
+          "share": 0.0541
+        },
+        "numbers/iteration": {
+          "ir": 40768355,
+          "share": 0.0817
+        },
+        "table probe/store": {
+          "ir": 18920048,
+          "share": 0.0379
+        },
+        "movegen legality": {
+          "ir": 79983004,
+          "share": 0.1603
+        },
+        "proof/walk": {
+          "ir": 3971750,
+          "share": 0.008
+        },
+        "unattributed": {
+          "ir": 2708251,
+          "share": 0.0054
+        },
+        "app/startup": {
+          "ir": 706348,
+          "share": 0.0014
+        }
+      },
+      "search_split": {
+        "child generation": 0.4489,
+        "allocator/libc": 0.0909,
+        "numbers/iteration": 0.1276,
+        "table probe/store": 0.0592,
+        "movegen legality": 0.2503,
+        "proof/walk": 0.0125,
+        "unattributed": 0.0084,
+        "app/startup": 0.0022
+      },
+      "largest_search_entry": "child generation",
+      "largest_named_function": {
+        "ir": 23547554,
+        "share": 0.0472,
+        "loc": "crates/atomic-470m1/src/guide/nnue/accumulator.rs:atomic_470m1::guide::nnue::accumulator::change_rows'2"
+      },
+      "top_entries": [
+        {
+          "ir": 23547554,
+          "share": 0.0472,
+          "loc": "crates/atomic-470m1/src/guide/nnue/accumulator.rs:atomic_470m1::guide::nnue::accumulator::change_rows'2"
+        },
+        {
+          "ir": 21504158,
+          "share": 0.0431,
+          "loc": "crates/atomic-470m1/src/guide/nnue/shared.rs:<atomic_470m1::guide::nnue::stacks::Network>::transform_for"
+        },
+        {
+          "ir": 13747366,
+          "share": 0.0276,
+          "loc": "crates/atomic-470m1/src/guide/nnue/accumulator.rs:atomic_470m1::guide::nnue::accumulator::change_rows"
+        },
+        {
+          "ir": 11381679,
+          "share": 0.0228,
+          "loc": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/int_macros.rs:<atomic_470m1::guide::nnue::stacks::Network>::output_for'2"
+        },
+        {
+          "ir": 11342187,
+          "share": 0.0227,
+          "loc": "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/effects.rs:<atomic_movegen::board::Board>::child_effect_with_occupancy'2"
+        },
+        {
+          "ir": 9741435,
+          "share": 0.0195,
+          "loc": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/int_macros.rs:<atomic_470m1::guide::nnue::stacks::Network>::output_for"
+        },
+        {
+          "ir": 9559916,
+          "share": 0.0192,
+          "loc": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs:__libc_malloc2'2"
+        },
+        {
+          "ir": 9009915,
+          "share": 0.0181,
+          "loc": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/num/f32.rs:<atomic_470m1::dfpn::model_guide::ModelGuide as atomic_470m1::dfpn::guide::Guide>::step'2"
+        }
+      ]
+    },
+    "18985b7b1ff9": {
+      "fen": "rnbqk1nr/p2pp2p/2p3p1/1p2Pp2/3P4/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 1",
+      "total": 449945588,
+      "guide_ir": 170416023,
+      "guide_share": 0.3787,
+      "search_rules_app_share": 0.6213,
+      "categories": {
+        "guide: first layer": {
+          "ir": 51788575,
+          "share": 0.1151
+        },
+        "guide: transform": {
+          "ir": 33259001,
+          "share": 0.0739
+        },
+        "guide: dense stacks": {
+          "ir": 59683258,
+          "share": 0.1326
+        },
+        "child generation": {
+          "ir": 119798217,
+          "share": 0.2663
+        },
+        "allocator/libc": {
+          "ir": 28092111,
+          "share": 0.0624
+        },
+        "numbers/iteration": {
+          "ir": 39807025,
+          "share": 0.0885
+        },
+        "table probe/store": {
+          "ir": 18643403,
+          "share": 0.0414
+        },
+        "guide: model step": {
+          "ir": 25685189,
+          "share": 0.0571
+        },
+        "movegen legality": {
+          "ir": 67687775,
+          "share": 0.1504
+        },
+        "proof/walk": {
+          "ir": 2245803,
+          "share": 0.005
+        },
+        "unattributed": {
+          "ir": 2548876,
+          "share": 0.0057
+        },
+        "app/startup": {
+          "ir": 706355,
+          "share": 0.0016
+        }
+      },
+      "search_split": {
+        "child generation": 0.4287,
+        "allocator/libc": 0.1004,
+        "numbers/iteration": 0.1425,
+        "table probe/store": 0.0666,
+        "movegen legality": 0.2421,
+        "proof/walk": 0.008,
+        "unattributed": 0.0092,
+        "app/startup": 0.0026
+      },
+      "largest_search_entry": "child generation",
+      "largest_named_function": {
+        "ir": 23642165,
+        "share": 0.0525,
+        "loc": "crates/atomic-470m1/src/guide/nnue/accumulator.rs:atomic_470m1::guide::nnue::accumulator::change_rows'2"
+      },
+      "top_entries": [
+        {
+          "ir": 23642165,
+          "share": 0.0525,
+          "loc": "crates/atomic-470m1/src/guide/nnue/accumulator.rs:atomic_470m1::guide::nnue::accumulator::change_rows'2"
+        },
+        {
+          "ir": 20878562,
+          "share": 0.0464,
+          "loc": "crates/atomic-470m1/src/guide/nnue/shared.rs:<atomic_470m1::guide::nnue::stacks::Network>::transform_for"
+        },
+        {
+          "ir": 14332575,
+          "share": 0.0319,
+          "loc": "crates/atomic-470m1/src/guide/nnue/accumulator.rs:atomic_470m1::guide::nnue::accumulator::change_rows"
+        },
+        {
+          "ir": 10431342,
+          "share": 0.0232,
+          "loc": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/int_macros.rs:<atomic_470m1::guide::nnue::stacks::Network>::output_for'2"
+        },
+        {
+          "ir": 10027379,
+          "share": 0.0223,
+          "loc": "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/effects.rs:<atomic_movegen::board::Board>::child_effect_with_occupancy'2"
+        },
+        {
+          "ir": 9559916,
+          "share": 0.0212,
+          "loc": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs:__libc_malloc2'2"
+        },
+        {
+          "ir": 8626944,
+          "share": 0.0192,
+          "loc": "crates/atomic-470m1/src/dfpn/evaluate.rs:<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::evaluate'2"
+        },
+        {
+          "ir": 8388731,
+          "share": 0.0186,
+          "loc": "crates/atomic-470m1/src/table.rs:<alloc::raw_vec::RawVecInner>::grow_exact"
+        }
+      ]
+    }
+  }
+}

@@ -23,7 +23,13 @@ pub(crate) fn sha256(path: &Path) -> Result<String, Error> {
         path: path.to_owned(),
         source,
     })?;
-    Ok(hex(&digest(&bytes)))
+    Ok(sha256_bytes(&bytes))
+}
+
+/// The lowercase hex SHA-256 of `bytes`: the same digest for data that was
+/// read and for data the binary embeds.
+pub(crate) fn sha256_bytes(bytes: &[u8]) -> String {
+    hex(&digest(bytes))
 }
 
 fn digest(bytes: &[u8]) -> [u8; 32] {

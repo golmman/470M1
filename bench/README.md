@@ -45,10 +45,12 @@ make bench-model SPLIT=held-out     # the fixed held-out cells
 `make bench-model` passes `--candidate-guide model`,
 `--candidate-model data/model.json` and `--candidate-network data/network.nnue`;
 the driver gates both candidate digests and records them in `env.json` beside
-the reference's. `python3 -m unittest discover -s bench -p 'test_*.py'` (run
-by `make test`) pins selection retry, the held-out split, the corpus/high200/
-set/network/model digest gates, the candidate command shape and `--split
-held-out`, without an oracle or data.
+the reference's. `--candidate-bundled` instead runs a candidate built with
+`--features bundled-data` and names no path; the driver still hashes the two
+files once per session. `python3 -m unittest discover -s bench -p 'test_*.py'`
+(run by `make test`) pins selection retry, the held-out split, the corpus/
+high200/set/network/model digest gates, the candidate command shape and
+`--split held-out`, without an oracle or data.
 
 - `N`: `Nmax = min(8, nproc)`; for `N in {1,2,4,8} ∩ [1,Nmax]` ascending the
   driver runs the eight calibration cells (`high200` 1-based lines 3, 23, …,

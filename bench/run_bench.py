@@ -167,12 +167,24 @@ class Runner:
             command += ["--evals", str(self.o.candidate_evals)]
         if proofs:
             command += ["--proofs", proofs]
-        if self.o.candidate_model:
-            command += ["--model", self.o.candidate_model]
-        if self.o.candidate_network:
-            command += ["--network", self.o.candidate_network]
+        if self.o.candidate_bundled:
+            # The candidate carries the same data in the binary, as the
+            # reference does; naming a path would disable that.
+            if "--model" in command or "--network" in command:
+                fail("a bundled candidate must not name --model/--network")
+        else:
+            if self.o.candidate_model:
+                command += ["--model", self.o.candidate_model]
+            if self.o.candidate_network:
+                command += ["--network", self.o.candidate_network]
         if graded and self.o.candidate_grade:
             command += ["--grade"]
+        # Digests are evidence, not search input: hashing 69 MB inside a
+        # timed run is the edge cost this row removes. The driver hashes
+        # the same files once per session in `data_digests`.
+        if "--data-digest" in command:
+            fail("the candidate must never print data digests inside a "
+                 "timed run; the driver gates them out of band")
         return command
 
     def run(self, command: list[str]) -> dict:
@@ -346,6 +358,7 @@ def env_record(o: argparse.Namespace, digests: dict) -> dict:
         "model": o.model,
         "candidate_network": o.candidate_network,
         "candidate_model": o.candidate_model,
+        "candidate_bundled": o.candidate_bundled,
         "candidate_grade": o.candidate_grade,
         "digests": digests,
         "cwd": os.getcwd(),
@@ -377,6 +390,17 @@ def data_digests(o: argparse.Namespace) -> dict:
         if digests["candidate_model"] != MODEL_SHA256:
             fail(f"candidate model sha256 mismatch: "
                  f"{digests['candidate_model']}")
+    if o.candidate_bundled:
+        # The candidate embeds the same files; hash them here, once, so the
+        # evidence does not rest on the binary's own word.
+        for key, name, expected in (
+            ("candidate_bundled_network", "network.nnue", NETWORK_SHA256),
+            ("candidate_bundled_model", "model.json", MODEL_SHA256),
+        ):
+            path = REPO / "data" / name
+            if not path.is_file():
+                fail(f"missing bundled candidate data: {path}")
+            digests[key] = gate(path, expected, f"candidate bundled {name}")
     if o.tablebases:
         root = Path(o.tablebases)
         manifest = root / "3-4-5.atbw.md5"
@@ -837,6 +861,8 @@ def args() -> argparse.Namespace:
     parser.add_argument("--candidate-seed", type=int, default=0)
     parser.add_argument("--candidate-grade", action="store_true",
                         help="pass --grade to the candidate side only")
+    parser.add_argument("--candidate-bundled", action="store_true",
+                        help="the candidate embeds the data: name no path")
     parser.add_argument("--candidate-evals", type=int, default=None)
     parser.add_argument("--expect-set-sha256", default=None)
     parser.add_argument("--expect-provari-sha256", default=None)
@@ -847,10 +873,13 @@ def args() -> argparse.Namespace:
 
 def main() -> None:
     o = args()
-    if o.candidate_guide == "model":
+    if o.candidate_guide == "model" and not o.candidate_bundled:
         o.candidate_model = o.candidate_model or str(REPO / "data" / "model.json")
         o.candidate_network = o.candidate_network or str(
             REPO / "data" / "network.nnue")
+    if o.candidate_bundled and (o.candidate_model or o.candidate_network):
+        fail("--candidate-bundled and --candidate-model/--candidate-network "
+             "are exclusive")
     check_gates(o)
     cells, calibration = universe(Path(o.corpus), Path(o.high200))
     if o.mode == "select":

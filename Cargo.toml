@@ -14,6 +14,13 @@ path = "src/main.rs"
 members = ["crates/atomic-470m1", "crates/atomic-470m1-check"]
 resolver = "3"
 
+[features]
+default = []
+# Embed `data/network.nnue` and `data/model.json` in the binary, as the
+# reference does. Off by default: `data/` is not committed, so `make test`
+# must build without it, and a named `--model`/`--network` still wins.
+bundled-data = []
+
 [dependencies]
 atomic-470m1 = { path = "crates/atomic-470m1" }
 atomic-470m1-check = { path = "crates/atomic-470m1-check" }

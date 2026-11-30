@@ -46,6 +46,7 @@ def options(**overrides):
         candidate_seed=0,
         candidate_evals=None,
         candidate_grade=False,
+        candidate_bundled=False,
         claim=False,
         expect_set_sha256=None,
         expect_provari_sha256=None,
@@ -152,6 +153,9 @@ class BenchTests(unittest.TestCase):
                          "data/network.nnue")
         self.assertEqual(command[command.index("--evals") + 1], "1000")
         self.assertNotIn("--grade", command)
+        # Digests are gated out of band; a timed candidate run never hashes.
+        self.assertIn("--json", command)
+        self.assertNotIn("--data-digest", command)
 
     def test_candidate_grade_only_on_the_candidate(self) -> None:
         o = options(candidate_guide="model", candidate_grade=True,
@@ -163,6 +167,13 @@ class BenchTests(unittest.TestCase):
         baseline = runner.candidate("8/8/8/8/8/8/8/K6k w - - 0 1",
                                     bin="/tmp/old", graded=False)
         self.assertNotIn("--grade", baseline)
+
+    def test_bundled_candidate_names_no_data(self) -> None:
+        o = options(candidate_guide="model", candidate_bundled=True)
+        command = bench.Runner(o).candidate("8/8/8/8/8/8/8/K6k w - - 0 1")
+        self.assertNotIn("--model", command)
+        self.assertNotIn("--network", command)
+        self.assertIn("--guide", command)
 
     def test_split_choice(self) -> None:
         data = {"members": ["a", "b"], "strong": ["a"], "held_out": ["b"]}

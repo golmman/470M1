@@ -120,6 +120,7 @@ fn every_toml_key_lands_in_config() {
             json!(tmp("k.pvr")),
         ),
         ("prove", "json", "json = true", json!(true)),
+        ("prove", "data_digest", "data_digest = true", json!(true)),
         ("prove", "seed", "seed = 7", json!(7)),
         ("prove", "evals", "evals = 500", json!(500)),
         ("check", "workers", "workers = 2", json!(2)),
@@ -322,7 +323,7 @@ fn prove_defaults_with_no_flags_at_all() {
     // A mate in 1 finishes at once in text mode; the `config:` line is the
     // defaults table, spelled out.
     const MATE1: &str = "6rk/8/8/8/8/8/8/6QK w - - 0 1";
-    const WANT: &str = "config: evals=none grade=false guide=hand json=false log=info memory=192 model=data/model.json network=data/network.nnue proofs=none seconds=none seed=0";
+    const WANT: &str = "config: data_digest=false evals=none grade=false guide=hand json=false log=info memory=192 model=data/model.json network=data/network.nnue proofs=none seconds=none seed=0";
     for file in [None, Some(DEFAULTS)] {
         let mut args = vec!["prove", MATE1];
         if let Some(file) = file {
@@ -351,6 +352,7 @@ fn defaults_match_the_table() {
             ("network", json!("data/network.nnue")),
             ("grade", json!(false)),
             ("proofs", Value::Null),
+            ("data_digest", json!(false)),
             ("seed", json!(0)),
         ] {
             assert_eq!(prove[key], want, "prove {key} {file:?}");

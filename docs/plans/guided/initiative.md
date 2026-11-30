@@ -123,3 +123,4 @@ it.
 | 2026-11-30 | plan1 | port landed bit-exact; guard 0.944, matched strong 3.435 (19/20), held-out 3.334, goal distance 3.430, port stop 1.86 s. Gate 6 fails at >1.5 (expected); L1/L2 next ([report1](report1.md)) |
 | 2026-11-30 | plan2 | `C3`: packages renamed `atomic-470m1`/`-check`/`-app` (`PD15`); counters and `.pvr` identical, no row ([report2](report2.md)) |
 | 2026-11-30 | plan3 | `G8`: grade ported default-off; L2 1.0353 (19/20), `deep-win` 1.1598, no row; L1 census 1.30–1.51 but no memory-neutral slot; guide 34.61% ([report3](report3.md)) |
+| 2026-11-30 | plan4 | `G8`: digests opt-in, `bundled-data` load; matched row **1.5924** (19/20), held-out 1.4607; edge cost, not search; census child generation 28.75% ([report4](report4.md)) |

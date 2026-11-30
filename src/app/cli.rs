@@ -88,6 +88,9 @@ pub(crate) struct ProveArgs {
     /// print one JSON line
     #[arg(long)]
     pub(crate) json: bool,
+    /// print the learned guide's data digests in --json
+    #[arg(long)]
+    pub(crate) data_digest: bool,
     /// perturb tie-breaks deterministically
     #[arg(long, value_name = "N", allow_hyphen_values = true)]
     pub(crate) seed: Option<u64>,

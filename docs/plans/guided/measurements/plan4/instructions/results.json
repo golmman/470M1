@@ -1,0 +1,19 @@
+{
+  "tool": "valgrind callgrind",
+  "metric": "program totals (instructions)",
+  "command": "valgrind --tool=callgrind <bin> prove <core> --evals 200000 --guide hand",
+  "data": {
+    "base": {
+      "instructions": 299026604,
+      "found": false,
+      "line": "no win found after 13663 nodes, 784 ms"
+    },
+    "final": {
+      "instructions": 299046715,
+      "found": false,
+      "line": "no win found after 13663 nodes, 781 ms"
+    }
+  },
+  "cand_over_base": 1.000067254885455,
+  "percent": 0.0067
+}

@@ -13,6 +13,7 @@ network = "data/network.nnue"
 grade = false
 # proofs: absent — no proof is written
 json = false
+data_digest = false
 seed = 0
 # evals: absent — no evaluation limit
 

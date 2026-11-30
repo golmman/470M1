@@ -96,6 +96,15 @@ The driver is [`../bench/run_bench.py`](../bench/README.md); it gates the
 digests above and the reference `--version`. A plan may use its own driver
 under `measurements/planN/` and records that in its report.
 
+**Data digests are evidence, not search input.** The driver hashes
+`network.nnue` and `model.json` once per session in `data_digests()` and
+records them in `env.json`; a timed candidate run never hashes them. `470MI
+--json` prints `model_sha256`/`network_sha256` only with `--data-digest`, and
+the driver's candidate argv never carries that flag. The rows measured before
+the flag (`foundation` plan1, `guided` plan1 and plan3) paid the hash inside
+the run and are **not** rewritten; `guided` plan4 measures without it and says
+so in its footnote.
+
 ## Protocol and set
 
 **Universe.** `core` + the 200 `high200` cells = **201**. The calibration
@@ -359,6 +368,7 @@ belong in its footnote or in the plan's `measurements/planN/README.md`.
 | foundation plan1 | 2026-11-24 | `matched-v1` | `strong-matched-v1` (20) | 1 | none | 10 s | 9/20 | **3.104** |
 | foundation plan1 | 2026-11-24 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **1.023** |
 | guided plan1 | 2026-11-30 | `matched-v1` | `strong-matched-v1` (20) | 1 | none | 10 s | 19/20 | **3.435** |
+| guided plan4 | 2026-11-30 | `matched-v1` | `strong-matched-v1` (20) | 1 | none | 10 s | 19/20 | **1.592** |
 
 Foundation plan1 footnote. **Row A (`matched-v1`)**: reference `--guide model`,
 one thread, no tablebases; candidate `--guide hand`, same cap and memory;
@@ -421,7 +431,38 @@ string and the `core` reading (the container's UTS name is not the owner's
 host label). See `plans/guided/report1.md` and
 `plans/guided/measurements/plan1/`.
 
-### Pins
+Guided plan4 footnote. **Edge-cost row, not a search win.** The candidate is
+the same opt-in model guide as guided plan1, built with `--features
+bundled-data` and run as `--candidate-bundled`: the network and model are
+embedded as the reference embeds them, and the candidate argv names no path
+and carries no `--data-digest`. Both binaries live on `/tmp` (tmpfs): the
+reference by convention, the candidate by copy, because an exec of the 73 MB
+bundled binary on the repository's overlay filesystem costs ≈40 ms per run
+more (page faults) — that variant reads **2.1441** and is kept as the
+finding, not the row. Coverage **19/20**; reference 20/20; geomean **1.5924**
+over the 19 claimed cells in cell-id order 1.9962 / 1.5803 / 1.2510 /
+1.3762 / 1.3700 / 1.5548 / 2.0989 / 1.4728 / 2.0281 / 1.1170 / 1.2143 /
+1.0827 / 2.2549 / 1.9270 / 1.5704 / 1.8240 / 2.1351 / 2.4199 / 1.0081;
+censored `1051b3d28a27` (bound 1.6309); no unstable cell. Every candidate
+claim (19/19) was accepted by `470MI check` and `provari check`; every
+reference proof (19/19) by `provari check`. **Decomposition, same session:**
+the candidate's `--evals 1` floor is 5.5 ms (`none`) / 32.3 ms (file, no
+digest) / **10.7 ms** (bundled) against the reference's ≈12 ms; a
+candidate-only repeat with the file build reads geomean **1.8292**, with the
+bundled build **1.5924**. Counters, mates and `.pvr` bytes are plan 3's
+exactly (`core` model 15 / 304,690 / 3,929,183; `deep-win` 20 / 610,730 /
+8,025,821), so no search trajectory moved. Candidate lengths vs same-session
+reference mates 23/28, 37/37, 23/23, 18/18, 15/13, 17/17, 25/29, 21/17,
+24/31, 35/27, 11/11, 7/7, 31/31, 36/37, 13/13, 19/20, 24/24, 32/34, 7/7;
+`child_evals` in the same order 15.66M, 31.42M, 0.10M, 1.84M, 0.39M, 0.87M,
+11.59M, 3.75M, 22.86M, 30.11M, 0.08M, 0.02M, 31.93M, 47.48M, 0.78M, 8.03M,
+19.76M, 28.08M, 0.002M. **Held-out, after strong:** 5/5, geomean **1.4607**,
+delta **−0.1317** vs strong (gate `<= strong + 0.15`), every claim accepted.
+**Guard:** `--guide hand` 3/3, geomean **1.0055**; counters and `.pvr` bytes
+identical to the plan 3 tree; callgrind `core` +0.0067%. Host identity is
+the candidate binary sha256 `ea18febc…0882`, the platform string and the
+`core` reading. See `plans/guided/report4.md` and
+`plans/guided/measurements/plan4/`.
 
 | Pin | HEAD | Rows |
 | --- | --- | --- |
@@ -440,6 +481,7 @@ host label). See `plans/guided/report1.md` and
 | `470MI@<sha>` | _owner commits the movegen plan12 tree_ | movegen plan12 |
 | `470MI@<sha>` | _owner commits the foundation plan1 tree_ | foundation plan1 |
 | `470MI@<sha>` | _owner commits the guided plan1 tree_ | guided plan1 |
+| `470MI@<sha>` | _owner commits the guided plan4 tree_ | guided plan4 |
 
 The product rename is decided (`MD4`, 2026-11-19): rows measured before the
 rename keep `470m1`; the first adapter row and later rows use `470MI`.
@@ -449,6 +491,12 @@ rename keep `470m1`; the first adapter row and later rows use `470MI`.
 Chronological entries — including every plan session that appended no row —
 are in the active initiative's history (`history.md`, or the initiative's own
 history section). Only ledger-structure and lifecycle changes are kept here:
+
+- **2026-11-30** — data digests become out-of-band evidence (`guided`
+  plan4): the driver hashes the files once per session and a timed run never
+  does; `470MI --json` prints them only with `--data-digest`. The bundled
+  load (`--features bundled-data`) is opt-in and names no path. The row books
+  **1.5924** (19/20, stack visible); earlier rows are not rewritten.
 
 - **2026-11-24** — bench v2 (`foundation` `F1`): reference re-pinned to
   provari `v0.5.0`; three columns (`guard`, `matched-v1`, `goal-v1`); the

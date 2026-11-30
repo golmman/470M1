@@ -1,0 +1,140 @@
+{
+  "note": "candidate-only diagnostic, 3 repeats, same session as the strong row; reference walls are the row medians",
+  "cells": {
+    "18985b7b1ff9": {
+      "ref": 1.7018,
+      "bundled": 3.3971,
+      "file": 3.394,
+      "factor_bundled": 1.9962,
+      "factor_file": 1.9944
+    },
+    "1afa6ba696a7": {
+      "ref": 3.7553,
+      "bundled": 5.9346,
+      "file": 5.2875,
+      "factor_bundled": 1.5803,
+      "factor_file": 1.408
+    },
+    "1eb80b92f92c": {
+      "ref": 0.0259,
+      "bundled": 0.0324,
+      "file": 0.0519,
+      "factor_bundled": 1.251,
+      "factor_file": 2.0039
+    },
+    "3f93a07c874f": {
+      "ref": 0.2794,
+      "bundled": 0.3845,
+      "file": 0.3963,
+      "factor_bundled": 1.3762,
+      "factor_file": 1.4184
+    },
+    "4445f150cfad": {
+      "ref": 0.0627,
+      "bundled": 0.0859,
+      "file": 0.1042,
+      "factor_bundled": 1.37,
+      "factor_file": 1.6619
+    },
+    "4610032faa96": {
+      "ref": 0.124,
+      "bundled": 0.1928,
+      "file": 0.2104,
+      "factor_bundled": 1.5548,
+      "factor_file": 1.6968
+    },
+    "61e7a0c5244b": {
+      "ref": 1.1078,
+      "bundled": 2.3252,
+      "file": 2.3037,
+      "factor_bundled": 2.0989,
+      "factor_file": 2.0795
+    },
+    "69b38a99ef0a": {
+      "ref": 0.4871,
+      "bundled": 0.7174,
+      "file": 0.7302,
+      "factor_bundled": 1.4728,
+      "factor_file": 1.4991
+    },
+    "889610a7f3d7": {
+      "ref": 2.4305,
+      "bundled": 4.9293,
+      "file": 4.836,
+      "factor_bundled": 2.0281,
+      "factor_file": 1.9897
+    },
+    "8ac94bdaadd9": {
+      "ref": 4.8638,
+      "bundled": 5.433,
+      "file": 4.8382,
+      "factor_bundled": 1.117,
+      "factor_file": 0.9947
+    },
+    "9a8566095b1f": {
+      "ref": 0.021,
+      "bundled": 0.0255,
+      "file": 0.0444,
+      "factor_bundled": 1.2143,
+      "factor_file": 2.1143
+    },
+    "ae8763570b09": {
+      "ref": 0.0133,
+      "bundled": 0.0144,
+      "file": 0.0343,
+      "factor_bundled": 1.0827,
+      "factor_file": 2.5789
+    },
+    "b9a7ed7eb368": {
+      "ref": 3.076,
+      "bundled": 6.9361,
+      "file": 6.7968,
+      "factor_bundled": 2.2549,
+      "factor_file": 2.2096
+    },
+    "c2bf494a61e0": {
+      "ref": 4.5013,
+      "bundled": 8.6742,
+      "file": 7.4512,
+      "factor_bundled": 1.927,
+      "factor_file": 1.6553
+    },
+    "c5809c3fdba1": {
+      "ref": 0.0959,
+      "bundled": 0.1506,
+      "file": 0.1679,
+      "factor_bundled": 1.5704,
+      "factor_file": 1.7508
+    },
+    "db6a741c723f": {
+      "ref": 0.8572,
+      "bundled": 1.5635,
+      "file": 1.5503,
+      "factor_bundled": 1.824,
+      "factor_file": 1.8086
+    },
+    "dd3f89766a40": {
+      "ref": 1.9745,
+      "bundled": 4.2157,
+      "file": 3.5499,
+      "factor_bundled": 2.1351,
+      "factor_file": 1.7979
+    },
+    "dfc0cc9f9cf8": {
+      "ref": 2.071,
+      "bundled": 5.0116,
+      "file": 4.8983,
+      "factor_bundled": 2.4199,
+      "factor_file": 2.3652
+    },
+    "e026f93c8241": {
+      "ref": 0.0123,
+      "bundled": 0.0124,
+      "file": 0.0317,
+      "factor_bundled": 1.0081,
+      "factor_file": 2.5772
+    }
+  },
+  "geomean_bundled": 1.5924,
+  "geomean_file": 1.8292
+}

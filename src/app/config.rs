@@ -80,6 +80,7 @@ struct ProveTable {
     grade: Option<bool>,
     proofs: Option<PathBuf>,
     json: Option<bool>,
+    data_digest: Option<bool>,
     seed: Option<u64>,
     evals: Option<Evals>,
 }
@@ -120,9 +121,16 @@ pub(crate) struct ProveConfig {
     pub(crate) guide: Guide,
     pub(crate) model: PathBuf,
     pub(crate) network: PathBuf,
+    /// Whether `--model`/`--network` (or their TOML keys) named a path; a
+    /// `bundled-data` build uses its embedded copy only when it did not.
+    #[serde(skip)]
+    pub(crate) model_named: bool,
+    #[serde(skip)]
+    pub(crate) network_named: bool,
     pub(crate) grade: bool,
     pub(crate) proofs: Option<PathBuf>,
     pub(crate) json: bool,
+    pub(crate) data_digest: bool,
     pub(crate) seed: u64,
     pub(crate) evals: Option<Evals>,
 }
@@ -136,9 +144,12 @@ impl Default for ProveConfig {
             guide: Guide::Hand,
             model: PathBuf::from("data/model.json"),
             network: PathBuf::from("data/network.nnue"),
+            model_named: false,
+            network_named: false,
             grade: false,
             proofs: None,
             json: false,
+            data_digest: false,
             seed: 0,
             evals: None,
         }
@@ -200,6 +211,11 @@ impl Default for BenchConfig {
 pub(crate) fn prove(file: &ConfigFile, args: &ProveArgs, log: Level) -> ProveConfig {
     let table = file.prove.as_ref();
     let default = ProveConfig::default();
+    let model = args.model.clone().or(table.and_then(|t| t.model.clone()));
+    let network = args
+        .network
+        .clone()
+        .or(table.and_then(|t| t.network.clone()));
     ProveConfig {
         seconds: args.seconds.or(table.and_then(|t| t.seconds)),
         log,
@@ -211,19 +227,17 @@ pub(crate) fn prove(file: &ConfigFile, args: &ProveArgs, log: Level) -> ProveCon
             .guide
             .or(table.and_then(|t| t.guide))
             .unwrap_or(default.guide),
-        model: args
-            .model
-            .clone()
-            .or(table.and_then(|t| t.model.clone()))
-            .unwrap_or(default.model),
-        network: args
-            .network
-            .clone()
-            .or(table.and_then(|t| t.network.clone()))
-            .unwrap_or(default.network),
+        model: model.clone().unwrap_or(default.model),
+        network: network.clone().unwrap_or(default.network),
+        model_named: model.is_some(),
+        network_named: network.is_some(),
         grade: args.grade || table.and_then(|t| t.grade).unwrap_or(default.grade),
         proofs: args.proofs.clone().or(table.and_then(|t| t.proofs.clone())),
         json: args.json || table.and_then(|t| t.json).unwrap_or(default.json),
+        data_digest: args.data_digest
+            || table
+                .and_then(|t| t.data_digest)
+                .unwrap_or(default.data_digest),
         seed: args
             .seed
             .or(table.and_then(|t| t.seed))
@@ -309,6 +323,7 @@ mod tests {
             grade,
             proofs: None,
             json: true,
+            data_digest: false,
             seed: None,
             evals: None,
         }

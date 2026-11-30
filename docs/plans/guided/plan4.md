@@ -1,7 +1,8 @@
 # Plan 4 — G8: the edge cost — the per-run tax the matched set punishes
 
-**Item:** G8. **Session:** plan 2026-11-30 → execution. **Status:** planned
-2026-11-30. **Report:** [`report4.md`](report4.md).
+**Item:** G8. **Session:** plan 2026-11-30 → execution. **Status:** executed
+2026-11-30; row 1.5924 (19/20), held-out 1.4607. **Report:**
+[`report4.md`](report4.md).
 
 ## Goal
 

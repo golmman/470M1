@@ -4,12 +4,12 @@ use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
 
-use atomic_470m1::{dfpn, format, guide, position};
+use atomic_470m1::{dfpn, format, position};
 
 use crate::app::cli::ProveArgs;
 use crate::app::commands::{config_value, print_line};
 use crate::app::config::{self, ConfigFile};
-use crate::app::digest;
+use crate::app::data;
 use crate::app::error::Error;
 use crate::app::log::{self, Level, Logger};
 use crate::app::values::Guide;
@@ -25,19 +25,24 @@ pub(crate) fn run(file: &ConfigFile, args: &ProveArgs, log: Level) -> Result<Sta
             "--grade needs --guide model, not --grade with another guide".into(),
         ));
     }
+    if config.data_digest && !config.json {
+        return Err(Error::Usage(
+            "--data-digest needs --json: the digests are JSON fields".into(),
+        ));
+    }
     // The guide is a type parameter of the search, not a value it branches on:
     // each arm monomorphises the same body.
     match config.guide {
         Guide::Hand => prove_with(dfpn::Hand, &config, args, None),
         Guide::None => prove_with(dfpn::NoGuide, &config, args, None),
         Guide::Model => {
-            let model = guide::Model::load(&config.model).map_err(Error::Guide)?;
-            let network = guide::Network::load(&config.network).map_err(Error::Guide)?;
-            let digests = if config.json {
-                Some((
-                    digest::sha256(&config.model)?,
-                    digest::sha256(&config.network)?,
-                ))
+            let (model, network) = data::load(&config)?;
+            // The digests are evidence, not search input: they are opt-in so
+            // a timed run never pays the two SHA-256 passes over 69 MB. The
+            // bench driver hashes the same files out of band, once per
+            // session, and `env.json` records them.
+            let digests = if config.json && config.data_digest {
+                Some(data::digests(&config)?)
             } else {
                 None
             };

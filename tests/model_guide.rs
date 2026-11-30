@@ -65,8 +65,54 @@ fn model_runs_are_deterministic_at_one_thread() {
     }
     assert_eq!(runs[0]["guide"], "model");
     assert_eq!(runs[0]["grade"], false);
-    assert_eq!(runs[0]["model_sha256"], MODEL_SHA256);
-    assert_eq!(runs[0]["network_sha256"], NETWORK_SHA256);
+    assert!(runs[0].get("model_sha256").is_none());
+    assert!(runs[0].get("network_sha256").is_none());
+}
+
+#[test]
+fn data_digests_are_opt_in_and_move_nothing() {
+    if !data_ready() {
+        return;
+    }
+    let plain = json_line(&run(&[
+        "prove", CORE, "--guide", "model", "--evals", "20000", "--json",
+    ]));
+    assert!(plain.get("model_sha256").is_none());
+    assert!(plain.get("network_sha256").is_none());
+
+    let digested = json_line(&run(&[
+        "prove",
+        CORE,
+        "--guide",
+        "model",
+        "--evals",
+        "20000",
+        "--json",
+        "--data-digest",
+    ]));
+    assert_eq!(digested["model_sha256"], MODEL_SHA256);
+    assert_eq!(digested["network_sha256"], NETWORK_SHA256);
+    for field in [
+        "found",
+        "mate",
+        "nodes",
+        "child_evals",
+        "expansions",
+        "root",
+    ] {
+        assert_eq!(
+            plain[field], digested[field],
+            "{field} moved with the digest"
+        );
+    }
+}
+
+#[test]
+fn data_digest_without_json_is_a_usage_error() {
+    let output = run(&["prove", CORE, "--guide", "model", "--data-digest"]);
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert_eq!(output.status.code(), Some(2), "{stderr}");
+    assert!(stderr.contains("--json"), "{stderr}");
 }
 
 #[test]
@@ -126,9 +172,98 @@ fn hand_never_reads_the_model_paths() {
         "--evals",
         "1000",
         "--json",
+        "--data-digest",
     ]);
     assert_eq!(output.status.code(), Some(0));
     let result = json_line(&output);
     assert_eq!(result["guide"], "hand");
     assert!(result.get("model_sha256").is_none());
+    assert!(result.get("network_sha256").is_none());
+}
+
+/// `bundled-data` carries the pinned files: with no path named and a working
+/// directory without `data/`, the model still loads, the digests are the
+/// pinned ones, and every counter matches the file-mode run.
+#[cfg(feature = "bundled-data")]
+#[test]
+fn bundled_data_needs_no_files_and_moves_nothing() {
+    let dir = tmp("model-guide-bundled-cwd");
+    fs::create_dir_all(&dir).unwrap();
+    let output = Command::new(env!("CARGO_BIN_EXE_470MI"))
+        .current_dir(&dir)
+        .args([
+            "prove",
+            CORE,
+            "--guide",
+            "model",
+            "--evals",
+            "20000",
+            "--json",
+            "--data-digest",
+        ])
+        .output()
+        .unwrap();
+    assert_eq!(
+        output.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let bundled = json_line(&output);
+    assert_eq!(bundled["model_sha256"], MODEL_SHA256);
+    assert_eq!(bundled["network_sha256"], NETWORK_SHA256);
+
+    let file = json_line(&run(&[
+        "prove",
+        CORE,
+        "--guide",
+        "model",
+        "--evals",
+        "20000",
+        "--json",
+        "--data-digest",
+    ]));
+    for field in [
+        "found",
+        "mate",
+        "nodes",
+        "child_evals",
+        "expansions",
+        "root",
+    ] {
+        assert_eq!(
+            file[field], bundled[field],
+            "{field} moved with the feature"
+        );
+    }
+}
+
+/// Without the feature, a directory without `data/` is a typed error for the
+/// model guide and no obstacle for the hand guide.
+#[cfg(not(feature = "bundled-data"))]
+#[test]
+fn a_file_build_without_data_fails_only_the_model_guide() {
+    let dir = tmp("model-guide-no-data-cwd");
+    fs::create_dir_all(&dir).unwrap();
+    let model = Command::new(env!("CARGO_BIN_EXE_470MI"))
+        .current_dir(&dir)
+        .args(["prove", CORE, "--guide", "model", "--evals", "10"])
+        .output()
+        .unwrap();
+    let stderr = String::from_utf8_lossy(&model.stderr);
+    assert_eq!(model.status.code(), Some(2), "{stderr}");
+    assert!(stderr.contains("model.json"), "{stderr}");
+    assert!(!stderr.contains("panicked"), "{stderr}");
+
+    let hand = Command::new(env!("CARGO_BIN_EXE_470MI"))
+        .current_dir(&dir)
+        .args(["prove", CORE, "--guide", "hand", "--evals", "10", "--json"])
+        .output()
+        .unwrap();
+    assert_eq!(
+        hand.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&hand.stderr)
+    );
 }
