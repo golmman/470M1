@@ -20,6 +20,7 @@ binds only that initiative.
 | PD12 | Reference pin and proof format | hold provari `v0.5.0` and `.pvr` v1; re-pin plan on or after 2026-12-07 |
 | PD13 | Threads for `beat-provari` | `N = 1` on both sides; `parallel` serves the opening milestones |
 | PD14 | `foundation` carry-overs | refactor wall gate a diagnostic; elapsed time; split when touched; pin `serde_json`; `goal-v1` books |
+| PD15 | Crate naming | `atomic-470m1` / `-check` / `-app`: letter prefix + repository string verbatim; `atomi` never a prefix |
 
 ## PD1 — Reference and goal metric
 
@@ -143,6 +144,22 @@ closes the matched gap; `< 1.0` needs a lever beyond it.
 split by the first plan that changes it, `table`/`proofs` by `parallel`;
 (C2) `guided` plan 1 pins `serde_json`. `goal-v1` books factors for a
 candidate without tablebases: its proofs carry no tablebase verdict.
+
+## PD15 — Crate naming
+
+**Resolution (2026-11-30).** Cargo refuses a package name that starts with a
+digit, so a crate name is a letter prefix plus the repository string,
+lowercased and **verbatim**: `atomic-470m1`, `atomic-470m1-check`,
+`atomic-470m1-app` (kebab package, snake lib). `atomi` is never a prefix: it
+is the upstream project's name, and `atomi-*` would claim its identity in
+provenance and greps. Carried as item `C3`, executed by `guided` plan 2 (the
+`C1`/`C2` pattern).
+**Why.** `atomic470mi` spells the repository with an `i` it never had; the
+`1 -> i` substitution was never needed, since `atomic470m1` starts with a
+letter and is legal.
+**Consequences.** Live docs and the name guards follow; historical plans,
+reports, audits and measurements are not rewritten (`MD4`). Future crates
+(`store`, `search`) keep the prefix and the verbatim string.
 
 ## Carried forward from closed initiatives
 

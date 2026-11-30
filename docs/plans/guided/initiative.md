@@ -70,6 +70,7 @@ Atomic V1 network format, no draw/loss proofs.
 | G7 | **Measurements** | guard row, `matched-v1` strong row, the first held-out reading, `goal-v1` distance at `N=1` |
 | G8 | **Lever beyond the port** | see below; its own plan and row |
 | G9 | **Closure** | audits, docs, status, ledger, goal-change row if needed |
+| C3 | **Crate name** | rename `atomic470mi` to `atomic-470m1`/`-check`/`-app`, the repo string verbatim ([`PD15`](../../decisions.md#pd15--crate-naming)); a `C1`/`C2` carry-over, no row; plan 2 |
 
 ## The lever needed beyond the port
 
