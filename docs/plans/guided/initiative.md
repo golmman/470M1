@@ -1,0 +1,122 @@
+# Initiative: `guided` — the learned guide, and the lever that beats it
+
+**Serves:** `beat-provari`, at `N = 1` on both sides ([`PD13`](../../decisions.md#pd13--threads-for-beat-provari)).
+**Opened:** 2026-11-30. **Status:** open.
+
+## Goal
+
+Adopt provari `v0.5.0`'s learned guide — its provability model and the pruned
+SFNNv20 first layer the model reads — as an **opt-in** `Guide`, keep
+`--guide hand` byte-identical, and then close the remaining gap with a lever
+of our own, until the milestone's matched and goal columns are `< 1.0` at
+`N = 1` with coverage at least the reference's and every claim accepted.
+
+## Done definition
+
+All rows: `strong` set of the column, cap 10 s, memory 192 MB per search, 3
+interleaved repeats on one host in one session, `N = 1` both sides, sets and
+digests driver-gated, earlier rows never rewritten.
+
+1. **Licence and data.** Every copied file or fragment has its upstream
+   notice, a `Provenance:` line and a [`PROVENANCE.md`](../../../PROVENANCE.md)
+   row (source sha256 at `b87d179`); `network.nnue` (`3d76258c…5c40b1`) and
+   `model.json` (`51be8f47…31882b`) are fetched, digest-checked and never
+   committed; `make test`'s licence gate is green.
+2. **Opt-in guide.** `--guide model` (plus `--model`/`--network`) selects a
+   learned `Guide`; the default stays `hand`; `--guide hand` gives identical
+   `nodes`/`child_evals`/`mate` and byte-identical `.pvr` to the `foundation`
+   plan1 product, with `core` `instructions:u` within +0.5%. No passed stack
+   gate, so no default change ([`bench.md`](../../bench.md) rule 4).
+3. **`matched-v1`.** `strong`: geomean **`< 1.0`** against provari
+   `--guide model --threads 1`, coverage `>=` the reference's (20/20),
+   every candidate claim accepted by `470MI check` and `provari check`,
+   proof length stated beside the same-session reference `mate`.
+4. **`goal-v1` at `N = 1`.** Reference `--guide model --threads 1
+   --tablebases 3-4-5`; candidate as `matched-v1` (no tablebases, no
+   tablebase verdict; [`PD14`](../../decisions.md#pd14--foundation-carry-overs)).
+   `strong`: geomean **`< 1.0`**, coverage `>=` the reference's, claims
+   accepted.
+5. **Held-out.** The `matched-v1` split's 5 cells are measured in the same
+   session as the strong row, after it, never tuned on: coverage `>=` the
+   reference's and geomean no more than 0.15 above the strong reading. A miss
+   blocks the milestone claim, not the initiative.
+6. **Guard.** `--guide hand`, 3 cells, geomean `<= 1.05`; counters and proof
+   bytes identical to the pre-initiative tree.
+7. **Determinism.** At `--threads 1`, three repeats of a completed search
+   give identical counters; logging, proof collection and configuration do
+   not move the trajectory.
+8. **Closure.** A closing report, the three audits, the status line, the
+   ledger rows and the goal-change row if the product goal moves.
+
+## Non-goals
+
+No training, fitting, fine-tuning or new network/model data; provari's
+weights are used as published. No default switch to the model. No threads
+(`PD13`), no candidate tablebases, no proof-format or checker change, no
+search rewrite, no bench-set edit or re-selection, no re-pin to `v0.6.0`
+([`PD12`](../../decisions.md#pd12--reference-pin-and-proof-format)), no legacy
+Atomic V1 network format, no draw/loss proofs.
+
+## Items
+
+| # | Item | Content |
+| --- | --- | --- |
+| G1 | **Take-list** | port `model.rs`, the pruned-SFNNv20 inference (first layer, transform, dense stacks), the `Transformed`/`Reader` helpers, the model feature extraction and the `scale` model branch; adapt shakmaty vocabulary to `atomic-movegen`; split to the file budget; provenance rows; data fetch |
+| G2 | **Seam** | widen `Guide` to receive the expansion context (`children`, `plain`, depth) and `&mut self`; the model guide owns its network, per-depth accumulators, transformed layer and refresh cache; `Dfpn` changes only in what it passes; `Hand`/`NoGuide` stay pure |
+| G3 | **Model** | 15 features from the attacker, prior-centred logit step, seed perturbation through the odds, `10^(±0.25·logit)` scaling; model/network paths in CLI + TOML; digests in `--json` |
+| G4 | **NNUE** | `PRV2` only: refresh/update, transform, 1024→32→32→1; value in 208/pawn units; typed errors for a wrong format or a mixed accumulator |
+| G5 | **Parity** | fixture vectors generated once from the pinned upstream and committed: `predict` f32 bits (with and without layer), `Transformed` bytes, network value; bit-exact |
+| G6 | **Driver** | candidate model/network flags and digest gates; the missing driver tests (selection retry, held-out split, digest gates, command shape); `Makefile`/README targets |
+| G7 | **Measurements** | guard row, `matched-v1` strong row, the first held-out reading, `goal-v1` distance at `N=1` |
+| G8 | **Lever beyond the port** | see below; its own plan and row |
+| G9 | **Closure** | audits, docs, status, ledger, goal-change row if needed |
+
+## The lever needed beyond the port
+
+The port removes the guide difference; it does not create speed. `PD13` says
+so: the port closes the matched gap, and `< 1.0` needs a lever beyond it. The
+ladder, cheapest first:
+
+- **L1 — memoise the position-pure network term.** The network value and the
+  model's two 1024-weight dots are a function of the board and side to move;
+  the model step is not (it reads the children's numbers). If our search
+  re-expands a position many times per proof — counted, not assumed — then
+  provari's per-expansion recomputation is wasted work. Caching the pure part
+  at the table entry (≈12 B) leaves every number and proof byte identical and
+  is a pure wall lever. *Cheapest
+  decisive experiment:* count `expansions` against distinct expanded positions
+  on `core` and `deep-win`; if the ratio is `< 1.2`, drop L1 before coding it.
+  *Estimated gain:* the ratio minus one, minus the lookup cost; measured, not
+  assumed.
+- **L2 — network-driven plain-move grading.** The published model sets
+  `"grade": false`, so provari leaves the plain-move group ungraded even
+  though its network carries ordering signal (laid out in
+  [`ideas.md` §1](../../notes/ideas.md): network-only guide ≈ 0.79 of hand).
+  Our port may grade and re-open the group by the network, a tree change of
+  its own row. *Cheapest decisive experiment:* `--guide model --grade` on
+  `deep-win` and the `strong` set; continue only if coverage is not worse and
+  the common-cell geomean falls.
+- **L3 — inference cost.** After parity, profile the model step; only then
+  consider a cheaper packed first layer or a smaller kept-output set.
+
+Each lever is opt-in, its own row, with the guard and held-out read beside
+it.
+
+## Risks
+
+| Risk | Mitigation |
+| --- | --- |
+| Per-node inference eats the tree gain | port stop rule in plan1 (`deep-win < 2.5 s`, accepted); profile before the row; `--guide none` diagnostic |
+| A mis-adapted copy silently changes values | bit-exact parity fixtures; wrong value is a veto, not a tuning note |
+| Copied licence or provenance debt | one row per file and fragment; licence gate; no re-copy |
+| The network's 69 MB is mistaken for search memory | loaded once at the edge, outside the 192 MB search budget; reported |
+| Held-out is tuned on | weights fixed upstream; held-out run after strong, never used to choose a lever |
+| The port lands at `>= 1.0` | that is the expected finding, not a failure: L1/L2 measured next; no cap or set change |
+| (`C1` debt) a touched file is over budget | `eval.rs` gains one small function; `dfpn` files stay small; no split needed here |
+| `serde_json` f32 parsing drifts | pinned from plan1; parity fixtures catch it |
+
+## History
+
+| Date | Session | Result |
+| --- | --- | --- |
+| 2026-11-30 | plan1 | port take-list, seam, opt-in model, `serde_json` pin, driver tests, first row + held-out |
