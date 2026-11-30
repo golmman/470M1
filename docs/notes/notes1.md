@@ -239,3 +239,9 @@ Help me with the open decisions and the next steps.
 ---
 
 Plan session: open initiative `guided` in `docs/plans/guided/` (serves `beat-provari` , `PD13` : N = 1). Read `AGENTS.md`, `docs/product.md`, `docs/decisions.md` (PD1, PD12–PD14), `docs/bench.md`, `docs/plans/foundation/report1.md` and `docs/notes/ideas.md` §1. Write `initiative.md` (goal, done definition with matched-v1/ goal-v1 gates at N = 1, non-goals, items, risks, including the lever needed beyond the port to get below 1.0) and `plan1.md` (≤ 8 KB): licence/provenance take-list for provari `v0.5.0` `model.rs` + first-layer NNUE with the `3d76258c…` / `51be8f47…` data digests; `--guide model` as an opt-in `Guide` implementation with `--guide hand` byte-identical; pin `serde_json`; driver tests; the first held-out measurement; gates pre-registered (both checkers, counters at 1 thread, matched-v1 strong coverage and geomean). Read-only probes only; the report states elapsed time.
+
+---
+
+The name of the repository is `470M1` which is leet-speak for ATOMI, `atomi` is the repo this is derived from. I know crate names must not begin with numbers so we prefixed it with `atomic` in `crates/atomic470mi/` and `crates/atomic470mi-check/` but replacing the `1` with an `i` is not a clean name derivation.
+I want the crate name to stay true to the repository name so we should rename it. Let's use this chance to think about the prefix as well: propose some names.
+Then let's think about where to draft a plan for this change.
