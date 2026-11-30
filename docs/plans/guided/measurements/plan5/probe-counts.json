@@ -1,0 +1,27 @@
+{
+  "session": "guided plan5, 2026-11-30",
+  "build": "/tmp/470M1-probe-plan5, release + debuginfo + bundled-data, relaxed atomic counters (not committed)",
+  "command": "<bin> prove <fen> --evals 200000 --guide model --memory 192",
+  "note": "call counts are architecture-independent; the counter overhead inflates instructions, which this file does not report",
+  "cells": {
+    "core": {
+      "plain": 320680,
+      "legal": 624938,
+      "effect": 236456,
+      "play": 44555,
+      "pseudo_legal": 27652,
+      "children": 7890,
+      "evaluate": 200069
+    },
+    "18985b7b1ff9": {
+      "plain": 351960,
+      "legal": 361041,
+      "effect": 216352,
+      "play": 25264,
+      "pseudo_legal": 16854,
+      "children": 7644,
+      "evaluate": 200042
+    }
+  },
+  "reading": "Per expansion the loop calls plain ~40-46, legal ~47-79 and effect ~28-31 times: legality is asked on every candidate, the child effect only on the legal non-plain ones. 388k (core) / 145k (18985) legality calls do not reach the child derivation because Mover::legal settles a quiet, untested move with a bit test. That is why a fused derivation cannot save the claimed 16%; it replaces a fast path with a full child view."
+}

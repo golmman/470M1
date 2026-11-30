@@ -1,7 +1,8 @@
 # Plan 5 — G8: the child scan — one scan per move
 
-**Item:** G8. **Session:** plan → execution, 2026-11-30. **Status:** planned.
-**Report:** [`report5.md`](report5.md).
+**Item:** G8. **Session:** plan → execution, 2026-11-30. **Status:** executed;
+no adoption, no row (gate 3: best +0.06%). **Report:**
+[`report5.md`](report5.md).
 
 ## Goal
 
