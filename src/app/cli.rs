@@ -73,6 +73,12 @@ pub(crate) struct ProveArgs {
     /// the move-ordering guide
     #[arg(long, value_name = "GUIDE")]
     pub(crate) guide: Option<Guide>,
+    /// the provability model for --guide model
+    #[arg(long, value_name = "FILE")]
+    pub(crate) model: Option<PathBuf>,
+    /// the pruned SFNNv20 network for --guide model
+    #[arg(long, value_name = "FILE")]
+    pub(crate) network: Option<PathBuf>,
     /// where the proof is written
     #[arg(long, value_name = "PATH")]
     pub(crate) proofs: Option<PathBuf>,

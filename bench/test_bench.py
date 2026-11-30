@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Tests for the bench driver's selection, split, digest gates and commands.
+
+Run by `make test`: `python3 -m unittest discover -s bench -p 'test_*.py'`.
+No oracle, network or tablebase is needed.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import io
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import run_bench as bench  # noqa: E402
+
+
+def options(**overrides):
+    values = dict(
+        mode="select",
+        side="both",
+        provari="/bin/true",
+        bin="/bin/true",
+        baseline_bin=None,
+        set=None,
+        set_out=None,
+        column="matched-v1",
+        out=None,
+        seconds=10.0,
+        memory=192,
+        repeats=3,
+        guide="model",
+        candidate_guide="hand",
+        candidate_model=None,
+        candidate_network=None,
+        threads=1,
+        tablebases=None,
+        network=None,
+        model=None,
+        seed=0,
+        candidate_seed=0,
+        candidate_evals=None,
+        claim=False,
+        expect_set_sha256=None,
+        expect_provari_sha256=None,
+        expect_candidate_sha256=None,
+    )
+    values.update(overrides)
+    return SimpleNamespace(**values)
+
+
+class FakeRunner:
+    """Found runs per cell: fast 1/1, slow 2/3, failure 2 failures out."""
+
+    def __init__(self) -> None:
+        self.calls: dict[str, int] = {}
+
+    def reference(self, fen: str) -> list[str]:
+        return [fen]
+
+    def run(self, command: list[str]) -> dict:
+        cell = command[0]
+        self.calls[cell] = self.calls.get(cell, 0) + 1
+        attempt = self.calls[cell]
+        if cell == "slow":
+            found = attempt <= 2
+            wall = 9.5 if attempt == 1 else 2.0
+        else:
+            found = cell == "fast"
+            wall = 1.0
+        return {"wall_s": wall, "found": found, "mate": 4 if found else None,
+                "nodes": 1, "child_evals": 1, "expansions": 1, "ms": 1,
+                "error": None}
+
+
+class BenchTests(unittest.TestCase):
+    def test_selection_retry(self) -> None:
+        cells = {"fast": "fast", "slow": "slow", "fail": "fail"}
+        runner = FakeRunner()
+        with tempfile.TemporaryDirectory() as tmp:
+            o = options(out=str(Path(tmp) / "select"),
+                        set_out=str(Path(tmp) / "set.json"))
+            with contextlib.redirect_stdout(io.StringIO()):
+                bench.mode_select(o, runner, cells, set(), {})
+            selection = json.loads((Path(o.out) / "selection.json").read_text())
+            attempts = {}
+            for row in selection["attempts"]:
+                attempts[row["id"]] = attempts.get(row["id"], 0) + 1
+            self.assertEqual(attempts, {"fast": 1, "slow": 2, "fail": 2})
+            self.assertEqual(selection["members"], ["fast", "slow"])
+
+    def test_held_out_is_every_fifth(self) -> None:
+        cells = {f"c{index}": f"fen-{index}" for index in range(10)}
+        with tempfile.TemporaryDirectory() as tmp:
+            o = options(set_out=str(Path(tmp) / "set.json"))
+            data = bench.write_set(Path(o.set_out), "matched-v1",
+                                   list(cells), o, cells)
+            self.assertEqual(data["held_out"], ["c4", "c9"])
+            self.assertEqual(data["strong"],
+                             ["c0", "c1", "c2", "c3", "c5", "c6", "c7", "c8"])
+            self.assertEqual(
+                [cell["id"] for cell in bench.cells_for(data, cells, "held-out")],
+                ["c4", "c9"])
+
+    def test_digest_gates(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "data"
+            path.write_bytes(b"not the pinned data")
+            with self.assertRaises(SystemExit):
+                bench.gate(path, bench.CORPUS_SHA256, "corpus-v1")
+            with self.assertRaises(SystemExit):
+                bench.gate(path, bench.HIGH200_SHA256, "high200")
+            with self.assertRaises(SystemExit):
+                bench.gate(path, bench.NETWORK_SHA256, "network")
+            with self.assertRaises(SystemExit):
+                bench.gate(path, bench.MODEL_SHA256, "model")
+
+            # A set whose corpus digest is not the pinned one is refused.
+            set_path = Path(tmp) / "set.json"
+            set_path.write_text(json.dumps({
+                "corpus_sha256": "0" * 64,
+                "high200_sha256": bench.HIGH200_SHA256,
+                "members": ["core"], "strong": ["core"], "held_out": [],
+                "kind": "guard",
+            }))
+            with self.assertRaises(SystemExit):
+                bench.load_set(set_path, {"core": "fen"}, set(), options())
+
+            for field in ("candidate_network", "candidate_model"):
+                o = options(**{field: str(path)})
+                with self.assertRaises(SystemExit):
+                    bench.data_digests(o)
+
+    def test_candidate_command_shape(self) -> None:
+        o = options(candidate_guide="model",
+                    candidate_model="data/model.json",
+                    candidate_network="data/network.nnue",
+                    candidate_evals=1000)
+        command = bench.Runner(o).candidate("8/8/8/8/8/8/8/K6k w - - 0 1")
+        self.assertEqual(command[0], "/bin/true")
+        self.assertIn("--guide", command)
+        self.assertEqual(command[command.index("--guide") + 1], "model")
+        self.assertEqual(command[command.index("--model") + 1],
+                         "data/model.json")
+        self.assertEqual(command[command.index("--network") + 1],
+                         "data/network.nnue")
+        self.assertEqual(command[command.index("--evals") + 1], "1000")
+
+    def test_split_choice(self) -> None:
+        data = {"members": ["a", "b"], "strong": ["a"], "held_out": ["b"]}
+        cells = {"a": "fen-a", "b": "fen-b"}
+        self.assertEqual(bench.cells_for(data, cells, "strong"),
+                         [{"id": "a", "fen": "fen-a"}])
+        self.assertEqual(bench.cells_for(data, cells, "held-out"),
+                         [{"id": "b", "fen": "fen-b"}])
+
+
+if __name__ == "__main__":
+    unittest.main()

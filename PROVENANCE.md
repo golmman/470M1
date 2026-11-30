@@ -39,6 +39,20 @@ licence. A copied file keeps its upstream copyright and licence notice.
 | `crates/atomic470mi/src/lines.rs` | provari `src/lines.rs` | `7d2fa8c507453393b7dd523aa7804fc6b696db6cb26f6f4ff1ea37e4250b46a7` | 2026-11-17 | adapted: tablebase branches removed |
 | `crates/atomic470mi-check/src/` | provari `src/check.rs` | `f35ba263cfa614df1a0dd89faee478905abb44e23e546ee9d66742be2186e232` | 2026-11-17 | adapted: shakmaty-syzygy and all tablebase code removed; `tablebases > 0` is unchecked. Moved to its own crate and split by plan 7 (2026-11-29) into 10 non-test files under `crates/atomic470mi-check/src/`; no code re-copied |
 | `crates/atomic470mi-check/src/*.rs` | provari `src/check.rs` | `f35ba263cfa614df1a0dd89faee478905abb44e23e546ee9d66742be2186e232` | 2026-11-29 | split row: `lib`, `error`, `limits`, `run`, `compact`, `jsonl`, `rules`, `checker`, `walk/mod`, `walk/prove`, `tests`; a move of the adapted file, not a re-copy |
+| `crates/atomic470mi/src/guide/model.rs` | provari `v0.5.0` `src/model.rs` | `94a64d7d6249da65e1ee1718bd5f96aced46713df6fcc489fc3acbe0715f1a4b` | 2026-11-30 | adapted: typed errors, `dot` beside the network; `guide` namespace |
+| `crates/atomic470mi/src/guide/nnue/mod.rs` | provari `v0.5.0` `src/nnue/mod.rs` | `7c8ca4d73fb77022a94601bc4e67ac8dea5360f847746afdf185842974b01f10` | 2026-11-30 | adapted: pruned `PRV2` only, legacy format absent |
+| `crates/atomic470mi/src/guide/nnue/format.rs` | provari `v0.5.0` `src/nnue/sfnnv20.rs` | `c74902ba89220c47a67779e1650528e5a13650f6cd8fb3c6abb75ced686586a6` | 2026-11-30 | adapted: typed reason, `prune` and varifish header removed; `PRV2` only |
+| `crates/atomic470mi/src/guide/nnue/accumulator.rs` | provari `v0.5.0` `src/nnue/sfnnv20.rs` | `c74902ba89220c47a67779e1650528e5a13650f6cd8fb3c6abb75ced686586a6` | 2026-11-30 | adapted: portable paths only, shakmaty → `atomic-movegen`, typed mixed-accumulator error |
+| `crates/atomic470mi/src/guide/nnue/inputs.rs` | provari `v0.5.0` `src/nnue/sfnnv20.rs` | `c74902ba89220c47a67779e1650528e5a13650f6cd8fb3c6abb75ced686586a6` | 2026-11-30 | adapted: input tables at runtime (`LazyLock`), `atomic-movegen` attacks |
+| `crates/atomic470mi/src/guide/nnue/transform.rs` | provari `v0.5.0` `src/nnue/sfnnv20.rs` | `c74902ba89220c47a67779e1650528e5a13650f6cd8fb3c6abb75ced686586a6` | 2026-11-30 | adapted: portable `products` |
+| `crates/atomic470mi/src/guide/nnue/stacks.rs` | provari `v0.5.0` `src/nnue/sfnnv20.rs` | `c74902ba89220c47a67779e1650528e5a13650f6cd8fb3c6abb75ced686586a6` | 2026-11-30 | adapted: portable dense stacks, SIMD modules removed |
+| `crates/atomic470mi/src/guide/nnue/shared.rs` | provari `v0.5.0` `src/nnue/legacy.rs` | `3358ff4eb63535510aa907ef4e5f9fa82ea302ade0a5e4963d5481e1603bdc6f` | 2026-11-30 | fragment: `Reader`, `Transformed`, `changed_squares`; portable `fill`/`list` |
+| `crates/atomic470mi/src/guide/nnue/{board,update,rows,threats}.rs` | provari `v0.5.0` `src/nnue/sfnnv20.rs` | `c74902ba89220c47a67779e1650528e5a13650f6cd8fb3c6abb75ced686586a6` | 2026-11-30 | split row: `Board`, the update path, the from-scratch sums and the threat tables split to the file budget; no code re-copied |
+| `crates/atomic470mi/src/dfpn/guide.rs` | provari `v0.5.0` `src/dfpn/atomic.rs` | `b8cb9dc74305b2f124c0ec55e87643c42ee923df7f303b2c07410ce6d7b0d54c` | 2026-11-30 | adapted fragment: the model guide, the model's 15 features and its step; `Hand` remains the v0.1.0 body |
+| `crates/atomic470mi/src/dfpn/numbers.rs` | provari `v0.5.0` `src/dfpn/atomic.rs` | `b8cb9dc74305b2f124c0ec55e87643c42ee923df7f303b2c07410ce6d7b0d54c` | 2026-11-30 | adapted fragment: the model `scale` branch, `perturb_model_step`, `DECISIVE`, `FITTED_QUIET` |
+| `crates/atomic470mi/src/dfpn/expand.rs` | provari `v0.5.0` `src/dfpn/atomic.rs` | `b8cb9dc74305b2f124c0ec55e87643c42ee923df7f303b2c07410ce6d7b0d54c` | 2026-11-30 | adapted fragment: pass the expansion context and depth to `Guide::step` |
+| `crates/atomic470mi/src/eval.rs` | provari `v0.5.0` `src/eval.rs` | `8952fec24000d7f37e242e7af4732ed694684878199e6a5eaa3a0a3a0828571a` | 2026-11-30 | fragment: `material(pos, color)` for the model's features |
+| `data/fetch.sh` | provari `v0.5.0` `data/fetch.sh` | `44ea8141e50b90226a11ad3e1f24d88068241d441db433c80c333e63b2096d86` | 2026-11-30 | adapted text: same network/model digests, legacy network fetch removed |
 | `docs/proof-format.md` | provari `FORMAT.md` | `9c005510ffec4423e05fe9a1cedf795ef834abdf2e709d7ccebfc1fcd069587d` | 2026-11-17 | adapted: provenance note; tablebase verdicts are not supported by this checker |
 | `tests/fixtures/veto.tsv` | atomi `tests/fixtures/veto.tsv` | `34a23421fb0d3d35ed8b8fdcd63d50cc1f0a18bf37315cc503f60ac56c36dba9` | 2026-11-17 | verbatim |
 | `tests/fixtures/never_prove.tsv` | atomi `tests/fixtures/never_prove.tsv` | `3568aad7d9cf44066dc7ab4be2366405687456fc5c239eebb38786ce2f5a6900` | 2026-11-17 | verbatim |
@@ -61,6 +75,10 @@ Not committed; fetched by `data/fetch.sh` (network and model) and
 - `tests/fixtures/proofs/*.pvr` — generated by the pinned provari oracle from
   the FENs in `tests/fixtures/veto.tsv` and the `core`/`easy-win` bench cells,
   except `deep-win.pvr`, generated by this crate's prover in plan2.
+- `tests/fixtures/model-parity.json` — generated once from provari `v0.5.0`
+  (`b87d179`) by
+  `docs/plans/guided/measurements/plan1/generate_parity.py`: network values,
+  `Transformed` bytes and model predictions for a fixed FEN set.
 - `tests/fixtures/controls/core-truncated.pvr` — a damaged copy of
   `proofs/core.pvr`, generated here.
 - `crates/atomic470mi-check/tests/fixtures/{small.jsonl,small.pvr,small-defended.pvr}`

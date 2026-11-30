@@ -167,6 +167,10 @@ class Runner:
             command += ["--evals", str(self.o.candidate_evals)]
         if proofs:
             command += ["--proofs", proofs]
+        if self.o.candidate_model:
+            command += ["--model", self.o.candidate_model]
+        if self.o.candidate_network:
+            command += ["--network", self.o.candidate_network]
         return command
 
     def run(self, command: list[str]) -> dict:
@@ -338,6 +342,8 @@ def env_record(o: argparse.Namespace, digests: dict) -> dict:
         "tablebases": o.tablebases,
         "network": o.network,
         "model": o.model,
+        "candidate_network": o.candidate_network,
+        "candidate_model": o.candidate_model,
         "digests": digests,
         "cwd": os.getcwd(),
     }
@@ -354,6 +360,20 @@ def data_digests(o: argparse.Namespace) -> dict:
         digests["model_used"] = sha256(Path(o.model))
         if digests["model_used"] != MODEL_SHA256:
             fail(f"model sha256 mismatch: {digests['model_used']}")
+    if o.candidate_network:
+        if not Path(o.candidate_network).is_file():
+            fail(f"missing candidate network: {o.candidate_network}")
+        digests["candidate_network"] = sha256(Path(o.candidate_network))
+        if digests["candidate_network"] != NETWORK_SHA256:
+            fail(f"candidate network sha256 mismatch: "
+                 f"{digests['candidate_network']}")
+    if o.candidate_model:
+        if not Path(o.candidate_model).is_file():
+            fail(f"missing candidate model: {o.candidate_model}")
+        digests["candidate_model"] = sha256(Path(o.candidate_model))
+        if digests["candidate_model"] != MODEL_SHA256:
+            fail(f"candidate model sha256 mismatch: "
+                 f"{digests['candidate_model']}")
     if o.tablebases:
         root = Path(o.tablebases)
         manifest = root / "3-4-5.atbw.md5"
@@ -805,6 +825,12 @@ def args() -> argparse.Namespace:
     parser.add_argument("--model", default=None)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--candidate-guide", default="hand")
+    parser.add_argument("--candidate-model", default=None,
+                        help="the candidate's --model (default data/model.json "
+                             "for --candidate-guide model)")
+    parser.add_argument("--candidate-network", default=None,
+                        help="the candidate's --network (default "
+                             "data/network.nnue for --candidate-guide model)")
     parser.add_argument("--candidate-seed", type=int, default=0)
     parser.add_argument("--candidate-evals", type=int, default=None)
     parser.add_argument("--expect-set-sha256", default=None)
@@ -816,6 +842,10 @@ def args() -> argparse.Namespace:
 
 def main() -> None:
     o = args()
+    if o.candidate_guide == "model":
+        o.candidate_model = o.candidate_model or str(REPO / "data" / "model.json")
+        o.candidate_network = o.candidate_network or str(
+            REPO / "data" / "network.nnue")
     check_gates(o)
     cells, calibration = universe(Path(o.corpus), Path(o.high200))
     if o.mode == "select":

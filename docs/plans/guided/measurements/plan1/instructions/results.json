@@ -1,0 +1,32 @@
+{
+  "tool": "valgrind callgrind",
+  "metric": "program totals (instructions)",
+  "command": "prove core --evals 200000 --guide hand",
+  "data": {
+    "base": {
+      "instructions": 298500404,
+      "found": false,
+      "mate": null,
+      "nodes": 13663,
+      "child_evals": 200082,
+      "expansions": 8145,
+      "root": [
+        292,
+        7316
+      ]
+    },
+    "cand": {
+      "instructions": 299017537,
+      "found": false,
+      "mate": null,
+      "nodes": 13663,
+      "child_evals": 200082,
+      "expansions": 8145,
+      "root": [
+        292,
+        7316
+      ]
+    },
+    "cand_over_base": 1.0017324365162332
+  }
+}

@@ -7,7 +7,7 @@ use std::io;
 use std::path::PathBuf;
 
 use atomic470mi::board::FenError;
-use atomic470mi::{format, lines};
+use atomic470mi::{format, guide, lines};
 use atomic470mi_check as check;
 
 /// A command's failure; `exit_code` is the process code it maps to.
@@ -40,6 +40,8 @@ pub(crate) enum Error {
     Reference { program: PathBuf, source: io::Error },
     /// The checker's threads failed, or it refused its options (exit 3).
     Checker(check::Error),
+    /// The learned guide's model or network could not be loaded (exit 2).
+    Guide(guide::Error),
     /// A proof could not be encoded or walked after a win (exit 3).
     Proof(format::Error),
     /// stdout could not be written, e.g. a closed pipe (exit 3).
@@ -54,7 +56,8 @@ impl Error {
             | Error::Position(_)
             | Error::Corpus { .. }
             | Error::Output { .. }
-            | Error::Moves { .. } => 2,
+            | Error::Moves { .. }
+            | Error::Guide(_) => 2,
             Error::Invalid(_) => 1,
             Error::Read { .. }
             | Error::Write { .. }
@@ -94,6 +97,7 @@ impl fmt::Display for Error {
                 write!(out, "cannot run {}: {source}", program.display())
             }
             Error::Checker(source) => write!(out, "{source}"),
+            Error::Guide(source) => write!(out, "{source}"),
             Error::Proof(source) => write!(out, "{source}"),
             Error::Stdout(source) => write!(out, "cannot write to stdout: {source}"),
         }
@@ -111,6 +115,7 @@ impl std::error::Error for Error {
             Error::Position(source) => Some(source),
             Error::Moves { source, .. } => Some(source),
             Error::Checker(source) => Some(source),
+            Error::Guide(source) => Some(source),
             Error::Proof(source) => Some(source),
             _ => None,
         }

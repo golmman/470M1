@@ -75,6 +75,8 @@ struct ProveTable {
     seconds: Option<Seconds>,
     memory: Option<Megabytes>,
     guide: Option<Guide>,
+    model: Option<PathBuf>,
+    network: Option<PathBuf>,
     proofs: Option<PathBuf>,
     json: Option<bool>,
     seed: Option<u64>,
@@ -115,6 +117,8 @@ pub(crate) struct ProveConfig {
     pub(crate) log: Level,
     pub(crate) memory: Megabytes,
     pub(crate) guide: Guide,
+    pub(crate) model: PathBuf,
+    pub(crate) network: PathBuf,
     pub(crate) proofs: Option<PathBuf>,
     pub(crate) json: bool,
     pub(crate) seed: u64,
@@ -128,6 +132,8 @@ impl Default for ProveConfig {
             log: Level::Info,
             memory: Megabytes(192),
             guide: Guide::Hand,
+            model: PathBuf::from("data/model.json"),
+            network: PathBuf::from("data/network.nnue"),
             proofs: None,
             json: false,
             seed: 0,
@@ -202,6 +208,16 @@ pub(crate) fn prove(file: &ConfigFile, args: &ProveArgs, log: Level) -> ProveCon
             .guide
             .or(table.and_then(|t| t.guide))
             .unwrap_or(default.guide),
+        model: args
+            .model
+            .clone()
+            .or(table.and_then(|t| t.model.clone()))
+            .unwrap_or(default.model),
+        network: args
+            .network
+            .clone()
+            .or(table.and_then(|t| t.network.clone()))
+            .unwrap_or(default.network),
         proofs: args.proofs.clone().or(table.and_then(|t| t.proofs.clone())),
         json: args.json || table.and_then(|t| t.json).unwrap_or(default.json),
         seed: args

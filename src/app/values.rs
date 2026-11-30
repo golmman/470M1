@@ -204,6 +204,7 @@ bounded!(
 pub(crate) enum Guide {
     Hand,
     None,
+    Model,
 }
 
 impl TryFrom<String> for Guide {
@@ -212,7 +213,8 @@ impl TryFrom<String> for Guide {
         match name.as_str() {
             "hand" => Ok(Guide::Hand),
             "none" => Ok(Guide::None),
-            _ => Err(ValueError(format!("is hand or none, not {name}"))),
+            "model" => Ok(Guide::Model),
+            _ => Err(ValueError(format!("is hand, none or model, not {name}"))),
         }
     }
 }
@@ -236,6 +238,7 @@ impl Serialize for Guide {
         serializer.serialize_str(match self {
             Guide::Hand => "hand",
             Guide::None => "none",
+            Guide::Model => "model",
         })
     }
 }
@@ -316,9 +319,10 @@ mod tests {
     fn guide() {
         assert_eq!("hand".parse(), Ok(Guide::Hand));
         assert_eq!("none".parse(), Ok(Guide::None));
+        assert_eq!("model".parse(), Ok(Guide::Model));
         assert_eq!(
-            "model".parse::<Guide>(),
-            Err(ValueError("is hand or none, not model".into()))
+            "learned".parse::<Guide>(),
+            Err(ValueError("is hand, none or model, not learned".into()))
         );
     }
 }

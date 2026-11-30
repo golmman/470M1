@@ -15,6 +15,7 @@ pub mod clock;
 pub mod dfpn;
 pub mod eval;
 pub mod format;
+pub mod guide;
 pub mod lines;
 pub mod moves;
 pub mod progress;

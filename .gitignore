@@ -4,3 +4,7 @@ __pycache__/
 *.partial
 *.log
 /tmp/
+
+/data/network.nnue
+/data/model.json
+/data/*.part

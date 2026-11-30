@@ -4,11 +4,12 @@ use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
 
-use atomic470mi::{dfpn, format, position};
+use atomic470mi::{dfpn, format, guide, position};
 
 use crate::app::cli::ProveArgs;
 use crate::app::commands::{config_value, print_line};
 use crate::app::config::{self, ConfigFile};
+use crate::app::digest;
 use crate::app::error::Error;
 use crate::app::log::{self, Level, Logger};
 use crate::app::values::Guide;
@@ -22,8 +23,22 @@ pub(crate) fn run(file: &ConfigFile, args: &ProveArgs, log: Level) -> Result<Sta
     // The guide is a type parameter of the search, not a value it branches on:
     // each arm monomorphises the same body.
     match config.guide {
-        Guide::Hand => prove_with(dfpn::Hand, &config, args),
-        Guide::None => prove_with(dfpn::NoGuide, &config, args),
+        Guide::Hand => prove_with(dfpn::Hand, &config, args, None),
+        Guide::None => prove_with(dfpn::NoGuide, &config, args, None),
+        Guide::Model => {
+            let model = guide::Model::load(&config.model).map_err(Error::Guide)?;
+            let network = guide::Network::load(&config.network).map_err(Error::Guide)?;
+            let digests = if config.json {
+                Some((
+                    digest::sha256(&config.model)?,
+                    digest::sha256(&config.network)?,
+                ))
+            } else {
+                None
+            };
+            let guide = dfpn::ModelGuide::new(model, network);
+            prove_with(guide, &config, args, digests)
+        }
     }
 }
 
@@ -32,6 +47,7 @@ fn prove_with<G: dfpn::Guide>(
     guide: G,
     config: &config::ProveConfig,
     args: &ProveArgs,
+    digests: Option<(String, String)>,
 ) -> Result<Status, Error> {
     let shown = config_value(config)?;
     let root = position(&args.fen).map_err(Error::Position)?;
@@ -88,6 +104,10 @@ fn prove_with<G: dfpn::Guide>(
     if let Some(header) = &written {
         result["proof_moves"] = json!(header.positions);
         result["proof_path"] = json!(config.proofs);
+    }
+    if let Some((model, network)) = digests {
+        result["model_sha256"] = json!(model);
+        result["network_sha256"] = json!(network);
     }
     if let Some((proof, disproof)) = search.root_numbers
         && moves.is_none()

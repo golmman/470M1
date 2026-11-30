@@ -24,6 +24,14 @@ const PRESSURE: i32 = 20;
 /// Each of our pieces that can check next move.
 const CHECKER: i32 = 60;
 
+/// The material of one side, in the same units as the evaluation.
+pub fn material(pos: &Position, color: Color) -> i32 {
+    (pos.by_color(color) & !pos.by_role(Role::Commoner))
+        .squares()
+        .map(|square| pos.role_at(square).map_or(0, |role| VALUES[role as usize]))
+        .sum()
+}
+
 /// The evaluation for the side to move. The mover's per-role check masks are
 /// already built, so only the defender's are computed, once per role.
 pub fn evaluate(pos: &Position, mover: &Mover) -> i32 {

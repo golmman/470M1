@@ -1,0 +1,25 @@
+{
+  "command": "470MI prove deep-win --seconds 10 --memory 192 --guide model --seed 0 --json --proofs",
+  "deep_win_fen": "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+  "process_wall_s": 1.8615118539964897,
+  "search_ms": 1516,
+  "found": true,
+  "mate": 20,
+  "nodes": 610730,
+  "child_evals": 8025821,
+  "expansions": 374151,
+  "proof_sha256": "0f5cf9af31b85dfb6079e6eb4e98f9dfbe4aa6e43e281b1c5d58cb966c3d0b59",
+  "checkers": {
+    "470MI": {
+      "valid": true,
+      "moves": 20,
+      "exit": 0
+    },
+    "provari": {
+      "valid": true,
+      "moves": 20,
+      "exit": 0
+    }
+  },
+  "rule": "candidate model proves deep-win in < 2.5 s with a claim accepted by both checkers"
+}

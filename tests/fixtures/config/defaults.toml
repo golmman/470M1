@@ -8,6 +8,8 @@ level = "info"
 # seconds: absent — the search is unbounded
 memory = 192
 guide = "hand"
+model = "data/model.json"
+network = "data/network.nnue"
 # proofs: absent — no proof is written
 json = false
 seed = 0

@@ -7,6 +7,6 @@ description = "The independent Atomic proof checker: shakmaty only"
 license = "GPL-3.0-or-later"
 
 [dependencies]
-serde_json = "1"
+serde_json = "=1.0.154"
 shakmaty = { version = "=0.30.1", features = ["variant"] }
 zstd = { version = "=0.13.3", default-features = false }

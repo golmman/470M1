@@ -86,7 +86,8 @@ prover at `crates/atomic470mi/src/`, checker at `crates/atomic470mi-check/src/`.
 
 | Module | Size | Layer | Conformance |
 | --- | ---: | --- | --- |
-| `dfpn/` | 15 files, ≤ 9.6 KB each | search | conforming (plan 5): `solve`, `mid`, `expand`, `evaluate`, `simulate`, `replay`, `mates`, `record`, `memory`, `numbers`, `tick`, and the seams `guide`, `budget`, `tests` |
+| `dfpn/` | 15 files, ≤ 9.6 KB each | search | conforming (plan 5): `solve`, `mid`, `expand`, `evaluate`, `simulate`, `replay`, `mates`, `record`, `memory`, `numbers`, `tick`, and the seams `guide`, `budget`, `tests`; `guide` gained the `ModelGuide` in plan 1 |
+| `guide/` | 13 files, ≤ 8.9 KB each | search | conforming (guided plan 1): `model`, `nnue/{mod,format,shared,board,inputs,threats,accumulator,rows,update,transform,stacks}` |
 | `moves/` | 9 files, ≤ 6.4 KB each | rules | conforming (plan 6): `mod` (`Mover`, construction, `check_squares`), `rules`, `check`, `exposure`, `threat`, `explosion`, `material`, `map`, `tests` |
 | `format/` | 9 files, ≤ 9.6 KB each | proof | conforming (plan 6): `mod` (public surface, `Header`, `Strategy`), `error`, `source`, `order`, `walk`, `encode`, `decode`, `jsonl`, `tests`; `save` moved to `app::write` |
 | `atomic470mi-check` | 11 files, ≤ 7.2 KB each | checker | conforming (plan 7): `lib` (docs, `VERSION`, `FIELDS`), `error`, `limits`, `run`, `compact`, `jsonl`, `rules`, `checker`, `walk/mod`, `walk/prove`, `tests`; surface is `CheckOptions`, `check_paths`, `check_proof`, `Error`, `Rejection` |

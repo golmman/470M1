@@ -17,6 +17,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
         attacking: bool,
         remaining: u32,
         children: &mut Vec<Child>,
+        depth: u32,
     ) -> Option<f32> {
         let candidates = pos.pseudo_legal();
         let mover = Mover::new(pos);
@@ -78,7 +79,9 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
                 group: true,
             });
         }
-        let step = self.guide.step(pos, &mover, self.attacker);
+        let step = self
+            .guide
+            .step(pos, &mover, self.attacker, children, plain, depth);
         scale(children, attacking, step);
         step
     }

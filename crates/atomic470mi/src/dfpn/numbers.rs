@@ -32,6 +32,16 @@ pub(super) const ANY_LINE: u32 = u32::MAX;
 /// children's starting numbers.
 const EF_A: u32 = 10;
 const EF_B: u32 = 5;
+/// How steeply a model's chance scales the starting numbers: by 10^MAGNITUDE
+/// for each unit of its logit, down for proof numbers and up for disproof
+/// numbers.
+const MAGNITUDE: f32 = 0.25;
+/// The evaluation that decides a position for the network: five pawns in
+/// Atomic-Stockfish's 208-to-a-pawn units.
+pub(super) const DECISIVE: i32 = 5 * 208;
+/// A quiet move's starting number when the provability model was fitted,
+/// which its feature of the cheapest child's number keeps as its scale.
+pub(super) const FITTED_QUIET: f32 = 16.0;
 
 #[derive(Clone, Copy)]
 pub(super) struct Numbers {
@@ -72,7 +82,9 @@ impl Value {
     }
 }
 
-pub(super) struct Child {
+/// One scored move into a position, or the delayed group of the attacker's
+/// plain moves.
+pub struct Child {
     pub(super) m: Move,
     pub(super) hash: u64,
     pub(super) counter: u32,
@@ -115,17 +127,56 @@ pub(super) fn scale(children: &mut [Child], attacking: bool, step: Option<f32>) 
     };
     let (a, b) = (EF_A as f32, EF_B as f32);
     let times = |number: u32, factor: f32| (round(number as f32 * factor) as u32).min(1 << 24);
+    // A model's step scales both numbers, uncapped and alike: proof numbers
+    // grow by 10^(-MAGNITUDE logit) and disproof numbers by
+    // 10^(MAGNITUDE logit) from EF-PN's at an average position. Steps 0 and 2
+    // keep EF-PN's formula, bit for bit, as the hand guide uses it.
+    let logit = (step > 0.0 && step < 2.0).then(|| (step / (2.0 - step)).ln());
+    let effort = logit.map(|logit| exp10(-MAGNITUDE * logit));
+    let refute = logit.map(|logit| exp10(MAGNITUDE * logit));
     for child in children.iter_mut().filter(|child| child.fresh) {
         let numbers = &mut child.value.numbers;
         if attacking {
-            numbers.proof = times(numbers.proof, 1.0 + b * (2.0 - step));
-            numbers.disproof = times(numbers.disproof, 1.0 + a * step);
+            numbers.proof = match effort {
+                Some(effort) => times(numbers.proof, ((1.0 + b) * effort).max(1.0)),
+                None => times(numbers.proof, 1.0 + b * (2.0 - step)),
+            };
+            numbers.disproof = match refute {
+                Some(refute) => times(numbers.disproof, ((1.0 + a) * refute).max(1.0)),
+                None => times(numbers.disproof, 1.0 + a * step),
+            };
         } else {
             // A defence's new children start at proof number 1.
-            numbers.proof = times(numbers.proof, 1.0) + round(a * (2.0 - step)) as u32;
-            numbers.disproof = times(numbers.disproof, 1.0 + b * step);
+            numbers.proof = match effort {
+                Some(effort) => times(numbers.proof, ((1.0 + a) * effort).max(1.0)),
+                None => times(numbers.proof, 1.0) + round(a * (2.0 - step)) as u32,
+            };
+            numbers.disproof = match refute {
+                Some(refute) => times(numbers.disproof, ((1.0 + b) * refute).max(1.0)),
+                None => times(numbers.disproof, 1.0 + b * step),
+            };
         }
     }
+}
+
+/// 10^x, for a model's step.
+fn exp10(x: f32) -> f32 {
+    10f32.powf(x)
+}
+
+/// A model's step, between 0 and 2, with its odds, step / (2 - step), moved
+/// by `unit` percent: computed in f64 and kept off the endpoints, which
+/// `scale` treats apart.
+pub(super) fn perturb_model_step(step: f32, unit: f32) -> f32 {
+    debug_assert!((0.0..=2.0).contains(&step));
+    debug_assert!((-1.0..=1.0).contains(&unit));
+    if step == 0.0 || step == 2.0 {
+        return step;
+    }
+    let multiplier = 1.0 + 0.01 * f64::from(unit);
+    let value = f64::from(step);
+    let perturbed = (2.0 * value * multiplier / (2.0 - value + value * multiplier)) as f32;
+    perturbed.clamp(f32::from_bits(1), f32::from_bits(2.0f32.to_bits() - 1))
 }
 
 /// How a seed breaks an otherwise exact tie: lower wins, and 0 is no seed,

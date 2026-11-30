@@ -110,6 +110,8 @@ fn every_toml_key_lands_in_config() {
         ("prove", "seconds", "seconds = 5.0", json!(5.0)),
         ("prove", "memory", "memory = 64", json!(64)),
         ("prove", "guide", "guide = \"none\"", json!("none")),
+        ("prove", "model", "model = \"m.json\"", json!("m.json")),
+        ("prove", "network", "network = \"n.nnue\"", json!("n.nnue")),
         (
             "prove",
             "proofs",
@@ -200,7 +202,8 @@ fn bad_toml_values_are_usage_errors() {
         ("prove", "seconds", "seconds = -1.0"),
         ("prove", "memory", "memory = -1"),
         ("prove", "memory", "memory = 0"),
-        ("prove", "guide", "guide = \"model\""),
+        ("prove", "model", "model = 5"),
+        ("prove", "network", "network = 5"),
         ("prove", "json", "json = \"yes\""),
         ("prove", "seed", "seed = -1"),
         ("prove", "evals", "evals = 0"),
@@ -317,7 +320,7 @@ fn prove_defaults_with_no_flags_at_all() {
     // A mate in 1 finishes at once in text mode; the `config:` line is the
     // defaults table, spelled out.
     const MATE1: &str = "6rk/8/8/8/8/8/8/6QK w - - 0 1";
-    const WANT: &str = "config: evals=none guide=hand json=false log=info memory=192 proofs=none seconds=none seed=0";
+    const WANT: &str = "config: evals=none guide=hand json=false log=info memory=192 model=data/model.json network=data/network.nnue proofs=none seconds=none seed=0";
     for file in [None, Some(DEFAULTS)] {
         let mut args = vec!["prove", MATE1];
         if let Some(file) = file {
@@ -342,6 +345,8 @@ fn defaults_match_the_table() {
             ("seconds", Value::Null),
             ("memory", json!(192)),
             ("guide", json!("hand")),
+            ("model", json!("data/model.json")),
+            ("network", json!("data/network.nnue")),
             ("proofs", Value::Null),
             ("seed", json!(0)),
         ] {

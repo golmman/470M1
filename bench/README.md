@@ -30,6 +30,7 @@ row; `goal-v1` sizes the distance in a footnote.
 
 ```
 cargo build --release
+make data                           # data/network.nnue, data/model.json
 make tablebases                     # /tmp/470M1-oracle/tablebases/3-4-5
 make oracle                         # /tmp/470M1-oracle/provari, v0.5.0
 make bench-calibrate                # chooses N for this host (env.json)
@@ -37,7 +38,17 @@ make bench-sets N=2                 # writes bench/sets/{matched,goal}-v1.json
 make bench N=2                      # matched row, 3 repeats, claims
 make bench-goal N=2                 # goal row / distance
 make bench-guard                    # three-cell hand guard
+make bench-model SPLIT=strong       # matched guide on both sides
+make bench-model SPLIT=held-out     # the fixed held-out cells
 ```
+
+`make bench-model` passes `--candidate-guide model`,
+`--candidate-model data/model.json` and `--candidate-network data/network.nnue`;
+the driver gates both candidate digests and records them in `env.json` beside
+the reference's. `python3 -m unittest discover -s bench -p 'test_*.py'` (run
+by `make test`) pins selection retry, the held-out split, the corpus/high200/
+set/network/model digest gates, the candidate command shape and `--split
+held-out`, without an oracle or data.
 
 - `N`: `Nmax = min(8, nproc)`; for `N in {1,2,4,8} ∩ [1,Nmax]` ascending the
   driver runs the eight calibration cells (`high200` 1-based lines 3, 23, …,

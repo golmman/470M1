@@ -91,13 +91,14 @@ mod solve;
 mod tick;
 
 use budget::Budget;
-pub use guide::{Guide, Hand, NoGuide};
+pub use guide::{Guide, Hand, ModelGuide, NoGuide};
 pub use memory::{proofs_needed, split};
+pub use numbers::Child;
 pub use solve::Shortening;
 use tick::PROGRESS_EVERY;
 
 use numbers::{
-    ANY_LINE, Child, EVASIONS, HANGING, INFINITY, LOST, Numbers, QUIET, THREAT, UNLIKELY, Value,
+    ANY_LINE, EVASIONS, HANGING, INFINITY, LOST, Numbers, QUIET, THREAT, UNLIKELY, Value,
     WEAK_THREAT, combine, scale, share, widen,
 };
 
@@ -215,6 +216,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
     /// position. 0 leaves every tie as it was.
     pub fn set_seed(&mut self, seed: u64) {
         self.seed = seed.wrapping_mul(0xD1B5_4A32_D192_ED03);
+        self.guide.set_seed(self.seed);
     }
 
     /// The winning move for an attacker position, for reading the proof back:

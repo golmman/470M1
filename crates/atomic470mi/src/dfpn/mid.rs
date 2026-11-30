@@ -44,7 +44,8 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
             self.buffers.resize_with(level + 1, Vec::new);
         }
         let mut children = std::mem::take(&mut self.buffers[level]);
-        let step = self.children(pos, attacking, remaining, &mut children);
+        let depth = level as u32;
+        let step = self.children(pos, attacking, remaining, &mut children, depth);
         if !attacking && known.is_none() && !children.is_empty() && !pos.in_check() {
             self.replay_threat(pos, remaining, &mut children);
         }
@@ -59,7 +60,6 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
             };
             return self.settle(key, counter, value, 1);
         }
-        let depth = self.path.len() as u32;
         self.path.push(hash);
         let mut opened = None;
         let (value, best) = loop {

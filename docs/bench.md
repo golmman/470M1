@@ -358,6 +358,7 @@ belong in its footnote or in the plan's `measurements/planN/README.md`.
 | --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: |
 | foundation plan1 | 2026-11-24 | `matched-v1` | `strong-matched-v1` (20) | 1 | none | 10 s | 9/20 | **3.104** |
 | foundation plan1 | 2026-11-24 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **1.023** |
+| guided plan1 | 2026-11-30 | `matched-v1` | `strong-matched-v1` (20) | 1 | none | 10 s | 19/20 | **3.435** |
 
 Foundation plan1 footnote. **Row A (`matched-v1`)**: reference `--guide model`,
 one thread, no tablebases; candidate `--guide hand`, same cap and memory;
@@ -387,6 +388,39 @@ censored searches differ only in the counters at the 10 s wall cut (an
 `--evals`-fixed probe is identical). See `plans/foundation/report1.md` and
 `plans/foundation/measurements/plan1/`.
 
+Guided plan1 footnote. **Port row, not a speed claim.** The learned guide is
+opt-in on both sides: reference `provari prove --guide model --threads 1
+--seed 0`, candidate `470MI prove --guide model --seed 0`, same cap and
+memory, three interleaved repeats. The candidate stack is the opt-in model
+(plan1's pre-registered port row), not the historical matched candidate
+`--guide hand`. Coverage **19/20**; the reference proves 20/20. Geomean **3.4348** over the 19 claimed cells; factors in cell-id order
+1.948 / 1.625 / 10.401 / 2.224 / 5.006 / 3.488 / 2.373 / 2.041 / 2.103 /
+1.177 / 12.739 / 17.901 / 2.333 / 2.005 / 4.057 / 2.069 / 2.232 / 2.538 /
+19.574. Censored `1051b3d28a27` (bound 1.5679); no unstable cell (largest
+reference spread 10.1%). Candidate/ref mate pairs in the same order 28/23,
+37/37, 23/23, 18/18, 13/15, 17/17, 29/25, 17/21, 31/24, 27/35, 11/11, 7/7,
+31/31, 37/36, 13/13, 20/19, 24/24, 34/32, 7/7. `child_evals` 15.66M, 31.42M,
+0.10M, 1.84M, 0.39M, 0.87M, 11.59M, 3.75M, 22.86M, 30.11M, 0.08M, 0.02M,
+31.93M, 47.48M, 0.78M, 8.03M, 19.76M, 28.08M, 0.002M. Every candidate claim
+(19/19) was accepted by `470MI check` and `provari check`; every reference
+proof (19/19) by `provari check`. **Held-out beside the row, not in its
+geomean**: 5/5, geomean **3.3336**, delta −0.1012 vs strong (gate `<= strong
++ 0.15`), every claim accepted. **Guard**: `--guide hand` 3/3, geomean
+**0.9443**; counters, mates and `.pvr` bytes identical to the pre-plan
+binary; callgrind instructions on `core` +0.17% (298.500M -> 299.018M; `perf`
+had no hardware events). **Port stop**: `deep-win` model, seed 0, capped at
+10 s, proves in **1.86 s** (1.52 s search), mate 20, both checkers accept.
+**Goal distance**: the `goal-v1` reference (same `N`, 3-4-5 tablebases) finds
+20/20; the candidate finds 19/20, distance **3.4298** over 19, `1051…` bound
+1.5447; no unstable cell. The nine `foundation`-claimed common cells remain
+1.95–10.40, above the plan's 1.5 finding line. The port is bit-exact
+(`tests/model_parity.rs`) but the inference cost leaves it above the 1.5 port
+gate; this is the expected lever finding (L1/L2), not a correctness failure.
+Host identity is the candidate binary sha256 `4a740d95…ee4d92`, the platform
+string and the `core` reading (the container's UTS name is not the owner's
+host label). See `plans/guided/report1.md` and
+`plans/guided/measurements/plan1/`.
+
 ### Pins
 
 | Pin | HEAD | Rows |
@@ -405,6 +439,7 @@ censored searches differ only in the counters at the 10 s wall cut (an
 | `470MI@<sha>` | _owner commits the movegen plan11 tree_ | movegen plan11 |
 | `470MI@<sha>` | _owner commits the movegen plan12 tree_ | movegen plan12 |
 | `470MI@<sha>` | _owner commits the foundation plan1 tree_ | foundation plan1 |
+| `470MI@<sha>` | _owner commits the guided plan1 tree_ | guided plan1 |
 
 The product rename is decided (`MD4`, 2026-11-19): rows measured before the
 rename keep `470m1`; the first adapter row and later rows use `470MI`.

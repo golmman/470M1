@@ -4,6 +4,7 @@
 pub(crate) mod cli;
 mod commands;
 mod config;
+mod digest;
 mod error;
 mod log;
 mod values;

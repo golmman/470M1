@@ -2,7 +2,7 @@
 
 **Item:** G1 (take-list), G2 (seam), G3 (model), G4–G5 to the parity
 fixtures, G6 (driver), G7 (first row). **Session:** plan 2026-11-30 →
-execution. **Status:** proposed. **Successor:** [`report1.md`](report1.md).
+execution. **Status:** executed 2026-11-30; port gate missed as pre-registered. **Report:** [`report1.md`](report1.md).
 
 ## Goal
 

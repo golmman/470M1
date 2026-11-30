@@ -93,6 +93,12 @@ fn prove_flags_land_in_config() {
         (&["--seconds", "5"], "seconds", serde_json::json!(5.0)),
         (&["--memory", "64"], "memory", serde_json::json!(64)),
         (&["--guide", "none"], "guide", serde_json::json!("none")),
+        (&["--model", "m.json"], "model", serde_json::json!("m.json")),
+        (
+            &["--network", "n.nnue"],
+            "network",
+            serde_json::json!("n.nnue"),
+        ),
         (
             &["--proofs", &tmp("cli.pvr")],
             "proofs",
@@ -182,7 +188,6 @@ fn bad_flag_values_are_usage_errors() {
         (&["prove", CORE, "--seconds", "1e300"], "--seconds"),
         (&["prove", CORE, "--memory", "0"], "--memory"),
         (&["prove", CORE, "--memory", "1048577"], "--memory"),
-        (&["prove", CORE, "--guide", "model"], "--guide"),
         (&["prove", CORE, "--seed", "x"], "--seed"),
         (&["prove", CORE, "--evals", "0"], "--evals"),
         (&["check", M2, "--workers", "0"], "--workers"),
@@ -228,6 +233,28 @@ fn bad_flag_values_are_usage_errors() {
         let stderr = String::from_utf8_lossy(&output.stderr);
         assert_eq!(output.status.code(), Some(2), "{args:?}: {stderr}");
         assert!(output.stdout.is_empty(), "{args:?}");
+        assert!(!stderr.contains("panicked"), "{args:?}: {stderr}");
+    }
+}
+
+#[test]
+fn model_guide_requires_readable_files() {
+    for flags in [
+        &[
+            "--model",
+            "/nonexistent/model.json",
+            "--network",
+            "/nonexistent/network.nnue",
+        ][..],
+        &["--model", "/nonexistent/model.json"][..],
+        &["--network", "/nonexistent/network.nnue"][..],
+    ] {
+        let mut args = vec!["prove", CORE, "--guide", "model", "--evals", "10"];
+        args.extend(flags.iter());
+        let output = run(&args);
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        assert_eq!(output.status.code(), Some(2), "{args:?}: {stderr}");
+        assert!(stderr.starts_with("error: "), "{args:?}: {stderr}");
         assert!(!stderr.contains("panicked"), "{args:?}: {stderr}");
     }
 }
