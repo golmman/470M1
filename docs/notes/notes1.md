@@ -235,3 +235,7 @@ execute the F7 closure for foundation: run the code/architecture, documentation 
 
 Last sessions we finished the `foundation` initiative and executed several audits.
 Help me with the open decisions and the next steps.
+
+---
+
+Plan session: open initiative `guided` in `docs/plans/guided/` (serves `beat-provari` , `PD13` : N = 1). Read `AGENTS.md`, `docs/product.md`, `docs/decisions.md` (PD1, PD12–PD14), `docs/bench.md`, `docs/plans/foundation/report1.md` and `docs/notes/ideas.md` §1. Write `initiative.md` (goal, done definition with matched-v1/ goal-v1 gates at N = 1, non-goals, items, risks, including the lever needed beyond the port to get below 1.0) and `plan1.md` (≤ 8 KB): licence/provenance take-list for provari `v0.5.0` `model.rs` + first-layer NNUE with the `3d76258c…` / `51be8f47…` data digests; `--guide model` as an opt-in `Guide` implementation with `--guide hand` byte-identical; pin `serde_json`; driver tests; the first held-out measurement; gates pre-registered (both checkers, counters at 1 thread, matched-v1 strong coverage and geomean). Read-only probes only; the report states elapsed time.
