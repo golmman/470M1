@@ -122,6 +122,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
         remaining: u32,
         children: &mut Vec<Child>,
         step: Option<f32>,
+        depth: u32,
     ) {
         let first = children.len();
         let mover = Mover::new(pos);
@@ -146,5 +147,6 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
         }
         self.scratch = plain;
         scale(&mut children[first..], true, step);
+        self.guide.grade(pos, &mut children[first..], depth);
     }
 }

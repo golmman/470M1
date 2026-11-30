@@ -238,6 +238,22 @@ fn bad_flag_values_are_usage_errors() {
 }
 
 #[test]
+fn grade_needs_the_model_guide() {
+    for guide in ["hand", "none"] {
+        let output = run(&[
+            "prove", CORE, "--guide", guide, "--grade", "--evals", "1000",
+        ]);
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        assert_eq!(output.status.code(), Some(2), "{guide}: {stderr}");
+        assert!(stderr.contains("--grade"), "{guide}: {stderr}");
+        assert!(!stderr.contains("panicked"), "{guide}: {stderr}");
+    }
+    let output = run(&["prove", CORE, "--grade", "--evals", "1000"]);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&output.stderr).contains("--grade"));
+}
+
+#[test]
 fn model_guide_requires_readable_files() {
     for flags in [
         &[

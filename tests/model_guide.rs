@@ -64,8 +64,29 @@ fn model_runs_are_deterministic_at_one_thread() {
         assert_eq!(runs[0][field], runs[2][field], "{field}: repeat 3 moved");
     }
     assert_eq!(runs[0]["guide"], "model");
+    assert_eq!(runs[0]["grade"], false);
     assert_eq!(runs[0]["model_sha256"], MODEL_SHA256);
     assert_eq!(runs[0]["network_sha256"], NETWORK_SHA256);
+}
+
+#[test]
+fn grade_turns_the_model_grading_on_in_json() {
+    if !data_ready() {
+        return;
+    }
+    let output = run(&[
+        "prove", CORE, "--guide", "model", "--grade", "--evals", "20000", "--json",
+    ]);
+    assert_eq!(
+        output.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let result = json_line(&output);
+    assert_eq!(result["grade"], true);
+    assert_eq!(result["guide"], "model");
+    assert!(result["nodes"].as_u64().unwrap_or(0) > 0);
 }
 
 #[test]

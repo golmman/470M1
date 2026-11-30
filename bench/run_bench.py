@@ -154,7 +154,7 @@ class Runner:
         return command
 
     def candidate(self, fen: str, proofs: str | None = None,
-                  bin: str | None = None) -> list[str]:
+                  bin: str | None = None, graded: bool = True) -> list[str]:
         command = [
             bin or self.o.bin, "prove", fen,
             "--seconds", str(int(self.o.seconds)),
@@ -171,6 +171,8 @@ class Runner:
             command += ["--model", self.o.candidate_model]
         if self.o.candidate_network:
             command += ["--network", self.o.candidate_network]
+        if graded and self.o.candidate_grade:
+            command += ["--grade"]
         return command
 
     def run(self, command: list[str]) -> dict:
@@ -344,6 +346,7 @@ def env_record(o: argparse.Namespace, digests: dict) -> dict:
         "model": o.model,
         "candidate_network": o.candidate_network,
         "candidate_model": o.candidate_model,
+        "candidate_grade": o.candidate_grade,
         "digests": digests,
         "cwd": os.getcwd(),
     }
@@ -519,7 +522,7 @@ def mode_row(o: argparse.Namespace, runner: Runner, cells: dict[str, str],
                     row = runner.run(runner.reference(cell["fen"]))
                 elif which == "base":
                     row = runner.run(runner.candidate(
-                        cell["fen"], bin=baseline))
+                        cell["fen"], bin=baseline, graded=False))
                 else:
                     row = runner.run(runner.candidate(cell["fen"]))
                 row.update({"id": cell["id"], "side": which, "repeat": repeat})
@@ -832,6 +835,8 @@ def args() -> argparse.Namespace:
                         help="the candidate's --network (default "
                              "data/network.nnue for --candidate-guide model)")
     parser.add_argument("--candidate-seed", type=int, default=0)
+    parser.add_argument("--candidate-grade", action="store_true",
+                        help="pass --grade to the candidate side only")
     parser.add_argument("--candidate-evals", type=int, default=None)
     parser.add_argument("--expect-set-sha256", default=None)
     parser.add_argument("--expect-provari-sha256", default=None)

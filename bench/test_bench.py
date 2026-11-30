@@ -45,6 +45,7 @@ def options(**overrides):
         seed=0,
         candidate_seed=0,
         candidate_evals=None,
+        candidate_grade=False,
         claim=False,
         expect_set_sha256=None,
         expect_provari_sha256=None,
@@ -150,6 +151,18 @@ class BenchTests(unittest.TestCase):
         self.assertEqual(command[command.index("--network") + 1],
                          "data/network.nnue")
         self.assertEqual(command[command.index("--evals") + 1], "1000")
+        self.assertNotIn("--grade", command)
+
+    def test_candidate_grade_only_on_the_candidate(self) -> None:
+        o = options(candidate_guide="model", candidate_grade=True,
+                    candidate_model="data/model.json",
+                    candidate_network="data/network.nnue")
+        runner = bench.Runner(o)
+        candidate = runner.candidate("8/8/8/8/8/8/8/K6k w - - 0 1")
+        self.assertEqual(candidate[-1], "--grade")
+        baseline = runner.candidate("8/8/8/8/8/8/8/K6k w - - 0 1",
+                                    bin="/tmp/old", graded=False)
+        self.assertNotIn("--grade", baseline)
 
     def test_split_choice(self) -> None:
         data = {"members": ["a", "b"], "strong": ["a"], "held_out": ["b"]}

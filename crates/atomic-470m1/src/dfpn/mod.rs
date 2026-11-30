@@ -83,6 +83,7 @@ mod guide;
 mod mates;
 mod memory;
 mod mid;
+mod model_guide;
 mod numbers;
 mod record;
 mod replay;
@@ -91,8 +92,9 @@ mod solve;
 mod tick;
 
 use budget::Budget;
-pub use guide::{Guide, Hand, ModelGuide, NoGuide};
+pub use guide::{Guide, Hand, NoGuide};
 pub use memory::{proofs_needed, split};
+pub use model_guide::ModelGuide;
 pub use numbers::Child;
 pub use solve::Shortening;
 use tick::PROGRESS_EVERY;

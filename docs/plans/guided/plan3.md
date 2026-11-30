@@ -1,7 +1,7 @@
 # Plan 3 — G8: the first lever past the port — grade, after the memo census
 
-**Item:** G8. **Session:** plan 2026-11-30 → execution. **Status:** planned.
-**Report:** [`report3.md`](report3.md).
+**Item:** G8. **Session:** plan 2026-11-30 → execution. **Status:** executed
+2026-11-30; L2 gate missed, no row. **Report:** [`report3.md`](report3.md).
 
 ## Goal
 

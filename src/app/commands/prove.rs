@@ -20,6 +20,11 @@ const UNBOUNDED: Duration = Duration::from_secs(60 * 60 * 24 * 365);
 
 pub(crate) fn run(file: &ConfigFile, args: &ProveArgs, log: Level) -> Result<Status, Error> {
     let config = config::prove(file, args, log);
+    if config.grade && config.guide != Guide::Model {
+        return Err(Error::Usage(
+            "--grade needs --guide model, not --grade with another guide".into(),
+        ));
+    }
     // The guide is a type parameter of the search, not a value it branches on:
     // each arm monomorphises the same body.
     match config.guide {
@@ -36,7 +41,7 @@ pub(crate) fn run(file: &ConfigFile, args: &ProveArgs, log: Level) -> Result<Sta
             } else {
                 None
             };
-            let guide = dfpn::ModelGuide::new(model, network);
+            let guide = dfpn::ModelGuide::new(model, network).with_grade(config.grade);
             prove_with(guide, &config, args, digests)
         }
     }
@@ -50,6 +55,7 @@ fn prove_with<G: dfpn::Guide>(
     digests: Option<(String, String)>,
 ) -> Result<Status, Error> {
     let shown = config_value(config)?;
+    let grade = guide.grades();
     let root = position(&args.fen).map_err(Error::Position)?;
     if let Some(path) = &config.proofs {
         write::check_target(path)?;
@@ -98,6 +104,7 @@ fn prove_with<G: dfpn::Guide>(
         "expansions": search.expansions,
         "ms": elapsed,
         "guide": config.guide,
+        "grade": grade,
         "seed": config.seed,
         "config": shown,
     });

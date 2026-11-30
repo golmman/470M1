@@ -1,0 +1,26 @@
+{
+  "profile": "callgrind, core, --evals 200000, --guide model, no --json",
+  "total": 499909491,
+  "categories": {
+    "first layer": {
+      "ir": 47854666,
+      "share": 0.0957
+    },
+    "transform": {
+      "ir": 34225035,
+      "share": 0.0685
+    },
+    "dense stacks": {
+      "ir": 66191995,
+      "share": 0.1324
+    },
+    "search, rules and app": {
+      "ir": 326909774,
+      "share": 0.6539
+    },
+    "model step and layer dots": {
+      "ir": 24728021,
+      "share": 0.0495
+    }
+  }
+}

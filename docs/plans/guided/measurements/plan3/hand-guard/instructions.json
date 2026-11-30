@@ -1,0 +1,11 @@
+{
+  "metric": "callgrind program instructions, core, --guide hand, --evals 200000, no --json",
+  "baseline_binary": "/tmp/470M1-base-plan3/target/release/470MI",
+  "candidate_binary": "target/release/470MI",
+  "baseline_ir": 299009374,
+  "candidate_ir": 299027085,
+  "ratio": 1.0000592,
+  "delta_percent": 0.0059,
+  "gate": "within +0.5%",
+  "passed": true
+}

@@ -80,7 +80,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
                 children.swap_remove(best);
                 opened = Some(children.len());
                 self.path.pop();
-                self.open_group(pos, remaining, &mut children, step);
+                self.open_group(pos, remaining, &mut children, step, depth);
                 self.path.push(hash);
                 continue;
             }

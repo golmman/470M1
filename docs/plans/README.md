@@ -10,7 +10,7 @@ The single home of initiative status. Goal and milestones:
 | [`parity`](parity/initiative.md) | founding goal | **closed** 2026-11-17: 3/3 at 10 s, geomean 0.945 vs provari hand, 9/9 accepted ([report5](parity/report5.md)) |
 | [`movegen`](movegen/initiative.md) | founding goal | **closed** 2026-11-20: prover on `atomic-movegen`, checker on shakmaty, differential 0/0; `MD6` a dated miss, last row 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all; prepares `beat-provari` | **closed** 2026-11-29: `F1`–`F7` done; bench v2, FR1–FR3, module and crate split, 1-thread counters and proofs unchanged; three closure audits, `C1`/`C2` carried to the next plan ([report8](foundation/report8.md)) |
-| [`guided`](guided/initiative.md) | `beat-provari` at `N = 1` (`PD13`) | **open** 2026-11-30: model port bit-exact; matched 3.435 (19/20), held-out 3.334, guard 0.944; port gate missed, L1/L2 next ([report1](guided/report1.md)) |
+| [`guided`](guided/initiative.md) | `beat-provari` at `N = 1` (`PD13`) | **open** 2026-11-30: model port bit-exact; matched 3.435 (19/20); L2 grade 1.0353, no row; L1 placement blocked; guide 34.61% ([report3](guided/report3.md)) |
 
 ## Milestone map
 

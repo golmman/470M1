@@ -77,6 +77,7 @@ struct ProveTable {
     guide: Option<Guide>,
     model: Option<PathBuf>,
     network: Option<PathBuf>,
+    grade: Option<bool>,
     proofs: Option<PathBuf>,
     json: Option<bool>,
     seed: Option<u64>,
@@ -119,6 +120,7 @@ pub(crate) struct ProveConfig {
     pub(crate) guide: Guide,
     pub(crate) model: PathBuf,
     pub(crate) network: PathBuf,
+    pub(crate) grade: bool,
     pub(crate) proofs: Option<PathBuf>,
     pub(crate) json: bool,
     pub(crate) seed: u64,
@@ -134,6 +136,7 @@ impl Default for ProveConfig {
             guide: Guide::Hand,
             model: PathBuf::from("data/model.json"),
             network: PathBuf::from("data/network.nnue"),
+            grade: false,
             proofs: None,
             json: false,
             seed: 0,
@@ -218,6 +221,7 @@ pub(crate) fn prove(file: &ConfigFile, args: &ProveArgs, log: Level) -> ProveCon
             .clone()
             .or(table.and_then(|t| t.network.clone()))
             .unwrap_or(default.network),
+        grade: args.grade || table.and_then(|t| t.grade).unwrap_or(default.grade),
         proofs: args.proofs.clone().or(table.and_then(|t| t.proofs.clone())),
         json: args.json || table.and_then(|t| t.json).unwrap_or(default.json),
         seed: args
@@ -288,4 +292,43 @@ pub(crate) fn bench(file: &ConfigFile, args: &BenchArgs, log: Level) -> Result<B
         return Err(Error::Usage("bench needs --out FILE".into()));
     }
     Ok(config)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn args(grade: bool, guide: Option<Guide>) -> ProveArgs {
+        ProveArgs {
+            fen: "4k3/8/8/8/8/8/8/4K3 w - - 0 1".into(),
+            seconds: None,
+            memory: None,
+            guide,
+            model: None,
+            network: None,
+            grade,
+            proofs: None,
+            json: true,
+            seed: None,
+            evals: None,
+        }
+    }
+
+    #[test]
+    fn grade_resolves_default_then_file_then_flag() {
+        let empty = ConfigFile::empty();
+        let resolved = prove(&empty, &args(false, None), Level::Info);
+        assert!(!resolved.grade);
+        assert_eq!(resolved.guide, Guide::Hand);
+
+        let file: ConfigFile = toml::from_str("[prove]\ngrade = true\n").unwrap();
+        let resolved = prove(&file, &args(false, None), Level::Info);
+        assert!(resolved.grade, "the file turns grading on");
+        let resolved = prove(&file, &args(true, Some(Guide::Model)), Level::Info);
+        assert!(resolved.grade, "the file and the flag agree");
+
+        let file: ConfigFile = toml::from_str("[prove]\ngrade = false\n").unwrap();
+        let resolved = prove(&file, &args(true, Some(Guide::Model)), Level::Info);
+        assert!(resolved.grade, "the flag overrides the file");
+    }
 }

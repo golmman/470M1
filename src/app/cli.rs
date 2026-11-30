@@ -79,6 +79,9 @@ pub(crate) struct ProveArgs {
     /// the pruned SFNNv20 network for --guide model
     #[arg(long, value_name = "FILE")]
     pub(crate) network: Option<PathBuf>,
+    /// let the network grade the delayed plain moves
+    #[arg(long)]
+    pub(crate) grade: bool,
     /// where the proof is written
     #[arg(long, value_name = "PATH")]
     pub(crate) proofs: Option<PathBuf>,
