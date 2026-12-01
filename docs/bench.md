@@ -15,17 +15,37 @@ plans live in `docs/plans/<initiative>/planN.md`, their evidence in
 | to measure or re-run a row yourself | [`../bench/README.md`](../bench/README.md) |
 
 This file states no goal and no rung: it fixes the columns, the sets, the
-metric, the canonical cap and the `N` rule, records what was measured at each
-row's cap, and makes no goal claim.
+metric, the canonical cap and the `N` rule, and records what was measured at
+each row's cap. The scoreboard names each line's target and its source; this
+file claims no milestone.
 
-**Columns (`PD1`, `F1`, 2026-11-24).** Three columns share the rules
-below; a factor compares only within one column, cap and `N`.
+## Scoreboard
+
+`470MI` wall / provari wall, geomean over cells both win; `< 1.0` means
+`470MI` is faster. Coverage = cells won by `470MI` / by provari. Reference
+provari `v0.5.0`, 192 MB, 3-4-5 tablebases, 10 s. A plan that appends a
+ledger row updates its line; each value must match its row.
+
+| Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
+| --- | --- | --- | --- | ---: | --- | --- |
+| **multi-thread** | best, `N` not yet chosen (`G12`) | defaults, 1 thread | `<= 0.5` | not measured | – | – |
+| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (`--guide hand`) | `< 1.0` | 2.971 | 9/20 vs 20/20 | foundation plan1 |
+| ↳ opt-in stack | as single-thread | `--guide model` | `< 1.0` | 3.430 | 19/20 vs 20/20 | guided plan1 |
+| `guided` step | model, 1 thread (`matched-v1`) | `--guide model` | `< 1.0` | 1.592 | 19/20 vs 20/20 | guided plan4 |
+| held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 1.461 | 5/5 | guided plan4 |
+| guard | hand, 1 thread | `--guide hand` | `<= 1.05` | 1.006 | 3/3 vs 3/3 | guided plan4 |
+
+## Columns (`PD1`, `F1`, 2026-11-24)
+
+The columns share the rules below; a factor compares only within one column,
+cap and `N`.
 
 | Column | Reference | Candidate | Books a factor? |
 | --- | --- | --- | --- |
 | `guard` | provari `--guide hand --threads 1` | `470MI --guide hand` | yes; the historical 1.000 side |
 | `matched-v1` | provari `--guide model`, one thread, no tablebases | `470MI --guide hand` | yes; equal features apart from the learned guide |
-| `goal-v1` | `matched-v1` plus `--threads N --tablebases 3-4-5` | as `matched-v1` | yes at the row's `N`; a candidate without tablebases writes no tablebase verdict, so both checkers check it (`PD14`) |
+| `goal-v1` | `matched-v1` plus `--threads N --tablebases 3-4-5`; the single-thread score's reference ([`PD16`](decisions.md#pd16--best-against-best)) | as `matched-v1` | yes at the row's `N`; a candidate without tablebases writes no tablebase verdict, so both checkers check it (`PD14`) |
+| `best-v1` | best provari at its chosen `N`; defined by `G12`; not yet selected | `470MI` defaults | yes; the multi-thread score ([`PD16`](decisions.md#pd16--best-against-best)) |
 
 The guard column is the historical ledger; every row before `foundation`
 plan1 belongs to it and is not rewritten. `goal-v1` sizes the distance to the
@@ -40,8 +60,8 @@ factor(cell) = median candidate wall [s] / median reference wall [s]
 
 - **Each column owns its reference command, `N`, tablebase set, memory and
   cap.** In the hand guard column provari `--guide hand` is 1.000 by
-  definition; model, threaded and tablebase readings belong to `matched-v1`
-  or `goal-v1` and are never mixed into it.
+  definition; model, threaded and tablebase readings belong to `matched-v1`,
+  `goal-v1` or `best-v1` and are never mixed into it.
 - **`< 1.0` means the candidate is faster than the row's reference on that
   cell.**
 - **Ledger score** = geometric mean of `factor(cell)` over the row's
@@ -86,7 +106,7 @@ factor(cell) = median candidate wall [s] / median reference wall [s]
 | Canonical cap | **10 s** per search, **192 MB** per search (`N` threads share it); a 60 s row is a later column version |
 | Repeats | 3 per cell per side, interleaved `ref,cand`; medians and spread `(max-min)/median`; one process at a time |
 | Session | a row's reference and candidate runs are measured back to back on one host |
-| Oracle | provari `v0.5.0` at `b87d179c01ef8eae92a8ae93e4ca8b3df924dd71`, `--release --features bundled`, rebuilt from source per row, never committed |
+| Oracle | provari `v0.5.0` at `b87d179c01ef8eae92a8ae93e4ca8b3df924dd71`, `--release --features bundled`, rebuilt from source per row, never committed; frozen (`PD17`) |
 | Data | `data/fetch.sh` digests: `network.nnue` `3d76258c…40b1`, `model.json` `51be8f47…882b`; the driver records them |
 | Corpus | `corpus-v1` = `bench/corpus.json`, sha256 `9cd0169a30bb7d5b162b6a1ec119fe194b776c8a24a46cdf1582c07062847d0e`, plus `bench/high200.jsonl`, sha256 `857496451612904ef4eddc77a93ae4328f00d603b7755c49b8ae114d89682af6`; the driver refuses any other digest |
 | Tablebases | Lichess Atomic 3-4-5 `.atbw`, manifest sha256 `a0c7a69bc720dae8c77a776810d2f33486c153655cebdef229e27a40fdeefc37`; `make tablebases` verifies every md5 and the driver gates the manifest. `6-wdl`/`6-dtz` are out |
@@ -137,6 +157,7 @@ the per-cell median walls. The choice is the largest `N` with
 every `r(N)` and the choice are recorded per row; `N` is part of a row.
 **Suspended for `beat-provari` (`PD13`, 2026-11-30):** its rows use `N = 1`;
 report 1's calibration never proved a cell, so the rule cannot pick `N > 1`.
+Superseded by the `G12` grid ([`PD16`](decisions.md#pd16--best-against-best)).
 
 ## Names and ids (read this first)
 
@@ -464,6 +485,8 @@ the candidate binary sha256 `ea18febc…0882`, the platform string and the
 `core` reading. See `plans/guided/report4.md` and
 `plans/guided/measurements/plan4/`.
 
+## Pins
+
 | Pin | HEAD | Rows |
 | --- | --- | --- |
 | `provari-v0.5.0` | `b87d179c01ef8eae92a8ae93e4ca8b3df924dd71` | the matched and goal reference of foundation plan1; binary sha256 `3cd1a4ec…7118842`, `network.nnue` `3d76258c…5c40b1`, `model.json` `51be8f47…31882b`, tablebase manifest `a0c7a69b…fdeefc37` |
@@ -491,6 +514,13 @@ rename keep `470m1`; the first adapter row and later rows use `470MI`.
 Chronological entries — including every plan session that appended no row —
 are in the active initiative's history (`history.md`, or the initiative's own
 history section). Only ledger-structure and lifecycle changes are kept here:
+
+- **2026-12-01** — scoreboard and best against best (`PD16`, `PD17`): the
+  product compares best provari with best `470MI` under shared limits, with a
+  **single-thread** score (`beat-provari`, `< 1.0`) and a **multi-thread**
+  score (the goal, `<= 0.5`); a milestone counts only with default settings;
+  the reference is frozen at `v0.5.0`. Values move with their ledger rows; no
+  row is rewritten.
 
 - **2026-11-30** — data digests become out-of-band evidence (`guided`
   plan4): the driver hashes the files once per session and a timed run never

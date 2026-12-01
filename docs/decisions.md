@@ -21,6 +21,8 @@ binds only that initiative.
 | PD13 | Threads for `beat-provari` | `N = 1` on both sides; `parallel` serves the opening milestones |
 | PD14 | `foundation` carry-overs | refactor wall gate a diagnostic; elapsed time; split when touched; pin `serde_json`; `goal-v1` books |
 | PD15 | Crate naming | `atomic-470m1` / `-check` / `-app`: letter prefix + repository string verbatim; `atomi` never a prefix |
+| PD16 | Best against best | best provari vs best `470MI`, one host and session, shared limits; a single-thread and a multi-thread score; defaults only |
+| PD17 | Reference frozen | provari `v0.5.0` and `.pvr` v1, no re-pin date; an upgrade is an owner-triggered plan |
 
 ## PD1 — Reference and goal metric
 
@@ -37,6 +39,7 @@ general lever from a lucky one (atomi's held-out lesson).
 **Consequences.** `foundation` re-pins the oracle and defines `strong`,
 `held-out` and `N` in `bench.md`. Earlier rows are not rewritten.
 Amended by `PD12` (pin) and `PD13` (`N`).
+Amended by `PD16`.
 
 ## PD2 — Determinism
 
@@ -125,6 +128,7 @@ in `docs/plans/README.md` and each `initiative.md`. Supersedes `D12`.
 veto stay at `v0.5.0`; v1 stays the claim format (`D5`). An owner-triggered
 re-pin plan, not before 2026-12-07 (seven-day rule), measures the release
 against `v0.5.0` on matched `strong` and decides v2 for encoder and checker.
+Re-pin plan superseded by `PD17`.
 **Why.** A day-one re-pin would block `guided` on a format port; the Atomic
 network and model digests are unchanged.
 
@@ -136,6 +140,7 @@ host, is suspended for them. Amends `PD1` and `PD4`.
 **Why.** Owner: an algorithmic claim first.
 **Consequences.** `parallel` serves `nf3-d6`/`start`. The `guided` port
 closes the matched gap; `< 1.0` needs a lever beyond it.
+Amended by `PD16`.
 
 ## PD14 — `foundation` carry-overs
 
@@ -160,6 +165,38 @@ letter and is legal.
 **Consequences.** Live docs and the name guards follow; historical plans,
 reports, audits and measurements are not rewritten (`MD4`). Future crates
 (`store`, `search`) keep the prefix and the verbatim string.
+
+## PD16 — Best against best
+
+**Resolution (2026-12-01).** The product compares best provari with best
+`470MI` on one host and session, under shared limits: 192 MB per search
+(threads share it), the 3-4-5 tablebases available to both, the 10 s cap.
+provari runs its best configuration, chosen once by a pre-registered,
+reference-only grid (`guided` `G12`) and frozen with the pin; `470MI` runs
+its default settings, with no flags. Two scores: **single-thread** — both
+sides at `--threads 1`, reference the `goal-v1` command unless `G12` finds a
+faster one-thread configuration (then a new entry) — and **multi-thread** —
+the reference at its chosen `N <= P`, `470MI` at its defaults. The goal
+`<= 0.5` applies to the multi-thread score; `beat-provari` is the
+single-thread score `< 1.0`. A milestone counts only with default settings;
+an opt-in stack is shown beside it. Amends `PD1` (equal threads) and `PD13`.
+**Why.** Owner: best against best is the precise form of "fastest prover";
+the single-thread score keeps the algorithmic claim. Choosing provari's
+fastest configuration can only make our target harder.
+**Consequences.** A scoreboard heads `bench.md`; the `N` calibration rule is
+superseded by the `G12` grid; `guided` gains a default switch (`G11`); a set
+`best-v1` comes with `G12`.
+
+## PD17 — Reference frozen at `v0.5.0`
+
+**Resolution (2026-12-01).** Reference and veto stay at provari `v0.5.0`
+(`b87d179`) and `.pvr` v1, with no date. An upgrade is an owner-triggered
+plan, made when wanted or needed. Supersedes `PD12`'s re-pin plan; `PD12`'s
+facts about `v0.6.0` stand.
+**Why.** Owner: a stable reference and claim format over tracking releases.
+**Consequences.** Scores name `v0.5.0`. If a later release is faster, they
+overstate the product claim; a provari-only timing of that release sizes the
+gap and is optional.
 
 ## Carried forward from closed initiatives
 

@@ -9,7 +9,8 @@ Adopt provari `v0.5.0`'s learned guide — its provability model and the pruned
 SFNNv20 first layer the model reads — as an **opt-in** `Guide`, keep
 `--guide hand` byte-identical, and then close the remaining gap with a lever
 of our own, until the milestone's matched and goal columns are `< 1.0` at
-`N = 1` with coverage at least the reference's and every claim accepted.
+`N = 1` with coverage at least the reference's and every claim accepted,
+then make the model the default (`G11`).
 
 ## Done definition
 
@@ -26,7 +27,7 @@ digests driver-gated, earlier rows never rewritten.
    learned `Guide`; the default stays `hand`; `--guide hand` gives identical
    `nodes`/`child_evals`/`mate` and byte-identical `.pvr` to the `foundation`
    plan1 product, with `core` `instructions:u` within +0.5%. No passed stack
-   gate, so no default change ([`bench.md`](../../bench.md) rule 4).
+   gate, so no default change until `G11` ([`bench.md`](../../bench.md) rule 4).
 3. **`matched-v1`.** `strong`: geomean **`< 1.0`** against provari
    `--guide model --threads 1`, coverage `>=` the reference's (20/20),
    every candidate claim accepted by `470MI check` and `provari check`,
@@ -35,7 +36,8 @@ digests driver-gated, earlier rows never rewritten.
    --tablebases 3-4-5`; candidate as `matched-v1` (no tablebases, no
    tablebase verdict; [`PD14`](../../decisions.md#pd14--foundation-carry-overs)).
    `strong`: geomean **`< 1.0`**, coverage `>=` the reference's, claims
-   accepted.
+   accepted. The milestone is the single-thread score with defaults, after
+   `G11`; the opt-in stack is read beside it ([`PD16`](../../decisions.md#pd16--best-against-best)).
 5. **Held-out.** The `matched-v1` split's 5 cells are measured in the same
    session as the strong row, after it, never tuned on: coverage `>=` the
    reference's and geomean no more than 0.15 above the strong reading. A miss
@@ -45,17 +47,20 @@ digests driver-gated, earlier rows never rewritten.
 7. **Determinism.** At `--threads 1`, three repeats of a completed search
    give identical counters; logging, proof collection and configuration do
    not move the trajectory.
-8. **Closure.** A closing report, the three audits, the status line, the
+8. **Default switch (`G11`).** `--guide model` is the default and finds its
+   data without a flag; `--guide hand` stays the guard; the default-counter
+   fixtures move with it; the single-thread score is re-read.
+9. **Closure.** A closing report, the three audits, the status line, the
    ledger rows and the goal-change row if the product goal moves.
 
 ## Non-goals
 
 No training, fitting, fine-tuning or new network/model data; provari's
-weights are used as published. No default switch to the model. No threads
-(`PD13`), no candidate tablebases, no proof-format or checker change, no
-search rewrite, no bench-set edit or re-selection, no re-pin to `v0.6.0`
-([`PD12`](../../decisions.md#pd12--reference-pin-and-proof-format)), no legacy
-Atomic V1 network format, no draw/loss proofs.
+weights are used as published. No default switch before gates 3–6 pass on
+the opt-in stack. No threads (`PD13`), no candidate tablebases, no
+proof-format or checker change, no search rewrite, no bench-set edit or
+re-selection, no re-pin (`PD17`), no legacy Atomic V1 network format, no
+draw/loss proofs.
 
 ## Items
 
@@ -70,6 +75,9 @@ Atomic V1 network format, no draw/loss proofs.
 | G7 | **Measurements** | guard row, `matched-v1` strong row, the first held-out reading, `goal-v1` distance at `N=1` |
 | G8 | **Lever beyond the port** | see below; its own plan and row |
 | G9 | **Closure** | audits, docs, status, ledger, goal-change row if needed |
+| G10 | **Scoreboard** | `PD16`/`PD17`, the two scores and the scoreboard in [`bench.md`](../../bench.md); documentation only, plan 7 |
+| G11 | **Default switch** | switch the default to `--guide model` in one plan; choose how the default finds its data (the `bundled-data` build, or a typed error naming `data/fetch.sh`); move the default-counter fixtures; keep `--guide hand` as the guard; re-read the single-thread score |
+| G12 | **Best provari** | plan 8: reference-side, owner-triggered, outside the done definition |
 | C3 | **Crate name** | rename `atomic470mi` to `atomic-470m1`/`-check`/`-app`, the repo string verbatim ([`PD15`](../../decisions.md#pd15--crate-naming)); a `C1`/`C2` carry-over, no row; plan 2 |
 
 ## The lever needed beyond the port
@@ -126,3 +134,4 @@ it.
 | 2026-11-30 | plan4 | `G8`: digests opt-in, `bundled-data` load; matched row **1.5924** (19/20), held-out 1.4607; edge cost, not search; census child generation 28.75% ([report4](report4.md)) |
 | 2026-11-30 | plan5 | `G8`: the child scan is no lever; EffectContext +22.5%, fused `child_effect` +5.6%, loop refactor +0.06% on `core`, all tree-invariant; no adoption, no row; the 16.03% legality share is not duplication, the next lever is tree shape ([report5](report5.md)) |
 | 2026-11-30 | plan6 | `G8`: grading the defender's replies proves 1/4 gate cells, common-cell geomean 4.5768 (`db6a` 4.58×, `core` diagnostic 5.25×) with fewer nodes and evals; no adoption, no row, tree reverted; default-off guard 1.0087 ([report6](report6.md)) |
+| 2026-12-01 | plan7 | `G10`: `PD16`/`PD17`, best against best and the scoreboard; docs only, no row ([report7](report7.md)) |
