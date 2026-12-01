@@ -245,3 +245,17 @@ Plan session: open initiative `guided` in `docs/plans/guided/` (serves `beat-pro
 The name of the repository is `470M1` which is leet-speak for ATOMI, `atomi` is the repo this is derived from. I know crate names must not begin with numbers so we prefixed it with `atomic` in `crates/atomic470mi/` and `crates/atomic470mi-check/` but replacing the `1` with an `i` is not a clean name derivation.
 I want the crate name to stay true to the repository name so we should rename it. Let's use this chance to think about the prefix as well: propose some names.
 Then let's think about where to draft a plan for this change.
+
+---
+
+I need an easy way to check the current progress. For e.g. `guided` i am not sure which numbers we are aiming for.
+
+So I propose a new `bench.md` structure:
+* `docs/bench.md` is the "global" bench: "full-feature provari" is measured as `1.0`
+  * we need to clarify first what "full-feature provari" means: e.g. 4 threads, 192MB tt, other options chosen to minimize wall times
+* `bench.md` per initiative (where applicable): set `1.0` as the provari measurement of the intended goal, e.g.:
+  * for `movegen` this would be the measurement of provari with `--guide hand`
+  * for `guided` this would be the measurement of provari with `--guide model`
+  * for `foundation` we don't need a `bench.md` since wall-time reduction is not a primary goal
+
+Any objections? Propose an alternative if you see a better way.
