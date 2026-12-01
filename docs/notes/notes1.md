@@ -259,3 +259,21 @@ So I propose a new `bench.md` structure:
   * for `foundation` we don't need a `bench.md` since wall-time reduction is not a primary goal
 
 Any objections? Propose an alternative if you see a better way.
+
+---
+
+I would decide like this:
+1. "Best provari against best 470MI" is the more precise formulation.
+2. scoreboard yes, plan not now, let's finish the discussion first
+3. no, too much redundancy
+
+What would be your recommendations?
+
+Please also give an example of the proposed scoreboard, i find your description hard to grasp.
+
+---
+
+Recommendations 1-6: mostly agreed, i follow your proposals here
+minor exceptions/proposals:
+* the update to v0.6.0: let's freeze at v0.5.0 and an upgraded is deliberately planned if wanted or needed
+* "best provari against best 470M1": maybe we should have a single-thread score and a multi-thread score?
