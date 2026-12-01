@@ -1,0 +1,43 @@
+{
+  "column": "plan6-four",
+  "kind": "guard",
+  "cap_s": 10.0,
+  "memory_mb": 192,
+  "guide": "model",
+  "seed": 0,
+  "threads": 1,
+  "tablebases": null,
+  "corpus_sha256": "9cd0169a30bb7d5b162b6a1ec119fe194b776c8a24a46cdf1582c07062847d0e",
+  "high200_sha256": "857496451612904ef4eddc77a93ae4328f00d603b7755c49b8ae114d89682af6",
+  "members": [
+    "1afa6ba696a7",
+    "c2bf494a61e0",
+    "db6a741c723f",
+    "dfc0cc9f9cf8"
+  ],
+  "strong": [
+    "1afa6ba696a7",
+    "c2bf494a61e0",
+    "db6a741c723f",
+    "dfc0cc9f9cf8"
+  ],
+  "held_out": [],
+  "cells": [
+    {
+      "id": "1afa6ba696a7",
+      "fen": "rnbqkb1r/pppp2pp/5n2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1"
+    },
+    {
+      "id": "c2bf494a61e0",
+      "fen": "rnb1kbnr/ppppq1pp/8/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1"
+    },
+    {
+      "id": "db6a741c723f",
+      "fen": "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1"
+    },
+    {
+      "id": "dfc0cc9f9cf8",
+      "fen": "rnbqkb1r/pp2p2p/2p2pp1/3P1n2/4P1P1/2N5/PPP2P1P/R1BQKB1R w KQkq - 0 1"
+    }
+  ]
+}

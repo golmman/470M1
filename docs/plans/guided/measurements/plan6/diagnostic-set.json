@@ -1,0 +1,31 @@
+{
+  "column": "plan6-diagnostic",
+  "kind": "guard",
+  "cap_s": 10.0,
+  "memory_mb": 192,
+  "guide": "model",
+  "seed": 0,
+  "threads": 1,
+  "tablebases": null,
+  "corpus_sha256": "9cd0169a30bb7d5b162b6a1ec119fe194b776c8a24a46cdf1582c07062847d0e",
+  "high200_sha256": "857496451612904ef4eddc77a93ae4328f00d603b7755c49b8ae114d89682af6",
+  "members": [
+    "1051b3d28a27",
+    "core"
+  ],
+  "strong": [
+    "1051b3d28a27",
+    "core"
+  ],
+  "held_out": [],
+  "cells": [
+    {
+      "id": "1051b3d28a27",
+      "fen": "rnbq1rk1/p2p2pp/2p1pp1n/1p6/3PP1PP/2NB4/PPP2P2/R1BQK2R w KQ - 0 1"
+    },
+    {
+      "id": "core",
+      "fen": "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1"
+    }
+  ]
+}

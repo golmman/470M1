@@ -125,3 +125,4 @@ it.
 | 2026-11-30 | plan3 | `G8`: grade ported default-off; L2 1.0353 (19/20), `deep-win` 1.1598, no row; L1 census 1.30–1.51 but no memory-neutral slot; guide 34.61% ([report3](report3.md)) |
 | 2026-11-30 | plan4 | `G8`: digests opt-in, `bundled-data` load; matched row **1.5924** (19/20), held-out 1.4607; edge cost, not search; census child generation 28.75% ([report4](report4.md)) |
 | 2026-11-30 | plan5 | `G8`: the child scan is no lever; EffectContext +22.5%, fused `child_effect` +5.6%, loop refactor +0.06% on `core`, all tree-invariant; no adoption, no row; the 16.03% legality share is not duplication, the next lever is tree shape ([report5](report5.md)) |
+| 2026-11-30 | plan6 | `G8`: grading the defender's replies proves 1/4 gate cells, common-cell geomean 4.5768 (`db6a` 4.58×, `core` diagnostic 5.25×) with fewer nodes and evals; no adoption, no row, tree reverted; default-off guard 1.0087 ([report6](report6.md)) |

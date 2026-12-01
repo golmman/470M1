@@ -1,0 +1,23 @@
+{
+  "tool": "valgrind callgrind",
+  "metric": "program totals (instructions)",
+  "command": "valgrind --tool=callgrind <bin> prove <core> --evals 200000 --guide hand --memory 192 --seconds 10",
+  "build": "CARGO_PROFILE_RELEASE_DEBUG=1 cargo build --release --features bundled-data",
+  "data": {
+    "base": {
+      "tree": "/tmp/470M1-base-plan6 (git archive HEAD 208b9c6)",
+      "binary_sha256": "176c8616c61134b79590d480cad5b45b63c9425972e24bf0df8cd4ead7da01c1",
+      "instructions": 299070531,
+      "counters": "13663 nodes, 200082 child evals, no win"
+    },
+    "flag_build": {
+      "tree": "/workspace/470M1 with the unadopted --grade-defences build",
+      "binary_sha256": "e94d5dbc9c554c6c0f566e7ef39e6b85a2cff8362a59fdd16eae2fff0e57aad7",
+      "instructions": 299081957,
+      "counters": "13663 nodes, 200082 child evals, no win"
+    }
+  },
+  "cand_over_base": 1.00003820569,
+  "percent": 0.0038,
+  "verdict": "the default-off seam adds +0.0038% on the hand path, far inside the +0.5% guard"
+}

@@ -1,7 +1,7 @@
 # Plan 6 — G8: the tree lever — grade the defender's replies
 
-**Item:** G8. **Session:** plan 2026-12-01 → execution. **Status:** drafted.
-**Report:** `report6.md`, on execution.
+**Item:** G8. **Session:** plan→execution. **Status:** executed; gate 3
+failed, no row. **Report:** [`report6.md`](report6.md).
 
 ## Goal
 
