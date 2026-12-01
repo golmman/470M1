@@ -1,8 +1,9 @@
 # Plan 8 — G12: best provari and the multi-thread score
 
-**Item:** G12. **Session:** plan→execution. **Status:** planned,
-owner-triggered; not needed for `beat-provari`. **Requires:** plan 7
-executed (`PD16`, `PD17`, scoreboard).
+**Item:** G12. **Session:** plan→execution. **Status:** executed; the grid
+chose `m1t` (`N=1`), both rows recorded. **Report:**
+[`report8.md`](report8.md). **Requires:** plan 7 executed (`PD16`, `PD17`,
+scoreboard).
 
 ## Goal
 

@@ -135,3 +135,4 @@ it.
 | 2026-11-30 | plan5 | `G8`: the child scan is no lever; EffectContext +22.5%, fused `child_effect` +5.6%, loop refactor +0.06% on `core`, all tree-invariant; no adoption, no row; the 16.03% legality share is not duplication, the next lever is tree shape ([report5](report5.md)) |
 | 2026-11-30 | plan6 | `G8`: grading the defender's replies proves 1/4 gate cells, common-cell geomean 4.5768 (`db6a` 4.58×, `core` diagnostic 5.25×) with fewer nodes and evals; no adoption, no row, tree reverted; default-off guard 1.0087 ([report6](report6.md)) |
 | 2026-12-01 | plan7 | `G10`: `PD16`/`PD17`, best against best and the scoreboard; docs only, no row ([report7](report7.md)) |
+| 2026-12-01 | plan8 | `G12`: the reference-only grid chose `m1t` (`N=1`); `best-v1` 29 members; first multi-thread row **2.280** (15/24) and single-thread refresh **2.837** (15/20), candidate defaults; no candidate source change ([report8](report8.md)) |

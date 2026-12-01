@@ -138,6 +138,31 @@ class BenchTests(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     bench.data_digests(o)
 
+    def test_reference_command_shape_threads_and_tablebases(self) -> None:
+        o = options(guide="model", threads=4,
+                    tablebases="/tmp/470M1-oracle/tablebases/3-4-5")
+        command = bench.Runner(o).reference("8/8/8/8/8/8/8/K6k w - - 0 1")
+        self.assertEqual(command[command.index("--threads") + 1], "4")
+        self.assertEqual(command[command.index("--tablebases") + 1],
+                         "/tmp/470M1-oracle/tablebases/3-4-5")
+        self.assertEqual(command[command.index("--guide") + 1], "model")
+        # One thread is the reference default: the flag is not passed.
+        one = bench.Runner(options(guide="model", threads=1,
+                                   tablebases=None)).reference(
+            "8/8/8/8/8/8/8/K6k w - - 0 1")
+        self.assertNotIn("--threads", one)
+        self.assertNotIn("--tablebases", one)
+
+    def test_set_digest_gate(self) -> None:
+        # Every pre-registered set is pinned by digest; an edited copy is
+        # refused before its fields are read.
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in bench.SET_SHA256:
+                path = Path(tmp) / name
+                path.write_text("{}\n")
+                with self.assertRaises(SystemExit):
+                    bench.load_set(path, {"core": "fen"}, set(), options())
+
     def test_candidate_command_shape(self) -> None:
         o = options(candidate_guide="model",
                     candidate_model="data/model.json",

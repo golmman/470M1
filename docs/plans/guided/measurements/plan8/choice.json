@@ -1,0 +1,68 @@
+{
+  "written_at": "2026-12-01T15:33:01.292217+00:00",
+  "rule": "plan8 step 3 (pre-registered); reference-side walls only",
+  "grid": {
+    "h1": {
+      "proved": 14,
+      "unstable": 0,
+      "threads": 1,
+      "guide": "hand",
+      "tablebases": false
+    },
+    "m1": {
+      "proved": 20,
+      "unstable": 0,
+      "threads": 1,
+      "guide": "model",
+      "tablebases": false
+    },
+    "m1t": {
+      "proved": 20,
+      "unstable": 0,
+      "threads": 1,
+      "guide": "model",
+      "tablebases": true
+    },
+    "m2t": {
+      "proved": 20,
+      "unstable": 9,
+      "threads": 2,
+      "guide": "model",
+      "tablebases": true
+    },
+    "m4t": {
+      "proved": 20,
+      "unstable": 5,
+      "threads": 4,
+      "guide": "model",
+      "tablebases": true
+    }
+  },
+  "multi_thread": {
+    "excluded": {
+      "m1t": [],
+      "m2t": [
+        "9 unstable > 4"
+      ],
+      "m4t": [
+        "5 unstable > 4"
+      ]
+    },
+    "eligible": [
+      "m1t"
+    ],
+    "walk": [],
+    "chosen": "m1t",
+    "threads": 1
+  },
+  "single_thread": {
+    "reference": "m1t",
+    "proposal": null,
+    "m1_proved": 20,
+    "m1t_proved": 20,
+    "common_cells": 20,
+    "geomean_m1_over_m1t": 1.006208,
+    "rule": "m1 replaces m1t as the single-thread reference only if it proves at least as many cells and is <= 0.95x faster; then stop, report and propose a new decision entry, never swap silently",
+    "applied_here": false
+  }
+}

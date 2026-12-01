@@ -28,12 +28,26 @@ ledger row updates its line; each value must match its row.
 
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |
-| **multi-thread** | best, `N` not yet chosen (`G12`) | defaults, 1 thread | `<= 0.5` | not measured | – | – |
-| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (`--guide hand`) | `< 1.0` | 2.971 | 9/20 vs 20/20 | foundation plan1 |
+| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults, 1 thread | `<= 0.5` | 2.280 | 15/24 vs 24/24 | guided plan8 |
+| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (`--guide hand`) | `< 1.0` | 2.837 | 15/20 vs 20/20 | guided plan8 |
 | ↳ opt-in stack | as single-thread | `--guide model` | `< 1.0` | 3.430 | 19/20 vs 20/20 | guided plan1 |
 | `guided` step | model, 1 thread (`matched-v1`) | `--guide model` | `< 1.0` | 1.592 | 19/20 vs 20/20 | guided plan4 |
 | held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 1.461 | 5/5 | guided plan4 |
 | guard | hand, 1 thread | `--guide hand` | `<= 1.05` | 1.006 | 3/3 vs 3/3 | guided plan4 |
+
+### Provari ladder (`G12`)
+
+Reference-only, the `goal-v1` strong 20, cap 10 s, memory 192 MB, seed 0;
+wall vs the chosen best (geomean over the cells both prove, in cell-id
+order). The `G12` grid chose `m1t`: threads 2 and 4 gave lower walls on the
+stable cells but made 9 and 5 cells unstable, over the pre-registered limit
+of 4, so they were out before the walk ([plan8](plans/guided/plan8.md)).
+
+| provari configuration | threads | tablebases | wall vs best | Coverage | Source |
+| --- | ---: | --- | ---: | --- | --- |
+| `m1t` (the chosen best) | 1 | 3-4-5 | 1.000 | 20/20 | plan 8 grid |
+| `m1` | 1 | none | 1.006 | 20/20 | plan 8 grid |
+| `h1` | 1 | none | 2.675 | 14/20 | plan 8 grid |
 
 ## Columns (`PD1`, `F1`, 2026-11-24)
 
@@ -45,7 +59,7 @@ cap and `N`.
 | `guard` | provari `--guide hand --threads 1` | `470MI --guide hand` | yes; the historical 1.000 side |
 | `matched-v1` | provari `--guide model`, one thread, no tablebases | `470MI --guide hand` | yes; equal features apart from the learned guide |
 | `goal-v1` | `matched-v1` plus `--threads N --tablebases 3-4-5`; the single-thread score's reference ([`PD16`](decisions.md#pd16--best-against-best)) | as `matched-v1` | yes at the row's `N`; a candidate without tablebases writes no tablebase verdict, so both checkers check it (`PD14`) |
-| `best-v1` | best provari at its chosen `N`; defined by `G12`; not yet selected | `470MI` defaults | yes; the multi-thread score ([`PD16`](decisions.md#pd16--best-against-best)) |
+| `best-v1` | best provari at its chosen `N`; selected by the `G12` grid as `model`, `N = 1`, 3-4-5 on this host | `470MI` defaults | yes; the multi-thread score ([`PD16`](decisions.md#pd16--best-against-best)) |
 
 The guard column is the historical ledger; every row before `foundation`
 plan1 belongs to it and is not rewritten. `goal-v1` sizes the distance to the
@@ -102,6 +116,7 @@ factor(cell) = median candidate wall [s] / median reference wall [s]
 | Reference side, `guard` | `provari prove "<FEN>" --guide hand --threads 1 --seconds 10 --memory 192 --json` |
 | Reference side, `matched-v1` | `provari prove "<FEN>" --guide model --threads 1 --seed 0 --seconds 10 --memory 192 --json` |
 | Reference side, `goal-v1` | `matched-v1` plus `--threads N --tablebases DIR` |
+| Reference side, `best-v1` | the `G12` grid's choice: `--guide model --threads 1 --tablebases DIR` on this host |
 | Candidate side | `470MI prove "<FEN>" --seconds 10 --memory 192 --guide hand --json`; it has no threads or tablebase flags yet |
 | Canonical cap | **10 s** per search, **192 MB** per search (`N` threads share it); a 60 s row is a later column version |
 | Repeats | 3 per cell per side, interleaved `ref,cand`; medians and spread `(max-min)/median`; one process at a time |
@@ -143,10 +158,15 @@ set.
 
 **Held-out.** Members sorted by cell id; every 5th (1-based ≡ 0 mod 5) is
 `held-out`, the rest is `strong`. The split is fixed with the set,
-content-blind and never tuned on. Sets are `bench/sets/goal-v1.json` and
-`bench/sets/matched-v1.json` (sha256 `0129ff7c2f8d4ceebffda316985d8d99b3ae302ff66028293701572ab8516e9f` and `810289f052183a70d131b5d43eabf6c476bf635ef6106541d9f6d60f755d83d1`),
-driver-gated; sets are never edited. A changed command, `N`, cap or tablebase
-set makes a new `-v2`. The guard cells are `bench/sets/guard.json`
+content-blind and never tuned on. Sets are `bench/sets/goal-v1.json`,
+`bench/sets/matched-v1.json` and `bench/sets/best-v1.json` (sha256
+`0129ff7c2f8d4ceebffda316985d8d99b3ae302ff66028293701572ab8516e9f`,
+`810289f052183a70d131b5d43eabf6c476bf635ef6106541d9f6d60f755d83d1` and
+`202b225d57fec0826a58f6b8bf42b08e8a2e5a07f216196f71419485e861bd40`),
+driver-gated; sets are never edited. `best-v1` was selected with the `G12`
+choice on 2026-12-01: 29 members, 24 strong and 5 held-out, a superset of
+`goal-v1` (four cap-boundary cells joined on the faster host). A changed
+command, `N`, cap or tablebase set makes a new `-v2`. The guard cells are `bench/sets/guard.json`
 (`core`, `easy-win`, `deep-win`; the historical set, not a selection).
 
 **`N` per host.** `P = nproc` (affinity and container-quota aware),
@@ -157,7 +177,13 @@ the per-cell median walls. The choice is the largest `N` with
 every `r(N)` and the choice are recorded per row; `N` is part of a row.
 **Suspended for `beat-provari` (`PD13`, 2026-11-30):** its rows use `N = 1`;
 report 1's calibration never proved a cell, so the rule cannot pick `N > 1`.
-Superseded by the `G12` grid ([`PD16`](decisions.md#pd16--best-against-best)).
+Superseded by the `G12` grid ([`PD16`](decisions.md#pd16--best-against-best)):
+reference-side configurations on the `goal-v1` strong 20, three repeats at
+one thread and five above. On the plan 8 host (`P = 4`) the grid chose
+`m1t` (`N = 1`): `m2t` and `m4t` proved 20/20 and were faster on the stable
+cells (0.711 / 0.474 of `m1t`) but made 9 and 5 cells unstable, over the
+limit of 4, so both were out. A row records the chosen configuration, not
+only `N`.
 
 ## Names and ids (read this first)
 
@@ -390,6 +416,8 @@ belong in its footnote or in the plan's `measurements/planN/README.md`.
 | foundation plan1 | 2026-11-24 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **1.023** |
 | guided plan1 | 2026-11-30 | `matched-v1` | `strong-matched-v1` (20) | 1 | none | 10 s | 19/20 | **3.435** |
 | guided plan4 | 2026-11-30 | `matched-v1` | `strong-matched-v1` (20) | 1 | none | 10 s | 19/20 | **1.592** |
+| guided plan8 | 2026-12-01 | `best-v1` | `strong-best-v1` (24) | 1 | 3-4-5 | 10 s | 15/24 | **2.280** |
+| guided plan8 | 2026-12-01 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 15/20 | **2.837** |
 
 Foundation plan1 footnote. **Row A (`matched-v1`)**: reference `--guide model`,
 one thread, no tablebases; candidate `--guide hand`, same cap and memory;
@@ -485,6 +513,69 @@ the candidate binary sha256 `ea18febc…0882`, the platform string and the
 `core` reading. See `plans/guided/report4.md` and
 `plans/guided/measurements/plan4/`.
 
+Guided plan8 footnote. **The first multi-thread score, and the single-thread
+refresh.** Reference-only choice first: the `goal-v1` strong 20 were run
+round-robin over five provari configurations at cap 10 s, 192 MB, seed 0,
+three repeats at one thread and five above; `choice.json` was written at
+**2026-12-01T15:33:01Z**, before any candidate run
+([`plans/guided/measurements/plan8/`](plans/guided/measurements/plan8/)).
+`h1` proved 14/20, `m1` 20/20, `m1t` 20/20, `m2t` 20/20 with **9 unstable**,
+`m4t` 20/20 with **5 unstable** (spread `>= 20%`); the pre-registered limit
+is 4, so `m2t` and `m4t` were out before the upward walk and the choice is
+**`m1t`** (model, one thread, 3-4-5). Threads did not help provari in the
+rule's sense: on the cells not marked unstable, `m2t` read 0.711 and `m4t`
+0.474 of `m1t`, but their walls varied by 22–417% and 24–41% on 9 and 5
+cells. `m1` (no tablebases) proved 20/20 at 1.0062 × `m1t`, not the 0.95 × a
+single-thread swap needs, so `m1t` stays the single-thread reference and no
+new decision entry is proposed.
+
+**`best-v1`.** Selected with the chosen `m1t` command over the 193 eligible
+cells (same 1/1 under 9.0 s, else 2 of 3): **29 members, 24 strong, 5
+held-out**, sha256 `202b225d…861bd40`; 27 joined at 1/1, two at 2 of 3. It
+is a superset of `goal-v1`: the four cap-boundary cells `3004d09cef79`,
+`9c659792e468`, `ca6a718431cc`, `d5fc1d4aa522` joined on this faster host.
+The set is frozen and driver-gated.
+
+**Multi-thread row (`best-v1` strong, 5 interleaved repeats).** Reference
+`m1t`; candidate `470MI` defaults (`--guide hand`, one thread, no
+tablebases). Coverage **15/24**, geomean **2.2801** over the 15 claimed
+cells in cell-id order 2.4174 / 2.8069 / 4.8916 / 2.2810 / 1.6839 / 3.7199 /
+2.4269 / 3.4608 / 4.0379 / 1.4266 / 12.3224 / 0.6967 / 2.2893 / 0.6875 /
+0.7547; censored 9 with bounds 1.0143–4.9322 (`1051b3d28a27` 1.5983,
+`1afa6ba696a7` 2.5469, `3004d09cef79` 1.0547, `8ac94bdaadd9` 2.0259,
+`9c659792e468` 1.0143, `b9a7ed7eb368` 3.1531, `ca6a718431cc` 1.2279,
+`d5fc1d4aa522` 1.2690, `dd3f89766a40` 4.9322); no unstable cell. Candidate
+lengths vs same-session reference mates 35/23, 18/23, 18/18, 13/15, 17/17,
+31/19, 21/21, 28/24, 26/28, 7/7, 12/13, 14/15, 46/32, 7/7, 7/11;
+`child_evals` 57,049,872 / 904,368 / 17,973,738 / 1,843,561 / 2,597,103 /
+59,430,688 / 15,673,008 / 103,524,058 / 22,380,935 / 131,327 / 17,386,638 /
+3,896,430 / 60,040,497 / 527 / 127,044. Every candidate claim (15/15) was
+accepted by `470MI check` and `provari check`; every reference proof (15/15)
+by `provari check` with tablebases. **Held-out, after strong:** 4/5, geomean
+**3.5932**, delta **+1.3131** vs strong; `c2bf494a61e0` censored (bound
+2.2329); every claim accepted. The row is recorded as measured; `G11` is not
+run, so defaults are still `--guide hand`.
+
+**Single-thread refresh (`goal-v1` strong, 3 interleaved repeats, same
+session).** Reference `m1t`, candidate defaults: coverage **15/20**, geomean
+**2.8373** over 15 claimed cells 2.3536 / 2.8723 / 4.7750 / 2.3669 / 1.6933
+/ 6.9946 / 2.4532 / 3.4822 / 2.2655 / 1.4510 / 3.0116 / 12.1334 / 4.1680 /
+2.3118 / 0.6947; censored 5 with bounds 1.5254 (`1051b3d28a27`), 2.5987
+(`1afa6ba696a7`), 2.0123 (`8ac94bdaadd9`), 2.1675 (`c2bf494a61e0`), 4.9630
+(`dd3f89766a40`); no unstable cell. Lengths vs mates 35/23, 18/23, 18/18,
+13/15, 17/17, 27/25, 21/21, 28/24, 11/11, 7/7, 28/31, 12/13, 20/19, 46/32,
+7/7; `child_evals` 57,049,872 / 904,368 / 17,973,738 / 1,843,561 /
+2,597,103 / 97,249,433 / 15,673,008 / 103,524,058 / 548,622 / 131,327 /
+114,975,668 / 17,386,638 / 44,828,946 / 60,040,497 / 527. Every claim
+(15/15) accepted by both checkers; every reference proof (15/15) by
+`provari check` with tablebases. `N = 1`, `P = 4`, cap 10 s, memory 192 MB.
+**Guard:** `--guide hand` 3/3, geomean **0.9526**; candidate mates 18/14/20
+and `child_evals` 904,368 / 3,896,430 / 44,828,946 identical to the plan
+4/plan 6 tree, `.pvr` sha256 `32ffb30d…8684` / `71472321…54b3` /
+`50f062de…f5d0`. Host identity is the container UTS name `9e7adb19a83e`, the
+platform string and the candidate binary sha256 `cf99c426…c81d`. See
+`plans/guided/report8.md` and `plans/guided/measurements/plan8/`.
+
 ## Pins
 
 | Pin | HEAD | Rows |
@@ -505,6 +596,7 @@ the candidate binary sha256 `ea18febc…0882`, the platform string and the
 | `470MI@<sha>` | _owner commits the foundation plan1 tree_ | foundation plan1 |
 | `470MI@<sha>` | _owner commits the guided plan1 tree_ | guided plan1 |
 | `470MI@<sha>` | _owner commits the guided plan4 tree_ | guided plan4 |
+| `470MI@<sha>` | _owner commits the guided plan8 tree (driver and tests only) | guided plan8 |
 
 The product rename is decided (`MD4`, 2026-11-19): rows measured before the
 rename keep `470m1`; the first adapter row and later rows use `470MI`.
@@ -514,6 +606,12 @@ rename keep `470m1`; the first adapter row and later rows use `470MI`.
 Chronological entries — including every plan session that appended no row —
 are in the active initiative's history (`history.md`, or the initiative's own
 history section). Only ledger-structure and lifecycle changes are kept here:
+
+- **2026-12-01** — `G12` best provari (guided plan8): the reference-only
+  grid chose `m1t` (`model`, `N = 1`, 3-4-5) because `m2t`/`m4t` made 9/5
+  cells unstable; `best-v1` (29 members, 24 strong) and the first
+  **multi-thread** row **2.280** (15/24) plus the single-thread refresh
+  **2.837** (15/20), both candidate defaults. No candidate source change.
 
 - **2026-12-01** — scoreboard and best against best (`PD16`, `PD17`): the
   product compares best provari with best `470MI` under shared limits, with a

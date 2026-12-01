@@ -53,6 +53,16 @@ MODEL_SHA256 = "51be8f472304ce535a385ad88906c75a976e5c8d2b267162bd9818a59231882b
 REF_VERSION = "provari 0.5.0, with its network and model built in"
 REF_COMMIT = "b87d179c01ef8eae92a8ae93e4ca8b3df924dd71"
 
+# Bench sets are written once and never edited; a row refuses a set file
+# whose digest is not the one this driver was written against.  A changed
+# command, N, cap or tablebase set makes a new `-v2` file, not an edit.
+SET_SHA256 = {
+    "goal-v1.json": "0129ff7c2f8d4ceebffda316985d8d99b3ae302ff66028293701572ab8516e9f",
+    "matched-v1.json": "810289f052183a70d131b5d43eabf6c476bf635ef6106541d9f6d60f755d83d1",
+    "guard.json": "199c03ab144958e59a35669e4b59f55807e3d683493d15bdfd6439abbcf60bfb",
+    "best-v1.json": "202b225d57fec0826a58f6b8bf42b08e8a2e5a07f216196f71419485e861bd40",
+}
+
 # high200 1-based lines 3, 23, ..., 143: calibration cells, excluded forever.
 CALIBRATION_LINES = tuple(range(3, 144, 20))
 SPREAD_UNSTABLE = 0.20
@@ -484,6 +494,9 @@ def write_set(path: Path, column: str, members: list[str], o: argparse.Namespace
 
 def load_set(path: Path, cells: dict[str, str], calibration: set[str],
              o: argparse.Namespace) -> dict:
+    expected = SET_SHA256.get(path.name)
+    if expected is not None:
+        gate(path, expected, f"set {path.name}")
     data = json.loads(path.read_text())
     if data.get("corpus_sha256") != CORPUS_SHA256:
         fail(f"{path}: corpus digest mismatch")

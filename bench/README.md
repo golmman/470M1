@@ -9,6 +9,7 @@ pinned `high200` file, the pre-registered sets and the driver.
 | `corpus.json` | `corpus-v1` (`core` + `sample20`), copied from atomi/atomic_solver; sha256 `9cd0169a30bb7d5b162b6a1ec119fe194b776c8a24a46cdf1582c07062847d0e` |
 | `high200.jsonl` | provari `b87d179`'s 200 engine-rated wins, copied verbatim; sha256 `857496451612904ef4eddc77a93ae4328f00d603b7755c49b8ae114d89682af6` |
 | `sets/goal-v1.json` | selection result for the goal column (reference `model`, `N` threads, tablebases) |
+| `sets/best-v1.json` | selection result for the best-provari column (reference `model`, the `G12` grid's choice, tablebases); sha256 `202b225d…861bd40` |
 | `sets/matched-v1.json` | selection result for the matched column (reference `model`, one thread, no tablebases) |
 | `sets/guard.json` | the three historical hand-guide cells (`core`, `easy-win`, `deep-win`) |
 | `run_bench.py` | the driver: calibration, selection, rows and claims |
@@ -20,8 +21,9 @@ pinned `high200` file, the pre-registered sets and the driver.
 | `guard` | `provari prove --guide hand --threads 1` | `470MI prove --guide hand` | yes; the historical 1.000 side |
 | `matched-v1` | `provari prove --guide model --threads 1`, no tablebases | `470MI prove --guide hand` | yes; the product factor with features equal apart from the guide |
 | `goal-v1` | `provari prove --guide model --threads N --tablebases 3-4-5` | `470MI prove --guide hand` | reference-only coverage (our checker cannot check tablebase verdicts) |
+| `best-v1` | best provari at the `G12` grid's choice (`model`, `N=1`, 3-4-5 on this host) | `470MI prove --guide hand` (defaults) | yes; the multi-thread score |
 
-All three use the canonical cap 10 s and 192 MB per search, three interleaved
+All four use the canonical cap 10 s and 192 MB per search, three interleaved
 repeats per cell per side, one process at a time, same session, same host.
 The candidate has no threads or tablebase flags yet, so `matched-v1` is its
 row; `goal-v1` sizes the distance in a footnote.
@@ -73,9 +75,11 @@ high200/set/network/model digest gates, the candidate command shape and
   reference proofs pass `provari check` (with tablebases in the goal
   column). A disagreement is a veto, not a row.
 
-The driver gates the digests of `corpus.json`, `high200.jsonl`, the set file,
-the tablebase manifest and the pinned reference version, records both binary
-sha256s and the data digests in `env.json`, and refuses to run if any differ.
+The driver gates the digests of `corpus.json`, `high200.jsonl`, every
+pre-registered set in `run_bench.SET_SHA256` (an edited set is refused before
+its fields are read), the tablebase manifest and the pinned reference
+version, records both binary sha256s and the data digests in `env.json`, and
+refuses to run if any differ.
 `--expect-set-sha256`, `--expect-provari-sha256` and
 `--expect-candidate-sha256` pin a re-run to the set file and the two binaries
 a row recorded (their digests are in `docs/bench.md` and `env.json`).
