@@ -277,3 +277,16 @@ Recommendations 1-6: mostly agreed, i follow your proposals here
 minor exceptions/proposals:
 * the update to v0.6.0: let's freeze at v0.5.0 and an upgraded is deliberately planned if wanted or needed
 * "best provari against best 470M1": maybe we should have a single-thread score and a multi-thread score?
+
+---
+
+We observe recurring challenges with the collaboration between human and ai:
+* human does not understand reports and outcomes in a reasonable amount of effort
+* decisions given to humans to decide are sometimes too low-level
+* low-level and high-level decisions are mixed and the level of importance is not communicated
+* ai produces verbose documentation and descriptions, sometimes too technical for humans
+* moving flagpole: humans and ai have different understanding of the goals
+
+Can we improve human collaboration via engagement rules, expectations management, etc.?
+Can we improve ai collaboration with improved context management (AGENTS.md) etc.?
+Is https://www.slopmanifesto.com/ helpful?
