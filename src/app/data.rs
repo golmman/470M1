@@ -5,7 +5,9 @@
 //! binary, as the reference does it, and the per-run file read disappears.
 //!
 //! The data stays out of the repository (`.gitignore`), so `bundled-data` is
-//! off by default and every build without `data/` still compiles.
+//! off by default and every build without `data/` still compiles. The learned
+//! guide is `prove`'s default, so such a build needs `--guide hand` (or a
+//! `data/` checkout) at run time; there is no fallback to hand.
 
 use atomic_470m1::guide;
 

@@ -169,10 +169,11 @@ class Runner:
             bin or self.o.bin, "prove", fen,
             "--seconds", str(int(self.o.seconds)),
             "--memory", str(self.o.memory),
-            "--guide", self.o.candidate_guide,
-            "--seed", str(self.o.candidate_seed),
             "--json",
         ]
+        if not self.o.candidate_defaults:
+            command += ["--guide", self.o.candidate_guide,
+                        "--seed", str(self.o.candidate_seed)]
         if self.o.candidate_evals:
             command += ["--evals", str(self.o.candidate_evals)]
         if proofs:
@@ -187,7 +188,7 @@ class Runner:
                 command += ["--model", self.o.candidate_model]
             if self.o.candidate_network:
                 command += ["--network", self.o.candidate_network]
-        if graded and self.o.candidate_grade:
+        if graded and self.o.candidate_grade and not self.o.candidate_defaults:
             command += ["--grade"]
         # Digests are evidence, not search input: hashing 69 MB inside a
         # timed run is the edge cost this row removes. The driver hashes
@@ -369,6 +370,7 @@ def env_record(o: argparse.Namespace, digests: dict) -> dict:
         "candidate_network": o.candidate_network,
         "candidate_model": o.candidate_model,
         "candidate_bundled": o.candidate_bundled,
+        "candidate_defaults": o.candidate_defaults,
         "candidate_grade": o.candidate_grade,
         "digests": digests,
         "cwd": os.getcwd(),
@@ -424,6 +426,9 @@ def data_digests(o: argparse.Namespace) -> dict:
 
 
 def check_gates(o: argparse.Namespace) -> None:
+    if o.candidate_defaults and not o.candidate_bundled:
+        fail("--candidate-defaults needs --candidate-bundled: the default "
+             "guide names no data path")
     if o.baseline_bin:
         if o.side != "cand":
             fail("--baseline-bin runs only with --side cand")
@@ -876,6 +881,9 @@ def args() -> argparse.Namespace:
                         help="pass --grade to the candidate side only")
     parser.add_argument("--candidate-bundled", action="store_true",
                         help="the candidate embeds the data: name no path")
+    parser.add_argument("--candidate-defaults", action="store_true",
+                        help="run the candidate with no --guide/--seed/"
+                             "--model/--network (needs --candidate-bundled)")
     parser.add_argument("--candidate-evals", type=int, default=None)
     parser.add_argument("--expect-set-sha256", default=None)
     parser.add_argument("--expect-provari-sha256", default=None)

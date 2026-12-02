@@ -15,26 +15,25 @@ checkers ([`product.md`](../product.md)).
 
 ## Where we are
 
-As of `guided` plan 8, 2026-12-01.
+As of `guided` plan 9, 2026-12-02.
 
 | Score | Now | Before | Target |
 | --- | --- | --- | --- |
-| **Headline: one thread, defaults** | **2.84x** provari's time, 15/20 proved | 2.97x, 9/20 (`foundation` plan 1, another machine) | below 1.0x |
-| Goal: provari at its best | 2.28x, 15/24 proved | first reading | 0.5x or less |
-| Best opt-in: learned guide | 1.59x, 19/20, vs provari without tablebases | 3.44x (`guided` plan 1) | none |
+| **Headline: one thread, defaults** | **1.58x** provari's time, 19/20 proved | 2.84x, 15/20 (`guided` plan 8) | below 1.0x |
+| Goal: provari at its best | 1.52x, 19/24 proved | 2.28x, 15/24 (`guided` plan 8) | 0.5x or less |
 
-In plain words: with default settings `470MI` takes about 2.8 times as long
-as provari and proves 15 of the 20 positions provari proves. The learned
-guide, still opt-in, gets to about 1.6 times. On this machine provari is
-fastest on one thread, so the top two rows use the same provari setup on
-slightly different position lists. Every claimed win so far passed both
-checkers.
+In plain words: with default settings `470MI` takes about 1.6 times as long
+as provari and proves 19 of the 20 positions provari proves. The learned
+guide used to be opt-in; it is now how the prover runs by default. On this
+machine provari is fastest on one thread, so both rows use the same provari
+setup on slightly different position lists. Every claimed win so far passed
+both checkers.
 
 ## Waiting for you
 
 | Level | Question | Recommendation |
 | --- | --- | --- |
-| Direction | Next: make the learned guide the default (`G11`), or start multi-threading (`parallel`)? | `G11`. It moves both scores, since both measure defaults; estimate near 1.6x on the headline (unmeasured). Threads cannot move the one-thread milestone |
+| Direction | Next: start multi-threading (`parallel`), or close `guided` and pick another single-thread lever? | `parallel`. The default guide switch is done; the one-thread score is 1.58x, so the next milestone work is the goal score (1.52x) |
 
 ## Initiatives
 
@@ -43,7 +42,7 @@ checkers.
 | [`parity`](parity/initiative.md) | founding goal | closed 2026-11-17: as fast as provari's hand guide, 0.945 ([report5](parity/report5.md)) |
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
-| [`guided`](guided/initiative.md) | `beat-provari` | open: headline 2.84x; next `G11` or `parallel` ([report8](guided/report8.md)) |
+| [`guided`](guided/initiative.md) | `beat-provari` | open: headline 1.58x; next closure audits or `parallel` ([report9](guided/report9.md)) |
 
 ## Milestone map
 

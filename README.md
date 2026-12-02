@@ -10,6 +10,13 @@ for commands and options.
 
 Status: [`docs/plans/README.md`](docs/plans/README.md).
 
+## Build
+
+`cargo build --release` reads the learned guide's two files from `data/`
+(`make data`). `cargo build --release --features bundled-data` (or
+`make release`) embeds them, so the default guide needs no data at run time.
+`--guide hand` needs no data either.
+
 ## Documents
 
 | Document | Purpose |

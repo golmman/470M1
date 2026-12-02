@@ -47,6 +47,7 @@ def options(**overrides):
         candidate_evals=None,
         candidate_grade=False,
         candidate_bundled=False,
+        candidate_defaults=False,
         claim=False,
         expect_set_sha256=None,
         expect_provari_sha256=None,
@@ -199,6 +200,22 @@ class BenchTests(unittest.TestCase):
         self.assertNotIn("--model", command)
         self.assertNotIn("--network", command)
         self.assertIn("--guide", command)
+
+    def test_candidate_defaults_shape(self) -> None:
+        # A product row runs the binary as a user does: no guide, seed,
+        # model or network flag; the bundled data is compiled in.
+        o = options(candidate_bundled=True, candidate_defaults=True,
+                    candidate_grade=True)
+        command = bench.Runner(o).candidate("8/8/8/8/8/8/8/K6k w - - 0 1")
+        for flag in ("--guide", "--seed", "--model", "--network", "--grade"):
+            self.assertNotIn(flag, command)
+        self.assertIn("--json", command)
+        self.assertEqual(command[0], "/bin/true")
+
+        # The defaults need the embedded data: a file-mode candidate would
+        # read paths the default must not name.
+        with self.assertRaises(SystemExit):
+            bench.check_gates(options(candidate_defaults=True))
 
     def test_split_choice(self) -> None:
         data = {"members": ["a", "b"], "strong": ["a"], "held_out": ["b"]}

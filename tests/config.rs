@@ -28,6 +28,15 @@ fn toml(name: &str, contents: &str) -> String {
     path
 }
 
+/// The learned guide is the default, so a test that must run without it
+/// either names `--guide hand` or needs the data; a `bundled-data` build
+/// carries it.
+fn data_ready() -> bool {
+    cfg!(feature = "bundled-data")
+        || (std::path::Path::new("data/model.json").is_file()
+            && std::path::Path::new("data/network.nnue").is_file())
+}
+
 fn last_json(output: &Output) -> Value {
     String::from_utf8_lossy(&output.stdout)
         .lines()
@@ -72,6 +81,14 @@ fn effective(command: &str, file: Option<&str>, extra: &[&str]) -> Value {
     }
     if command == "prove" && !extra.contains(&"--evals") && !extra.contains(&"--seconds") {
         args.extend(["--evals", "1000"]);
+    }
+    // The subject is the config plumbing, not the guide: keep the search
+    // independent of `data/` unless the case is the guide key itself.
+    let names_guide = extra.contains(&"--guide")
+        || file
+            .is_some_and(|path| fs::read_to_string(path).is_ok_and(|text| text.contains("guide")));
+    if command == "prove" && !names_guide {
+        args.extend(["--guide", "hand"]);
     }
     args.extend(extra);
     if let Some(file) = file {
@@ -320,10 +337,13 @@ fn fake_provari_dir() -> String {
 
 #[test]
 fn prove_defaults_with_no_flags_at_all() {
+    if !data_ready() {
+        return;
+    }
     // A mate in 1 finishes at once in text mode; the `config:` line is the
     // defaults table, spelled out.
     const MATE1: &str = "6rk/8/8/8/8/8/8/6QK w - - 0 1";
-    const WANT: &str = "config: data_digest=false evals=none grade=false guide=hand json=false log=info memory=192 model=data/model.json network=data/network.nnue proofs=none seconds=none seed=0";
+    const WANT: &str = "config: data_digest=false evals=none grade=false guide=model json=false log=info memory=192 model=data/model.json network=data/network.nnue proofs=none seconds=none seed=0";
     for file in [None, Some(DEFAULTS)] {
         let mut args = vec!["prove", MATE1];
         if let Some(file) = file {
@@ -340,24 +360,34 @@ fn prove_defaults_with_no_flags_at_all() {
 #[test]
 fn defaults_match_the_table() {
     // `prove` needs `--evals --json` to finish and to print; both are flags,
-    // so only the remaining keys are pinned to the defaults table.
-    for file in [None, Some(DEFAULTS)] {
-        let prove = effective("prove", file, &[]);
-        for (key, want) in [
-            ("log", json!("info")),
-            ("seconds", Value::Null),
-            ("memory", json!(192)),
-            ("guide", json!("hand")),
-            ("model", json!("data/model.json")),
-            ("network", json!("data/network.nnue")),
-            ("grade", json!(false)),
-            ("proofs", Value::Null),
-            ("data_digest", json!(false)),
-            ("seed", json!(0)),
-        ] {
-            assert_eq!(prove[key], want, "prove {key} {file:?}");
+    // so only the remaining keys are pinned to the defaults table. The
+    // default guide is the learned one, so it needs `data/`.
+    if data_ready() {
+        for file in [None, Some(DEFAULTS)] {
+            let mut args = vec!["prove", CORE, "--evals", "1000", "--json"];
+            if let Some(file) = file {
+                args.extend(["--config", file]);
+            }
+            let output = run(&args);
+            assert_eq!(output.status.code(), Some(0), "{file:?}");
+            let prove = last_json(&output)["config"].clone();
+            for (key, want) in [
+                ("log", json!("info")),
+                ("seconds", Value::Null),
+                ("memory", json!(192)),
+                ("guide", json!("model")),
+                ("model", json!("data/model.json")),
+                ("network", json!("data/network.nnue")),
+                ("grade", json!(false)),
+                ("proofs", Value::Null),
+                ("data_digest", json!(false)),
+                ("seed", json!(0)),
+            ] {
+                assert_eq!(prove[key], want, "prove {key} {file:?}");
+            }
         }
-
+    }
+    for file in [None, Some(DEFAULTS)] {
         let check = effective("check", file, &[]);
         assert_eq!(
             check,
@@ -421,8 +451,8 @@ fn config_never_moves_the_search() {
     ];
     let mut runs: Vec<Value> = Vec::new();
     for extra in [
-        vec![],
-        vec!["--config", DEFAULTS],
+        vec!["--guide", "hand"],
+        vec!["--config", DEFAULTS, "--guide", "hand"],
         vec!["--memory", "192", "--guide", "hand", "--seed", "0"],
     ] {
         let mut args = vec!["prove", CORE, "--evals", "200000", "--json"];

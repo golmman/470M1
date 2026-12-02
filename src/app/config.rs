@@ -112,7 +112,8 @@ struct BenchTable {
 }
 
 /// `prove`'s effective configuration; the Default impl holds today's
-/// defaults.
+/// defaults. The learned guide is the product default (`G11`); a build
+/// without `data/` still works with an explicit `--guide hand`.
 #[derive(Serialize)]
 pub(crate) struct ProveConfig {
     pub(crate) seconds: Option<Seconds>,
@@ -141,7 +142,7 @@ impl Default for ProveConfig {
             seconds: None,
             log: Level::Info,
             memory: Megabytes(192),
-            guide: Guide::Hand,
+            guide: Guide::Model,
             model: PathBuf::from("data/model.json"),
             network: PathBuf::from("data/network.nnue"),
             model_named: false,
@@ -334,7 +335,19 @@ mod tests {
         let empty = ConfigFile::empty();
         let resolved = prove(&empty, &args(false, None), Level::Info);
         assert!(!resolved.grade);
-        assert_eq!(resolved.guide, Guide::Hand);
+        assert_eq!(
+            resolved.guide,
+            Guide::Model,
+            "the learned guide is the default"
+        );
+        let resolved = prove(&empty, &args(false, Some(Guide::Hand)), Level::Info);
+        assert_eq!(resolved.guide, Guide::Hand, "the flag still wins");
+
+        let file: ConfigFile = toml::from_str("[prove]\nguide = \"hand\"\n").unwrap();
+        let resolved = prove(&file, &args(false, None), Level::Info);
+        assert_eq!(resolved.guide, Guide::Hand, "the file beats the default");
+        let resolved = prove(&file, &args(false, Some(Guide::Model)), Level::Info);
+        assert_eq!(resolved.guide, Guide::Model, "the flag beats the file");
 
         let file: ConfigFile = toml::from_str("[prove]\ngrade = true\n").unwrap();
         let resolved = prove(&file, &args(false, None), Level::Info);

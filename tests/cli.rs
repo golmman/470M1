@@ -116,6 +116,11 @@ fn prove_flags_land_in_config() {
         if !flags.contains(&"--json") {
             args.push("--json");
         }
+        // The subject is flag resolution, not the guide: keep the search
+        // independent of `data/` unless the case is the guide flag.
+        if !flags.contains(&"--guide") {
+            args.extend(["--guide", "hand"]);
+        }
         args.extend(flags.iter());
         let config = config_of(&args);
         assert_eq!(&config[key], want, "{flags:?}");
@@ -224,7 +229,7 @@ fn bad_flag_values_are_usage_errors() {
     let dir = env!("CARGO_TARGET_TMPDIR");
     let corpus = bench_corpus("outdir");
     let outdir_cases: &[&[&str]] = &[
-        &["prove", CORE, "--proofs", dir],
+        &["prove", CORE, "--guide", "hand", "--proofs", dir],
         &["line", M2, "--pgn", dir],
         &["bench", &corpus, "--out", dir, "--reference", "/bin/true"],
     ];
@@ -248,9 +253,8 @@ fn grade_needs_the_model_guide() {
         assert!(stderr.contains("--grade"), "{guide}: {stderr}");
         assert!(!stderr.contains("panicked"), "{guide}: {stderr}");
     }
-    let output = run(&["prove", CORE, "--grade", "--evals", "1000"]);
-    assert_eq!(output.status.code(), Some(2));
-    assert!(String::from_utf8_lossy(&output.stderr).contains("--grade"));
+    // `--grade` alone selects the default guide, which is the model one;
+    // `model_guide.rs` covers that path, gated on `data/`.
 }
 
 #[test]
@@ -306,7 +310,9 @@ fn help_and_version() {
 #[test]
 fn exit_codes_0_to_3() {
     // 0: a search that does not find a win still succeeds.
-    let no_win = run(&["prove", CORE, "--evals", "1000", "--json"]);
+    let no_win = run(&[
+        "prove", CORE, "--guide", "hand", "--evals", "1000", "--json",
+    ]);
     assert_eq!(no_win.status.code(), Some(0));
 
     // 0 and 1: valid and invalid proofs.
@@ -325,6 +331,8 @@ fn exit_codes_0_to_3() {
     let missing_parent = run(&[
         "prove",
         CORE,
+        "--guide",
+        "hand",
         "--proofs",
         &format!("{}/missing-dir/x.pvr", env!("CARGO_TARGET_TMPDIR")),
     ]);
@@ -349,7 +357,9 @@ fn exit_codes_0_to_3() {
 #[test]
 fn a_closed_stdout_is_an_error_not_a_panic() {
     let mut child = Command::new(env!("CARGO_BIN_EXE_470MI"))
-        .args(["prove", CORE, "--evals", "200000", "--json"])
+        .args([
+            "prove", CORE, "--guide", "hand", "--evals", "200000", "--json",
+        ])
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
@@ -371,7 +381,14 @@ fn garbage_never_panics() {
         "x".repeat(10_000),
         format!("{CORE} x").replace(" w ", " x "),
     ] {
-        cases.push(vec!["prove".into(), fen, "--evals".into(), "10".into()]);
+        cases.push(vec![
+            "prove".into(),
+            fen,
+            "--guide".into(),
+            "hand".into(),
+            "--evals".into(),
+            "10".into(),
+        ]);
     }
     let empty = tmp("cli-empty");
     fs::write(&empty, b"").unwrap();

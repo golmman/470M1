@@ -19,14 +19,16 @@ pinned `high200` file, the pre-registered sets and the driver.
 | Column | Reference | Candidate | Books a factor? |
 | --- | --- | --- | --- |
 | `guard` | `provari prove --guide hand --threads 1` | `470MI prove --guide hand` | yes; the historical 1.000 side |
-| `matched-v1` | `provari prove --guide model --threads 1`, no tablebases | `470MI prove --guide hand` | yes; the product factor with features equal apart from the guide |
-| `goal-v1` | `provari prove --guide model --threads N --tablebases 3-4-5` | `470MI prove --guide hand` | reference-only coverage (our checker cannot check tablebase verdicts) |
-| `best-v1` | best provari at the `G12` grid's choice (`model`, `N=1`, 3-4-5 on this host) | `470MI prove --guide hand` (defaults) | yes; the multi-thread score |
+| `matched-v1` | `provari prove --guide model --threads 1`, no tablebases | `470MI` defaults (learned guide) | yes; rows before `G11` used `--guide hand` as the candidate |
+| `goal-v1` | `provari prove --guide model --threads N --tablebases 3-4-5` | `470MI` defaults | reference-only coverage (our checker cannot check tablebase verdicts) |
+| `best-v1` | best provari at the `G12` grid's choice (`model`, `N=1`, 3-4-5 on this host) | `470MI` defaults | yes; the multi-thread score |
 
 All four use the canonical cap 10 s and 192 MB per search, three interleaved
 repeats per cell per side, one process at a time, same session, same host.
 The candidate has no threads or tablebase flags yet, so `matched-v1` is its
-row; `goal-v1` sizes the distance in a footnote.
+row; `goal-v1` sizes the distance in a footnote. `G11` made the learned
+guide the default, so a product row names no guide flag and uses a
+`bundled-data` binary.
 
 ## Protocol
 
@@ -42,6 +44,12 @@ make bench-goal N=2                 # goal row / distance
 make bench-guard                    # three-cell hand guard
 make bench-model SPLIT=strong       # matched guide on both sides
 make bench-model SPLIT=held-out     # the fixed held-out cells
+make release                        # bundled binary for product rows
+make bench-best-default             # best-v1 strong, defaults, 5 repeats
+make bench-best-default-held-out    # its held-out cells after strong
+make bench-goal-default             # goal-v1 strong, defaults, 3 repeats
+make bench-goal-default-held-out    # its held-out cells after strong
+make bench-guard-default            # the hand guard with the bundled binary
 ```
 
 `make bench-model` passes `--candidate-guide model`,
@@ -49,7 +57,10 @@ make bench-model SPLIT=held-out     # the fixed held-out cells
 the driver gates both candidate digests and records them in `env.json` beside
 the reference's. `--candidate-bundled` instead runs a candidate built with
 `--features bundled-data` and names no path; the driver still hashes the two
-files once per session. `python3 -m unittest discover -s bench -p 'test_*.py'`
+files once per session. `--candidate-defaults` (which requires
+`--candidate-bundled`) goes one step further and omits `--guide`, `--seed`,
+`--model` and `--network`, so the row measures the binary exactly as a user
+runs it. `python3 -m unittest discover -s bench -p 'test_*.py'`
 (run by `make test`) pins selection retry, the held-out split, the corpus/
 high200/set/network/model digest gates, the candidate command shape and
 `--split held-out`, without an oracle or data.

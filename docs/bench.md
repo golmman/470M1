@@ -59,9 +59,8 @@ value must match its row. The dashboard headline is the single-thread line
 
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |
-| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults, 1 thread | `<= 0.5` | 2.280 | 15/24 vs 24/24 | guided plan8 |
-| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (`--guide hand`) | `< 1.0` | 2.837 | 15/20 vs 20/20 | guided plan8 |
-| ↳ opt-in stack | as single-thread | `--guide model` | `< 1.0` | 3.430 | 19/20 vs 20/20 | guided plan1 |
+| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults, 1 thread | `<= 0.5` | 1.519 | 19/24 vs 23/24 | guided plan9 |
+| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (learned guide) | `< 1.0` | 1.579 | 19/20 vs 20/20 | guided plan9 |
 | `guided` step | model, 1 thread (`matched-v1`) | `--guide model` | `< 1.0` | 1.592 | 19/20 vs 20/20 | guided plan4 |
 | held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 1.461 | 5/5 | guided plan4 |
 | guard | hand, 1 thread | `--guide hand` | `<= 1.05` | 1.006 | 3/3 vs 3/3 | guided plan4 |
@@ -88,8 +87,8 @@ cap and `N`.
 | Column | Reference | Candidate | Books a factor? |
 | --- | --- | --- | --- |
 | `guard` | provari `--guide hand --threads 1` | `470MI --guide hand` | yes; the historical 1.000 side |
-| `matched-v1` | provari `--guide model`, one thread, no tablebases | `470MI --guide hand` | yes; equal features apart from the learned guide |
-| `goal-v1` | `matched-v1` plus `--threads N --tablebases 3-4-5`; the single-thread score's reference ([`PD16`](decisions.md#pd16--best-against-best)) | as `matched-v1` | yes at the row's `N`; a candidate without tablebases writes no tablebase verdict, so both checkers check it (`PD14`) |
+| `matched-v1` | provari `--guide model`, one thread, no tablebases | `470MI` defaults (model) | yes; the rows before `G11` used `--guide hand` as the candidate |
+| `goal-v1` | `matched-v1` plus `--threads N --tablebases 3-4-5`; the single-thread score's reference ([`PD16`](decisions.md#pd16--best-against-best)) | `470MI` defaults | yes at the row's `N`; a candidate without tablebases writes no tablebase verdict, so both checkers check it (`PD14`) |
 | `best-v1` | best provari at its chosen `N`; selected by the `G12` grid as `model`, `N = 1`, 3-4-5 on this host | `470MI` defaults | yes; the multi-thread score ([`PD16`](decisions.md#pd16--best-against-best)) |
 
 The guard column is the historical ledger; every row before `foundation`
@@ -148,7 +147,7 @@ factor(cell) = median candidate wall [s] / median reference wall [s]
 | Reference side, `matched-v1` | `provari prove "<FEN>" --guide model --threads 1 --seed 0 --seconds 10 --memory 192 --json` |
 | Reference side, `goal-v1` | `matched-v1` plus `--threads N --tablebases DIR` |
 | Reference side, `best-v1` | the `G12` grid's choice: `--guide model --threads 1 --tablebases DIR` on this host |
-| Candidate side | `470MI prove "<FEN>" --seconds 10 --memory 192 --guide hand --json`; it has no threads or tablebase flags yet |
+| Candidate side | `470MI prove "<FEN>" --seconds 10 --memory 192 --json`; product rows use a `bundled-data` binary and name no guide (the learned guide is the default). The guard row adds `--guide hand`. It has no threads or tablebase flags yet |
 | Canonical cap | **10 s** per search, **192 MB** per search (`N` threads share it); a 60 s row is a later column version |
 | Repeats | 3 per cell per side, interleaved `ref,cand`; medians and spread `(max-min)/median`; one process at a time |
 | Session | a row's reference and candidate runs are measured back to back on one host |
@@ -243,8 +242,9 @@ cell is in the set.
    its own `Cap`; a cap is never chosen to drop a difficult cell (cap
    shopping, rule 6).
 4. **Opt-in is not shipped.** The `Stack` column is part of the result: only
-   a default-flag decision (a passed stack gate) turns a stack row into a
-   product row. Until then every stack row stays visible.
+   a default-switch plan (a passed stack gate, or `G11`'s explicit switch
+   with its own gates) turns a stack row into a product row. Until then every
+   stack row stays visible; after it, the old stack row remains in the ledger.
 5. **Correctness gates precede the number.** A row is written only after the
    plan's gates passed and, for new proof shapes, after the claim protocol
    accepted the exported proof.
@@ -449,6 +449,8 @@ belong in its footnote or in the plan's `measurements/planN/README.md`.
 | guided plan4 | 2026-11-30 | `matched-v1` | `strong-matched-v1` (20) | 1 | none | 10 s | 19/20 | **1.592** |
 | guided plan8 | 2026-12-01 | `best-v1` | `strong-best-v1` (24) | 1 | 3-4-5 | 10 s | 15/24 | **2.280** |
 | guided plan8 | 2026-12-01 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 15/20 | **2.837** |
+| guided plan9 | 2026-12-02 | `best-v1` | `strong-best-v1` (24) | 1 | 3-4-5 | 10 s | 19/24 | **1.5188** |
+| guided plan9 | 2026-12-02 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 19/20 | **1.5785** |
 
 Foundation plan1 footnote. **Row A (`matched-v1`)**: reference `--guide model`,
 one thread, no tablebases; candidate `--guide hand`, same cap and memory;
@@ -607,6 +609,60 @@ and `child_evals` 904,368 / 3,896,430 / 44,828,946 identical to the plan
 platform string and the candidate binary sha256 `cf99c426…c81d`. See
 `plans/guided/report8.md` and `plans/guided/measurements/plan8/`.
 
+Guided plan9 footnote. **Default-switch row (`G11`), not a search change.**
+The learned guide is the product default (`ProveConfig::default().guide` =
+model), so the candidate argv names no guide, seed, model or network. Both
+rows use a `/tmp` copy of the release binary built with `--features
+bundled-data` (sha256 `081adb77…c3a1`): the data is in the binary and the
+default finds it without `data/`. The reference is the `G12` choice `m1t`
+(`model`, one thread, 3-4-5). No set, digest, cap or memory changed; the hand
+guard is `--guide hand`.
+
+**Multi-thread (`best-v1` strong, 5 interleaved repeats).** Coverage
+**19/24**; geomean **1.5188** over the 19 claimed cells in cell-id order
+1.7788 / 1.5670 / 1.2230 / 1.3637 / 1.3366 / 1.5531 / 1.5987 / 1.4785 /
+1.9563 / 1.1214 / 1.7635 / 1.0726 / 1.9018 / 1.5430 / 1.5436 / 2.1343 /
+2.3652 / 1.0375 / 1.2516. Censored 5: `1051b3d28a27` bound 1.6058,
+`3004d09cef79` 1.0708, `ca6a718431cc` 1.1385, `d5fc1d4aa522` 1.1609, and
+`9c659792e468` with no bound because the reference also missed it
+(reference coverage 23/24, not 24/24); no unstable cell. Candidate lengths
+vs same-session reference mates 28/23, 37/37, 23/23, 18/18, 13/15, 17/17,
+27/19, 17/21, 31/24, 27/35, 27/28, 7/7, 31/31, 13/13, 15/15, 24/24, 34/32,
+7/7, 13/11; `child_evals` in the same order 15,660,342 / 31,416,081 /
+102,854 / 1,843,794 / 386,576 / 870,476 / 10,682,416 / 3,753,655 /
+22,864,604 / 30,110,809 / 4,115,841 / 15,543 / 31,933,575 / 778,764 /
+3,929,183 / 19,762,478 / 28,082,237 / 2,947 / 94,300. Every candidate claim
+(19/19) was accepted by `470MI check` and `provari check`; every reference
+proof (19/19) by `provari check` with tablebases. **Held-out, after strong:**
+4/5 claimed, geomean **1.6853**, delta **+0.1665**; `285455b84001` is
+unstable (reference spread 103.9%), no factor; the four claimed factors are
+2.0907 / 1.2442 / 1.9169 / 1.6177, every claim accepted. The row is
+recorded as measured; the default is not flipped back.
+
+**Single-thread (`goal-v1` strong, 3 interleaved repeats).** Coverage
+**19/20**; geomean **1.5785** over the 19 claimed cells in cell-id order
+1.9828 / 1.5604 / 1.2654 / 1.3582 / 1.3315 / 1.5694 / 2.1062 / 1.4664 /
+2.0407 / 1.1205 / 1.1992 / 1.0857 / 1.9414 / 1.9548 / 1.5559 / 1.8088 /
+2.1460 / 2.3909 / 1.0432; censored `1051b3d28a27` bound 1.4106; no unstable
+cell. Lengths vs mates 28/23, 37/37, 23/23, 18/18, 13/15, 17/17, 29/25,
+17/21, 31/24, 27/35, 11/11, 7/7, 31/31, 37/36, 13/13, 20/19, 24/24, 34/32,
+7/7; `child_evals` 15,660,342 / 31,416,081 / 102,854 / 1,843,794 / 386,576 /
+870,476 / 11,586,871 / 3,753,655 / 22,864,604 / 30,110,809 / 77,439 /
+15,543 / 31,933,575 / 47,478,091 / 778,764 / 8,025,821 / 19,762,478 /
+28,082,237 / 2,947. Every claim (19/19) accepted by both checkers; every
+reference proof (19/19) by `provari check` with tablebases. **Held-out, after
+strong:** 5/5, geomean **1.4948**, delta **−0.0837**; factors 1.3452 / 1.5984
+/ 1.7837 / 1.5530 / 1.2532, every claim accepted.
+
+**Guard:** `--guide hand` 3/3, geomean **0.9371**; candidate mates 18/14/20,
+`child_evals` 904,368 / 3,896,430 / 44,828,946 and `.pvr` sha256
+`32ffb30d…8684` / `71472321…54b3` / `50f062de…f5d0`, identical to plan 8's
+tree. Three 1-thread default repeats of `core` give identical counters
+(304,690 / 3,929,183 / 177,479, mate 15). Host identity is the container UTS
+name `5c54c2eda3d3`, the platform string and the candidate binary sha256.
+`P = 4`, `N = 1`, cap 10 s, memory 192 MB, seed 0. See
+`plans/guided/report9.md` and `plans/guided/measurements/plan9/`.
+
 ## Pins
 
 | Pin | HEAD | Rows |
@@ -628,11 +684,20 @@ platform string and the candidate binary sha256 `cf99c426…c81d`. See
 | `470MI@<sha>` | _owner commits the guided plan1 tree_ | guided plan1 |
 | `470MI@<sha>` | _owner commits the guided plan4 tree_ | guided plan4 |
 | `470MI@<sha>` | _owner commits the guided plan8 tree (driver and tests only) | guided plan8 |
+| `470MI@<sha>` | _owner commits the guided plan9 tree (default switch and tests) | guided plan9 |
 
 The product rename is decided (`MD4`, 2026-11-19): rows measured before the
 rename keep `470m1`; the first adapter row and later rows use `470MI`.
 
 ## History
+
+- **2026-12-02** — default switch (`G11`, guided plan9): the learned guide
+  becomes `prove`'s default; `--guide hand` stays the guard; the product rows
+  call the `bundled-data` binary with no guide flag. Both scores are re-read
+  on the `G12` reference `m1t`: multi-thread **1.519** (19/24; reference
+  23/24) and single-thread **1.579** (19/20), from 2.280 and 2.837. The
+  opt-in scoreboard line is gone because the stack is no longer opt-in; no
+  set, digest, cap or memory changed.
 
 Chronological entries — including every plan session that appended no row —
 are in the active initiative's history (`history.md`, or the initiative's own

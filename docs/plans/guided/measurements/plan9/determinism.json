@@ -1,0 +1,29 @@
+[
+  {
+    "found": true,
+    "mate": 15,
+    "nodes": 304690,
+    "child_evals": 3929183,
+    "expansions": 177479,
+    "guide": "model",
+    "seed": 0
+  },
+  {
+    "found": true,
+    "mate": 15,
+    "nodes": 304690,
+    "child_evals": 3929183,
+    "expansions": 177479,
+    "guide": "model",
+    "seed": 0
+  },
+  {
+    "found": true,
+    "mate": 15,
+    "nodes": 304690,
+    "child_evals": 3929183,
+    "expansions": 177479,
+    "guide": "model",
+    "seed": 0
+  }
+]

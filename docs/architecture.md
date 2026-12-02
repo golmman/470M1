@@ -67,6 +67,12 @@ flags + config file -> ProveConfig -> Position (rules)
   -> claim only after check (ours) and provari check accept [app, checker]
 ```
 
+**Guide data (`G11`).** `prove`'s default guide is the learned model. Its
+inputs resolve a named flag, then the embedded copy of a `bundled-data`
+build, then `data/`; there is no hand fallback. A missing file is a typed
+`guide::Error` naming `data/fetch.sh`; `--guide hand`/`--guide none` still run
+without data. Product rows use the bundled binary.
+
 ## Growth paths
 
 - **`guided`**: a model guide is a new `Guide` implementation plus inference

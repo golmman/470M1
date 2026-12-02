@@ -30,8 +30,9 @@ fn json_line(output: &Output) -> serde_json::Value {
 }
 
 fn data_ready() -> bool {
-    std::path::Path::new("data/model.json").is_file()
-        && std::path::Path::new("data/network.nnue").is_file()
+    cfg!(feature = "bundled-data")
+        || (std::path::Path::new("data/model.json").is_file()
+            && std::path::Path::new("data/network.nnue").is_file())
 }
 
 #[test]
@@ -181,6 +182,47 @@ fn hand_never_reads_the_model_paths() {
     assert!(result.get("network_sha256").is_none());
 }
 
+/// The default guide is the learned one (`G11`): with no `--guide`, the run
+/// is the explicit `--guide model` run on counters, mate and `.pvr` bytes.
+#[test]
+fn default_guide_is_the_model_and_matches_it() {
+    if !data_ready() {
+        return;
+    }
+    const MATE1: &str = "6rk/8/8/8/8/8/8/6QK w - - 0 1";
+    let mut runs = Vec::new();
+    for (name, guide) in [("default", None), ("explicit", Some("model"))] {
+        let proof = tmp(&format!("model-guide-{name}.pvr"));
+        let mut args = vec![
+            "prove", MATE1, "--evals", "20000", "--json", "--proofs", &proof,
+        ];
+        if let Some(guide) = guide {
+            args.extend(["--guide", guide]);
+        }
+        let output = run(&args);
+        assert_eq!(
+            output.status.code(),
+            Some(0),
+            "{name}: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        let result = json_line(&output);
+        assert_eq!(result["config"]["guide"], "model", "{name}");
+        runs.push((result, fs::read(&proof).unwrap()));
+    }
+    for field in [
+        "found",
+        "mate",
+        "nodes",
+        "child_evals",
+        "expansions",
+        "root",
+    ] {
+        assert_eq!(runs[0].0[field], runs[1].0[field], "{field} moved");
+    }
+    assert_eq!(runs[0].1, runs[1].1, "the .pvr bytes moved");
+}
+
 /// `bundled-data` carries the pinned files: with no path named and a working
 /// directory without `data/`, the model still loads, the digests are the
 /// pinned ones, and every counter matches the file-mode run.
@@ -238,13 +280,51 @@ fn bundled_data_needs_no_files_and_moves_nothing() {
     }
 }
 
+/// The default is the learned guide and the bundled bytes are its data: a
+/// bare `prove` in a directory without `data/` succeeds with the pinned
+/// digests.
+#[cfg(feature = "bundled-data")]
+#[test]
+fn the_bundled_default_needs_no_data() {
+    let dir = tmp("model-guide-bundled-default-cwd");
+    fs::create_dir_all(&dir).unwrap();
+    let output = Command::new(env!("CARGO_BIN_EXE_470MI"))
+        .current_dir(&dir)
+        .args(["prove", CORE, "--evals", "20000", "--json", "--data-digest"])
+        .output()
+        .unwrap();
+    assert_eq!(
+        output.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let result = json_line(&output);
+    assert_eq!(result["guide"], "model");
+    assert_eq!(result["model_sha256"], MODEL_SHA256);
+    assert_eq!(result["network_sha256"], NETWORK_SHA256);
+}
+
 /// Without the feature, a directory without `data/` is a typed error for the
-/// model guide and no obstacle for the hand guide.
+/// model guide and no obstacle for the hand guide. The default is the model
+/// guide, so a bare `prove` must fail with a message naming `data/fetch.sh`,
+/// never fall back to hand.
 #[cfg(not(feature = "bundled-data"))]
 #[test]
 fn a_file_build_without_data_fails_only_the_model_guide() {
     let dir = tmp("model-guide-no-data-cwd");
     fs::create_dir_all(&dir).unwrap();
+    let default = Command::new(env!("CARGO_BIN_EXE_470MI"))
+        .current_dir(&dir)
+        .args(["prove", CORE, "--evals", "10"])
+        .output()
+        .unwrap();
+    let stderr = String::from_utf8_lossy(&default.stderr);
+    assert_eq!(default.status.code(), Some(2), "{stderr}");
+    assert!(stderr.contains("data/fetch.sh"), "{stderr}");
+    assert!(stderr.contains("model.json"), "{stderr}");
+    assert!(!stderr.contains("panicked"), "{stderr}");
+
     let model = Command::new(env!("CARGO_BIN_EXE_470MI"))
         .current_dir(&dir)
         .args(["prove", CORE, "--guide", "model", "--evals", "10"])

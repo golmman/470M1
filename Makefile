@@ -1,5 +1,7 @@
-.PHONY: test test-full lint licence oracle veto unsafe-feature bench bench-goal \
-	bench-sets bench-calibrate bench-guard bench-model bench-guard-guided \
+.PHONY: test test-full lint licence oracle veto unsafe-feature release \
+	bench bench-goal bench-sets bench-calibrate bench-guard bench-model \
+	bench-guard-guided bench-best-default bench-best-default-held-out \
+	bench-goal-default bench-goal-default-held-out bench-guard-default \
 	tablebases data fmt clippy doc
 
 ORACLE ?= /tmp/470M1-oracle
@@ -7,9 +9,12 @@ PROVARI := $(ORACLE)/provari/target/release/provari
 TABLEBASES := $(ORACLE)/tablebases/3-4-5
 M1 := docs/plans/foundation/measurements/plan1
 G1 := docs/plans/guided/measurements/plan1
+G9 := docs/plans/guided/measurements/plan9
 SPLIT ?= strong
 # The per-host thread count chosen by calibration; part of every goal row.
 N ?= 1
+# The self-contained product binary: the learned guide's data is embedded.
+BUNDLED_BIN ?= target/release/470MI
 
 test: lint licence
 	cargo test --workspace
@@ -35,6 +40,10 @@ clippy:
 
 doc:
 	cargo doc --workspace --no-deps
+
+# The product build: the default learned guide needs no data/ at run time.
+release:
+	cargo build --release --features bundled-data
 
 unsafe-feature:
 	scripts/unsafe_feature_gate.sh
@@ -91,6 +100,37 @@ bench-guard-guided:
 	cargo build --release
 	python3 bench/run_bench.py --mode row --set bench/sets/guard.json \
 		--guide hand --threads 1 --claim --out $(G1)/guard
+
+# Product rows: the default model guide, embedded data, no candidate flag.
+# The reference is the G12 choice (model, one thread, 3-4-5).
+bench-best-default: release
+	python3 bench/run_bench.py --mode row --set bench/sets/best-v1.json \
+		--guide model --threads 1 --tablebases $(TABLEBASES) --repeats 5 \
+		--bin $(BUNDLED_BIN) --candidate-defaults --candidate-bundled --claim \
+		--out $(G9)/best-strong
+
+bench-best-default-held-out: release
+	python3 bench/run_bench.py --mode row --set bench/sets/best-v1.json \
+		--split held-out --guide model --threads 1 --tablebases $(TABLEBASES) \
+		--repeats 5 --bin $(BUNDLED_BIN) --candidate-defaults --candidate-bundled \
+		--claim --out $(G9)/best-held-out
+
+bench-goal-default: release
+	python3 bench/run_bench.py --mode row --set bench/sets/goal-v1.json \
+		--guide model --threads 1 --tablebases $(TABLEBASES) --repeats 3 \
+		--bin $(BUNDLED_BIN) --candidate-defaults --candidate-bundled --claim \
+		--out $(G9)/goal-strong
+
+bench-goal-default-held-out: release
+	python3 bench/run_bench.py --mode row --set bench/sets/goal-v1.json \
+		--split held-out --guide model --threads 1 --tablebases $(TABLEBASES) \
+		--repeats 3 --bin $(BUNDLED_BIN) --candidate-defaults --candidate-bundled \
+		--claim --out $(G9)/goal-held-out
+
+bench-guard-default: release
+	python3 bench/run_bench.py --mode row --set bench/sets/guard.json \
+		--guide hand --threads 1 --candidate-guide hand --candidate-bundled \
+		--bin $(BUNDLED_BIN) --claim --out $(G9)/guard
 
 # The matched column with the learned guide on both sides. SPLIT=held-out
 # runs the fixed held-out cells; SPLIT=strong (the default) books the row.

@@ -7,7 +7,7 @@ level = "info"
 [prove]
 # seconds: absent — the search is unbounded
 memory = 192
-guide = "hand"
+guide = "model"
 model = "data/model.json"
 network = "data/network.nnue"
 grade = false

@@ -1,0 +1,336 @@
+{
+  "reference": [
+    {
+      "id": "285455b84001",
+      "run": {
+        "wall_s": 0.0586,
+        "returncode": 0,
+        "found": true,
+        "mate": 14,
+        "nodes": 23663,
+        "child_evals": null,
+        "expansions": null,
+        "ms": 43,
+        "error": null,
+        "command": [
+          "/tmp/470M1-oracle/provari/target/release/provari",
+          "prove",
+          "rnbqkb1r/pppp2pp/5n2/3P1pN1/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--guide",
+          "model",
+          "--seed",
+          "0",
+          "--json",
+          "--tablebases",
+          "/tmp/470M1-oracle/tablebases/3-4-5",
+          "--proofs",
+          "docs/plans/guided/measurements/plan9/goal-held-out/proofs/reference/285455b84001.pvr"
+        ]
+      },
+      "proof": "docs/plans/guided/measurements/plan9/goal-held-out/proofs/reference/285455b84001.pvr",
+      "verdict": true,
+      "exit": 0
+    },
+    {
+      "id": "62e7209914b8",
+      "run": {
+        "wall_s": 1.3277,
+        "returncode": 0,
+        "found": true,
+        "mate": 19,
+        "nodes": 849037,
+        "child_evals": null,
+        "expansions": null,
+        "ms": 1313,
+        "error": null,
+        "command": [
+          "/tmp/470M1-oracle/provari/target/release/provari",
+          "prove",
+          "r1b1kbnr/pppp2pp/n4q2/4ppN1/1P1P4/8/P1P1PPPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--guide",
+          "model",
+          "--seed",
+          "0",
+          "--json",
+          "--tablebases",
+          "/tmp/470M1-oracle/tablebases/3-4-5",
+          "--proofs",
+          "docs/plans/guided/measurements/plan9/goal-held-out/proofs/reference/62e7209914b8.pvr"
+        ]
+      },
+      "proof": "docs/plans/guided/measurements/plan9/goal-held-out/proofs/reference/62e7209914b8.pvr",
+      "verdict": true,
+      "exit": 0
+    },
+    {
+      "id": "acb4a127c8c8",
+      "run": {
+        "wall_s": 0.5064,
+        "returncode": 0,
+        "found": true,
+        "mate": 28,
+        "nodes": 353831,
+        "child_evals": null,
+        "expansions": null,
+        "ms": 492,
+        "error": null,
+        "command": [
+          "/tmp/470M1-oracle/provari/target/release/provari",
+          "prove",
+          "r1bqkbnr/p1p3pp/n7/1p1pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--guide",
+          "model",
+          "--seed",
+          "0",
+          "--json",
+          "--tablebases",
+          "/tmp/470M1-oracle/tablebases/3-4-5",
+          "--proofs",
+          "docs/plans/guided/measurements/plan9/goal-held-out/proofs/reference/acb4a127c8c8.pvr"
+        ]
+      },
+      "proof": "docs/plans/guided/measurements/plan9/goal-held-out/proofs/reference/acb4a127c8c8.pvr",
+      "verdict": true,
+      "exit": 0
+    },
+    {
+      "id": "core",
+      "run": {
+        "wall_s": 0.4969,
+        "returncode": 0,
+        "found": true,
+        "mate": 15,
+        "nodes": 325545,
+        "child_evals": null,
+        "expansions": null,
+        "ms": 483,
+        "error": null,
+        "command": [
+          "/tmp/470M1-oracle/provari/target/release/provari",
+          "prove",
+          "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--guide",
+          "model",
+          "--seed",
+          "0",
+          "--json",
+          "--tablebases",
+          "/tmp/470M1-oracle/tablebases/3-4-5",
+          "--proofs",
+          "docs/plans/guided/measurements/plan9/goal-held-out/proofs/reference/core.pvr"
+        ]
+      },
+      "proof": "docs/plans/guided/measurements/plan9/goal-held-out/proofs/reference/core.pvr",
+      "verdict": true,
+      "exit": 0
+    },
+    {
+      "id": "faee216ab7f0",
+      "run": {
+        "wall_s": 0.0312,
+        "returncode": 0,
+        "found": true,
+        "mate": 11,
+        "nodes": 7943,
+        "child_evals": null,
+        "expansions": null,
+        "ms": 16,
+        "error": null,
+        "command": [
+          "/tmp/470M1-oracle/provari/target/release/provari",
+          "prove",
+          "rnbq1b1r/pppppkpp/5p1n/8/6P1/2N2N2/PPPPPP1P/R1BQKB1R w KQ - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--guide",
+          "model",
+          "--seed",
+          "0",
+          "--json",
+          "--tablebases",
+          "/tmp/470M1-oracle/tablebases/3-4-5",
+          "--proofs",
+          "docs/plans/guided/measurements/plan9/goal-held-out/proofs/reference/faee216ab7f0.pvr"
+        ]
+      },
+      "proof": "docs/plans/guided/measurements/plan9/goal-held-out/proofs/reference/faee216ab7f0.pvr",
+      "verdict": true,
+      "exit": 0
+    }
+  ],
+  "candidate": [
+    {
+      "id": "285455b84001",
+      "run": {
+        "wall_s": 0.0893,
+        "returncode": 0,
+        "found": true,
+        "mate": 14,
+        "nodes": 23475,
+        "child_evals": 258578,
+        "expansions": 12574,
+        "ms": 63,
+        "error": null,
+        "command": [
+          "/tmp/470M1-plan9/470MI",
+          "prove",
+          "rnbqkb1r/pppp2pp/5n2/3P1pN1/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--proofs",
+          "docs/plans/guided/measurements/plan9/goal-held-out/proofs/candidate/285455b84001.pvr"
+        ]
+      },
+      "proof": "docs/plans/guided/measurements/plan9/goal-held-out/proofs/candidate/285455b84001.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    },
+    {
+      "id": "62e7209914b8",
+      "run": {
+        "wall_s": 2.2447,
+        "returncode": 0,
+        "found": true,
+        "mate": 27,
+        "nodes": 791243,
+        "child_evals": 10682416,
+        "expansions": 510305,
+        "ms": 2140,
+        "error": null,
+        "command": [
+          "/tmp/470M1-plan9/470MI",
+          "prove",
+          "r1b1kbnr/pppp2pp/n4q2/4ppN1/1P1P4/8/P1P1PPPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--proofs",
+          "docs/plans/guided/measurements/plan9/goal-held-out/proofs/candidate/62e7209914b8.pvr"
+        ]
+      },
+      "proof": "docs/plans/guided/measurements/plan9/goal-held-out/proofs/candidate/62e7209914b8.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    },
+    {
+      "id": "acb4a127c8c8",
+      "run": {
+        "wall_s": 0.9389,
+        "returncode": 0,
+        "found": true,
+        "mate": 27,
+        "nodes": 374406,
+        "child_evals": 4115841,
+        "expansions": 256753,
+        "ms": 890,
+        "error": null,
+        "command": [
+          "/tmp/470M1-plan9/470MI",
+          "prove",
+          "r1bqkbnr/p1p3pp/n7/1p1pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--proofs",
+          "docs/plans/guided/measurements/plan9/goal-held-out/proofs/candidate/acb4a127c8c8.pvr"
+        ]
+      },
+      "proof": "docs/plans/guided/measurements/plan9/goal-held-out/proofs/candidate/acb4a127c8c8.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    },
+    {
+      "id": "core",
+      "run": {
+        "wall_s": 0.8014,
+        "returncode": 0,
+        "found": true,
+        "mate": 15,
+        "nodes": 304690,
+        "child_evals": 3929183,
+        "expansions": 177479,
+        "ms": 759,
+        "error": null,
+        "command": [
+          "/tmp/470M1-plan9/470MI",
+          "prove",
+          "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--proofs",
+          "docs/plans/guided/measurements/plan9/goal-held-out/proofs/candidate/core.pvr"
+        ]
+      },
+      "proof": "docs/plans/guided/measurements/plan9/goal-held-out/proofs/candidate/core.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    },
+    {
+      "id": "faee216ab7f0",
+      "run": {
+        "wall_s": 0.0417,
+        "returncode": 0,
+        "found": true,
+        "mate": 13,
+        "nodes": 7922,
+        "child_evals": 94300,
+        "expansions": 5177,
+        "ms": 26,
+        "error": null,
+        "command": [
+          "/tmp/470M1-plan9/470MI",
+          "prove",
+          "rnbq1b1r/pppppkpp/5p1n/8/6P1/2N2N2/PPPPPP1P/R1BQKB1R w KQ - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--proofs",
+          "docs/plans/guided/measurements/plan9/goal-held-out/proofs/candidate/faee216ab7f0.pvr"
+        ]
+      },
+      "proof": "docs/plans/guided/measurements/plan9/goal-held-out/proofs/candidate/faee216ab7f0.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    }
+  ]
+}

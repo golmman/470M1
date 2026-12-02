@@ -24,7 +24,7 @@ digests driver-gated, earlier rows never rewritten.
    `model.json` (`51be8f47…31882b`) are fetched, digest-checked and never
    committed; `make test`'s licence gate is green.
 2. **Opt-in guide.** `--guide model` (plus `--model`/`--network`) selects a
-   learned `Guide`; the default stays `hand`; `--guide hand` gives identical
+   learned `Guide`; the default was `hand` until `G11` (now `model`); `--guide hand` gives identical
    `nodes`/`child_evals`/`mate` and byte-identical `.pvr` to the `foundation`
    plan1 product, with `core` `instructions:u` within +0.5%. No passed stack
    gate, so no default change until `G11` ([`bench.md`](../../bench.md) rule 4).
@@ -37,7 +37,8 @@ digests driver-gated, earlier rows never rewritten.
    tablebase verdict; [`PD14`](../../decisions.md#pd14--foundation-carry-overs)).
    `strong`: geomean **`< 1.0`**, coverage `>=` the reference's, claims
    accepted. The milestone is the single-thread score with defaults, after
-   `G11`; the opt-in stack is read beside it ([`PD16`](../../decisions.md#pd16--best-against-best)).
+   `G11`; the learned guide is now that default, and its earlier opt-in rows
+   are read beside it ([`PD16`](../../decisions.md#pd16--best-against-best)).
 5. **Held-out.** The `matched-v1` split's 5 cells are measured in the same
    session as the strong row, after it, never tuned on: coverage `>=` the
    reference's and geomean no more than 0.15 above the strong reading. A miss
@@ -136,3 +137,4 @@ it.
 | 2026-11-30 | plan6 | `G8`: grading the defender's replies proves 1/4 gate cells, common-cell geomean 4.5768 (`db6a` 4.58×, `core` diagnostic 5.25×) with fewer nodes and evals; no adoption, no row, tree reverted; default-off guard 1.0087 ([report6](report6.md)) |
 | 2026-12-01 | plan7 | `G10`: `PD16`/`PD17`, best against best and the scoreboard; docs only, no row ([report7](report7.md)) |
 | 2026-12-01 | plan8 | `G12`: the reference-only grid chose `m1t` (`N=1`); `best-v1` 29 members; first multi-thread row **2.280** (15/24) and single-thread refresh **2.837** (15/20), candidate defaults; no candidate source change ([report8](report8.md)) |
+| 2026-12-02 | plan9 | `G11`: learned guide is the default; product rows use the `bundled-data` binary; best-v1 **1.5188** (19/24), goal-v1 **1.5785** (19/20); guard 0.9371 and hand tree identical; held-out 1.6853 / 1.4948 ([report9](report9.md)) |
