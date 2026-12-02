@@ -290,3 +290,15 @@ We observe recurring challenges with the collaboration between human and ai:
 Can we improve human collaboration via engagement rules, expectations management, etc.?
 Can we improve ai collaboration with improved context management (AGENTS.md) etc.?
 Is https://www.slopmanifesto.com/ helpful?
+
+---
+
+Last session we finished with `docs/plans/guided/report9.md`.
+
+My understanding:
+* `guided` goal says we want to have wall-time parity with provari
+* currently `470MI` takes 1.58x `provari`'s time
+
+My questions:
+Why is provari faster?
+Why is the recommendation to start `parallel` instead of working on wall-time parity?
