@@ -19,12 +19,43 @@ metric, the canonical cap and the `N` rule, and records what was measured at
 each row's cap. The scoreboard names each line's target and its source; this
 file claims no milestone.
 
+## Glossary
+
+Plain meanings for owner-facing text (`PD18`); the exact rules are in the
+sections below.
+
+| Term | Meaning |
+| --- | --- |
+| score, factor | `470MI`'s time divided by provari's: 2.84 means 2.84 times as long, below 1.0 means faster. A score is the geometric mean over the positions both sides prove |
+| position, cell | one test position whose win is to be proved |
+| coverage | how many positions each side proves within the time limit, e.g. 15/20 |
+| cap | the time limit per position: 10 s |
+| ruler, reference | the provari setup a score is measured against; changing it moves the number without changing the product |
+| single-thread score | both sides on one thread; the next milestone (`beat-provari`) is below 1.0. The dashboard headline |
+| multi-thread score | provari at its best thread count, `470MI` with defaults; the goal is 0.5 or less |
+| defaults | `470MI` with no flags, as a user runs it; milestones count only here |
+| opt-in | a `470MI` setting that is not yet a default, e.g. the learned guide |
+| guide: hand, model | how the search picks which moves to try first: hand-written rules, or provari's learned model |
+| tablebases | precomputed results for endgames with up to five pieces |
+| claimed, accepted | a win counts only when both proof checkers accept its proof file |
+| veto | either checker rejecting a proof; one rejection kills the claim |
+| censored | not proved within the cap; gives a lower bound, never a score |
+| unstable | provari's own times on a position vary by 20% or more; that position gets no score |
+| strong, held-out | the positions are split once: we improve on `strong`; `held-out` is only measured, to check a gain is general |
+| `goal-v1`, `matched-v1`, `best-v1` | frozen lists of test positions, one per ruler |
+| guard | the oldest ruler (provari with its hand guide), kept to catch slowdowns |
+| `m1t`, `m1`, `h1`, `m2t`, `m4t` | provari setups: `m` model guide, `h` hand guide, the digit is threads, `t` with tablebases |
+| nodes, `child_evals` | work counters: how much the search examined; identical on every one-thread run |
+| row, ledger | a row is one dated measurement; the ledger lists them and is never rewritten |
+
 ## Scoreboard
 
 `470MI` wall / provari wall, geomean over cells both win; `< 1.0` means
 `470MI` is faster. Coverage = cells won by `470MI` / by provari. Reference
 provari `v0.5.0`, 192 MB, 3-4-5 tablebases, 10 s. A plan that appends a
-ledger row updates its line; each value must match its row.
+ledger row updates its line and the [dashboard](plans/README.md); each
+value must match its row. The dashboard headline is the single-thread line
+(the next milestone); the multi-thread line is the goal.
 
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |

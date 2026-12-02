@@ -5,6 +5,23 @@
 passed. No candidate source change; the only code change is the bench
 driver and its tests.
 
+## Owner summary
+
+*Added 2026-12-02 as the `PD18` trial; the body below is unchanged.*
+
+1. **Did it work?** Yes. We picked provari's fastest setup by a rule fixed
+   in advance and measured against it; both checkers accepted every win.
+2. **Where are we?** On one thread with default settings, `470MI` takes
+   **2.84x** provari's time (was 2.97x on another machine; target below
+   1.0x) and proves 15 of 20 positions. Goal score: 2.28x (target 0.5x).
+3. **Surprise.** More threads made provari faster but too erratic to count,
+   so its best reliable setup here is one thread. Both scores therefore
+   use the same provari setup, on slightly different position lists.
+4. **Needed from you.** Direction: make the learned guide the default
+   next (`G11`), or start multi-threading (`parallel`)? Recommendation:
+   `G11`; it moves both scores.
+5. **Next.** Without an answer, the next plan session drafts `G11`.
+
 ## Goal and verdict
 
 The plan chose "best provari" with a pre-registered reference-only grid,

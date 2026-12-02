@@ -1,6 +1,6 @@
 # Code guidelines
 
-How code is written in `470MI`. The shape it must fit is
+How code and prose are written in `470MI`. The shape it must fit is
 [`architecture.md`](architecture.md); correctness traps are in
 [`gotchas.md`](gotchas.md). A rule here may be broken only with a one-line
 justification in the code and a finding in the next code audit.
@@ -106,3 +106,14 @@ justification in the code and a finding in the next code audit.
 - Every module starts with `//!`: responsibility, then provenance if copied.
 - Public items have `///`. Comments say why, not what. No dead or
   commented-out code.
+
+## Prose
+
+- **Slop test** (No AI Slop manifesto): text is slop when it cost less to
+  write than it costs its reader to understand. Owner-facing text must pass
+  it; agent-facing text must stay exact.
+- Owner-facing text (the [owner summary](workflow.md#owner-interface), the
+  dashboard, owner questions) uses plain words and only terms in the
+  [glossary](bench.md#glossary); a new term gets a glossary row first.
+- Lead with the answer, then the evidence. A number names its ruler:
+  "2.84x provari's time", not "goal-v1 2.837".

@@ -14,7 +14,7 @@ checker. The goal moves; it, the milestones and the requirements are in
 | [`docs/product.md`](docs/product.md) | always: purpose, goal, milestones, requirements |
 | [`docs/decisions.md`](docs/decisions.md) | before proposing anything that touches scope, metric or process |
 | [`docs/architecture.md`](docs/architecture.md) | before adding or moving code |
-| [`docs/guidelines.md`](docs/guidelines.md) | before writing code |
+| [`docs/guidelines.md`](docs/guidelines.md) | before writing code or owner-facing text |
 | [`docs/gotchas.md`](docs/gotchas.md) | before touching search, table, proof, checker or measurement code |
 | [`docs/workflow.md`](docs/workflow.md) | before a plan, execution, audit or documentation session |
 | [`docs/bench.md`](docs/bench.md) | before measuring or appending a ledger row |
@@ -37,6 +37,22 @@ read-only `git`.
   plus an estimated gain and the cheapest decisive experiment.
 - "Should we X?": answer yes/no first, give the strongest case each way, then
   the cheapest decisive experiment.
+
+## Talking to the owner
+
+Rules and template: [`workflow.md`](docs/workflow.md#owner-interface).
+
+- Label every owner question **Goal**, **Direction** or **Detail**. Ask only
+  Goal and Direction, at most three per session, each with a
+  recommendation; decide Detail yourself and record it.
+- Open every report and session close with the five-line owner summary:
+  did it work, where are we, surprise, needed from you, next. Plain words,
+  [glossary](docs/bench.md#glossary) terms only.
+- One headline number on one ruler; a ruler change is announced as a
+  re-baseline, never silent.
+- Open a plan session by reading back the goal and the headline number.
+- Slop test: if it cost less to write than the owner needs to read it, cut
+  it. Budgets are ceilings, not targets.
 
 ## Correctness (non-negotiable)
 

@@ -4,25 +4,26 @@ Decisions that bind the whole product, not one initiative. A decision changes
 only through a new dated entry; an initiative's `decisions.md` holds what
 binds only that initiative.
 
-| # | Decision | Resolution |
-| --- | --- | --- |
-| PD1 | Reference and goal metric | latest provari release, all features, equal threads; `strong` + `held-out` sets; hand column kept as guard |
-| PD2 | Determinism | counters reproducible at `--threads 1`; threaded runs are claimed by checkers and repeat statistics |
-| PD3 | Output channels | result on stdout, human-readable logs and errors on stderr |
-| PD4 | Sequencing | `foundation` first, then `guided` -> `parallel` -> `proof-db` -> openings |
-| PD5 | Scope | learned guide, tablebases, threads and a proof database are in scope; web, UCI and draw/loss proofs are not |
-| PD6 | Claims and formats | both checkers, `.pvr` v1 is the claim format; the proof database is internal |
-| PD7 | Audits | code/architecture, documentation and workflow audits replace kill reviews |
-| PD8 | Roles and git authority | AI builds, tests and reviews; the owner guides, senses and commits |
-| PD9 | Configuration and CLI | `clap` + `serde` + `toml`; one typed config per command |
-| PD10 | Error model | typed errors per layer; exit codes mapped only in the binary |
-| PD11 | Documentation structure | standing docs in `docs/`; initiatives hold only initiative state |
-| PD12 | Reference pin and proof format | hold provari `v0.5.0` and `.pvr` v1; re-pin plan on or after 2026-12-07 |
-| PD13 | Threads for `beat-provari` | `N = 1` on both sides; `parallel` serves the opening milestones |
-| PD14 | `foundation` carry-overs | refactor wall gate a diagnostic; elapsed time; split when touched; pin `serde_json`; `goal-v1` books |
-| PD15 | Crate naming | `atomic-470m1` / `-check` / `-app`: letter prefix + repository string verbatim; `atomi` never a prefix |
-| PD16 | Best against best | best provari vs best `470MI`, one host and session, shared limits; a single-thread and a multi-thread score; defaults only |
-| PD17 | Reference frozen | provari `v0.5.0` and `.pvr` v1, no re-pin date; an upgrade is an owner-triggered plan |
+| # | Level | Decision | Resolution |
+| --- | --- | --- | --- |
+| PD1 | Goal | Reference and goal metric | latest provari release, all features, equal threads; `strong` + `held-out` sets; hand column kept as guard |
+| PD2 | Goal | Determinism | counters reproducible at `--threads 1`; threaded runs are claimed by checkers and repeat statistics |
+| PD3 | Detail | Output channels | result on stdout, human-readable logs and errors on stderr |
+| PD4 | Direction | Sequencing | `foundation` first, then `guided` -> `parallel` -> `proof-db` -> openings |
+| PD5 | Goal | Scope | learned guide, tablebases, threads and a proof database are in scope; web, UCI and draw/loss proofs are not |
+| PD6 | Goal | Claims and formats | both checkers, `.pvr` v1 is the claim format; the proof database is internal |
+| PD7 | Direction | Audits | code/architecture, documentation and workflow audits replace kill reviews |
+| PD8 | Direction | Roles and git authority | AI builds, tests and reviews; the owner guides, senses and commits |
+| PD9 | Detail | Configuration and CLI | `clap` + `serde` + `toml`; one typed config per command |
+| PD10 | Detail | Error model | typed errors per layer; exit codes mapped only in the binary |
+| PD11 | Detail | Documentation structure | standing docs in `docs/`; initiatives hold only initiative state |
+| PD12 | Goal | Reference pin and proof format | hold provari `v0.5.0` and `.pvr` v1; re-pin plan on or after 2026-12-07 |
+| PD13 | Goal | Threads for `beat-provari` | `N = 1` on both sides; `parallel` serves the opening milestones |
+| PD14 | Detail | `foundation` carry-overs | refactor wall gate a diagnostic; elapsed time; split when touched; pin `serde_json`; `goal-v1` books |
+| PD15 | Detail | Crate naming | `atomic-470m1` / `-check` / `-app`: letter prefix + repository string verbatim; `atomi` never a prefix |
+| PD16 | Goal | Best against best | best provari vs best `470MI`, one host and session, shared limits; a single-thread and a multi-thread score; defaults only |
+| PD17 | Goal | Reference frozen | provari `v0.5.0` and `.pvr` v1, no re-pin date; an upgrade is an owner-triggered plan |
+| PD18 | Direction | Owner interface | decision levels; five-line owner summary; dashboard with one headline; goal readback; intent-only kickoff prompts |
 
 ## PD1 — Reference and goal metric
 
@@ -197,6 +198,30 @@ facts about `v0.6.0` stand.
 **Consequences.** Scores name `v0.5.0`. If a later release is faster, they
 overstate the product claim; a provari-only timing of that release sizes the
 gap and is optional.
+
+## PD18 — Owner interface
+
+**Resolution (2026-12-02).** Every owner question and decision carries a
+level: Goal, Direction or Detail. The owner decides Goal and Direction; the
+AI decides Detail, records it, and the owner may veto. Reports and session
+closes open with a five-line owner summary in plain words;
+[`plans/README.md`](plans/README.md) is the owner's dashboard with one
+headline number; a ruler change is a Goal re-baseline; plan sessions open
+with a goal readback; goal changes wait for an initiative boundary unless
+the owner overrides; kickoff prompts carry intent only. Rules in
+[`workflow.md`](workflow.md#owner-interface), terms in the
+[glossary](bench.md#glossary). The index's level column was added with this
+entry; no resolution changed.
+**Why.** Owner: reports took too long to understand, owner decisions were
+too low-level and unranked, prose was too technical, and owner and AI
+understood the goal differently. Evidence: plans filled the 8 KB budget to
+within 0.3%; status "lines" reached ~900 characters; the tracked number
+moved 1.592 -> 2.837 by a change of reference and candidate setting, not of
+product; five goal changes in 15 days; AI-written kickoff prompts returned
+AI detail as owner intent.
+**Consequences.** `guided` report 8 gains an owner summary as the trial
+(added on top, body unchanged). The documentation audit checks summaries,
+dashboard and glossary; the workflow audit checks question levels.
 
 ## Carried forward from closed initiatives
 
