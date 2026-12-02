@@ -139,3 +139,4 @@ it.
 | 2026-12-01 | plan8 | `G12`: the reference-only grid chose `m1t` (`N=1`); `best-v1` 29 members; first multi-thread row **2.280** (15/24) and single-thread refresh **2.837** (15/20), candidate defaults; no candidate source change ([report8](report8.md)) |
 | 2026-12-02 | plan9 | `G11`: learned guide is the default; product rows use the `bundled-data` binary; best-v1 **1.5188** (19/24), goal-v1 **1.5785** (19/20); guard 0.9371 and hand tree identical; held-out 1.6853 / 1.4948 ([report9](report9.md)) |
 | 2026-12-02 | plan10 | `G8`: on x86 the guide carries **96.5%** of the per-node gap, dense stacks 71.7%; time per node 1.97–2.56x; x86-64-v3 build closes 62–72%; no row ([report10](report10.md)) |
+| 2026-12-02 | plan11 | `G8`: provari's AVX2 kernels, trees and `.pvr` identical; x86_64 re-baseline 1.7068 (16/20) → row **1.0664** (19/20); held-out 0.9999, guard 0.9491 ([report11](report11.md)) |

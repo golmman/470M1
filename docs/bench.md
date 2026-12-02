@@ -58,14 +58,15 @@ sections below.
 provari `v0.5.0`, 192 MB, 3-4-5 tablebases, 10 s. A plan that appends a
 ledger row updates its line and the [dashboard](plans/README.md); each
 value must match its row. The dashboard headline is the single-thread line
-(the next milestone); the multi-thread line is the goal. Every line below
-was read on aarch64 Linux (plans 4, 8, 9); a plan on another host re-reads
-the lines it compares against first ([`PD19`](decisions.md#pd19--no-fixed-bench-host)).
+(the next milestone); the multi-thread line is the goal. Each line names
+its host: the single-thread line was read on x86_64 (AMD Ryzen 9 5950X,
+guided plan 11), the others on aarch64 Linux (plans 4, 8, 9); a plan on
+another host re-reads the lines it compares against first ([`PD19`](decisions.md#pd19--no-fixed-bench-host)).
 
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |
-| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults, 1 thread | `<= 0.5` | 1.519 | 19/24 vs 23/24 | guided plan9 |
-| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (learned guide) | `< 1.0` | 1.579 | 19/20 vs 20/20 | guided plan9 |
+| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults, 1 thread | `<= 0.5` | 1.519 | 19/24 vs 23/24 | guided plan9 (aarch64) |
+| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (learned guide) | `< 1.0` | 1.066 | 19/20 vs 20/20 | guided plan11 (x86_64) |
 | `guided` step | model, 1 thread (`matched-v1`) | `--guide model` | `< 1.0` | 1.592 | 19/20 vs 20/20 | guided plan4 |
 | held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 1.461 | 5/5 | guided plan4 |
 | guard | hand, 1 thread | `--guide hand` | `<= 1.05` | 1.006 | 3/3 vs 3/3 | guided plan4 |
@@ -457,6 +458,7 @@ belong in its footnote or in the plan's `measurements/planN/README.md`.
 | guided plan8 | 2026-12-01 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 15/20 | **2.837** |
 | guided plan9 | 2026-12-02 | `best-v1` | `strong-best-v1` (24) | 1 | 3-4-5 | 10 s | 19/24 | **1.5188** |
 | guided plan9 | 2026-12-02 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 19/20 | **1.5785** |
+| guided plan11 | 2026-12-02 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 19/20 | **1.0664** |
 
 Foundation plan1 footnote. **Row A (`matched-v1`)**: reference `--guide model`,
 one thread, no tablebases; candidate `--guide hand`, same cap and memory;
@@ -669,6 +671,34 @@ name `5c54c2eda3d3`, the platform string and the candidate binary sha256.
 `P = 4`, `N = 1`, cap 10 s, memory 192 MB, seed 0. See
 `plans/guided/report9.md` and `plans/guided/measurements/plan9/`.
 
+Guided plan11 footnote. **Kernel row (`G8`), x86_64, not a search change.**
+Host: AMD Ryzen 9 5950X (AVX2, no AVX-512), container `fbedf432f84e`, cgroup
+quota 4 CPUs; a re-baseline from plan 9's aarch64 host (`PD19`), not
+comparable with the 1.5785 row. The candidate adds provari `v0.5.0`'s AVX2
+`change_rows`, `products`, `list`, `first_layer` and `later_layers` behind
+`is_x86_feature_detected!("avx2")`, with the portable code as the fallback.
+It is a `bundled-data` binary (sha256 `5ce0d396…6c9b`) run with no guide
+flag; the reference is `m1t`, 3 interleaved repeats. Coverage **19/20**;
+geomean **1.0664** over the 19 claimed cells in cell-id order 1.1571 /
+0.9934 / 0.9834 / 0.8536 / 0.9070 / 0.9819 / 1.2678 / 0.9254 / 1.2565 /
+0.7298 / 0.9485 / 1.0424 / 1.3457 / 1.2526 / 0.9710 / 1.1485 / 1.3211 /
+1.4891 / 1.0041; censored `1051b3d28a27` bound 1.0937; no unstable cell.
+Lengths vs mates 28/23, 37/37, 23/23, 18/18, 13/15, 17/17, 29/25, 17/21,
+31/24, 27/35, 11/11, 7/7, 31/31, 37/36, 13/13, 20/19, 24/24, 34/32, 7/7;
+`child_evals` equal plan 9's list cell for cell. Every claim (19/19) was
+accepted by both checkers; every reference proof (19/19) by `provari check`
+with tablebases. **Same-session re-baseline** (the base binary, sha256
+`241e100d…3b33`, same argv): **16/20**, geomean **1.7068**; censored
+`1051b3d28a27`, `1afa6ba696a7`, `b9a7ed7eb368`, `c2bf494a61e0`. Candidate /
+re-baseline **0.6248** (0.6124 on the 16 common cells). The trees are
+equal: 21 cells proved by both binaries have equal counters and `.pvr`
+bytes. Time per node, ours / provari's, is 0.95–1.14 per cell (geomean
+1.0509; node ratio 1.0147). `core` `instructions:u` is 18.471e9 → 8.628e9.
+**Held-out, after strong:** 5/5, geomean **0.9999**, delta −0.0665; base
+5/5 at 1.6712. **Guard:** `--guide hand` 3/3, geomean **0.9491**, `.pvr`
+sha256 equal to plan 9's. `P = 4`, `N = 1`, cap 10 s, memory 192 MB, seed
+0. See `plans/guided/report11.md` and `plans/guided/measurements/plan11/`.
+
 ## Pins
 
 | Pin | HEAD | Rows |
@@ -691,12 +721,19 @@ name `5c54c2eda3d3`, the platform string and the candidate binary sha256.
 | `470MI@<sha>` | _owner commits the guided plan4 tree_ | guided plan4 |
 | `470MI@<sha>` | _owner commits the guided plan8 tree (driver and tests only) | guided plan8 |
 | `470MI@<sha>` | _owner commits the guided plan9 tree (default switch and tests) | guided plan9 |
+| `470MI@<sha>` | _owner commits the guided plan11 tree (AVX2 kernels and tests) | guided plan11 |
 
 The product rename is decided (`MD4`, 2026-11-19): rows measured before the
 rename keep `470m1`; the first adapter row and later rows use `470MI`.
 
 ## History
 
+- **2026-12-02** — kernels and a host change (`G8`, guided plan11): the
+  single-thread line moves to x86_64 (AMD Ryzen 9 5950X) and is labelled
+  with its host. The same-session re-baseline reads **1.707** (16/20); with
+  provari's AVX2 guide kernels the score is **1.066** (19/20). The
+  multi-thread line stays on aarch64 (1.519), labelled. No set, digest,
+  cap or memory changed.
 - **2026-12-02** — default switch (`G11`, guided plan9): the learned guide
   becomes `prove`'s default; `--guide hand` stays the guard; the product rows
   call the `bundled-data` binary with no guide flag. Both scores are re-read

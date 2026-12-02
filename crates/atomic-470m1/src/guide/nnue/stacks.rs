@@ -4,7 +4,7 @@
 //! Provenance: adapted from provari `v0.5.0`
 //! (`b87d179c01ef8eae92a8ae93e4ca8b3df924dd71`) `src/nnue/sfnnv20.rs`
 //! (`Network`, `Stack`, `first_layer`, `later_layers`, `dot`, `clipped`,
-//! `squared`; portable only); see `PROVENANCE.md`.
+//! `squared`; the AVX2 kernels are in `avx2/`); see `PROVENANCE.md`.
 
 use crate::board::Color;
 
@@ -19,7 +19,7 @@ pub(super) const FC1: usize = 32;
 pub(super) const LAST: usize = 2 * FC0 + 2 * FC1;
 /// The layer stacks a position chooses among.
 pub(super) const STACKS: usize = 192;
-const WEIGHT_SCALE_BITS: u32 = 6;
+pub(super) const WEIGHT_SCALE_BITS: u32 = 6;
 
 pub struct Network {
     pub(super) biases: Box<[i16; HALF]>,
@@ -50,6 +50,21 @@ pub(super) struct Stack {
 /// The first dense layer, over the first layer's nonzero chunks only: a
 /// chunk of zeros adds nothing to any output.
 pub(super) fn first_layer(weights: &[i8], transformed: &Transformed, sums: &mut [i32; FC0]) {
+    #[cfg(target_arch = "x86_64")]
+    if std::arch::is_x86_feature_detected!("avx2") {
+        // SAFETY: the processor has AVX2.
+        unsafe { super::avx2::first_layer(weights, transformed, sums) };
+        return;
+    }
+    first_layer_portable(weights, transformed, sums);
+}
+
+/// `first_layer` one nonzero chunk at a time.
+pub(super) fn first_layer_portable(
+    weights: &[i8],
+    transformed: &Transformed,
+    sums: &mut [i32; FC0],
+) {
     let [even, odd] = transformed.nonzero();
     for &chunk in even.iter().chain(odd) {
         let chunk = usize::from(chunk);
@@ -66,6 +81,16 @@ pub(super) fn first_layer(weights: &[i8], transformed: &Transformed, sums: &mut 
 /// sum over all four, with the first layer's last two sums added and taken
 /// away.
 pub(super) fn later_layers(stack: &Stack, sums: &[i32; FC0]) -> i32 {
+    #[cfg(target_arch = "x86_64")]
+    if std::arch::is_x86_feature_detected!("avx2") {
+        // SAFETY: the processor has AVX2.
+        return unsafe { super::avx2::later_layers(stack, sums) };
+    }
+    later_layers_portable(stack, sums)
+}
+
+/// `later_layers` with the plain dot product.
+pub(super) fn later_layers_portable(stack: &Stack, sums: &[i32; FC0]) -> i32 {
     let mut inputs = [0u8; LAST];
     let (first, second) = inputs.split_at_mut(2 * FC0);
     for (index, &sum) in sums.iter().enumerate() {

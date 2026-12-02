@@ -2,8 +2,8 @@
 //!
 //! Provenance: adapted from provari `v0.5.0`
 //! (`b87d179c01ef8eae92a8ae93e4ca8b3df924dd71`) `src/nnue/sfnnv20.rs`
-//! (`Accumulator`, `RefreshCache`, `change_rows`, `List`; portable only);
-//! see `PROVENANCE.md`.
+//! (`Accumulator`, `RefreshCache`, `change_rows`, `List`; the AVX2 kernel
+//! is in `avx2/`); see `PROVENANCE.md`.
 
 use std::mem::MaybeUninit;
 
@@ -69,6 +69,9 @@ impl RefreshCache {
     }
 }
 
+/// A side's values, `to`: those of `from` less the rows `removed` plus the
+/// rows `added`, of HALF weights each. Sums wrap, so the values are those
+/// of applying the rows one after the other, in any order.
 pub(super) fn change_rows(
     weights: &[i8],
     from: &[i16; HALF],
@@ -83,6 +86,24 @@ pub(super) fn change_rows(
             .all(|&row| (row as usize + 1) * HALF <= weights.len()),
         "invariant: every network row lies inside its weights"
     );
+    #[cfg(target_arch = "x86_64")]
+    if std::arch::is_x86_feature_detected!("avx2") {
+        // SAFETY: the processor has AVX2, and every row lies inside
+        // `weights`.
+        unsafe { super::avx2::change_rows(weights, from, to, removed, added) };
+        return;
+    }
+    change_rows_portable(weights, from, to, removed, added);
+}
+
+/// `change_rows` one row after the other.
+pub(super) fn change_rows_portable(
+    weights: &[i8],
+    from: &[i16; HALF],
+    to: &mut [i16; HALF],
+    removed: &[u32],
+    added: &[u32],
+) {
     *to = *from;
     for &row in removed {
         let row = &weights[row as usize * HALF..(row as usize + 1) * HALF];

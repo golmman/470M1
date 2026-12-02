@@ -1,8 +1,8 @@
 # Plan 11 — G8: provari's guide kernels
 
 **Item:** G8 (lever L3). **Session:** plan, then execution. **Status:**
-planned 2026-12-02. **Owner (2026-12-02):** readback confirmed; Direction:
-copy provari's kernels, not a compile-twice build.
+executed 2026-12-02 ([report11](report11.md)). **Owner:** readback confirmed;
+Direction: copy provari's kernels, not a compile-twice build.
 
 ## Goal
 

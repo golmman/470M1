@@ -8,9 +8,13 @@
 //! `PROVENANCE.md`.
 
 mod accumulator;
+#[cfg(target_arch = "x86_64")]
+mod avx2;
 mod board;
 mod format;
 mod inputs;
+#[cfg(test)]
+mod kernel_tests;
 mod rows;
 mod shared;
 mod stacks;

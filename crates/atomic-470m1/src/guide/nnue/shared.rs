@@ -3,8 +3,8 @@
 //!
 //! Provenance: fragments of provari `v0.5.0`
 //! (`b87d179c01ef8eae92a8ae93e4ca8b3df924dd71`) `src/nnue/legacy.rs`
-//! (`Reader`, `Transformed`, `changed_squares`, portable paths only); see
-//! `PROVENANCE.md`.
+//! (`Reader`, `Transformed`, `changed_squares`; the AVX2 `list` kernel is
+//! in `avx2/`); see `PROVENANCE.md`.
 
 use std::fmt;
 
@@ -13,7 +13,7 @@ pub(super) const HALF: usize = 512;
 /// The first layer's values both sides': 1024, as `Transformed` holds them.
 pub(super) const INPUTS: usize = 1024;
 /// The chunks of four outputs.
-const CHUNKS: usize = INPUTS / 4;
+pub(super) const CHUNKS: usize = INPUTS / 4;
 
 /// A file that ended before its header or weights did.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -125,6 +125,17 @@ impl Transformed {
     /// Lists the nonzero chunks of `values`, for a network that writes them
     /// itself: eight chunks at a time, even and odd indices apart.
     pub(super) fn list(&mut self) {
+        #[cfg(target_arch = "x86_64")]
+        if std::arch::is_x86_feature_detected!("avx2") {
+            // SAFETY: the processor has AVX2.
+            self.counts = unsafe { super::avx2::list(&self.values, &mut self.chunks) };
+            return;
+        }
+        self.list_portable();
+    }
+
+    /// `list` one chunk at a time.
+    pub(super) fn list_portable(&mut self) {
         self.counts = [0; 2];
         for (index, chunk) in self.values.as_chunks::<4>().0.iter().enumerate() {
             let parity = index % 2;

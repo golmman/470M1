@@ -3,8 +3,9 @@
 //!
 //! The network is a local input, as the tablebases are, and is loaded once at
 //! the edge; the search keeps it behind the `Guide` seam. Only the pruned
-//! `PRV2` format is read. The implementation is portable (no SIMD intrinsics)
-//! and bit-exact with the pinned upstream.
+//! `PRV2` format is read. The implementation is portable, with provari's
+//! AVX2 kernels on x86_64 behind run-time detection, and is bit-exact with
+//! the pinned upstream.
 //!
 //! Provenance: adapted from provari `v0.5.0`
 //! (`b87d179c01ef8eae92a8ae93e4ca8b3df924dd71`) `src/model.rs`,

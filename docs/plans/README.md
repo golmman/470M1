@@ -15,20 +15,22 @@ checkers ([`product.md`](../product.md)).
 
 ## Where we are
 
-As of `guided` plan 9, 2026-12-02, read on the aarch64 (Apple) host.
+As of `guided` plan 11, 2026-12-02. Re-baselined: the headline moved from
+the aarch64 (Apple) host to an x86_64 host (AMD Ryzen 9 5950X), where the
+session ran.
 
 | Score | Now | Before | Target |
 | --- | --- | --- | --- |
-| **Headline: one thread, defaults** | **1.58x** provari's time, 19/20 proved | 2.84x, 15/20 (`guided` plan 8) | below 1.0x |
-| Goal: provari at its best | 1.52x, 19/24 proved | 2.28x, 15/24 (`guided` plan 8) | 0.5x or less |
+| **Headline: one thread, defaults** (x86_64) | **1.07x** provari's time, 19/20 proved | 1.71x, 16/20 (same machine, old code; 1.58x on aarch64) | below 1.0x |
+| Goal: provari at its best (aarch64) | 1.52x, 19/24 proved | 2.28x, 15/24 (`guided` plan 8) | 0.5x or less |
 
-In plain words: with default settings `470MI` takes about 1.6 times as long
-as provari and proves 19 of the 20 positions provari proves. The learned
-guide used to be opt-in; it is now how the prover runs by default. On that
-machine provari is fastest on one thread, so both rows use the same provari
-setup on slightly different position lists. Every claimed win so far passed
-both checkers. The machine changes between sessions; each plan reads its
-scores on the machine it runs on and calls a new machine a re-baseline.
+In plain words: with default settings `470MI` now takes about 1.07 times as
+long as provari on one thread and proves 19 of the 20 positions provari
+proves. The learned guide now uses provari's fast code for this kind of
+processor. The search is unchanged. The goal row was last read on the Apple
+machine and is not re-read yet. Every claimed win so far passed both
+checkers. Scores hold per machine; each plan reads them on the machine it
+runs on and calls a new machine a re-baseline.
 
 ## Waiting for you
 
@@ -45,7 +47,7 @@ Nothing.
 | [`parity`](parity/initiative.md) | founding goal | closed 2026-11-17: as fast as provari's hand guide, 0.945 ([report5](parity/report5.md)) |
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
-| [`guided`](guided/initiative.md) | `beat-provari` | open: headline 1.58x; the guide is 96% of the per-node gap; next: its fast kernels ([report10](guided/report10.md)) |
+| [`guided`](guided/initiative.md) | `beat-provari` | open: headline 1.07x (x86_64) with the guide kernels; next: the last 5% per node ([report11](guided/report11.md)) |
 
 ## Milestone map
 
