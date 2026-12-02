@@ -24,6 +24,7 @@ binds only that initiative.
 | PD16 | Goal | Best against best | best provari vs best `470MI`, one host and session, shared limits; a single-thread and a multi-thread score; defaults only |
 | PD17 | Goal | Reference frozen | provari `v0.5.0` and `.pvr` v1, no re-pin date; an upgrade is an owner-triggered plan |
 | PD18 | Direction | Owner interface | decision levels; five-line owner summary; dashboard with one headline; goal readback; intent-only kickoff prompts |
+| PD19 | Goal | No fixed bench host | each session probes its machine; scores hold per host; a host change re-baselines without asking; no build-time CPU assumption |
 
 ## PD1 — Reference and goal metric
 
@@ -222,6 +223,29 @@ AI detail as owner intent.
 **Consequences.** `guided` report 8 gains an owner summary as the trial
 (added on top, body unchanged). The documentation audit checks summaries,
 dashboard and glossary; the workflow audit checks question levels.
+
+## PD19 — No fixed bench host
+
+**Resolution (2026-12-02).** No host is the bench host. Every measuring
+session first probes its machine (architecture, CPU model and vector
+features, `nproc` and CPU quota, memory, governor, container name) and
+records it in `env.json`. A score holds only on the host it was read on.
+When a plan's host differs from that of the scoreboard line it compares
+against, the plan re-reads that line on its own host before any lever, and
+the owner summary says "re-baselined: host A -> host B"; this is
+pre-authorised, not an owner question. The prover makes no build-time CPU
+assumption: product builds keep Rust's default target, and CPU-specific
+code needs run-time feature detection, a portable fallback and bit-identical
+results. A lever is chosen on the host present; its report names the CPU
+families it did not measure. `best-v1`'s configuration stays frozen
+(`PD16`); a host with `P != 4` says so beside the multi-thread score.
+Amends `PD16` ("one host").
+**Why.** Owner: we can never be sure about the host. `guided` plan 10 ran on
+x86_64 instead of the planned aarch64, and its per-node gap read 1.97–2.56x
+there against 1.63–1.89x on aarch64, so a score carried across hosts misleads.
+**Consequences.** The scoreboard and dashboard name each score's host; the
+open bench-host question is withdrawn; `-C target-cpu` builds stay
+diagnostics, never product rows.
 
 ## Carried forward from closed initiatives
 

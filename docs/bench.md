@@ -48,7 +48,7 @@ sections below.
 | nodes, `child_evals` | work counters: how much the search examined; identical on every one-thread run |
 | row, ledger | a row is one dated measurement; the ledger lists them and is never rewritten |
 | time per node | a side's time divided by its nodes; a score is time per node times the node ratio |
-| host, bench host | the machine a score is measured on; scores compare only within one host |
+| host, bench host | the machine a score is measured on; scores compare only within one host. No host is fixed: each plan uses the machine it runs on (`PD19`) |
 | dense layers, kernels | the learned guide's last scoring step; kernels are its hand-vectorised versions for one CPU family |
 
 ## Scoreboard
@@ -58,7 +58,9 @@ sections below.
 provari `v0.5.0`, 192 MB, 3-4-5 tablebases, 10 s. A plan that appends a
 ledger row updates its line and the [dashboard](plans/README.md); each
 value must match its row. The dashboard headline is the single-thread line
-(the next milestone); the multi-thread line is the goal.
+(the next milestone); the multi-thread line is the goal. Every line below
+was read on aarch64 Linux (plans 4, 8, 9); a plan on another host re-reads
+the lines it compares against first ([`PD19`](decisions.md#pd19--no-fixed-bench-host)).
 
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |
@@ -236,7 +238,8 @@ cell is in the set.
 ## Reading rules (do not violate these when appending a row)
 
 1. **Same session, same host.** A factor compares two walls measured back to
-   back on one host. Cross-host precision is not enough to call a lever.
+   back on one host. Cross-host precision is not enough to call a lever. The
+   host is probed, not assumed (`PD19`); `env.json` records it.
 2. **Wall is the product metric; `child_evals` is the mechanism metric.** A
    child-eval cut that does not move the wall is a mechanism finding, not a
    speed win — and a wall win at identical evals is a per-node cost effect.

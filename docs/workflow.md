@@ -95,7 +95,8 @@ numbered lines, in plain words, without item ids or hashes:
 
 **Headline number.** The dashboard shows one: the score of the next
 milestone, the goal score beside it. A ruler change (reference, set, cap,
-threads rule) is a Goal decision, never a side effect; the next summary
+threads rule) is a Goal decision, never a side effect (a new host is
+pre-authorised, `PD19`); the next summary
 says "re-baselined: X -> Y because Z".
 
 **Goal readback.** A plan session opens with one sentence to the owner: the

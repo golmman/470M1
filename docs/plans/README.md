@@ -15,7 +15,7 @@ checkers ([`product.md`](../product.md)).
 
 ## Where we are
 
-As of `guided` plan 9, 2026-12-02.
+As of `guided` plan 9, 2026-12-02, read on the aarch64 (Apple) host.
 
 | Score | Now | Before | Target |
 | --- | --- | --- | --- |
@@ -24,18 +24,19 @@ As of `guided` plan 9, 2026-12-02.
 
 In plain words: with default settings `470MI` takes about 1.6 times as long
 as provari and proves 19 of the 20 positions provari proves. The learned
-guide used to be opt-in; it is now how the prover runs by default. On this
+guide used to be opt-in; it is now how the prover runs by default. On that
 machine provari is fastest on one thread, so both rows use the same provari
 setup on slightly different position lists. Every claimed win so far passed
-both checkers.
+both checkers. The machine changes between sessions; each plan reads its
+scores on the machine it runs on and calls a new machine a re-baseline.
 
 ## Waiting for you
 
-| Level | Question | Recommendation |
-| --- | --- | --- |
-| Goal | Is the x86 machine used for `guided` plan 10 the bench host from now on? Silence: the next plan re-reads the score on the host it runs on | say which host you keep; scores are per host, and x86 reads about 2.2x on three test positions today |
+Nothing.
 
-Answered 2026-12-02 (Direction): stay on `guided` and find where the time per node goes before `parallel` ([report10](guided/report10.md)).
+- Answered 2026-12-02 (Goal): no fixed bench host; each session checks its
+  machine and measures there ([`PD19`](../decisions.md#pd19--no-fixed-bench-host)).
+- Answered 2026-12-02 (Direction): stay on `guided` and find where the time per node goes before `parallel` ([report10](guided/report10.md)).
 
 ## Initiatives
 

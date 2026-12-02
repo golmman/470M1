@@ -44,6 +44,8 @@ justification in the code and a finding in the next code audit.
   1 thread; identical counters, or the tree change is the result.
 - `unsafe` only for a measured win, with a `// SAFETY:` comment and a guard
   test or gate.
+- No build-time CPU assumption (`PD19`): CPU-specific code sits behind
+  run-time feature detection with a portable, bit-identical fallback.
 
 ## Errors
 
