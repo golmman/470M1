@@ -1,0 +1,152 @@
+{
+ "session": "guided plan 12",
+ "status": "sizing only; no row",
+ "basis": {
+  "headline_factor": 1.0664,
+  "headline_time_per_node": 1.0509,
+  "node_ratio_19_cells": 1.0147,
+  "ref_us_per_node_4_cells": 2.2506,
+  "our_us_per_node_4_cells": {
+   "18985b7b1ff9": 2.2769,
+   "1afa6ba696a7": 2.262,
+   "db6a741c723f": 2.411,
+   "core": 2.5058
+  }
+ },
+ "(a)_per_node_parity": {
+  "factor": 1.0147,
+  "reaches_below_one": false,
+  "reading": "time per node at 1.0 leaves the 19-cell node ratio; it is above 1.0, so per-node work alone cannot beat provari on this ruler",
+  "cheapest_decisive_experiment": "none needed: this is plan 11's claimed tree, re-read",
+  "read_levers_closed": {
+   "note": "not per-node parity: only the read positive categories move, our faster legality and allocator stay",
+   "model_step_only": {
+    "four_cell_time_per_node_ratio": 0.9964,
+    "factor": 1.0111
+   },
+   "model_step_and_numbers": {
+    "four_cell_time_per_node_ratio": 0.9544,
+    "factor": 0.9685
+   }
+  }
+ },
+ "(b)_l1_memo": {
+  "pure_categories": [
+   "guide: first layer",
+   "guide: transform",
+   "guide: dense stacks"
+  ],
+  "model_dots_separable": false,
+  "pure_us_per_node_by_cell": {
+   "18985b7b1ff9": 0.4889,
+   "1afa6ba696a7": 0.4154,
+   "db6a741c723f": 0.4258,
+   "core": 0.4162
+  },
+  "pure_us_per_node_mean": 0.4366,
+  "pure_share_of_our_time": 0.1847,
+  "r_range": [
+   1.3,
+   1.51
+  ],
+  "gain_us_per_node": {
+   "1.3": 0.1007,
+   "1.51": 0.1475
+  },
+  "factor_delta": {
+   "1.3": 0.0454,
+   "1.51": 0.0665
+  },
+  "headline_after": {
+   "r_1.30": 1.021,
+   "r_1.51": 0.9999
+  },
+  "placement_cost": {
+   "18985b7b1ff9": {
+    "expansions": 1035372,
+    "distinct_positions": [
+     796440,
+     685677
+    ],
+    "memo_12_b_mb": [
+     9.56,
+     8.23
+    ],
+    "transformed_1552_b_mb": [
+     1236.1,
+     1064.2
+    ]
+   },
+   "1afa6ba696a7": {
+    "expansions": 1551904,
+    "distinct_positions": [
+     1193772,
+     1027751
+    ],
+    "memo_12_b_mb": [
+     14.33,
+     12.33
+    ],
+    "transformed_1552_b_mb": [
+     1852.7,
+     1595.1
+    ]
+   },
+   "db6a741c723f": {
+    "expansions": 374151,
+    "distinct_positions": [
+     287808,
+     247782
+    ],
+    "memo_12_b_mb": [
+     3.45,
+     2.97
+    ],
+    "transformed_1552_b_mb": [
+     446.7,
+     384.6
+    ]
+   },
+   "core": {
+    "expansions": 177479,
+    "distinct_positions": [
+     136522,
+     117536
+    ],
+    "memo_12_b_mb": [
+     1.64,
+     1.41
+    ],
+    "transformed_1552_b_mb": [
+     211.9,
+     182.4
+    ]
+   }
+  },
+  "cheapest_decisive_experiment": "memo only `output_for`'s value for the `core` cell and time it; one cell, one build"
+ },
+ "(c)_nodes": {
+  "six_cells": [
+   "dfc0cc9f9cf8",
+   "b9a7ed7eb368",
+   "dd3f89766a40",
+   "61e7a0c5244b",
+   "889610a7f3d7",
+   "c2bf494a61e0"
+  ],
+  "node_ratios": {
+   "dfc0cc9f9cf8": 1.3086,
+   "b9a7ed7eb368": 1.2311,
+   "dd3f89766a40": 1.2534,
+   "61e7a0c5244b": 1.1801,
+   "889610a7f3d7": 1.1926,
+   "c2bf494a61e0": 1.1402
+  },
+  "log_share_of_net_node_ratio": 4.23,
+  "node_ratio_without_excess": 0.9538,
+  "factor_without_excess": 1.0024,
+  "reading": "the six carry more than the whole net node ratio; the other 13 are net negative. Removing their excess alone would take the 19-cell factor to about 1.00",
+  "cheapest_decisive_experiment": "count our extra nodes per proof move on one cell against provari's tree; no build"
+ },
+ "note": "Each lever is a what-if from a measured share and a stated assumption, not a row. The per-node split is this session's; the 19-cell tree and factor are plan 11's."
+}

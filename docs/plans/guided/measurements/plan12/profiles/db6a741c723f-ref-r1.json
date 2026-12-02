@@ -1,0 +1,1189 @@
+{
+ "cell": "db6a741c723f",
+ "side": "ref",
+ "repeat": 1,
+ "event": "cycles:u,instructions:u -F 4000 (user space, perf_event_paranoid 2)",
+ "report": "perf script -F event,period,ip,sym,dso, aggregated by (dso, symbol); period is the event count of the samples",
+ "cycles": 6116516547,
+ "instructions": 16028331859,
+ "samples": 5415,
+ "samples_instructions": 5316,
+ "symbols": [
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::variant::Atomic as provari::dfpn::Variant>::children",
+   "cycles:u": {
+    "period": 502602908,
+    "samples": 429
+   },
+   "instructions:u": {
+    "period": 1234848419,
+    "samples": 399
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "provari::nnue::sfnnv20::avx2::change_rows",
+   "cycles:u": {
+    "period": 483441452,
+    "samples": 414
+   },
+   "instructions:u": {
+    "period": 1230172517,
+    "samples": 402
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::board::Position>::checked_after",
+   "cycles:u": {
+    "period": 430427206,
+    "samples": 368
+   },
+   "instructions:u": {
+    "period": 1250316954,
+    "samples": 398
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::board::Position>::pseudo_legal",
+   "cycles:u": {
+    "period": 330246065,
+    "samples": 282
+   },
+   "instructions:u": {
+    "period": 901121996,
+    "samples": 286
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::dfpn::Dfpn>::evaluate",
+   "cycles:u": {
+    "period": 275518337,
+    "samples": 236
+   },
+   "instructions:u": {
+    "period": 788409576,
+    "samples": 256
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "shakmaty::attacks::attacks",
+   "cycles:u": {
+    "period": 214647080,
+    "samples": 183
+   },
+   "instructions:u": {
+    "period": 548478594,
+    "samples": 178
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::dfpn::Dfpn>::mid",
+   "cycles:u": {
+    "period": 214099427,
+    "samples": 182
+   },
+   "instructions:u": {
+    "period": 581580468,
+    "samples": 190
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::board::Position>::effect",
+   "cycles:u": {
+    "period": 209900305,
+    "samples": 179
+   },
+   "instructions:u": {
+    "period": 537549774,
+    "samples": 175
+   }
+  },
+  {
+   "dso": "/usr/lib64/libc.so.6",
+   "symbol": "__memmove_avx_unaligned_erms",
+   "cycles:u": {
+    "period": 200301405,
+    "samples": 172
+   },
+   "instructions:u": {
+    "period": 606747486,
+    "samples": 190
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "provari::nnue::sfnnv20::avx2::first_layer",
+   "cycles:u": {
+    "period": 197080447,
+    "samples": 168
+   },
+   "instructions:u": {
+    "period": 497540520,
+    "samples": 160
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::moves::Mover>::exposes",
+   "cycles:u": {
+    "period": 190839781,
+    "samples": 163
+   },
+   "instructions:u": {
+    "period": 581549611,
+    "samples": 189
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::moves::Mover>::new",
+   "cycles:u": {
+    "period": 167879548,
+    "samples": 143
+   },
+   "instructions:u": {
+    "period": 345848363,
+    "samples": 111
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::board::Position>::legal",
+   "cycles:u": {
+    "period": 165350507,
+    "samples": 141
+   },
+   "instructions:u": {
+    "period": 454559230,
+    "samples": 146
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::nnue::sfnnv20::Network>::follow",
+   "cycles:u": {
+    "period": 161104779,
+    "samples": 137
+   },
+   "instructions:u": {
+    "period": 449077146,
+    "samples": 145
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::moves::Mover>::plain",
+   "cycles:u": {
+    "period": 131331459,
+    "samples": 113
+   },
+   "instructions:u": {
+    "period": 339019344,
+    "samples": 111
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::dfpn::Dfpn>::read_filter",
+   "cycles:u": {
+    "period": 129643113,
+    "samples": 111
+   },
+   "instructions:u": {
+    "period": 298102538,
+    "samples": 97
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::dfpn::Dfpn>::store",
+   "cycles:u": {
+    "period": 129273025,
+    "samples": 110
+   },
+   "instructions:u": {
+    "period": 318513880,
+    "samples": 103
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "provari::format::legal_moves",
+   "cycles:u": {
+    "period": 127093068,
+    "samples": 109
+   },
+   "instructions:u": {
+    "period": 364191141,
+    "samples": 103
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::board::Position>::play",
+   "cycles:u": {
+    "period": 126075965,
+    "samples": 108
+   },
+   "instructions:u": {
+    "period": 388674251,
+    "samples": 118
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::proofs::Proofs>::get",
+   "cycles:u": {
+    "period": 108212113,
+    "samples": 92
+   },
+   "instructions:u": {
+    "period": 235587308,
+    "samples": 77
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::dfpn::Dfpn>::features",
+   "cycles:u": {
+    "period": 97287973,
+    "samples": 83
+   },
+   "instructions:u": {
+    "period": 292068483,
+    "samples": 94
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::moves::Mover>::gives_check",
+   "cycles:u": {
+    "period": 95153155,
+    "samples": 82
+   },
+   "instructions:u": {
+    "period": 263943923,
+    "samples": 85
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "provari::board::pawn_moves_to",
+   "cycles:u": {
+    "period": 92375483,
+    "samples": 79
+   },
+   "instructions:u": {
+    "period": 238294109,
+    "samples": 75
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::proofs::Proofs>::insert",
+   "cycles:u": {
+    "period": 82690956,
+    "samples": 70
+   },
+   "instructions:u": {
+    "period": 197403231,
+    "samples": 64
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "provari::nnue::legacy::avx2::list",
+   "cycles:u": {
+    "period": 80924258,
+    "samples": 69
+   },
+   "instructions:u": {
+    "period": 176803748,
+    "samples": 57
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::dfpn::Dfpn>::prefetch_child",
+   "cycles:u": {
+    "period": 76275372,
+    "samples": 65
+   },
+   "instructions:u": {
+    "period": 261505059,
+    "samples": 85
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "provari::dfpn::atomic::scale",
+   "cycles:u": {
+    "period": 76210515,
+    "samples": 65
+   },
+   "instructions:u": {
+    "period": 157114525,
+    "samples": 51
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::variant::Atomic as provari::dfpn::Variant>::scored",
+   "cycles:u": {
+    "period": 73898017,
+    "samples": 63
+   },
+   "instructions:u": {
+    "period": 174142019,
+    "samples": 57
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::table::Table>::get",
+   "cycles:u": {
+    "period": 70330766,
+    "samples": 60
+   },
+   "instructions:u": {
+    "period": 162406653,
+    "samples": 53
+   }
+  },
+  {
+   "dso": "/usr/lib64/libc.so.6",
+   "symbol": "__memset_avx2_unaligned_erms",
+   "cycles:u": {
+    "period": 63960840,
+    "samples": 110
+   },
+   "instructions:u": {
+    "period": 10816825,
+    "samples": 34
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "provari::nnue::sfnnv20::avx2::later_layers",
+   "cycles:u": {
+    "period": 61259578,
+    "samples": 54
+   },
+   "instructions:u": {
+    "period": 223072927,
+    "samples": 73
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::moves::Mover>::threats",
+   "cycles:u": {
+    "period": 58676418,
+    "samples": 50
+   },
+   "instructions:u": {
+    "period": 117052970,
+    "samples": 38
+   }
+  },
+  {
+   "dso": "u64, u32), bool), Output = core::option::Option<shakmaty::m::Move>>>::{closure#1}>::{closure#0}>>>::attacker_to_move (/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::format::Walk<provari::format::FromSearch<provari::format::walk_search<provari::write_proof<&mut dyn for<'a, 'b> core::ops::function::FnMut<(&'a shakmaty::position::variant::Atomic, &'b",
+   "cycles:u": {
+    "period": 55947142,
+    "samples": 48
+   },
+   "instructions:u": {
+    "period": 183848207,
+    "samples": 52
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "provari::nnue::sfnnv20::avx2::products",
+   "cycles:u": {
+    "period": 51605291,
+    "samples": 44
+   },
+   "instructions:u": {
+    "period": 123489852,
+    "samples": 40
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::nnue::sfnnv20::Board>::row",
+   "cycles:u": {
+    "period": 49272852,
+    "samples": 42
+   },
+   "instructions:u": {
+    "period": 80968433,
+    "samples": 26
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::nnue::sfnnv20::Network>::output_for",
+   "cycles:u": {
+    "period": 49247203,
+    "samples": 42
+   },
+   "instructions:u": {
+    "period": 77390845,
+    "samples": 24
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "roundf",
+   "cycles:u": {
+    "period": 45769775,
+    "samples": 40
+   },
+   "instructions:u": {
+    "period": 89722576,
+    "samples": 30
+   }
+  },
+  {
+   "dso": "[unknown]",
+   "symbol": "[unknown]",
+   "cycles:u": {
+    "period": 39778472,
+    "samples": 155
+   },
+   "instructions:u": {
+    "period": 20275659,
+    "samples": 147
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::dfpn::Dfpn>::simulate_defences",
+   "cycles:u": {
+    "period": 39623394,
+    "samples": 34
+   },
+   "instructions:u": {
+    "period": 160390461,
+    "samples": 52
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "provari::nnue::sfnnv20::change_rows",
+   "cycles:u": {
+    "period": 31680188,
+    "samples": 27
+   },
+   "instructions:u": {
+    "period": 127761165,
+    "samples": 41
+   }
+  },
+  {
+   "dso": "/usr/lib64/libm.so.6",
+   "symbol": "__logf_fma",
+   "cycles:u": {
+    "period": 28124270,
+    "samples": 24
+   },
+   "instructions:u": {
+    "period": 86534065,
+    "samples": 28
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::moves::Mover>::blasted_cheaply",
+   "cycles:u": {
+    "period": 26968421,
+    "samples": 23
+   },
+   "instructions:u": {
+    "period": 65048110,
+    "samples": 21
+   }
+  },
+  {
+   "dso": "/usr/lib64/libm.so.6",
+   "symbol": "__powf_fma",
+   "cycles:u": {
+    "period": 24624943,
+    "samples": 21
+   },
+   "instructions:u": {
+    "period": 18364061,
+    "samples": 6
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "provari::moves::replies",
+   "cycles:u": {
+    "period": 24619238,
+    "samples": 21
+   },
+   "instructions:u": {
+    "period": 135389320,
+    "samples": 44
+   }
+  },
+  {
+   "dso": "/usr/lib64/libm.so.6",
+   "symbol": "__expf_fma",
+   "cycles:u": {
+    "period": 23475266,
+    "samples": 20
+   },
+   "instructions:u": {
+    "period": 52022593,
+    "samples": 17
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::dfpn::Dfpn>::simulate",
+   "cycles:u": {
+    "period": 18772411,
+    "samples": 16
+   },
+   "instructions:u": {
+    "period": 31092950,
+    "samples": 10
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::board::Position>::king_attacked",
+   "cycles:u": {
+    "period": 18740676,
+    "samples": 16
+   },
+   "instructions:u": {
+    "period": 44963961,
+    "samples": 14
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::variant::Atomic as provari::dfpn::Variant>::open_group",
+   "cycles:u": {
+    "period": 17606936,
+    "samples": 15
+   },
+   "instructions:u": {
+    "period": 68257546,
+    "samples": 22
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::moves::Mover>::connectable",
+   "cycles:u": {
+    "period": 17606408,
+    "samples": 15
+   },
+   "instructions:u": {
+    "period": 43836139,
+    "samples": 14
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "provari::moves::exploding_capture",
+   "cycles:u": {
+    "period": 17589577,
+    "samples": 15
+   },
+   "instructions:u": {
+    "period": 21325879,
+    "samples": 7
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "core::slice::sort::unstable::quicksort::quicksort::<(bool, u32, provari::board::Move), <[(bool, u32, provari::board::Move)]>::sort_unstable_by_key<(bool, u32), <provari::format::Walk<provari::format::FromSearch<provari::format::walk_search<provari::write_proof<provari::run::{closure#0}::{closure#0}>::{closure#1}>::{closure#0}>>>::prove::{closure#0}>::{closure#0}>",
+   "cycles:u": {
+    "period": 13889897,
+    "samples": 12
+   },
+   "instructions:u": {
+    "period": 31796712,
+    "samples": 9
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u64>",
+   "cycles:u": {
+    "period": 10490078,
+    "samples": 9
+   },
+   "instructions:u": {
+    "period": 10688334,
+    "samples": 3
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::nnue::sfnnv20::Network>::sum_threats",
+   "cycles:u": {
+    "period": 9386713,
+    "samples": 8
+   },
+   "instructions:u": {
+    "period": 42484052,
+    "samples": 14
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::nnue::sfnnv20::Network>::restart_piece_squares",
+   "cycles:u": {
+    "period": 8221908,
+    "samples": 7
+   },
+   "instructions:u": {
+    "period": 28172929,
+    "samples": 9
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<core::ops::range::Range<usize> as core::iter::traits::iterator::Iterator>::min_by_key::<(bool, u32), <provari::table::Table>::put::{closure#1}>",
+   "cycles:u": {
+    "period": 7037011,
+    "samples": 6
+   },
+   "instructions:u": {
+    "period": 18517201,
+    "samples": 6
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::nnue::sfnnv20::Network>::transform_for",
+   "cycles:u": {
+    "period": 5870138,
+    "samples": 5
+   },
+   "instructions:u": {
+    "period": 24531237,
+    "samples": 8
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "provari::format::won_at_once",
+   "cycles:u": {
+    "period": 5853657,
+    "samples": 5
+   },
+   "instructions:u": {
+    "period": 20939679,
+    "samples": 6
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::dfpn::Dfpn>::add_proof",
+   "cycles:u": {
+    "period": 4696859,
+    "samples": 4
+   },
+   "instructions:u": {
+    "period": 3109969,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::dfpn::Dfpn>::record_proof::{closure#0}",
+   "cycles:u": {
+    "period": 3518778,
+    "samples": 3
+   },
+   "instructions:u": {
+    "period": 6123213,
+    "samples": 2
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::board::Position>::is_pseudo_legal",
+   "cycles:u": {
+    "period": 3510767,
+    "samples": 3
+   },
+   "instructions:u": {
+    "period": 12040017,
+    "samples": 4
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "shakmaty::attacks::queen_attacks",
+   "cycles:u": {
+    "period": 3510545,
+    "samples": 3
+   },
+   "instructions:u": {
+    "period": 9215764,
+    "samples": 3
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::board::Position>::to_atomic",
+   "cycles:u": {
+    "period": 3508548,
+    "samples": 3
+   },
+   "instructions:u": {
+    "period": 14360442,
+    "samples": 4
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::board::Position>::from_atomic",
+   "cycles:u": {
+    "period": 3496151,
+    "samples": 3
+   },
+   "instructions:u": {
+    "period": 17359100,
+    "samples": 5
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::dfpn::Dfpn>::kept_proof",
+   "cycles:u": {
+    "period": 3492613,
+    "samples": 3
+   },
+   "instructions:u": {
+    "period": 3652284,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::nnue::Network>::from_bytes",
+   "cycles:u": {
+    "period": 3150584,
+    "samples": 7
+   },
+   "instructions:u": {
+    "period": 26012234,
+    "samples": 8
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::variant::Atomic as provari::dfpn::Variant>::defence_proven",
+   "cycles:u": {
+    "period": 2349372,
+    "samples": 2
+   },
+   "instructions:u": {
+    "period": 2852542,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::dfpn::Dfpn>::on_line",
+   "cycles:u": {
+    "period": 2346564,
+    "samples": 2
+   },
+   "instructions:u": {
+    "period": 6448238,
+    "samples": 2
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::dfpn::Dfpn>::mated",
+   "cycles:u": {
+    "period": 2338258,
+    "samples": 2
+   },
+   "instructions:u": {
+    "period": 12301687,
+    "samples": 4
+   }
+  },
+  {
+   "dso": "[vdso]",
+   "symbol": "[unknown]",
+   "cycles:u": {
+    "period": 1182905,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 0,
+    "samples": 0
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<hashbrown::raw::RawTable<(u64, core::option::Option<shakmaty::m::Move>)>>::reserve_rehash::<hashbrown::map::make_hasher<u64, core::option::Option<shakmaty::m::Move>, std::hash::random::RandomState>::{closure#0}>",
+   "cycles:u": {
+    "period": 1174538,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 3559164,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::variant::Atomic as provari::dfpn::Variant>::record_proof",
+   "cycles:u": {
+    "period": 1174503,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 9286442,
+    "samples": 3
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::dfpn::Dfpn>::exposed",
+   "cycles:u": {
+    "period": 1173008,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 8950354,
+    "samples": 3
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::dfpn::Dfpn>::keep_attacker",
+   "cycles:u": {
+    "period": 1172387,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 6038237,
+    "samples": 2
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::board::Position>::to_shakmaty",
+   "cycles:u": {
+    "period": 1172081,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 3602705,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "provari::format::board_move",
+   "cycles:u": {
+    "period": 1172037,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 0,
+    "samples": 0
+   }
+  },
+  {
+   "dso": "/usr/lib64/libc.so.6",
+   "symbol": "cfree@GLIBC_2.2.5",
+   "cycles:u": {
+    "period": 1169188,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 10708131,
+    "samples": 3
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<hashbrown::map::HashMap<u64, provari::format::Proven, std::hash::random::RandomState>>::insert",
+   "cycles:u": {
+    "period": 1168033,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 3553837,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/usr/lib64/libc.so.6",
+   "symbol": "malloc",
+   "cycles:u": {
+    "period": 1167033,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 7168715,
+    "samples": 2
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "core::slice::sort::shared::smallsort::insertion_sort_shift_left::<provari::board::Move, <[provari::board::Move]>::sort_unstable_by_key<u32, <provari::format::Walk<provari::format::FromSearch<provari::format::walk_search<provari::write_proof<provari::run::{closure#0}::{closure#0}>::{closure#1}>::{closure#0}>>>::defender_to_move::{closure#0}>::{closure#0}>",
+   "cycles:u": {
+    "period": 1149041,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 0,
+    "samples": 0
+   }
+  },
+  {
+   "dso": "/usr/lib64/ld-linux-x86-64.so.2",
+   "symbol": "_dl_lookup_symbol_x",
+   "cycles:u": {
+    "period": 589513,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 0,
+    "samples": 0
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<serde_json::value::Value as serde_core::de::Deserialize>::deserialize::<&mut serde_json::de::Deserializer<serde_json::read::StrRead>>",
+   "cycles:u": {
+    "period": 577756,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 0,
+    "samples": 0
+   }
+  },
+  {
+   "dso": "/usr/lib64/libc.so.6",
+   "symbol": "_int_free_create_chunk",
+   "cycles:u": {
+    "period": 333253,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 0,
+    "samples": 0
+   }
+  },
+  {
+   "dso": "/usr/lib64/ld-linux-x86-64.so.2",
+   "symbol": "strcmp",
+   "cycles:u": {
+    "period": 291275,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 0,
+    "samples": 0
+   }
+  },
+  {
+   "dso": "/usr/lib64/ld-linux-x86-64.so.2",
+   "symbol": "update_active.constprop.0",
+   "cycles:u": {
+    "period": 13039,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 0,
+    "samples": 0
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<std::sys::thread::unix::Thread>::new::thread_start",
+   "cycles:u": {
+    "period": 4726,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 0,
+    "samples": 0
+   }
+  },
+  {
+   "dso": "/usr/lib64/libc.so.6",
+   "symbol": "__printf_buffer_done",
+   "cycles:u": {
+    "period": 4,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 5,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/usr/lib64/libc.so.6",
+   "symbol": "__strchrnul_ifunc@plt",
+   "cycles:u": {
+    "period": 1,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 1,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/usr/lib64/libc.so.6",
+   "symbol": "__printf_buffer",
+   "cycles:u": {
+    "period": 1,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 1,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/usr/lib64/ld-linux-x86-64.so.2",
+   "symbol": "__GI___tunables_init",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 212,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "), std::hash::random::RandomState>>::insert (/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<hashbrown::map::HashMap<u64,",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 3516116,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "core::slice::sort::unstable::quicksort::quicksort::<provari::board::Move, <[provari::board::Move]>::sort_unstable_by_key<u32, <provari::format::Walk<provari::format::FromSearch<provari::format::walk_search<provari::write_proof<provari::run::{closure#0}::{closure#0}>::{closure#1}>::{closure#0}>>>::defender_to_move::{closure#0}>::{closure#0}>",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 3628909,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/usr/lib64/ld-linux-x86-64.so.2",
+   "symbol": "_dl_hwcaps_split",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 10738,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<std::hash::random::DefaultHasher as core::hash::Hasher>::write",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 3489697,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/usr/lib64/ld-linux-x86-64.so.2",
+   "symbol": "_dl_relocate_object_no_relro",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 131419,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<std::hash::random::DefaultHasher as core::hash::Hasher>::write.1261",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 3520807,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "u64, u32), bool), Output = core::option::Option<shakmaty::m::Move>>>::{closure#1}>::{closure#0}>>>::defender_to_move (/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::format::Walk<provari::format::FromSearch<provari::format::walk_search<provari::write_proof<&mut dyn for<'a, 'b> core::ops::function::FnMut<(&'a shakmaty::position::variant::Atomic, &'b",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 7096387,
+    "samples": 2
+   }
+  },
+  {
+   "dso": "/usr/lib64/libc.so.6",
+   "symbol": "realloc",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 565,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/provari-target/release/provari",
+   "symbol": "<provari::dfpn::Dfpn>::recomputed",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 6268373,
+    "samples": 2
+   }
+  }
+ ]
+}

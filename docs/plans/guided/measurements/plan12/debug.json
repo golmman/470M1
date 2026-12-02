@@ -1,0 +1,311 @@
+{
+ "mode": "debug",
+ "started": "2026-12-02T21:31:00.848762+00:00",
+ "repeats": 1,
+ "order": "repeat-major; per cell, reference then candidate; one process at a time",
+ "binaries": {
+  "ref": "/tmp/470M1-plan12/provari-target/release/provari",
+  "cand": "/tmp/470M1-plan12/debug/target/release/470MI"
+ },
+ "events": [
+  "cycles:u",
+  "instructions:u"
+ ],
+ "frequency": 4000,
+ "cells": {
+  "18985b7b1ff9": {
+   "set": "goal-v1",
+   "fen": "rnbqk1nr/p2pp2p/2p3p1/1p2Pp2/3P4/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 1",
+   "plan11": {
+    "ref": {
+     "nodes": 1232246,
+     "mate": 23
+    },
+    "cand": {
+     "nodes": 1295847,
+     "mate": 28
+    },
+    "time_per_node": 1.1003
+   }
+  },
+  "1afa6ba696a7": {
+   "set": "goal-v1",
+   "fen": "rnbqkb1r/pppp2pp/5n2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+   "plan11": {
+    "ref": {
+     "nodes": 2644237,
+     "mate": 37
+    },
+    "cand": {
+     "nodes": 2395622,
+     "mate": 37
+    },
+    "time_per_node": 1.0964
+   }
+  },
+  "db6a741c723f": {
+   "set": "goal-v1",
+   "fen": "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+   "plan11": {
+    "ref": {
+     "nodes": 550440,
+     "mate": 19
+    },
+    "cand": {
+     "nodes": 610730,
+     "mate": 20
+    },
+    "time_per_node": 1.0351
+   }
+  },
+  "core": {
+   "set": "best-v1",
+   "fen": "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+   "plan11": {
+    "ref": {
+     "nodes": 325545,
+     "mate": 15
+    },
+    "cand": {
+     "nodes": 304690,
+     "mate": 15
+    },
+    "time_per_node": 1.048
+   }
+  }
+ },
+ "rows": [
+  {
+   "wall_s": 2.5341,
+   "user_s": 2.4636,
+   "sys_s": 0.0515,
+   "minor_faults": 20969,
+   "returncode": 0,
+   "found": true,
+   "mate": 23,
+   "nodes": 1232246,
+   "ms": 2461,
+   "stderr_tail": "",
+   "id": "18985b7b1ff9",
+   "side": "ref",
+   "repeat": 1,
+   "binary": "debug",
+   "command": [
+    "/tmp/470M1-plan12/provari-target/release/provari",
+    "prove",
+    "rnbqk1nr/p2pp2p/2p3p1/1p2Pp2/3P4/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--guide",
+    "model",
+    "--seed",
+    "0",
+    "--json",
+    "--tablebases",
+    "/tmp/470M1-oracle/tablebases/3-4-5"
+   ]
+  },
+  {
+   "wall_s": 2.9279,
+   "user_s": 2.859,
+   "sys_s": 0.0537,
+   "minor_faults": 20317,
+   "returncode": 0,
+   "found": true,
+   "mate": 28,
+   "nodes": 1295847,
+   "ms": 2881,
+   "stderr_tail": "",
+   "id": "18985b7b1ff9",
+   "side": "cand",
+   "repeat": 1,
+   "binary": "debug",
+   "command": [
+    "/tmp/470M1-plan12/debug/target/release/470MI",
+    "prove",
+    "rnbqk1nr/p2pp2p/2p3p1/1p2Pp2/3P4/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 5.7379,
+   "user_s": 5.6389,
+   "sys_s": 0.0627,
+   "minor_faults": 21560,
+   "returncode": 0,
+   "found": true,
+   "mate": 37,
+   "nodes": 2644237,
+   "ms": 5662,
+   "stderr_tail": "",
+   "id": "1afa6ba696a7",
+   "side": "ref",
+   "repeat": 1,
+   "binary": "debug",
+   "command": [
+    "/tmp/470M1-plan12/provari-target/release/provari",
+    "prove",
+    "rnbqkb1r/pppp2pp/5n2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--guide",
+    "model",
+    "--seed",
+    "0",
+    "--json",
+    "--tablebases",
+    "/tmp/470M1-oracle/tablebases/3-4-5"
+   ]
+  },
+  {
+   "wall_s": 5.8053,
+   "user_s": 5.7105,
+   "sys_s": 0.0567,
+   "minor_faults": 20360,
+   "returncode": 0,
+   "found": true,
+   "mate": 37,
+   "nodes": 2395622,
+   "ms": 5754,
+   "stderr_tail": "",
+   "id": "1afa6ba696a7",
+   "side": "cand",
+   "repeat": 1,
+   "binary": "debug",
+   "command": [
+    "/tmp/470M1-plan12/debug/target/release/470MI",
+    "prove",
+    "rnbqkb1r/pppp2pp/5n2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 1.355,
+   "user_s": 1.2868,
+   "sys_s": 0.0586,
+   "minor_faults": 20933,
+   "returncode": 0,
+   "found": true,
+   "mate": 19,
+   "nodes": 550440,
+   "ms": 1277,
+   "stderr_tail": "",
+   "id": "db6a741c723f",
+   "side": "ref",
+   "repeat": 1,
+   "binary": "debug",
+   "command": [
+    "/tmp/470M1-plan12/provari-target/release/provari",
+    "prove",
+    "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--guide",
+    "model",
+    "--seed",
+    "0",
+    "--json",
+    "--tablebases",
+    "/tmp/470M1-oracle/tablebases/3-4-5"
+   ]
+  },
+  {
+   "wall_s": 1.5112,
+   "user_s": 1.4518,
+   "sys_s": 0.0494,
+   "minor_faults": 20299,
+   "returncode": 0,
+   "found": true,
+   "mate": 20,
+   "nodes": 610730,
+   "ms": 1461,
+   "stderr_tail": "",
+   "id": "db6a741c723f",
+   "side": "cand",
+   "repeat": 1,
+   "binary": "debug",
+   "command": [
+    "/tmp/470M1-plan12/debug/target/release/470MI",
+    "prove",
+    "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 0.7876,
+   "user_s": 0.7325,
+   "sys_s": 0.0494,
+   "minor_faults": 20496,
+   "returncode": 0,
+   "found": true,
+   "mate": 15,
+   "nodes": 325545,
+   "ms": 710,
+   "stderr_tail": "",
+   "id": "core",
+   "side": "ref",
+   "repeat": 1,
+   "binary": "debug",
+   "command": [
+    "/tmp/470M1-plan12/provari-target/release/provari",
+    "prove",
+    "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--guide",
+    "model",
+    "--seed",
+    "0",
+    "--json",
+    "--tablebases",
+    "/tmp/470M1-oracle/tablebases/3-4-5"
+   ]
+  },
+  {
+   "wall_s": 0.7799,
+   "user_s": 0.715,
+   "sys_s": 0.0586,
+   "minor_faults": 20235,
+   "returncode": 0,
+   "found": true,
+   "mate": 15,
+   "nodes": 304690,
+   "ms": 729,
+   "stderr_tail": "",
+   "id": "core",
+   "side": "cand",
+   "repeat": 1,
+   "binary": "debug",
+   "command": [
+    "/tmp/470M1-plan12/debug/target/release/470MI",
+    "prove",
+    "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  }
+ ]
+}

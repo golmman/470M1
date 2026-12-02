@@ -1,0 +1,937 @@
+{
+ "cell": "core",
+ "side": "cand",
+ "repeat": 3,
+ "event": "cycles:u,instructions:u -F 4000 (user space, perf_event_paranoid 2)",
+ "report": "perf script -F event,period,ip,sym,dso, aggregated by (dso, symbol); period is the event count of the samples",
+ "cycles": 3534995951,
+ "instructions": 8610449038,
+ "samples": 3296,
+ "samples_instructions": 3251,
+ "symbols": [
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::mid",
+   "cycles:u": {
+    "period": 264197093,
+    "samples": 232
+   },
+   "instructions:u": {
+    "period": 643715954,
+    "samples": 227
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "atomic_470m1::guide::nnue::avx2::layer::change_rows",
+   "cycles:u": {
+    "period": 259825088,
+    "samples": 233
+   },
+   "instructions:u": {
+    "period": 733283041,
+    "samples": 260
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::dfpn::model_guide::ModelGuide as atomic_470m1::dfpn::guide::Guide>::step",
+   "cycles:u": {
+    "period": 222116787,
+    "samples": 198
+   },
+   "instructions:u": {
+    "period": 584797029,
+    "samples": 209
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::moves::Mover>::legal",
+   "cycles:u": {
+    "period": 221124326,
+    "samples": 193
+   },
+   "instructions:u": {
+    "period": 499784130,
+    "samples": 175
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::board::Position>::pseudo_legal",
+   "cycles:u": {
+    "period": 203875207,
+    "samples": 178
+   },
+   "instructions:u": {
+    "period": 488175989,
+    "samples": 177
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_movegen::board::Board>::child_effect_with_occupancy",
+   "cycles:u": {
+    "period": 201305799,
+    "samples": 178
+   },
+   "instructions:u": {
+    "period": 474313700,
+    "samples": 167
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::moves::Mover>::plain",
+   "cycles:u": {
+    "period": 147944780,
+    "samples": 131
+   },
+   "instructions:u": {
+    "period": 337546261,
+    "samples": 123
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::evaluate",
+   "cycles:u": {
+    "period": 133501167,
+    "samples": 122
+   },
+   "instructions:u": {
+    "period": 363914199,
+    "samples": 131
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::moves::Mover>::exposes",
+   "cycles:u": {
+    "period": 107503064,
+    "samples": 96
+   },
+   "instructions:u": {
+    "period": 303202186,
+    "samples": 108
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "atomic_470m1::dfpn::numbers::combine",
+   "cycles:u": {
+    "period": 105320929,
+    "samples": 94
+   },
+   "instructions:u": {
+    "period": 241744483,
+    "samples": 89
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "atomic_470m1::guide::nnue::avx2::dense::first_layer",
+   "cycles:u": {
+    "period": 104874896,
+    "samples": 91
+   },
+   "instructions:u": {
+    "period": 211368613,
+    "samples": 73
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::moves::Mover>::new",
+   "cycles:u": {
+    "period": 100991227,
+    "samples": 88
+   },
+   "instructions:u": {
+    "period": 280956820,
+    "samples": 98
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::guide::nnue::stacks::Network>::follow",
+   "cycles:u": {
+    "period": 93032961,
+    "samples": 80
+   },
+   "instructions:u": {
+    "period": 242284134,
+    "samples": 82
+   }
+  },
+  {
+   "dso": "/usr/lib64/libc.so.6",
+   "symbol": "__memmove_avx_unaligned_erms",
+   "cycles:u": {
+    "period": 87257631,
+    "samples": 78
+   },
+   "instructions:u": {
+    "period": 218778879,
+    "samples": 78
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "atomic_movegen::position::legal_in::<atomic_movegen::position::LegalNode>",
+   "cycles:u": {
+    "period": 82234147,
+    "samples": 75
+   },
+   "instructions:u": {
+    "period": 209917870,
+    "samples": 77
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::board::Position>::attackers_to",
+   "cycles:u": {
+    "period": 80024811,
+    "samples": 69
+   },
+   "instructions:u": {
+    "period": 206513948,
+    "samples": 72
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::read_filter",
+   "cycles:u": {
+    "period": 61933937,
+    "samples": 54
+   },
+   "instructions:u": {
+    "period": 166513981,
+    "samples": 60
+   }
+  },
+  {
+   "dso": "), core::ops::control_flow::ControlFlow<atomic_470m1::proofs::Proof>, <atomic_470m1::proofs::Proofs>::run::{closure#0}, core::iter::adapters::filter::filter_try_fold<usize, (), core::ops::control_flow::ControlFlow<atomic_470m1::proofs::Proof>, <atomic_470m1::proofs::Proofs>::get::{closure#0}, core::iter::adapters::map::map_try_fold<usize, atomic_470m1::proofs::Proof, (), core::ops::control_flow::ControlFlow<atomic_470m1::proofs::Proof>, <atomic_470m1::proofs::Proofs>::get::{closure#1}, core::iter::traits::iterator::Iterator::find::check<atomic_470m1::proofs::Proof, &mut <atomic_470m1::proofs::Proofs>::get::{closure#2}>::{closure#0}>::{closure#0}>::{closure#0}>::{closure#0} (/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<core::iter::adapters::take_while::TakeWhile<_, _> as core::iter::traits::iterator::Iterator>::try_fold::check::<usize,",
+   "cycles:u": {
+    "period": 60444502,
+    "samples": 52
+   },
+   "instructions:u": {
+    "period": 101082357,
+    "samples": 35
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::store",
+   "cycles:u": {
+    "period": 59949083,
+    "samples": 53
+   },
+   "instructions:u": {
+    "period": 215665969,
+    "samples": 75
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::moves::Mover>::gives_check",
+   "cycles:u": {
+    "period": 50603355,
+    "samples": 44
+   },
+   "instructions:u": {
+    "period": 143839920,
+    "samples": 49
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "atomic_470m1::dfpn::numbers::scale",
+   "cycles:u": {
+    "period": 48249365,
+    "samples": 41
+   },
+   "instructions:u": {
+    "period": 97754351,
+    "samples": 33
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::proofs::Proofs>::insert",
+   "cycles:u": {
+    "period": 47374322,
+    "samples": 41
+   },
+   "instructions:u": {
+    "period": 111627219,
+    "samples": 38
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::board::Position>::play",
+   "cycles:u": {
+    "period": 45284702,
+    "samples": 39
+   },
+   "instructions:u": {
+    "period": 119780707,
+    "samples": 41
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "atomic_470m1::table::large::<atomic_470m1::table::Cluster>",
+   "cycles:u": {
+    "period": 44478202,
+    "samples": 67
+   },
+   "instructions:u": {
+    "period": 10535258,
+    "samples": 16
+   }
+  },
+  {
+   "dso": "[unknown]",
+   "symbol": "[unknown]",
+   "cycles:u": {
+    "period": 41044812,
+    "samples": 156
+   },
+   "instructions:u": {
+    "period": 21997788,
+    "samples": 150
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "atomic_470m1::guide::nnue::avx2::dense::later_layers",
+   "cycles:u": {
+    "period": 40888543,
+    "samples": 35
+   },
+   "instructions:u": {
+    "period": 99910682,
+    "samples": 34
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::replay_threat",
+   "cycles:u": {
+    "period": 40737039,
+    "samples": 36
+   },
+   "instructions:u": {
+    "period": 76662582,
+    "samples": 29
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::proofs::Proofs>::get",
+   "cycles:u": {
+    "period": 39838167,
+    "samples": 34
+   },
+   "instructions:u": {
+    "period": 106657788,
+    "samples": 36
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::table::Table>::get",
+   "cycles:u": {
+    "period": 36187766,
+    "samples": 32
+   },
+   "instructions:u": {
+    "period": 57269349,
+    "samples": 22
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "atomic_470m1::moves::material::replies",
+   "cycles:u": {
+    "period": 33961509,
+    "samples": 30
+   },
+   "instructions:u": {
+    "period": 109126395,
+    "samples": 39
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_movegen::position::PositionView>::blast_casualties",
+   "cycles:u": {
+    "period": 33766484,
+    "samples": 29
+   },
+   "instructions:u": {
+    "period": 61138379,
+    "samples": 23
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_movegen::position::PositionView>::checkers",
+   "cycles:u": {
+    "period": 33740193,
+    "samples": 29
+   },
+   "instructions:u": {
+    "period": 73379182,
+    "samples": 25
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "atomic_470m1::guide::nnue::avx2::layer::list",
+   "cycles:u": {
+    "period": 31530437,
+    "samples": 27
+   },
+   "instructions:u": {
+    "period": 121054754,
+    "samples": 41
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "atomic_movegen::board::castling_rights_after",
+   "cycles:u": {
+    "period": 30405093,
+    "samples": 26
+   },
+   "instructions:u": {
+    "period": 59087239,
+    "samples": 20
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::simulate_defences",
+   "cycles:u": {
+    "period": 29099818,
+    "samples": 25
+   },
+   "instructions:u": {
+    "period": 70108786,
+    "samples": 25
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::guide::nnue::stacks::Network>::output_for",
+   "cycles:u": {
+    "period": 27903018,
+    "samples": 24
+   },
+   "instructions:u": {
+    "period": 53060102,
+    "samples": 18
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "atomic_470m1::guide::nnue::avx2::layer::products",
+   "cycles:u": {
+    "period": 25645455,
+    "samples": 22
+   },
+   "instructions:u": {
+    "period": 88411473,
+    "samples": 30
+   }
+  },
+  {
+   "dso": "/usr/lib64/libc.so.6",
+   "symbol": "__memset_avx2_unaligned_erms",
+   "cycles:u": {
+    "period": 24396523,
+    "samples": 37
+   },
+   "instructions:u": {
+    "period": 3612100,
+    "samples": 33
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::moves::Mover>::threats",
+   "cycles:u": {
+    "period": 19852177,
+    "samples": 19
+   },
+   "instructions:u": {
+    "period": 41015233,
+    "samples": 17
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_movegen::board::Board>::populate_state",
+   "cycles:u": {
+    "period": 19834657,
+    "samples": 19
+   },
+   "instructions:u": {
+    "period": 70722735,
+    "samples": 26
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::moves::Mover>::connectable",
+   "cycles:u": {
+    "period": 19717755,
+    "samples": 17
+   },
+   "instructions:u": {
+    "period": 33800210,
+    "samples": 11
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "roundf",
+   "cycles:u": {
+    "period": 18705408,
+    "samples": 18
+   },
+   "instructions:u": {
+    "period": 50053223,
+    "samples": 18
+   }
+  },
+  {
+   "dso": "/usr/lib64/libm.so.6",
+   "symbol": "__logf_fma",
+   "cycles:u": {
+    "period": 17960352,
+    "samples": 17
+   },
+   "instructions:u": {
+    "period": 46633037,
+    "samples": 16
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "atomic_movegen::position::child_view",
+   "cycles:u": {
+    "period": 17129405,
+    "samples": 15
+   },
+   "instructions:u": {
+    "period": 52381271,
+    "samples": 18
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "atomic_470m1::guide::nnue::accumulator::change_rows",
+   "cycles:u": {
+    "period": 14654359,
+    "samples": 14
+   },
+   "instructions:u": {
+    "period": 46735485,
+    "samples": 16
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::guide::nnue::stacks::Network>::transform_for",
+   "cycles:u": {
+    "period": 12966203,
+    "samples": 11
+   },
+   "instructions:u": {
+    "period": 38170274,
+    "samples": 13
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::simulate",
+   "cycles:u": {
+    "period": 12879299,
+    "samples": 11
+   },
+   "instructions:u": {
+    "period": 11599917,
+    "samples": 4
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::guide::nnue::stacks::Network>::restart_piece_squares",
+   "cycles:u": {
+    "period": 11589615,
+    "samples": 10
+   },
+   "instructions:u": {
+    "period": 8852889,
+    "samples": 3
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::guide::nnue::board::Board>::row",
+   "cycles:u": {
+    "period": 11562445,
+    "samples": 10
+   },
+   "instructions:u": {
+    "period": 32838015,
+    "samples": 11
+   }
+  },
+  {
+   "dso": "/usr/lib64/libm.so.6",
+   "symbol": "__expf_fma",
+   "cycles:u": {
+    "period": 9243277,
+    "samples": 14
+   },
+   "instructions:u": {
+    "period": 14560755,
+    "samples": 8
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "atomic_470m1::moves::explosion::exploding_capture",
+   "cycles:u": {
+    "period": 5732346,
+    "samples": 5
+   },
+   "instructions:u": {
+    "period": 8671256,
+    "samples": 3
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_movegen::board::Board>::is_pseudo_legal",
+   "cycles:u": {
+    "period": 5721399,
+    "samples": 5
+   },
+   "instructions:u": {
+    "period": 37192189,
+    "samples": 13
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::guide::nnue::stacks::Network>::sum_threats",
+   "cycles:u": {
+    "period": 5568471,
+    "samples": 6
+   },
+   "instructions:u": {
+    "period": 8312490,
+    "samples": 4
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<core::iter::adapters::take_while::TakeWhile<_, _> as core::iter::traits::iterator::Iterator>::try_fold::check::<usize, core::cmp::KeyAndValue<u32, atomic_470m1::proofs::Proof>, core::ops::try_trait::NeverShortCircuit<core::cmp::KeyAndValue<u32, atomic_470m1::proofs::Proof>>, <atomic_470m1::proofs::Proofs>::run::{closure#0}, <core::ops::try_trait::NeverShortCircuit<core::cmp::KeyAndValue<u32, atomic_470m1::proofs::Proof>>>::wrap_mut_2<core::cmp::KeyAndValue<u32, atomic_470m1::proofs::Proof>, usize, core::iter::adapters::filter::filter_fold<usize, core::cmp::KeyAndValue<u32, atomic_470m1::proofs::Proof>, <atomic_470m1::proofs::Proofs>::get::{closure#0}, core::iter::adapters::map::map_fold<usize, atomic_470m1::proofs::Proof, core::cmp::KeyAndValue<u32, atomic_470m1::proofs::Proof>, <atomic_470m1::proofs::Proofs>::get::{closure#1}, core::iter::adapters::filter::filter_fold<atomic_470m1::proofs::Proof, core::cmp::KeyAndValue<u32, atomic_470m1::proofs::Proof>, <atomic_470m1::proofs::Proofs>::get::{closure#2}, core::iter::adapters::map::map_fold<atomic_470m1::proofs::Proof, core::cmp::KeyAndValue<u32, atomic_470m1::proofs::Proof>, core::cmp::KeyAndValue<u32, atomic_470m1::proofs::Proof>, core::iter::traits::iterator::Iterator::min_by_key::key<atomic_470m1::proofs::Proof, u32, <atomic_470m1::proofs::Proofs>::get::{closure#3}>::{closure#0}, <core::cmp::KeyAndValue<u32, atomic_470m1::proofs::Proof> as core::cmp::Ord>::min>::{closure#0}>::{closure#0}>::{closure#0}>::{closure#0}>::{closure#0}>::{closure#0}",
+   "cycles:u": {
+    "period": 4689604,
+    "samples": 4
+   },
+   "instructions:u": {
+    "period": 6232827,
+    "samples": 2
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::on_line",
+   "cycles:u": {
+    "period": 4668457,
+    "samples": 4
+   },
+   "instructions:u": {
+    "period": 5459953,
+    "samples": 2
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::moves::Mover>::blasted_cheaply",
+   "cycles:u": {
+    "period": 3524828,
+    "samples": 3
+   },
+   "instructions:u": {
+    "period": 19871652,
+    "samples": 7
+   }
+  },
+  {
+   "dso": "/usr/lib64/libm.so.6",
+   "symbol": "__powf_fma",
+   "cycles:u": {
+    "period": 3397479,
+    "samples": 4
+   },
+   "instructions:u": {
+    "period": 11631172,
+    "samples": 5
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::guide::nnue::stacks::Network>::parse",
+   "cycles:u": {
+    "period": 3219695,
+    "samples": 9
+   },
+   "instructions:u": {
+    "period": 12448840,
+    "samples": 11
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::record_proof::{closure#0}",
+   "cycles:u": {
+    "period": 2375959,
+    "samples": 2
+   },
+   "instructions:u": {
+    "period": 9121130,
+    "samples": 3
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::exposed",
+   "cycles:u": {
+    "period": 2343041,
+    "samples": 2
+   },
+   "instructions:u": {
+    "period": 9367604,
+    "samples": 3
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::board::Position>::legal",
+   "cycles:u": {
+    "period": 2337349,
+    "samples": 2
+   },
+   "instructions:u": {
+    "period": 2835108,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::proofs::Proofs>::add",
+   "cycles:u": {
+    "period": 1177600,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 0,
+    "samples": 0
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::proofs::Proofs>::add_mate",
+   "cycles:u": {
+    "period": 978259,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 0,
+    "samples": 0
+   }
+  },
+  {
+   "dso": "/usr/lib64/libc.so.6",
+   "symbol": "__memcmp_avx2_movbe",
+   "cycles:u": {
+    "period": 300253,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 0,
+    "samples": 0
+   }
+  },
+  {
+   "dso": "/usr/lib64/ld-linux-x86-64.so.2",
+   "symbol": "do_lookup_x",
+   "cycles:u": {
+    "period": 261896,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 155053,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/usr/lib64/ld-linux-x86-64.so.2",
+   "symbol": "init_cpu_features.constprop.0",
+   "cycles:u": {
+    "period": 10816,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 0,
+    "samples": 0
+   }
+  },
+  {
+   "dso": "/usr/lib64/ld-linux-x86-64.so.2",
+   "symbol": "__GI___tunables_init",
+   "cycles:u": {
+    "period": 1309,
+    "samples": 1
+   },
+   "instructions:u": {
+    "period": 233,
+    "samples": 2
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::guide::nnue::threats::THREAT_TABLES::{closure#0} as core::ops::function::FnOnce<()>>::call_once",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 899219,
+    "samples": 4
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "atomic_movegen::position::legal_in::<atomic_movegen::position::PositionView>",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 6163603,
+    "samples": 2
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<serde_json::value::Value as serde_core::de::Deserialize>::deserialize::<&mut serde_json::de::Deserializer<serde_json::read::StrRead>>",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 208758,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::table::Table>::note",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 2755225,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<serde_json::de::Deserializer<serde_json::read::StrRead>>::parse_integer",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 415229,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_movegen::board::Board>::is_pseudo_legal_pawn",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 2928674,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "470MI::main",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 213132,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<serde_json::de::Deserializer<serde_json::read::StrRead>>::parse_number",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 236299,
+    "samples": 1
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::keep_attacker",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 6161131,
+    "samples": 2
+   }
+  },
+  {
+   "dso": "/tmp/470M1-plan12/debug/target/release/470MI",
+   "symbol": "<atomic_movegen::board::Board>::legal_ep_square",
+   "cycles:u": {
+    "period": 0,
+    "samples": 0
+   },
+   "instructions:u": {
+    "period": 3231620,
+    "samples": 1
+   }
+  }
+ ]
+}

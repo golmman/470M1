@@ -1,7 +1,8 @@
 # Plan 12 — G8: where the last 5% per node goes
 
 **Item:** G8 (lever L3, diagnostic). **Session:** plan; execution next.
-**Status:** planned 2026-12-02. **Owner:** readback confirmed (split the
+**Status:** planned 2026-12-02, executed the same day
+([report12](report12.md)). **Owner:** readback confirmed (split the
 remaining per-node gap, and size the levers that could reach below 1.0x).
 
 ## Goal
