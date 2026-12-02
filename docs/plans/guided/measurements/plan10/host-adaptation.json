@@ -1,0 +1,17 @@
+{
+  "written": "2026-12-02, before any timing or profile run",
+  "level": "Detail (AI), recorded; the owner may veto",
+  "why": "The owner ran plan 10 on a different host than the plan's probes: x86_64 AMD Ryzen 9 5950X (AVX2, no AVX-512), nproc 4, perf 7.3.4, perf_event_paranoid 2, hardware counters available (cycles:u, instructions:u). The plan was written on an Apple aarch64 VM.",
+  "facts": [
+    "provari b87d179 dispatches AVX2 kernels at run time on x86_64 for change_rows, products, first_layer and later_layers (src/nnue/sfnnv20.rs:1434-1720); our guide is portable only. Basis 1 of the plan (NEON) is replaced by its AVX2 counterpart.",
+    "Hardware counters work, so blind spot 1 is partly closable: perf stat cycles:u/instructions:u per side and cell (mode stat) is added as a diagnostic, not a gate."
+  ],
+  "gates": {
+    "1": "unchanged: candidate nodes and mate must equal plan 9's on each cell; a mismatch stops the plan.",
+    "2": "unchanged.",
+    "3": "the host changed by construction, so the +-0.15 band against plan 9 is reported, not used to stop. The decision rule is applied to this host's split if the gap is present here: in-session time-per-node ratio >= 1.15 on every cell. Otherwise report and do not apply. Any conclusion is x86_64-only; the aarch64 split stays unmeasured.",
+    "4": "as written the closure is tautological (sample shares sum to 1). Read as: per side and cell, sampled user time (perf period sum over the repeats) is within 5% of the summed profiled walls. Category us/node = category period / summed profiled walls x median plain wall / nodes, so the unsampled part (kernel, startup outside user space) is its own row. If it exceeds 5% the gate fails and the row is explained with rusage sys time.",
+    "5": "unchanged; on this host the guide arm reads 'port the AVX2 kernels (and the aarch64 ones)'.",
+    "6": "unchanged."
+  }
+}

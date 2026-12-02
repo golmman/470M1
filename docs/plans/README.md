@@ -33,7 +33,9 @@ both checkers.
 
 | Level | Question | Recommendation |
 | --- | --- | --- |
-| Direction | Next: start multi-threading (`parallel`), or close `guided` and pick another single-thread lever? | `parallel`. The default guide switch is done; the one-thread score is 1.58x, so the next milestone work is the goal score (1.52x) |
+| Goal | Is the x86 machine used for `guided` plan 10 the bench host from now on? Silence: the next plan re-reads the score on the host it runs on | say which host you keep; scores are per host, and x86 reads about 2.2x on three test positions today |
+
+Answered 2026-12-02 (Direction): stay on `guided` and find where the time per node goes before `parallel` ([report10](guided/report10.md)).
 
 ## Initiatives
 
@@ -42,7 +44,7 @@ both checkers.
 | [`parity`](parity/initiative.md) | founding goal | closed 2026-11-17: as fast as provari's hand guide, 0.945 ([report5](parity/report5.md)) |
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
-| [`guided`](guided/initiative.md) | `beat-provari` | open: headline 1.58x; next closure audits or `parallel` ([report9](guided/report9.md)) |
+| [`guided`](guided/initiative.md) | `beat-provari` | open: headline 1.58x; the guide is 96% of the per-node gap; next: its fast kernels ([report10](guided/report10.md)) |
 
 ## Milestone map
 

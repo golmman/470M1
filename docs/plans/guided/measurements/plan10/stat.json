@@ -1,0 +1,354 @@
+{
+ "mode": "stat",
+ "started": "2026-12-02T18:08:36.651850+00:00",
+ "repeats": 1,
+ "order": "repeat-major; per cell, reference then candidate; one process at a time",
+ "binaries": {
+  "ref": "/tmp/470M1-oracle/provari/target/release/provari",
+  "cand": "/tmp/470M1-plan10/plain/470MI"
+ },
+ "cells": {
+  "18985b7b1ff9": {
+   "set": "goal-v1",
+   "fen": "rnbqk1nr/p2pp2p/2p3p1/1p2Pp2/3P4/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 1",
+   "plan9": {
+    "ref": {
+     "wall_s": 1.92,
+     "nodes": 1232246,
+     "mate": 23
+    },
+    "cand": {
+     "wall_s": 3.8,
+     "nodes": 1295847,
+     "mate": 28
+    },
+    "time_per_node": 1.886
+   }
+  },
+  "1afa6ba696a7": {
+   "set": "goal-v1",
+   "fen": "rnbqkb1r/pppp2pp/5n2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+   "plan9": {
+    "ref": {
+     "wall_s": 4.24,
+     "nodes": 2644237,
+     "mate": 37
+    },
+    "cand": {
+     "wall_s": 6.62,
+     "nodes": 2395622,
+     "mate": 37
+    },
+    "time_per_node": 1.722
+   }
+  },
+  "db6a741c723f": {
+   "set": "goal-v1",
+   "fen": "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+   "plan9": {
+    "ref": {
+     "wall_s": 0.88,
+     "nodes": 550440,
+     "mate": 19
+    },
+    "cand": {
+     "wall_s": 1.59,
+     "nodes": 610730,
+     "mate": 20
+    },
+    "time_per_node": 1.63
+   }
+  },
+  "core": {
+   "set": "best-v1",
+   "fen": "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+   "plan9": {
+    "ref": {
+     "wall_s": 0.55,
+     "nodes": 325545,
+     "mate": 15
+    },
+    "cand": {
+     "wall_s": 0.84,
+     "nodes": 304690,
+     "mate": 15
+    },
+    "time_per_node": 1.649
+   }
+  }
+ },
+ "rows": [
+  {
+   "wall_s": 2.544,
+   "user_s": 2.4569,
+   "sys_s": 0.0642,
+   "minor_faults": 24266,
+   "returncode": 0,
+   "found": true,
+   "mate": 23,
+   "nodes": 1232246,
+   "ms": 2439,
+   "stderr_tail": "",
+   "id": "18985b7b1ff9",
+   "side": "ref",
+   "repeat": 1,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-oracle/provari/target/release/provari",
+    "prove",
+    "rnbqk1nr/p2pp2p/2p3p1/1p2Pp2/3P4/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--guide",
+    "model",
+    "--seed",
+    "0",
+    "--json",
+    "--tablebases",
+    "/tmp/470M1-oracle/tablebases/3-4-5"
+   ],
+   "counters": {
+    "cycles:u": 11819610089.0,
+    "instructions:u": 31765407943.0,
+    "task-clock:u": 2509.1
+   }
+  },
+  {
+   "wall_s": 6.8064,
+   "user_s": 6.7122,
+   "sys_s": 0.06,
+   "minor_faults": 23626,
+   "returncode": 0,
+   "found": true,
+   "mate": 28,
+   "nodes": 1295847,
+   "ms": 6735,
+   "stderr_tail": "",
+   "id": "18985b7b1ff9",
+   "side": "cand",
+   "repeat": 1,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan10/plain/470MI",
+    "prove",
+    "rnbqk1nr/p2pp2p/2p3p1/1p2Pp2/3P4/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ],
+   "counters": {
+    "cycles:u": 32289425635.0,
+    "instructions:u": 94148683542.0,
+    "task-clock:u": 6779.13
+   }
+  },
+  {
+   "wall_s": 5.4958,
+   "user_s": 5.4089,
+   "sys_s": 0.06,
+   "minor_faults": 24870,
+   "returncode": 0,
+   "found": true,
+   "mate": 37,
+   "nodes": 2644237,
+   "ms": 5402,
+   "stderr_tail": "",
+   "id": "1afa6ba696a7",
+   "side": "ref",
+   "repeat": 1,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-oracle/provari/target/release/provari",
+    "prove",
+    "rnbqkb1r/pppp2pp/5n2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--guide",
+    "model",
+    "--seed",
+    "0",
+    "--json",
+    "--tablebases",
+    "/tmp/470M1-oracle/tablebases/3-4-5"
+   ],
+   "counters": {
+    "cycles:u": 26022743650.0,
+    "instructions:u": 69888382865.0,
+    "task-clock:u": 5470.98
+   }
+  },
+  {
+   "wall_s": 10.078,
+   "user_s": 9.963,
+   "sys_s": 0.0663,
+   "minor_faults": 23621,
+   "returncode": 0,
+   "found": false,
+   "mate": null,
+   "nodes": 2166784,
+   "ms": 10009,
+   "stderr_tail": "",
+   "id": "1afa6ba696a7",
+   "side": "cand",
+   "repeat": 1,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan10/plain/470MI",
+    "prove",
+    "rnbqkb1r/pppp2pp/5n2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ],
+   "counters": {
+    "cycles:u": 48031779163.0,
+    "instructions:u": 138528675655.0,
+    "task-clock:u": 10051.85
+   }
+  },
+  {
+   "wall_s": 1.3164,
+   "user_s": 1.2385,
+   "sys_s": 0.0711,
+   "minor_faults": 24221,
+   "returncode": 0,
+   "found": true,
+   "mate": 19,
+   "nodes": 550440,
+   "ms": 1221,
+   "stderr_tail": "",
+   "id": "db6a741c723f",
+   "side": "ref",
+   "repeat": 1,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-oracle/provari/target/release/provari",
+    "prove",
+    "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--guide",
+    "model",
+    "--seed",
+    "0",
+    "--json",
+    "--tablebases",
+    "/tmp/470M1-oracle/tablebases/3-4-5"
+   ],
+   "counters": {
+    "cycles:u": 5918710095.0,
+    "instructions:u": 16036930541.0,
+    "task-clock:u": 1292.19
+   }
+  },
+  {
+   "wall_s": 2.828,
+   "user_s": 2.7423,
+   "sys_s": 0.0716,
+   "minor_faults": 23599,
+   "returncode": 0,
+   "found": true,
+   "mate": 20,
+   "nodes": 610730,
+   "ms": 2759,
+   "stderr_tail": "",
+   "id": "db6a741c723f",
+   "side": "cand",
+   "repeat": 1,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan10/plain/470MI",
+    "prove",
+    "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ],
+   "counters": {
+    "cycles:u": 13253597782.0,
+    "instructions:u": 37888409393.0,
+    "task-clock:u": 2802.84
+   }
+  },
+  {
+   "wall_s": 0.7672,
+   "user_s": 0.7014,
+   "sys_s": 0.0618,
+   "minor_faults": 23800,
+   "returncode": 0,
+   "found": true,
+   "mate": 15,
+   "nodes": 325545,
+   "ms": 676,
+   "stderr_tail": "",
+   "id": "core",
+   "side": "ref",
+   "repeat": 1,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-oracle/provari/target/release/provari",
+    "prove",
+    "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--guide",
+    "model",
+    "--seed",
+    "0",
+    "--json",
+    "--tablebases",
+    "/tmp/470M1-oracle/tablebases/3-4-5"
+   ],
+   "counters": {
+    "cycles:u": 3338125697.0,
+    "instructions:u": 9063513759.0,
+    "task-clock:u": 742.77
+   }
+  },
+  {
+   "wall_s": 1.4096,
+   "user_s": 1.3396,
+   "sys_s": 0.063,
+   "minor_faults": 23532,
+   "returncode": 0,
+   "found": true,
+   "mate": 15,
+   "nodes": 304690,
+   "ms": 1344,
+   "stderr_tail": "",
+   "id": "core",
+   "side": "cand",
+   "repeat": 1,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan10/plain/470MI",
+    "prove",
+    "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ],
+   "counters": {
+    "cycles:u": 6443335843.0,
+    "instructions:u": 18471160263.0,
+    "task-clock:u": 1384.42
+   }
+  }
+ ]
+}

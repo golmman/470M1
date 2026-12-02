@@ -1,0 +1,1266 @@
+{
+ "session": "guided plan 10",
+ "status": "diagnostic; no row",
+ "event": "cpu-clock -F 4000, user space; shares are of the summed profiled walls, so 'unsampled' is the wall the samples do not cover",
+ "us_per_node": "median over the plain repeats of wall / nodes",
+ "cells": {
+  "18985b7b1ff9": {
+   "set": "goal-v1",
+   "sides": {
+    "ref": {
+     "plain_walls_s": [
+      2.5521,
+      2.5313,
+      2.52
+     ],
+     "plain_nodes": [
+      1232246,
+      1232246,
+      1232246
+     ],
+     "mate": [
+      23,
+      23,
+      23
+     ],
+     "us_per_node": 2.0542,
+     "profiled_walls_s": [
+      2.6557,
+      2.5929,
+      2.6065
+     ],
+     "profiled_ms": [
+      2531,
+      2482,
+      2493
+     ],
+     "debug_wall_s": 2.5789,
+     "debug_nodes": 1232246,
+     "debug_mate": 23,
+     "samples": 30233,
+     "sampled_share": 0.9622,
+     "sys_s": [
+      0.0839,
+      0.0857,
+      0.0779
+     ],
+     "shares": {
+      "load/startup": 0.0029,
+      "tablebases": 0.0,
+      "guide: first layer": 0.1237,
+      "guide: transform": 0.0287,
+      "guide: dense stacks": 0.0668,
+      "guide: model step": 0.0396,
+      "child generation": 0.2722,
+      "movegen legality": 0.1522,
+      "numbers/iteration": 0.1507,
+      "table probe/store": 0.0522,
+      "proof/walk": 0.0337,
+      "allocator/libc": 0.0352,
+      "unattributed": 0.0044,
+      "unsampled": 0.0378
+     },
+     "us_per_node_by_category": {
+      "load/startup": 0.006,
+      "tablebases": 0.0,
+      "guide: first layer": 0.2542,
+      "guide: transform": 0.059,
+      "guide: dense stacks": 0.1372,
+      "guide: model step": 0.0813,
+      "child generation": 0.5591,
+      "movegen legality": 0.3126,
+      "numbers/iteration": 0.3095,
+      "table probe/store": 0.1072,
+      "proof/walk": 0.0692,
+      "allocator/libc": 0.0723,
+      "unattributed": 0.009,
+      "unsampled": 0.0776
+     },
+     "unattributed_of_sampled": 0.0045,
+     "top_unattributed": [
+      {
+       "symbol": "core::slice::sort::unstable::quicksort::quicksort::<(bool, u32, provari::board::Move), <[(bool, u32, provari::board::Move)]>::sort_unstable_by_key<(bool, u32), ",
+       "share": 0.0007
+      },
+      {
+       "symbol": "<core::ops::range::Range<usize> as core::iter::traits::iterator::Iterator>::min_by_key::<(bool, u32), <provari::table::Table>::put::{closure#1}>                ",
+       "share": 0.0007
+      },
+      {
+       "symbol": "core::slice::sort::unstable::quicksort::quicksort::<(bool, u32, provari::board::Move), <[(bool, u32, provari::board::Move)]>::sort_unstable_by_key<(bool, u32), ",
+       "share": 0.0004
+      },
+      {
+       "symbol": "<core::ops::range::Range<usize> as core::iter::traits::iterator::Iterator>::min_by_key::<(bool, u32), <provari::table::Table>::put::{closure#1}>                ",
+       "share": 0.0003
+      },
+      {
+       "symbol": "<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u64>                                                                                   ",
+       "share": 0.0003
+      },
+      {
+       "symbol": "<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u64>                                                                                   ",
+       "share": 0.0002
+      },
+      {
+       "symbol": "<provari::board::Position>::to_atomic                                                                                                                           ",
+       "share": 0.0002
+      },
+      {
+       "symbol": "<provari::board::Position>::to_shakmaty                                                                                                                         ",
+       "share": 0.0002
+      }
+     ],
+     "counters": {
+      "instructions_per_node": 25778,
+      "cycles_per_node": 9592,
+      "ipc": 2.688,
+      "ghz": 4.711
+     }
+    },
+    "cand": {
+     "plain_walls_s": [
+      6.8125,
+      6.8421,
+      6.7752
+     ],
+     "plain_nodes": [
+      1295847,
+      1295847,
+      1295847
+     ],
+     "mate": [
+      28,
+      28,
+      28
+     ],
+     "us_per_node": 5.2572,
+     "profiled_walls_s": [
+      6.9528,
+      6.9026,
+      6.8764
+     ],
+     "profiled_ms": [
+      6853,
+      6817,
+      6789
+     ],
+     "debug_wall_s": 6.8463,
+     "debug_nodes": 1295847,
+     "debug_mate": 28,
+     "samples": 81761,
+     "sampled_share": 0.9859,
+     "sys_s": [
+      0.0795,
+      0.0772,
+      0.0728
+     ],
+     "shares": {
+      "load/startup": 0.0013,
+      "tablebases": 0.0,
+      "guide: first layer": 0.0845,
+      "guide: transform": 0.0872,
+      "guide: dense stacks": 0.4733,
+      "guide: model step": 0.0433,
+      "child generation": 0.1066,
+      "movegen legality": 0.0568,
+      "numbers/iteration": 0.0796,
+      "table probe/store": 0.0173,
+      "proof/walk": 0.0085,
+      "allocator/libc": 0.0207,
+      "unattributed": 0.0067,
+      "unsampled": 0.0141
+     },
+     "us_per_node_by_category": {
+      "load/startup": 0.007,
+      "tablebases": 0.0,
+      "guide: first layer": 0.4443,
+      "guide: transform": 0.4583,
+      "guide: dense stacks": 2.4883,
+      "guide: model step": 0.2278,
+      "child generation": 0.5603,
+      "movegen legality": 0.2987,
+      "numbers/iteration": 0.4184,
+      "table probe/store": 0.0912,
+      "proof/walk": 0.0449,
+      "allocator/libc": 0.1088,
+      "unattributed": 0.0351,
+      "unsampled": 0.0739
+     },
+     "unattributed_of_sampled": 0.0068,
+     "top_unattributed": [
+      {
+       "symbol": "<core::iter::adapters::take_while::TakeWhile<_, _> as core::iter::traits::iterator::Iterator>::try_fold::check::<usize, (), core::ops::control_flow::ControlFlow",
+       "share": 0.0066
+      },
+      {
+       "symbol": "<core::iter::adapters::take_while::TakeWhile<_, _> as core::iter::traits::iterator::Iterator>::try_fold::check::<usize, core::cmp::KeyAndValue<u32, atomic_470m1",
+       "share": 0.0001
+      }
+     ],
+     "counters": {
+      "instructions_per_node": 72654,
+      "cycles_per_node": 24918,
+      "ipc": 2.916,
+      "ghz": 4.763
+     }
+    }
+   },
+   "gates": {
+    "1_nodes_mate_as_plan9": {
+     "ref": true,
+     "cand": true
+    },
+    "1_censored_at_cap": false,
+    "2_debug_same_tree": true,
+    "2_debug_wall_dev": {
+     "ref": 0.0188,
+     "cand": 0.005
+    },
+    "2_profiled_wall_dev": {
+     "ref": 0.0297,
+     "cand": 0.0132
+    },
+    "2_samples_min": 30233,
+    "2_unattributed_max": 0.0068,
+    "3_plan9_ratio": 1.886,
+    "3_delta_vs_plan9": 0.6732,
+    "3_gap_present": true,
+    "4_unsampled": {
+     "ref": 0.0378,
+     "cand": 0.0141
+    }
+   },
+   "gap_us_per_node": 3.203,
+   "time_per_node_ratio": 2.5592,
+   "gap_by_category": {
+    "load/startup": 0.001,
+    "tablebases": 0.0,
+    "guide: first layer": 0.1901,
+    "guide: transform": 0.3993,
+    "guide: dense stacks": 2.3511,
+    "guide: model step": 0.1465,
+    "child generation": 0.0012,
+    "movegen legality": -0.0139,
+    "numbers/iteration": 0.1089,
+    "table probe/store": -0.016,
+    "proof/walk": -0.0243,
+    "allocator/libc": 0.0365,
+    "unattributed": 0.0261,
+    "unsampled": -0.0037
+   },
+   "gap_share": {
+    "load/startup": 0.0003,
+    "tablebases": 0.0,
+    "guide: first layer": 0.0594,
+    "guide: transform": 0.1247,
+    "guide: dense stacks": 0.734,
+    "guide: model step": 0.0457,
+    "child generation": 0.0004,
+    "movegen legality": -0.0043,
+    "numbers/iteration": 0.034,
+    "table probe/store": -0.005,
+    "proof/walk": -0.0076,
+    "allocator/libc": 0.0114,
+    "unattributed": 0.0081,
+    "unsampled": -0.0012
+   },
+   "guide_gap_share": 0.9638,
+   "non_guide_gap_share": 0.0362,
+   "instructions_per_node_ratio": 2.8184,
+   "if_guide_parity": {
+    "time_per_node_ratio": 1.0565,
+    "node_ratio": 1.0516,
+    "implied_factor": 1.111
+   }
+  },
+  "1afa6ba696a7": {
+   "set": "goal-v1",
+   "sides": {
+    "ref": {
+     "plain_walls_s": [
+      5.5835,
+      5.4861,
+      5.4539
+     ],
+     "plain_nodes": [
+      2644237,
+      2644237,
+      2644237
+     ],
+     "mate": [
+      37,
+      37,
+      37
+     ],
+     "us_per_node": 2.0747,
+     "profiled_walls_s": [
+      5.617,
+      5.63,
+      5.5261
+     ],
+     "profiled_ms": [
+      5504,
+      5519,
+      5412
+     ],
+     "debug_wall_s": 5.6062,
+     "debug_nodes": 2644237,
+     "debug_mate": 37,
+     "samples": 65877,
+     "sampled_share": 0.9819,
+     "sys_s": [
+      0.0837,
+      0.0913,
+      0.0885
+     ],
+     "shares": {
+      "load/startup": 0.0012,
+      "tablebases": 0.0,
+      "guide: first layer": 0.1129,
+      "guide: transform": 0.0246,
+      "guide: dense stacks": 0.0539,
+      "guide: model step": 0.0357,
+      "child generation": 0.2885,
+      "movegen legality": 0.1796,
+      "numbers/iteration": 0.1569,
+      "table probe/store": 0.0508,
+      "proof/walk": 0.0424,
+      "allocator/libc": 0.0314,
+      "unattributed": 0.004,
+      "unsampled": 0.0181
+     },
+     "us_per_node_by_category": {
+      "load/startup": 0.0026,
+      "tablebases": 0.0,
+      "guide: first layer": 0.2343,
+      "guide: transform": 0.051,
+      "guide: dense stacks": 0.1118,
+      "guide: model step": 0.074,
+      "child generation": 0.5985,
+      "movegen legality": 0.3726,
+      "numbers/iteration": 0.3256,
+      "table probe/store": 0.1053,
+      "proof/walk": 0.088,
+      "allocator/libc": 0.0652,
+      "unattributed": 0.0083,
+      "unsampled": 0.0376
+     },
+     "unattributed_of_sampled": 0.0041,
+     "top_unattributed": [
+      {
+       "symbol": "<core::ops::range::Range<usize> as core::iter::traits::iterator::Iterator>::min_by_key::<(bool, u32), <provari::table::Table>::put::{closure#1}>                ",
+       "share": 0.0013
+      },
+      {
+       "symbol": "core::slice::sort::unstable::quicksort::quicksort::<(bool, u32, provari::board::Move), <[(bool, u32, provari::board::Move)]>::sort_unstable_by_key<(bool, u32), ",
+       "share": 0.0009
+      },
+      {
+       "symbol": "<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u64>                                                                                   ",
+       "share": 0.0004
+      },
+      {
+       "symbol": "<provari::board::Position>::from_atomic                                                                                                                         ",
+       "share": 0.0003
+      },
+      {
+       "symbol": "<provari::board::Position>::to_atomic                                                                                                                           ",
+       "share": 0.0002
+      },
+      {
+       "symbol": "<hashbrown::raw::RawTable<(u64, core::option::Option<shakmaty::m::Move>)>>::reserve_rehash::<hashbrown::map::make_hasher<u64, core::option::Option<shakmaty::m::",
+       "share": 0.0002
+      },
+      {
+       "symbol": "core::slice::sort::unstable::quicksort::quicksort::<provari::board::Move, <[provari::board::Move]>::sort_unstable_by_key<u32, <provari::format::Walk<provari::fo",
+       "share": 0.0002
+      },
+      {
+       "symbol": "<provari::board::Position>::to_shakmaty                                                                                                                         ",
+       "share": 0.0001
+      }
+     ],
+     "counters": {
+      "instructions_per_node": 26430,
+      "cycles_per_node": 9841,
+      "ipc": 2.686,
+      "ghz": 4.757
+     }
+    },
+    "cand": {
+     "plain_walls_s": [
+      10.0492,
+      10.0489,
+      10.0504
+     ],
+     "plain_nodes": [
+      2143232,
+      2162688,
+      2149376
+     ],
+     "mate": [
+      null,
+      null,
+      null
+     ],
+     "us_per_node": 4.676,
+     "profiled_walls_s": [
+      10.0906,
+      10.0919,
+      10.094
+     ],
+     "profiled_ms": [
+      10003,
+      10001,
+      10007
+     ],
+     "debug_wall_s": 10.0507,
+     "debug_nodes": 2145280,
+     "debug_mate": null,
+     "samples": 119917,
+     "sampled_share": 0.9902,
+     "sys_s": [
+      0.0741,
+      0.085,
+      0.0717
+     ],
+     "shares": {
+      "load/startup": 0.001,
+      "tablebases": 0.0,
+      "guide: first layer": 0.0903,
+      "guide: transform": 0.0794,
+      "guide: dense stacks": 0.4182,
+      "guide: model step": 0.0409,
+      "child generation": 0.1352,
+      "movegen legality": 0.0698,
+      "numbers/iteration": 0.0935,
+      "table probe/store": 0.0161,
+      "proof/walk": 0.0152,
+      "allocator/libc": 0.0206,
+      "unattributed": 0.0101,
+      "unsampled": 0.0098
+     },
+     "us_per_node_by_category": {
+      "load/startup": 0.0046,
+      "tablebases": 0.0,
+      "guide: first layer": 0.4222,
+      "guide: transform": 0.3711,
+      "guide: dense stacks": 1.9557,
+      "guide: model step": 0.1914,
+      "child generation": 0.6322,
+      "movegen legality": 0.3263,
+      "numbers/iteration": 0.437,
+      "table probe/store": 0.0751,
+      "proof/walk": 0.071,
+      "allocator/libc": 0.0963,
+      "unattributed": 0.0471,
+      "unsampled": 0.0459
+     },
+     "unattributed_of_sampled": 0.0102,
+     "top_unattributed": [
+      {
+       "symbol": "<core::iter::adapters::take_while::TakeWhile<_, _> as core::iter::traits::iterator::Iterator>::try_fold::check::<usize, (), core::ops::control_flow::ControlFlow",
+       "share": 0.0098
+      },
+      {
+       "symbol": "<core::iter::adapters::take_while::TakeWhile<_, _> as core::iter::traits::iterator::Iterator>::try_fold::check::<usize, core::cmp::KeyAndValue<u32, atomic_470m1",
+       "share": 0.0004
+      }
+     ],
+     "counters": {
+      "instructions_per_node": 63933,
+      "cycles_per_node": 22167,
+      "ipc": 2.884,
+      "ghz": 4.778
+     }
+    }
+   },
+   "gates": {
+    "1_nodes_mate_as_plan9": {
+     "ref": true,
+     "cand": false
+    },
+    "1_censored_at_cap": true,
+    "2_debug_same_tree": true,
+    "2_debug_wall_dev": {
+     "ref": 0.0219,
+     "cand": 0.0001
+    },
+    "2_profiled_wall_dev": {
+     "ref": 0.0239,
+     "cand": 0.0042
+    },
+    "2_samples_min": 65877,
+    "2_unattributed_max": 0.0102,
+    "3_plan9_ratio": 1.722,
+    "3_delta_vs_plan9": 0.5318,
+    "3_gap_present": true,
+    "4_unsampled": {
+     "ref": 0.0181,
+     "cand": 0.0098
+    }
+   },
+   "gap_us_per_node": 2.6013,
+   "time_per_node_ratio": 2.2538,
+   "gap_by_category": {
+    "load/startup": 0.002,
+    "tablebases": 0.0,
+    "guide: first layer": 0.1879,
+    "guide: transform": 0.3201,
+    "guide: dense stacks": 1.8439,
+    "guide: model step": 0.1174,
+    "child generation": 0.0337,
+    "movegen legality": -0.0463,
+    "numbers/iteration": 0.1114,
+    "table probe/store": -0.0302,
+    "proof/walk": -0.017,
+    "allocator/libc": 0.0311,
+    "unattributed": 0.0388,
+    "unsampled": 0.0083
+   },
+   "gap_share": {
+    "load/startup": 0.0008,
+    "tablebases": 0.0,
+    "guide: first layer": 0.0722,
+    "guide: transform": 0.1231,
+    "guide: dense stacks": 0.7088,
+    "guide: model step": 0.0451,
+    "child generation": 0.013,
+    "movegen legality": -0.0178,
+    "numbers/iteration": 0.0428,
+    "table probe/store": -0.0116,
+    "proof/walk": -0.0065,
+    "allocator/libc": 0.012,
+    "unattributed": 0.0149,
+    "unsampled": 0.0032
+   },
+   "guide_gap_share": 0.9493,
+   "non_guide_gap_share": 0.0507,
+   "instructions_per_node_ratio": 2.419,
+   "if_guide_parity": {
+    "time_per_node_ratio": 1.0636,
+    "node_ratio": 0.906,
+    "implied_factor": 0.9636
+   }
+  },
+  "db6a741c723f": {
+   "set": "goal-v1",
+   "sides": {
+    "ref": {
+     "plain_walls_s": [
+      1.3077,
+      1.2801,
+      1.2932
+     ],
+     "plain_nodes": [
+      550440,
+      550440,
+      550440
+     ],
+     "mate": [
+      19,
+      19,
+      19
+     ],
+     "us_per_node": 2.3494,
+     "profiled_walls_s": [
+      1.3366,
+      1.3459,
+      1.325
+     ],
+     "profiled_ms": [
+      1225,
+      1235,
+      1212
+     ],
+     "debug_wall_s": 1.2871,
+     "debug_nodes": 550440,
+     "debug_mate": 19,
+     "samples": 14907,
+     "sampled_share": 0.9299,
+     "sys_s": [
+      0.0742,
+      0.0781,
+      0.0868
+     ],
+     "shares": {
+      "load/startup": 0.0054,
+      "tablebases": 0.0,
+      "guide: first layer": 0.0964,
+      "guide: transform": 0.0212,
+      "guide: dense stacks": 0.0439,
+      "guide: model step": 0.0306,
+      "child generation": 0.2706,
+      "movegen legality": 0.1813,
+      "numbers/iteration": 0.1357,
+      "table probe/store": 0.0397,
+      "proof/walk": 0.0537,
+      "allocator/libc": 0.0442,
+      "unattributed": 0.0072,
+      "unsampled": 0.0701
+     },
+     "us_per_node_by_category": {
+      "load/startup": 0.0128,
+      "tablebases": 0.0,
+      "guide: first layer": 0.2264,
+      "guide: transform": 0.0498,
+      "guide: dense stacks": 0.1032,
+      "guide: model step": 0.0718,
+      "child generation": 0.6356,
+      "movegen legality": 0.4259,
+      "numbers/iteration": 0.3189,
+      "table probe/store": 0.0934,
+      "proof/walk": 0.1262,
+      "allocator/libc": 0.1039,
+      "unattributed": 0.0169,
+      "unsampled": 0.1646
+     },
+     "unattributed_of_sampled": 0.0077,
+     "top_unattributed": [
+      {
+       "symbol": "core::slice::sort::unstable::quicksort::quicksort::<(bool, u32, provari::board::Move), <[(bool, u32, provari::board::Move)]>::sort_unstable_by_key<(bool, u32), ",
+       "share": 0.0017
+      },
+      {
+       "symbol": "<core::ops::range::Range<usize> as core::iter::traits::iterator::Iterator>::min_by_key::<(bool, u32), <provari::table::Table>::put::{closure#1}>                ",
+       "share": 0.0012
+      },
+      {
+       "symbol": "<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u64>                                                                                   ",
+       "share": 0.0011
+      },
+      {
+       "symbol": "<provari::board::Position>::from_atomic                                                                                                                         ",
+       "share": 0.0006
+      },
+      {
+       "symbol": "<provari::board::Position>::to_atomic                                                                                                                           ",
+       "share": 0.0006
+      },
+      {
+       "symbol": "<provari::dfpn::Dfpn>::kept_proof                                                                                                                               ",
+       "share": 0.0004
+      },
+      {
+       "symbol": "<hashbrown::raw::RawTable<(u64, core::option::Option<shakmaty::m::Move>)>>::reserve_rehash::<hashbrown::map::make_hasher<u64, core::option::Option<shakmaty::m::",
+       "share": 0.0003
+      },
+      {
+       "symbol": "<hashbrown::map::HashMap<u64, provari::format::Proven, std::hash::random::RandomState>>::insert                                                                 ",
+       "share": 0.0003
+      }
+     ],
+     "counters": {
+      "instructions_per_node": 29135,
+      "cycles_per_node": 10753,
+      "ipc": 2.71,
+      "ghz": 4.58
+     }
+    },
+    "cand": {
+     "plain_walls_s": [
+      2.8499,
+      2.8262,
+      2.8013
+     ],
+     "plain_nodes": [
+      610730,
+      610730,
+      610730
+     ],
+     "mate": [
+      20,
+      20,
+      20
+     ],
+     "us_per_node": 4.6276,
+     "profiled_walls_s": [
+      2.8678,
+      2.908,
+      2.8559
+     ],
+     "profiled_ms": [
+      2783,
+      2823,
+      2772
+     ],
+     "debug_wall_s": 2.8306,
+     "debug_nodes": 610730,
+     "debug_mate": 20,
+     "samples": 33440,
+     "sampled_share": 0.9685,
+     "sys_s": [
+      0.0761,
+      0.0704,
+      0.0687
+     ],
+     "shares": {
+      "load/startup": 0.0031,
+      "tablebases": 0.0,
+      "guide: first layer": 0.0946,
+      "guide: transform": 0.0757,
+      "guide: dense stacks": 0.3832,
+      "guide: model step": 0.0393,
+      "child generation": 0.1422,
+      "movegen legality": 0.0742,
+      "numbers/iteration": 0.0935,
+      "table probe/store": 0.0173,
+      "proof/walk": 0.0166,
+      "allocator/libc": 0.0211,
+      "unattributed": 0.0078,
+      "unsampled": 0.0315
+     },
+     "us_per_node_by_category": {
+      "load/startup": 0.0145,
+      "tablebases": 0.0,
+      "guide: first layer": 0.4376,
+      "guide: transform": 0.3504,
+      "guide: dense stacks": 1.7732,
+      "guide: model step": 0.1819,
+      "child generation": 0.6581,
+      "movegen legality": 0.3434,
+      "numbers/iteration": 0.4326,
+      "table probe/store": 0.08,
+      "proof/walk": 0.0768,
+      "allocator/libc": 0.0974,
+      "unattributed": 0.0361,
+      "unsampled": 0.1457
+     },
+     "unattributed_of_sampled": 0.008,
+     "top_unattributed": [
+      {
+       "symbol": "<core::iter::adapters::take_while::TakeWhile<_, _> as core::iter::traits::iterator::Iterator>::try_fold::check::<usize, (), core::ops::control_flow::ControlFlow",
+       "share": 0.0076
+      },
+      {
+       "symbol": "<core::iter::adapters::take_while::TakeWhile<_, _> as core::iter::traits::iterator::Iterator>::try_fold::check::<usize, core::cmp::KeyAndValue<u32, atomic_470m1",
+       "share": 0.0004
+      },
+      {
+       "symbol": "<std::sys::pal::unix::time::Timespec>::now                                                                                                                      ",
+       "share": 0.0
+      },
+      {
+       "symbol": "__read_nocancel                                                                                                                                                 ",
+       "share": 0.0
+      }
+     ],
+     "counters": {
+      "instructions_per_node": 62038,
+      "cycles_per_node": 21701,
+      "ipc": 2.859,
+      "ghz": 4.729
+     }
+    }
+   },
+   "gates": {
+    "1_nodes_mate_as_plan9": {
+     "ref": true,
+     "cand": true
+    },
+    "1_censored_at_cap": false,
+    "2_debug_same_tree": true,
+    "2_debug_wall_dev": {
+     "ref": -0.0047,
+     "cand": 0.0016
+    },
+    "2_profiled_wall_dev": {
+     "ref": 0.0336,
+     "cand": 0.0147
+    },
+    "2_samples_min": 14907,
+    "2_unattributed_max": 0.008,
+    "3_plan9_ratio": 1.63,
+    "3_delta_vs_plan9": 0.3397,
+    "3_gap_present": true,
+    "4_unsampled": {
+     "ref": 0.0701,
+     "cand": 0.0315
+    }
+   },
+   "gap_us_per_node": 2.2782,
+   "time_per_node_ratio": 1.9697,
+   "gap_by_category": {
+    "load/startup": 0.0017,
+    "tablebases": 0.0,
+    "guide: first layer": 0.2112,
+    "guide: transform": 0.3006,
+    "guide: dense stacks": 1.67,
+    "guide: model step": 0.1101,
+    "child generation": 0.0225,
+    "movegen legality": -0.0825,
+    "numbers/iteration": 0.1137,
+    "table probe/store": -0.0134,
+    "proof/walk": -0.0494,
+    "allocator/libc": -0.0065,
+    "unattributed": 0.0192,
+    "unsampled": -0.0189
+   },
+   "gap_share": {
+    "load/startup": 0.0007,
+    "tablebases": 0.0,
+    "guide: first layer": 0.0927,
+    "guide: transform": 0.1319,
+    "guide: dense stacks": 0.733,
+    "guide: model step": 0.0483,
+    "child generation": 0.0099,
+    "movegen legality": -0.0362,
+    "numbers/iteration": 0.0499,
+    "table probe/store": -0.0059,
+    "proof/walk": -0.0217,
+    "allocator/libc": -0.0029,
+    "unattributed": 0.0084,
+    "unsampled": -0.0083
+   },
+   "guide_gap_share": 1.006,
+   "non_guide_gap_share": -0.006,
+   "instructions_per_node_ratio": 2.1293,
+   "if_guide_parity": {
+    "time_per_node_ratio": 0.9942,
+    "node_ratio": 1.1095,
+    "implied_factor": 1.103
+   }
+  },
+  "core": {
+   "set": "best-v1",
+   "sides": {
+    "ref": {
+     "plain_walls_s": [
+      0.766,
+      0.7511,
+      0.7511
+     ],
+     "plain_nodes": [
+      325545,
+      325545,
+      325545
+     ],
+     "mate": [
+      15,
+      15,
+      15
+     ],
+     "us_per_node": 2.3072,
+     "profiled_walls_s": [
+      0.8037,
+      0.7975,
+      0.7931
+     ],
+     "profiled_ms": [
+      694,
+      690,
+      683
+     ],
+     "debug_wall_s": 0.7564,
+     "debug_nodes": 325545,
+     "debug_mate": 15,
+     "samples": 8485,
+     "sampled_share": 0.886,
+     "sys_s": [
+      0.0848,
+      0.0825,
+      0.0893
+     ],
+     "shares": {
+      "load/startup": 0.0105,
+      "tablebases": 0.0,
+      "guide: first layer": 0.0978,
+      "guide: transform": 0.0191,
+      "guide: dense stacks": 0.0479,
+      "guide: model step": 0.0333,
+      "child generation": 0.2605,
+      "movegen legality": 0.1732,
+      "numbers/iteration": 0.1225,
+      "table probe/store": 0.0347,
+      "proof/walk": 0.0393,
+      "allocator/libc": 0.0434,
+      "unattributed": 0.0037,
+      "unsampled": 0.114
+     },
+     "us_per_node_by_category": {
+      "load/startup": 0.0243,
+      "tablebases": 0.0,
+      "guide: first layer": 0.2257,
+      "guide: transform": 0.0441,
+      "guide: dense stacks": 0.1106,
+      "guide: model step": 0.0768,
+      "child generation": 0.6011,
+      "movegen legality": 0.3997,
+      "numbers/iteration": 0.2826,
+      "table probe/store": 0.08,
+      "proof/walk": 0.0906,
+      "allocator/libc": 0.1002,
+      "unattributed": 0.0084,
+      "unsampled": 0.2631
+     },
+     "unattributed_of_sampled": 0.0041,
+     "top_unattributed": [
+      {
+       "symbol": "core::slice::sort::unstable::quicksort::quicksort::<(bool, u32, provari::board::Move), <[(bool, u32, provari::board::Move)]>::sort_unstable_by_key<(bool, u32), ",
+       "share": 0.0015
+      },
+      {
+       "symbol": "<core::ops::range::Range<usize> as core::iter::traits::iterator::Iterator>::min_by_key::<(bool, u32), <provari::table::Table>::put::{closure#1}>                ",
+       "share": 0.0008
+      },
+      {
+       "symbol": "<hashbrown::map::HashMap<u64, (), std::hash::random::RandomState>>::insert                                                                                      ",
+       "share": 0.0004
+      },
+      {
+       "symbol": "<shakmaty::position::variant::Atomic as shakmaty::position::FromSetup>::from_setup                                                                              ",
+       "share": 0.0002
+      },
+      {
+       "symbol": "<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u64>                                                                                   ",
+       "share": 0.0002
+      },
+      {
+       "symbol": "core::slice::sort::unstable::quicksort::quicksort::<provari::board::Move, <[provari::board::Move]>::sort_unstable_by_key<u32, <provari::format::Walk<provari::fo",
+       "share": 0.0002
+      },
+      {
+       "symbol": "<std::hash::random::DefaultHasher as core::hash::Hasher>::write                                                                                                 ",
+       "share": 0.0002
+      },
+      {
+       "symbol": "<hashbrown::map::HashMap<u64, provari::format::Proven, std::hash::random::RandomState>>::insert                                                                 ",
+       "share": 0.0001
+      }
+     ],
+     "counters": {
+      "instructions_per_node": 27841,
+      "cycles_per_node": 10254,
+      "ipc": 2.715,
+      "ghz": 4.494
+     }
+    },
+    "cand": {
+     "plain_walls_s": [
+      1.4081,
+      1.3932,
+      1.4021
+     ],
+     "plain_nodes": [
+      304690,
+      304690,
+      304690
+     ],
+     "mate": [
+      15,
+      15,
+      15
+     ],
+     "us_per_node": 4.6017,
+     "profiled_walls_s": [
+      1.4564,
+      1.4834,
+      1.4385
+     ],
+     "profiled_ms": [
+      1375,
+      1396,
+      1361
+     ],
+     "debug_wall_s": 1.4424,
+     "debug_nodes": 304690,
+     "debug_mate": 15,
+     "samples": 16465,
+     "sampled_share": 0.9401,
+     "sys_s": [
+      0.0753,
+      0.0759,
+      0.072
+     ],
+     "shares": {
+      "load/startup": 0.0067,
+      "tablebases": 0.0,
+      "guide: first layer": 0.09,
+      "guide: transform": 0.0723,
+      "guide: dense stacks": 0.3686,
+      "guide: model step": 0.0376,
+      "child generation": 0.1367,
+      "movegen legality": 0.0747,
+      "numbers/iteration": 0.0906,
+      "table probe/store": 0.0186,
+      "proof/walk": 0.0151,
+      "allocator/libc": 0.0228,
+      "unattributed": 0.0062,
+      "unsampled": 0.0599
+     },
+     "us_per_node_by_category": {
+      "load/startup": 0.031,
+      "tablebases": 0.0,
+      "guide: first layer": 0.4144,
+      "guide: transform": 0.3327,
+      "guide: dense stacks": 1.6964,
+      "guide: model step": 0.1732,
+      "child generation": 0.629,
+      "movegen legality": 0.3437,
+      "numbers/iteration": 0.417,
+      "table probe/store": 0.0857,
+      "proof/walk": 0.0696,
+      "allocator/libc": 0.1051,
+      "unattributed": 0.0286,
+      "unsampled": 0.2754
+     },
+     "unattributed_of_sampled": 0.0066,
+     "top_unattributed": [
+      {
+       "symbol": "<core::iter::adapters::take_while::TakeWhile<_, _> as core::iter::traits::iterator::Iterator>::try_fold::check::<usize, (), core::ops::control_flow::ControlFlow",
+       "share": 0.0061
+      },
+      {
+       "symbol": "<core::iter::adapters::take_while::TakeWhile<_, _> as core::iter::traits::iterator::Iterator>::try_fold::check::<usize, core::cmp::KeyAndValue<u32, atomic_470m1",
+       "share": 0.0004
+      },
+      {
+       "symbol": "__ctype_init                                                                                                                                                    ",
+       "share": 0.0001
+      }
+     ],
+     "counters": {
+      "instructions_per_node": 60623,
+      "cycles_per_node": 21147,
+      "ipc": 2.867,
+      "ghz": 4.654
+     }
+    }
+   },
+   "gates": {
+    "1_nodes_mate_as_plan9": {
+     "ref": true,
+     "cand": true
+    },
+    "1_censored_at_cap": false,
+    "2_debug_same_tree": true,
+    "2_debug_wall_dev": {
+     "ref": 0.0071,
+     "cand": 0.0287
+    },
+    "2_profiled_wall_dev": {
+     "ref": 0.0618,
+     "cand": 0.0387
+    },
+    "2_samples_min": 8485,
+    "2_unattributed_max": 0.0066,
+    "3_plan9_ratio": 1.649,
+    "3_delta_vs_plan9": 0.3455,
+    "3_gap_present": true,
+    "4_unsampled": {
+     "ref": 0.114,
+     "cand": 0.0599
+    }
+   },
+   "gap_us_per_node": 2.2945,
+   "time_per_node_ratio": 1.9945,
+   "gap_by_category": {
+    "load/startup": 0.0067,
+    "tablebases": 0.0,
+    "guide: first layer": 0.1887,
+    "guide: transform": 0.2886,
+    "guide: dense stacks": 1.5858,
+    "guide: model step": 0.0964,
+    "child generation": 0.0279,
+    "movegen legality": -0.056,
+    "numbers/iteration": 0.1344,
+    "table probe/store": 0.0057,
+    "proof/walk": -0.021,
+    "allocator/libc": 0.0049,
+    "unattributed": 0.0202,
+    "unsampled": 0.0123
+   },
+   "gap_share": {
+    "load/startup": 0.0029,
+    "tablebases": 0.0,
+    "guide: first layer": 0.0822,
+    "guide: transform": 0.1258,
+    "guide: dense stacks": 0.6911,
+    "guide: model step": 0.042,
+    "child generation": 0.0122,
+    "movegen legality": -0.0244,
+    "numbers/iteration": 0.0586,
+    "table probe/store": 0.0025,
+    "proof/walk": -0.0092,
+    "allocator/libc": 0.0021,
+    "unattributed": 0.0088,
+    "unsampled": 0.0054
+   },
+   "guide_gap_share": 0.9412,
+   "non_guide_gap_share": 0.0588,
+   "instructions_per_node_ratio": 2.1775,
+   "if_guide_parity": {
+    "time_per_node_ratio": 1.0585,
+    "node_ratio": 0.9359,
+    "implied_factor": 0.9907
+   }
+  }
+ },
+ "decision": {
+  "cells": [
+   "18985b7b1ff9",
+   "1afa6ba696a7",
+   "db6a741c723f",
+   "core"
+  ],
+  "guide_share": {
+   "geomean": 0.9648
+  },
+  "non_guide_share": {
+   "mean": 0.0349,
+   "note": "a cell <= 0: arithmetic mean"
+  },
+  "by_category": {
+   "load/startup": {
+    "geomean": 0.0008
+   },
+   "tablebases": {
+    "mean": 0.0,
+    "note": "a cell <= 0: arithmetic mean"
+   },
+   "guide: first layer": {
+    "geomean": 0.0756
+   },
+   "guide: transform": {
+    "geomean": 0.1263
+   },
+   "guide: dense stacks": {
+    "geomean": 0.7165
+   },
+   "guide: model step": {
+    "geomean": 0.0452
+   },
+   "child generation": {
+    "geomean": 0.005
+   },
+   "movegen legality": {
+    "mean": -0.0207,
+    "note": "a cell <= 0: arithmetic mean"
+   },
+   "numbers/iteration": {
+    "geomean": 0.0454
+   },
+   "table probe/store": {
+    "mean": -0.005,
+    "note": "a cell <= 0: arithmetic mean"
+   },
+   "proof/walk": {
+    "mean": -0.0112,
+    "note": "a cell <= 0: arithmetic mean"
+   },
+   "allocator/libc": {
+    "mean": 0.0057,
+    "note": "a cell <= 0: arithmetic mean"
+   },
+   "unattributed": {
+    "geomean": 0.0097
+   },
+   "unsampled": {
+    "mean": -0.0002,
+    "note": "a cell <= 0: arithmetic mean"
+   }
+  },
+  "arm": "guide: port the SIMD kernels"
+ },
+ "if_guide_parity_geomean": 1.04,
+ "decision_uncensored": {
+  "cells": [
+   "18985b7b1ff9",
+   "db6a741c723f",
+   "core"
+  ],
+  "guide_share": {
+   "geomean": 0.97
+  },
+  "non_guide_share": {
+   "mean": 0.0297,
+   "note": "a cell <= 0: arithmetic mean"
+  },
+  "by_category": {
+   "load/startup": {
+    "geomean": 0.0008
+   },
+   "tablebases": {
+    "mean": 0.0,
+    "note": "a cell <= 0: arithmetic mean"
+   },
+   "guide: first layer": {
+    "geomean": 0.0768
+   },
+   "guide: transform": {
+    "geomean": 0.1274
+   },
+   "guide: dense stacks": {
+    "geomean": 0.7191
+   },
+   "guide: model step": {
+    "geomean": 0.0453
+   },
+   "child generation": {
+    "geomean": 0.0036
+   },
+   "movegen legality": {
+    "mean": -0.0216,
+    "note": "a cell <= 0: arithmetic mean"
+   },
+   "numbers/iteration": {
+    "geomean": 0.0463
+   },
+   "table probe/store": {
+    "mean": -0.0028,
+    "note": "a cell <= 0: arithmetic mean"
+   },
+   "proof/walk": {
+    "mean": -0.0128,
+    "note": "a cell <= 0: arithmetic mean"
+   },
+   "allocator/libc": {
+    "mean": 0.0035,
+    "note": "a cell <= 0: arithmetic mean"
+   },
+   "unattributed": {
+    "geomean": 0.0084
+   },
+   "unsampled": {
+    "mean": -0.0014,
+    "note": "a cell <= 0: arithmetic mean"
+   }
+  },
+  "arm": "guide: port the SIMD kernels"
+ },
+ "x86_64_v3": {
+  "build": "RUSTFLAGS='-C target-cpu=x86-64-v3' cargo build --release --features bundled-data",
+  "cells": {
+   "core": {
+    "same_nodes_and_mate": true,
+    "ref_wall_s": 0.7582,
+    "v3_wall_s": 0.94,
+    "plain_wall_s": 1.4021,
+    "v3_factor": 1.2398,
+    "plain_factor": 1.8667,
+    "gap_closed": 0.7207
+   },
+   "db6a741c723f": {
+    "same_nodes_and_mate": true,
+    "ref_wall_s": 1.2829,
+    "v3_wall_s": 1.867,
+    "plain_wall_s": 2.8262,
+    "v3_factor": 1.4553,
+    "plain_factor": 2.1854,
+    "gap_closed": 0.619
+   },
+   "18985b7b1ff9": {
+    "same_nodes_and_mate": true,
+    "ref_wall_s": 2.5803,
+    "v3_wall_s": 4.0334,
+    "plain_wall_s": 6.8125,
+    "v3_factor": 1.5632,
+    "plain_factor": 2.6913,
+    "gap_closed": 0.6606
+   }
+  },
+  "v3_factor_geomean": 1.4129,
+  "plain_factor_geomean": 2.2226
+ }
+}

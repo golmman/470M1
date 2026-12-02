@@ -1,7 +1,7 @@
 # Plan 10 — G8: where the per-node time goes
 
 **Item:** G8 (lever L3, diagnostic). **Session:** plan→execution.
-**Status:** planned. **Report:** `report10.md`. **Owner decision
+**Status:** executed 2026-12-02 on x86_64 (see report). **Report:** [`report10.md`](report10.md). **Owner decision
 (2026-12-02, Direction):** stay on `guided` and profile before `parallel`.
 
 ## Goal

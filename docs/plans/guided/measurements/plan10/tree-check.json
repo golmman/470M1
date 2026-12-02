@@ -1,0 +1,7 @@
+{
+ "why": "gate 1: on this host the candidate reaches the 10 s cap on 1afa6ba696a7 (time.json: about 2.15M nodes, no mate). The deadline only stops the search (crates/atomic-470m1/src/dfpn/budget.rs), so a longer cap shows whether the tree is plan 9's.",
+ "command": ["/tmp/470M1-plan10/plain/470MI", "prove", "rnbqkb1r/pppp2pp/5n2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1", "--seconds", "30", "--memory", "192", "--json"],
+ "result": {"found": true, "mate": 37, "nodes": 2395622, "child_evals": 31416081, "expansions": 1551904, "ms": 11293, "wall_s": 11.35},
+ "plan9": {"nodes": 2395622, "mate": 37},
+ "verdict": "same tree as plan 9; the miss at 10 s is this host's speed, not a product change"
+}

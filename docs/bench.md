@@ -47,6 +47,9 @@ sections below.
 | `m1t`, `m1`, `h1`, `m2t`, `m4t` | provari setups: `m` model guide, `h` hand guide, the digit is threads, `t` with tablebases |
 | nodes, `child_evals` | work counters: how much the search examined; identical on every one-thread run |
 | row, ledger | a row is one dated measurement; the ledger lists them and is never rewritten |
+| time per node | a side's time divided by its nodes; a score is time per node times the node ratio |
+| host, bench host | the machine a score is measured on; scores compare only within one host |
+| dense layers, kernels | the learned guide's last scoring step; kernels are its hand-vectorised versions for one CPU family |
 
 ## Scoreboard
 

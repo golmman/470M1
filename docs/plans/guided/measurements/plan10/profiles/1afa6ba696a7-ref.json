@@ -1,0 +1,563 @@
+{
+ "cell": "1afa6ba696a7",
+ "side": "ref",
+ "repeats": 3,
+ "event": "cpu-clock -F 4000 (user space, perf_event_paranoid 2)",
+ "report": "perf report --stdio --no-children --sort dso,symbol -F period,sample,dso,sym --percent-limit 0, summed over the repeats",
+ "period_ns": 16469250000,
+ "samples": 65877,
+ "symbols": [
+  {
+   "dso": "provari",
+   "symbol": "<provari::variant::Atomic as provari::dfpn::Variant>::children                                                                                                                                                                                                                                                                                                                 -      -",
+   "period_ns": 1628750000,
+   "samples": 6515
+  },
+  {
+   "dso": "provari",
+   "symbol": "provari::nnue::sfnnv20::avx2::change_rows                                                                                                                                                                                                                                                                                                                                      -      -",
+   "period_ns": 1243500000,
+   "samples": 4974
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::board::Position>::checked_after                                                                                                                                                                                                                                                                                                                                      -      -",
+   "period_ns": 1121250000,
+   "samples": 4485
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::dfpn::Dfpn>::evaluate                                                                                                                                                                                                                                                                                                                                                -      -",
+   "period_ns": 856000000,
+   "samples": 3424
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::board::Position>::pseudo_legal                                                                                                                                                                                                                                                                                                                                       -      -",
+   "period_ns": 810750000,
+   "samples": 3243
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::dfpn::Dfpn>::mid                                                                                                                                                                                                                                                                                                                                                     -      -",
+   "period_ns": 716250000,
+   "samples": 2865
+  },
+  {
+   "dso": "provari",
+   "symbol": "shakmaty::attacks::attacks                                                                                                                                                                                                                                                                                                                                                     -      -",
+   "period_ns": 598750000,
+   "samples": 2395
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::board::Position>::effect                                                                                                                                                                                                                                                                                                                                             -      -",
+   "period_ns": 572500000,
+   "samples": 2290
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::moves::Mover>::exposes                                                                                                                                                                                                                                                                                                                                               -      -",
+   "period_ns": 554500000,
+   "samples": 2218
+  },
+  {
+   "dso": "provari",
+   "symbol": "provari::nnue::sfnnv20::avx2::first_layer                                                                                                                                                                                                                                                                                                                                      -      -",
+   "period_ns": 549250000,
+   "samples": 2197
+  },
+  {
+   "dso": "libc.so.6",
+   "symbol": "__memmove_avx_unaligned_erms                                                                                                                                                                                                                                                                                                                                                   -      -",
+   "period_ns": 478500000,
+   "samples": 1914
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::moves::Mover>::new                                                                                                                                                                                                                                                                                                                                                   -      -",
+   "period_ns": 417250000,
+   "samples": 1669
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::dfpn::Dfpn>::store                                                                                                                                                                                                                                                                                                                                                   -      -",
+   "period_ns": 415000000,
+   "samples": 1660
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::nnue::sfnnv20::Network>::follow                                                                                                                                                                                                                                                                                                                                      -      -",
+   "period_ns": 409500000,
+   "samples": 1638
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::board::Position>::legal                                                                                                                                                                                                                                                                                                                                              -      -",
+   "period_ns": 395750000,
+   "samples": 1583
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::moves::Mover>::plain                                                                                                                                                                                                                                                                                                                                                 -      -",
+   "period_ns": 384000000,
+   "samples": 1536
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::proofs::Proofs>::get                                                                                                                                                                                                                                                                                                                                                 -      -",
+   "period_ns": 342000000,
+   "samples": 1368
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::dfpn::Dfpn>::features                                                                                                                                                                                                                                                                                                                                                -      -",
+   "period_ns": 329500000,
+   "samples": 1318
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::moves::Mover>::gives_check                                                                                                                                                                                                                                                                                                                                           -      -",
+   "period_ns": 281500000,
+   "samples": 1126
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::board::Position>::play                                                                                                                                                                                                                                                                                                                                               -      -",
+   "period_ns": 274250000,
+   "samples": 1097
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::dfpn::Dfpn>::read_filter                                                                                                                                                                                                                                                                                                                                             -      -",
+   "period_ns": 270500000,
+   "samples": 1082
+  },
+  {
+   "dso": "provari",
+   "symbol": "provari::dfpn::atomic::scale                                                                                                                                                                                                                                                                                                                                                   -      -",
+   "period_ns": 245000000,
+   "samples": 980
+  },
+  {
+   "dso": "provari",
+   "symbol": "provari::board::pawn_moves_to                                                                                                                                                                                                                                                                                                                                                  -      -",
+   "period_ns": 241500000,
+   "samples": 966
+  },
+  {
+   "dso": "provari",
+   "symbol": "provari::nnue::sfnnv20::avx2::later_layers                                                                                                                                                                                                                                                                                                                                     -      -",
+   "period_ns": 239250000,
+   "samples": 957
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::dfpn::Dfpn>::prefetch_child                                                                                                                                                                                                                                                                                                                                          -      -",
+   "period_ns": 230500000,
+   "samples": 922
+  },
+  {
+   "dso": "provari",
+   "symbol": "provari::nnue::legacy::avx2::list                                                                                                                                                                                                                                                                                                                                              -      -",
+   "period_ns": 218000000,
+   "samples": 872
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::table::Table>::get                                                                                                                                                                                                                                                                                                                                                   -      -",
+   "period_ns": 206000000,
+   "samples": 824
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::variant::Atomic as provari::dfpn::Variant>::scored                                                                                                                                                                                                                                                                                                                   -      -",
+   "period_ns": 202750000,
+   "samples": 811
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::moves::Mover>::threats                                                                                                                                                                                                                                                                                                                                               -      -",
+   "period_ns": 176500000,
+   "samples": 706
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::proofs::Proofs>::insert                                                                                                                                                                                                                                                                                                                                              -      -",
+   "period_ns": 170000000,
+   "samples": 680
+  },
+  {
+   "dso": "provari",
+   "symbol": "provari::nnue::sfnnv20::avx2::products                                                                                                                                                                                                                                                                                                                                         -      -",
+   "period_ns": 167500000,
+   "samples": 670
+  },
+  {
+   "dso": "provari",
+   "symbol": "roundf                                                                                                                                                                                                                                                                                                                                                                         -      -",
+   "period_ns": 152500000,
+   "samples": 610
+  },
+  {
+   "dso": "libm.so.6",
+   "symbol": "__logf_fma                                                                                                                                                                                                                                                                                                                                                                     -      -",
+   "period_ns": 140250000,
+   "samples": 561
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::dfpn::Dfpn>::simulate_defences                                                                                                                                                                                                                                                                                                                                       -      -",
+   "period_ns": 120750000,
+   "samples": 483
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::nnue::sfnnv20::Network>::output_for                                                                                                                                                                                                                                                                                                                                  -      -",
+   "period_ns": 115500000,
+   "samples": 462
+  },
+  {
+   "dso": "provari",
+   "symbol": "provari::format::legal_moves                                                                                                                                                                                                                                                                                                                                                   -      -",
+   "period_ns": 110250000,
+   "samples": 441
+  },
+  {
+   "dso": "provari",
+   "symbol": "provari::moves::replies                                                                                                                                                                                                                                                                                                                                                        -      -",
+   "period_ns": 102500000,
+   "samples": 410
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::nnue::sfnnv20::Board>::row                                                                                                                                                                                                                                                                                                                                           -      -",
+   "period_ns": 85250000,
+   "samples": 341
+  },
+  {
+   "dso": "provari",
+   "symbol": "provari::nnue::sfnnv20::change_rows                                                                                                                                                                                                                                                                                                                                            -      -",
+   "period_ns": 84500000,
+   "samples": 338
+  },
+  {
+   "dso": "libm.so.6",
+   "symbol": "__expf_fma                                                                                                                                                                                                                                                                                                                                                                     -      -",
+   "period_ns": 73000000,
+   "samples": 292
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::moves::Mover>::connectable                                                                                                                                                                                                                                                                                                                                           -      -",
+   "period_ns": 65000000,
+   "samples": 260
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::variant::Atomic as provari::dfpn::Variant>::open_group                                                                                                                                                                                                                                                                                                               -      -",
+   "period_ns": 65000000,
+   "samples": 260
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::moves::Mover>::blasted_cheaply                                                                                                                                                                                                                                                                                                                                       -      -",
+   "period_ns": 63250000,
+   "samples": 253
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::format::Walk<provari::format::FromSearch<provari::format::walk_search<provari::write_proof<&mut dyn for<'a, 'b> core::ops::function::FnMut<(&'a shakmaty::position::variant::Atomic, &'b (u64, u32), bool), Output = core::option::Option<shakmaty::m::Move>>>::{closure#1}>::{closure#0}>>>::attacker_to_move                                                       -      -",
+   "period_ns": 61000000,
+   "samples": 244
+  },
+  {
+   "dso": "libm.so.6",
+   "symbol": "__powf_fma                                                                                                                                                                                                                                                                                                                                                                     -      -",
+   "period_ns": 55250000,
+   "samples": 221
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::board::Position>::king_attacked                                                                                                                                                                                                                                                                                                                                      -      -",
+   "period_ns": 51000000,
+   "samples": 204
+  },
+  {
+   "dso": "libc.so.6",
+   "symbol": "__memset_avx2_unaligned_erms                                                                                                                                                                                                                                                                                                                                                   -      -",
+   "period_ns": 42750000,
+   "samples": 171
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::nnue::sfnnv20::Network>::restart_piece_squares                                                                                                                                                                                                                                                                                                                       -      -",
+   "period_ns": 40500000,
+   "samples": 162
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::dfpn::Dfpn>::simulate                                                                                                                                                                                                                                                                                                                                                -      -",
+   "period_ns": 36500000,
+   "samples": 146
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::nnue::sfnnv20::Network>::sum_threats                                                                                                                                                                                                                                                                                                                                 -      -",
+   "period_ns": 31000000,
+   "samples": 124
+  },
+  {
+   "dso": "provari",
+   "symbol": "provari::moves::exploding_capture                                                                                                                                                                                                                                                                                                                                              -      -",
+   "period_ns": 27750000,
+   "samples": 111
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::nnue::sfnnv20::Network>::transform_for                                                                                                                                                                                                                                                                                                                               -      -",
+   "period_ns": 26500000,
+   "samples": 106
+  },
+  {
+   "dso": "provari",
+   "symbol": "<core::ops::range::Range<usize> as core::iter::traits::iterator::Iterator>::min_by_key::<(bool, u32), <provari::table::Table>::put::{closure#1}>                                                                                                                                                                                                                               -      -",
+   "period_ns": 21250000,
+   "samples": 85
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::nnue::Network>::from_bytes                                                                                                                                                                                                                                                                                                                                           -      -",
+   "period_ns": 20250000,
+   "samples": 81
+  },
+  {
+   "dso": "provari",
+   "symbol": "core::slice::sort::unstable::quicksort::quicksort::<(bool, u32, provari::board::Move), <[(bool, u32, provari::board::Move)]>::sort_unstable_by_key<(bool, u32), <provari::format::Walk<provari::format::FromSearch<provari::format::walk_search<provari::write_proof<provari::run::{closure#0}::{closure#0}>::{closure#1}>::{closure#0}>>>::prove::{closure#0}>::{closure#0}>  -      -",
+   "period_ns": 15500000,
+   "samples": 62
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::dfpn::Dfpn>::on_line                                                                                                                                                                                                                                                                                                                                                 -      -",
+   "period_ns": 13000000,
+   "samples": 52
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::board::Position>::is_pseudo_legal                                                                                                                                                                                                                                                                                                                                    -      -",
+   "period_ns": 9750000,
+   "samples": 39
+  },
+  {
+   "dso": "provari",
+   "symbol": "shakmaty::attacks::queen_attacks                                                                                                                                                                                                                                                                                                                                               -      -",
+   "period_ns": 9250000,
+   "samples": 37
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::dfpn::Dfpn>::exposed                                                                                                                                                                                                                                                                                                                                                 -      -",
+   "period_ns": 9000000,
+   "samples": 36
+  },
+  {
+   "dso": "provari",
+   "symbol": "provari::format::won_at_once                                                                                                                                                                                                                                                                                                                                                   -      -",
+   "period_ns": 8500000,
+   "samples": 34
+  },
+  {
+   "dso": "provari",
+   "symbol": "<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u64>                                                                                                                                                                                                                                                                                                  -      -",
+   "period_ns": 7000000,
+   "samples": 28
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::variant::Atomic as provari::dfpn::Variant>::record_proof                                                                                                                                                                                                                                                                                                             -      -",
+   "period_ns": 5500000,
+   "samples": 22
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::dfpn::Dfpn>::record_proof::{closure#0}                                                                                                                                                                                                                                                                                                                               -      -",
+   "period_ns": 4500000,
+   "samples": 18
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::board::Position>::from_atomic                                                                                                                                                                                                                                                                                                                                        -      -",
+   "period_ns": 4250000,
+   "samples": 17
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::dfpn::Dfpn>::keep_attacker                                                                                                                                                                                                                                                                                                                                           -      -",
+   "period_ns": 4000000,
+   "samples": 16
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::board::Position>::to_atomic                                                                                                                                                                                                                                                                                                                                          -      -",
+   "period_ns": 3500000,
+   "samples": 14
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::dfpn::Dfpn>::recomputed                                                                                                                                                                                                                                                                                                                                              -      -",
+   "period_ns": 3500000,
+   "samples": 14
+  },
+  {
+   "dso": "provari",
+   "symbol": "<hashbrown::raw::RawTable<(u64, core::option::Option<shakmaty::m::Move>)>>::reserve_rehash::<hashbrown::map::make_hasher<u64, core::option::Option<shakmaty::m::Move>, std::hash::random::RandomState>::{closure#0}>                                                                                                                                                           -      -",
+   "period_ns": 3250000,
+   "samples": 13
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::dfpn::Dfpn>::mated                                                                                                                                                                                                                                                                                                                                                   -      -",
+   "period_ns": 3250000,
+   "samples": 13
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::variant::Atomic as provari::dfpn::Variant>::defence_proven                                                                                                                                                                                                                                                                                                           -      -",
+   "period_ns": 3250000,
+   "samples": 13
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::dfpn::Dfpn>::add_proof                                                                                                                                                                                                                                                                                                                                               -      -",
+   "period_ns": 3000000,
+   "samples": 12
+  },
+  {
+   "dso": "libc.so.6",
+   "symbol": "malloc                                                                                                                                                                                                                                                                                                                                                                         -      -",
+   "period_ns": 2500000,
+   "samples": 10
+  },
+  {
+   "dso": "provari",
+   "symbol": "core::slice::sort::unstable::quicksort::quicksort::<provari::board::Move, <[provari::board::Move]>::sort_unstable_by_key<u32, <provari::format::Walk<provari::format::FromSearch<provari::format::walk_search<provari::write_proof<provari::run::{closure#0}::{closure#0}>::{closure#1}>::{closure#0}>>>::defender_to_move::{closure#0}>::{closure#0}>                         -      -",
+   "period_ns": 2500000,
+   "samples": 10
+  },
+  {
+   "dso": "libc.so.6",
+   "symbol": "cfree@GLIBC_2.2.5                                                                                                                                                                                                                                                                                                                                                              -      -",
+   "period_ns": 2000000,
+   "samples": 8
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::board::Position>::to_shakmaty                                                                                                                                                                                                                                                                                                                                        -      -",
+   "period_ns": 2000000,
+   "samples": 8
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::dfpn::Dfpn>::kept_proof                                                                                                                                                                                                                                                                                                                                              -      -",
+   "period_ns": 2000000,
+   "samples": 8
+  },
+  {
+   "dso": "provari",
+   "symbol": "<std::hash::random::DefaultHasher as core::hash::Hasher>::write                                                                                                                                                                                                                                                                                                                -      -",
+   "period_ns": 1500000,
+   "samples": 6
+  },
+  {
+   "dso": "provari",
+   "symbol": "<hashbrown::map::HashMap<u64, (), std::hash::random::RandomState>>::insert                                                                                                                                                                                                                                                                                                     -      -",
+   "period_ns": 1250000,
+   "samples": 5
+  },
+  {
+   "dso": "provari",
+   "symbol": "<hashbrown::map::HashMap<u64, provari::format::Proven, std::hash::random::RandomState>>::insert                                                                                                                                                                                                                                                                                -      -",
+   "period_ns": 1250000,
+   "samples": 5
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::format::Walk<provari::format::FromSearch<provari::format::walk_search<provari::write_proof<&mut dyn for<'a, 'b> core::ops::function::FnMut<(&'a shakmaty::position::variant::Atomic, &'b (u64, u32), bool), Output = core::option::Option<shakmaty::m::Move>>>::{closure#1}>::{closure#0}>>>::defender_to_move                                                       -      -",
+   "period_ns": 1000000,
+   "samples": 4
+  },
+  {
+   "dso": "provari",
+   "symbol": "<std::hash::random::DefaultHasher as core::hash::Hasher>::write.1261                                                                                                                                                                                                                                                                                                           -      -",
+   "period_ns": 1000000,
+   "samples": 4
+  },
+  {
+   "dso": "provari",
+   "symbol": "provari::format::board_move                                                                                                                                                                                                                                                                                                                                                    -      -",
+   "period_ns": 1000000,
+   "samples": 4
+  },
+  {
+   "dso": "provari",
+   "symbol": "provari::format::judge                                                                                                                                                                                                                                                                                                                                                         -      -",
+   "period_ns": 500000,
+   "samples": 2
+  },
+  {
+   "dso": "libc.so.6",
+   "symbol": "_int_malloc                                                                                                                                                                                                                                                                                                                                                                    -      -",
+   "period_ns": 500000,
+   "samples": 2
+  },
+  {
+   "dso": "libc.so.6",
+   "symbol": "clock_gettime@@GLIBC_2.17                                                                                                                                                                                                                                                                                                                                                      -      -",
+   "period_ns": 500000,
+   "samples": 2
+  },
+  {
+   "dso": "provari",
+   "symbol": "<shakmaty::position::variant::Atomic as shakmaty::position::FromSetup>::from_setup                                                                                                                                                                                                                                                                                             -      -",
+   "period_ns": 500000,
+   "samples": 2
+  },
+  {
+   "dso": "provari",
+   "symbol": "<serde_json::value::Value as serde_core::de::Deserialize>::deserialize::<&mut serde_json::de::Deserializer<serde_json::read::StrRead>>                                                                                                                                                                                                                                         -      -",
+   "period_ns": 250000,
+   "samples": 1
+  },
+  {
+   "dso": "libc.so.6",
+   "symbol": "_int_free_chunk                                                                                                                                                                                                                                                                                                                                                                -      -",
+   "period_ns": 250000,
+   "samples": 1
+  },
+  {
+   "dso": "libc.so.6",
+   "symbol": "_int_free_merge_chunk                                                                                                                                                                                                                                                                                                                                                          -      -",
+   "period_ns": 250000,
+   "samples": 1
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::nnue::legacy::Reader>::many::<1, i8>                                                                                                                                                                                                                                                                                                                                 -      -",
+   "period_ns": 250000,
+   "samples": 1
+  },
+  {
+   "dso": "provari",
+   "symbol": "<provari::dfpn::Dfpn>::winning_move                                                                                                                                                                                                                                                                                                                                            -      -",
+   "period_ns": 250000,
+   "samples": 1
+  },
+  {
+   "dso": "provari",
+   "symbol": "core::slice::sort::shared::smallsort::insertion_sort_shift_left::<provari::board::Move, <[provari::board::Move]>::sort_unstable_by_key<u32, <provari::format::Walk<provari::format::FromSearch<provari::format::walk_search<provari::write_proof<provari::run::{closure#0}::{closure#0}>::{closure#1}>::{closure#0}>>>::defender_to_move::{closure#0}>::{closure#0}>           -      -",
+   "period_ns": 250000,
+   "samples": 1
+  }
+ ]
+}
