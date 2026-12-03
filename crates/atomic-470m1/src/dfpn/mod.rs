@@ -4,9 +4,10 @@
 //! The tree, by responsibility: `solve` enters and `shorten` iterates; `mid`
 //! is the descent; `expand` and `evaluate` score a position's moves into
 //! children; `simulate` and `replay` replay proofs; `mates` settles them and
-//! `record` keeps them; `memory` is the tables and `numbers` their arithmetic;
-//! `tick` is the clock; `guide`, `budget` and, in `format`, `ProofSource` are
-//! the seams; `tests` holds the contract tests. `Dfpn`'s fields stay private
+//! `record` keeps them; `memory` is the tables, `memo` the learned guide's
+//! position-pure cache and `numbers` their arithmetic; `tick` is the clock;
+//! `guide`, `budget` and, in `format`, `ProofSource` are the seams; `tests`
+//! holds the contract tests. `Dfpn`'s fields stay private
 //! to this module, so every child module reaches them; a method or constant
 //! stays private unless a sibling uses it, and then `pub(super)` stops at
 //! `dfpn` and never widens the crate's surface.
@@ -81,6 +82,7 @@ mod evaluate;
 mod expand;
 mod guide;
 mod mates;
+mod memo;
 mod memory;
 mod mid;
 mod model_guide;
@@ -93,7 +95,8 @@ mod tick;
 
 use budget::Budget;
 pub use guide::{Guide, Hand, NoGuide};
-pub use memory::{proofs_needed, split};
+pub use memo::MemoStats;
+pub use memory::{AUTO_MEMO_MB, MemoryPlan, plan, proofs_needed, split};
 pub use model_guide::ModelGuide;
 pub use numbers::Child;
 pub use solve::Shortening;
@@ -234,6 +237,11 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
     /// Whether the search stopped because its proofs filled their memory.
     pub fn proofs_full(&self) -> bool {
         self.full
+    }
+
+    /// The learned guide's memo counters, if it has a memo; output only.
+    pub fn memo_stats(&self) -> Option<MemoStats> {
+        self.guide.memo()
     }
 }
 

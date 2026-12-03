@@ -162,6 +162,10 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
     }
 }
 
+/// The memo's automatic size: the proof share's surplus above the search's
+/// budget, at most this many megabytes.
+pub const AUTO_MEMO_MB: usize = 32;
+
 /// How `--memory` divides between the table and the proofs: the proofs get
 /// what the search's budget needs (`proofs_needed`), up to three quarters,
 /// and at least what is left after the table's largest power of two up to two
@@ -192,6 +196,41 @@ pub fn proofs_needed(seconds: Option<f64>, nodes: Option<u64>) -> usize {
     }
 }
 
+/// A search's memory as the three shares the process asks for: the table,
+/// the proofs and the learned guide's memo. The memo never moves the table;
+/// it comes out of the proof share, and an explicit `--memo` may cut that
+/// share below `proofs_needed` for a bounded gate. The three sum to at most
+/// `--memory`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct MemoryPlan {
+    pub table_mb: usize,
+    pub proofs_mb: usize,
+    pub memo_mb: usize,
+}
+
+/// `split`, then the memo's share: the proof surplus up to `AUTO_MEMO_MB` by
+/// default, or the largest power of two not above an explicit `--memo`.
+pub fn plan(memory_mb: usize, needed_mb: usize, memo: Option<usize>) -> MemoryPlan {
+    let (table_mb, proofs_mb) = split(memory_mb, needed_mb);
+    let room = proofs_mb.saturating_sub(1);
+    let memo_mb = match memo {
+        None => super::memo::auto_mb(proofs_mb, needed_mb),
+        Some(asked) => {
+            let asked = asked.min(room);
+            if asked == 0 {
+                0
+            } else {
+                1usize << (usize::BITS - 1 - asked.leading_zeros())
+            }
+        }
+    };
+    MemoryPlan {
+        table_mb,
+        proofs_mb: proofs_mb - memo_mb,
+        memo_mb,
+    }
+}
+
 /// Proof memory a search may need for each second of its time limit and each
 /// node of its budget, at 12 bytes a proof.
 const PROOF_MB_A_SECOND: f64 = 1.5;
@@ -200,3 +239,50 @@ const PROOF_BYTES_A_NODE: u64 = 3;
 /// The most megabytes one table may take: no allocation reaches `isize::MAX`
 /// bytes, which on 32-bit targets such as WebAssembly is 2 GB.
 const MOST_ONE: usize = isize::MAX as usize >> 20;
+
+#[cfg(test)]
+mod tests {
+    use super::{plan, split};
+
+    #[test]
+    fn the_auto_memo_keeps_the_proofs_supplied_and_the_total_within_memory() {
+        for (memory, needed) in [(192, 15), (192, 45), (192, 90), (192, 0), (64, 10), (16, 1)] {
+            let planned = plan(memory, needed, None);
+            assert!(
+                planned.table_mb + planned.proofs_mb + planned.memo_mb <= memory,
+                "{memory}/{needed}: {planned:?}"
+            );
+            assert!(
+                planned.proofs_mb >= needed,
+                "{memory}/{needed}: {planned:?}"
+            );
+            assert_eq!(planned.memo_mb % 2, 0, "{planned:?}");
+        }
+        assert_eq!(plan(192, 15, None).memo_mb, 32);
+        assert_eq!(plan(192, 45, None).memo_mb, 16);
+        assert_eq!(plan(192, 90, None).memo_mb, 0);
+        assert_eq!(plan(192, 0, None).memo_mb, 32);
+    }
+
+    #[test]
+    fn an_explicit_memo_clamps_the_proof_share_and_keeps_the_total() {
+        let off = plan(192, 90, Some(0));
+        assert_eq!(off.memo_mb, 0);
+        assert_eq!(off.table_mb + off.proofs_mb, 192);
+        let on = plan(192, 90, Some(32));
+        assert_eq!(on.memo_mb, 32);
+        assert_eq!(on.table_mb + on.proofs_mb + on.memo_mb, 192);
+        let clamped = plan(192, 90, Some(1_000));
+        assert_eq!(clamped.table_mb + clamped.proofs_mb + clamped.memo_mb, 192);
+        assert!(clamped.proofs_mb >= 1);
+        // The auto path leaves the proof guarantee intact; the explicit one
+        // is a gate and may trade it for a larger memo.
+        assert!(plan(192, 90, None).proofs_mb >= 90);
+    }
+
+    #[test]
+    fn split_is_unchanged() {
+        assert_eq!(split(192, 15), (128, 64));
+        assert_eq!(split(192, 90), (102, 90));
+    }
+}

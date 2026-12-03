@@ -10,7 +10,9 @@ use serde::{Deserialize, Serialize};
 use crate::app::cli::{BenchArgs, CheckArgs, LineArgs, ProveArgs};
 use crate::app::error::Error;
 use crate::app::log::Level;
-use crate::app::values::{Evals, Guide, Megabytes, Repeats, Seconds, Until, Workers};
+use crate::app::values::{
+    Evals, Guide, Megabytes, MemoMegabytes, Repeats, Seconds, Until, Workers,
+};
 
 /// A `--config` file: one optional table per command, keys as the flags
 /// with `_` for `-`.
@@ -74,6 +76,7 @@ pub(crate) fn load(path: Option<&Path>) -> Result<ConfigFile, Error> {
 struct ProveTable {
     seconds: Option<Seconds>,
     memory: Option<Megabytes>,
+    memo: Option<MemoMegabytes>,
     guide: Option<Guide>,
     model: Option<PathBuf>,
     network: Option<PathBuf>,
@@ -119,6 +122,8 @@ pub(crate) struct ProveConfig {
     pub(crate) seconds: Option<Seconds>,
     pub(crate) log: Level,
     pub(crate) memory: Megabytes,
+    /// The learned guide's memo in MB; `None` is automatic, `Some(0)` off.
+    pub(crate) memo: Option<MemoMegabytes>,
     pub(crate) guide: Guide,
     pub(crate) model: PathBuf,
     pub(crate) network: PathBuf,
@@ -142,6 +147,7 @@ impl Default for ProveConfig {
             seconds: None,
             log: Level::Info,
             memory: Megabytes(192),
+            memo: None,
             guide: Guide::Model,
             model: PathBuf::from("data/model.json"),
             network: PathBuf::from("data/network.nnue"),
@@ -224,6 +230,7 @@ pub(crate) fn prove(file: &ConfigFile, args: &ProveArgs, log: Level) -> ProveCon
             .memory
             .or(table.and_then(|t| t.memory))
             .unwrap_or(default.memory),
+        memo: args.memo.or(table.and_then(|t| t.memo)),
         guide: args
             .guide
             .or(table.and_then(|t| t.guide))
@@ -318,6 +325,7 @@ mod tests {
             fen: "4k3/8/8/8/8/8/8/4K3 w - - 0 1".into(),
             seconds: None,
             memory: None,
+            memo: None,
             guide,
             model: None,
             network: None,

@@ -94,7 +94,7 @@ prover at `crates/atomic-470m1/src/`, checker at `crates/atomic-470m1-check/src/
 
 | Module | Size | Layer | Conformance |
 | --- | ---: | --- | --- |
-| `dfpn/` | 17 files, ≤ 9.6 KB each | search | conforming (guided plan 3): `solve`, `mid`, `expand`, `evaluate`, `simulate`, `replay`, `mates`, `record`, `memory`, `numbers`, `tick`, and the seams `guide`, `model_guide` (with its `grade`), `budget`, `tests`; `ModelGuide` moved out of `guide` to keep the files small |
+| `dfpn/` | 18 files, ≤ 9.6 KB each | search | conforming (plan 14): `solve`, `mid`, `expand`, `evaluate`, `simulate`, `replay`, `mates`, `record`, `memory`, `memo`, `numbers`, `tick`, and the seams `guide`, `model_guide` (with its `grade`), `budget`, `tests`; `ModelGuide` moved out of `guide` to keep the files small |
 | `guide/` | 17 files, ≤ 8.9 KB each | search | conforming (guided plans 1, 11): `model`, `nnue/{mod,format,shared,board,inputs,threats,accumulator,rows,update,transform,stacks,kernel_tests}`, `nnue/avx2/{mod,layer,dense}` |
 | `moves/` | 9 files, ≤ 6.4 KB each | rules | conforming (plan 6): `mod` (`Mover`, construction, `check_squares`), `rules`, `check`, `exposure`, `threat`, `explosion`, `material`, `map`, `tests` |
 | `format/` | 9 files, ≤ 9.6 KB each | proof | conforming (plan 6): `mod` (public surface, `Header`, `Strategy`), `error`, `source`, `order`, `walk`, `encode`, `decode`, `jsonl`, `tests`; `save` moved to `app::write` |

@@ -15,25 +15,26 @@ checkers ([`product.md`](../product.md)).
 
 ## Where we are
 
-As of `guided` plan 13, 2026-12-02. Re-baselined: the headline moved from
-the aarch64 (Apple) host to an x86_64 host (AMD Ryzen 9 5950X), where the
-session ran.
+As of `guided` plan 14, 2026-12-03. Re-baselined: the headline moved back
+from the x86_64 host (AMD Ryzen 9 5950X) to an aarch64 host, where the
+session ran; the aarch64 platform's plan 9 row read 1.58x.
 
 | Score | Now | Before | Target |
 | --- | --- | --- | --- |
-| **Headline: one thread, defaults** (x86_64) | **1.07x** provari's time, 19/20 proved | 1.71x, 16/20 (same machine, old code; 1.58x on aarch64) | below 1.0x |
+| **Headline: one thread, defaults** (aarch64) | **1.57x** provari's time, 19/20 proved | 1.58x (same aarch64 host, plan 9); 1.07x on the x86 host (plan 11) | below 1.0x |
 | Goal: provari at its best (aarch64) | 1.52x, 19/24 proved | 2.28x, 15/24 (`guided` plan 8) | 0.5x or less |
 
-In plain words: with default settings `470MI` now takes about 1.07 times as
+In plain words: with default settings `470MI` takes about 1.57 times as
 long as provari on one thread and proves 19 of the 20 positions provari
-proves. The learned guide now uses provari's fast code for this kind of
-processor. A diagnostic says the aligned function boundaries carry 0–10% of
-the per-node gap and the rest sits outside them; two clean-ups removed 0.75%
-of the instructions. The guide kernels are level with provari's. The search
-is unchanged. The goal row was last read on the Apple machine and
-is not re-read yet. Every claimed win so far passed both checkers. Scores
-hold per machine; each plan reads them on the machine it runs on and calls a
-new machine a re-baseline.
+proves. The learned guide now remembers each position's network value and
+its last scoring step, so a position searched twice costs that work once;
+on four measured positions that took 2.2% of the wall and 3.9% of the
+instructions, and moved no node or proof. It is not enough to pass provari.
+The earlier 1.07x reading was on a different processor and cannot be
+compared with this one. The goal row is
+still the old aarch64 reading. Every claimed win passed both checkers.
+Scores hold per machine; each plan reads them on the machine it runs on and
+calls a new machine a re-baseline.
 
 ## Waiting for you
 
@@ -50,7 +51,7 @@ Nothing.
 | [`parity`](parity/initiative.md) | founding goal | closed 2026-11-17: as fast as provari's hand guide, 0.945 ([report5](parity/report5.md)) |
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
-| [`guided`](guided/initiative.md) | `beat-provari` | open: headline 1.07x (x86_64); scalar road closed, two clean-ups kept; next: L1 memo ([report13](guided/report13.md)) |
+| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.57x (aarch64); memo 0.9779 on four cells; next: tree lever ([report14](guided/report14.md)) |
 
 ## Milestone map
 

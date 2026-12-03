@@ -1,0 +1,42 @@
+{
+  "18985b7b1ff9": {
+    "found": true,
+    "mate": 28,
+    "expansions": 1035372,
+    "memo_mb": 32,
+    "memo_hits": 346517,
+    "memo_lookups": 1035372,
+    "distinct_lower_bound": 688855,
+    "effective_ratio": 1.5030332943798042
+  },
+  "1afa6ba696a7": {
+    "found": true,
+    "mate": 37,
+    "expansions": 1551904,
+    "memo_mb": 32,
+    "memo_hits": 395196,
+    "memo_lookups": 1551904,
+    "distinct_lower_bound": 1156708,
+    "effective_ratio": 1.3416558025015821
+  },
+  "db6a741c723f": {
+    "found": true,
+    "mate": 20,
+    "expansions": 374151,
+    "memo_mb": 32,
+    "memo_hits": 97396,
+    "memo_lookups": 374151,
+    "distinct_lower_bound": 276755,
+    "effective_ratio": 1.3519213745009124
+  },
+  "core": {
+    "found": true,
+    "mate": 15,
+    "expansions": 177479,
+    "memo_mb": 32,
+    "memo_hits": 41073,
+    "memo_lookups": 177479,
+    "distinct_lower_bound": 136406,
+    "effective_ratio": 1.3011084556397812
+  }
+}

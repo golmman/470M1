@@ -1,0 +1,46 @@
+{
+  "note": "memo off (git archive HEAD) vs auto 32 MB, 10 s, 3 interleaved repeats; counters identical on every cell",
+  "cells": {
+    "18985b7b1ff9": {
+      "wall": 3.1773,
+      "cand_wall": 3.3195,
+      "factor": 1.0448,
+      "time_per_node": 2.4519098319477527e-06,
+      "cand_time_per_node": 2.5616450090172683e-06,
+      "time_per_node_factor": 1.0447549806439431,
+      "nodes": 1295847,
+      "counters_identical": true
+    },
+    "1afa6ba696a7": {
+      "wall": 6.1559,
+      "cand_wall": 5.8881,
+      "factor": 0.9565,
+      "time_per_node": 2.5696457955386953e-06,
+      "cand_time_per_node": 2.4578585436266653e-06,
+      "time_per_node_factor": 0.9564970191198686,
+      "nodes": 2395622,
+      "counters_identical": true
+    },
+    "core": {
+      "wall": 0.7874,
+      "cand_wall": 0.7635,
+      "factor": 0.9696,
+      "time_per_node": 2.5842659752535363e-06,
+      "cand_time_per_node": 2.5058255932259018e-06,
+      "time_per_node_factor": 0.9696469392938786,
+      "nodes": 304690,
+      "counters_identical": true
+    },
+    "db6a741c723f": {
+      "wall": 1.6678,
+      "cand_wall": 1.5743,
+      "factor": 0.9439,
+      "time_per_node": 2.7308303178163834e-06,
+      "cand_time_per_node": 2.5777348419105007e-06,
+      "time_per_node_factor": 0.9439381220769878,
+      "nodes": 610730,
+      "counters_identical": true
+    }
+  },
+  "geomean_wall": 0.9779
+}

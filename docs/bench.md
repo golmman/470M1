@@ -36,6 +36,7 @@ sections below.
 | defaults | `470MI` with no flags, as a user runs it; milestones count only here |
 | opt-in | a `470MI` setting that is not yet a default, e.g. the learned guide |
 | guide: hand, model | how the search picks which moves to try first: hand-written rules, or provari's learned model |
+| memo | the learned guide's saved per-position network value and last scoring step, so a repeated position costs that work once |
 | tablebases | precomputed results for endgames with up to five pieces |
 | claimed, accepted | a win counts only when both proof checkers accept its proof file |
 | veto | either checker rejecting a proof; one rejection kills the claim |
@@ -59,14 +60,16 @@ provari `v0.5.0`, 192 MB, 3-4-5 tablebases, 10 s. A plan that appends a
 ledger row updates its line and the [dashboard](plans/README.md); each
 value must match its row. The dashboard headline is the single-thread line
 (the next milestone); the multi-thread line is the goal. Each line names
-its host: the single-thread line was read on x86_64 (AMD Ryzen 9 5950X,
-guided plan 11), the others on aarch64 Linux (plans 4, 8, 9); a plan on
-another host re-reads the lines it compares against first ([`PD19`](decisions.md#pd19--no-fixed-bench-host)).
+its host: the single-thread line was re-read on aarch64 Linux by guided
+plan 14 (its x86_64 1.0664 row from plan 11 stays in the ledger), and the
+multi-thread line was read on the same aarch64 platform by plans 4, 8 and 9;
+a plan on another host re-reads the lines it compares against first
+([`PD19`](decisions.md#pd19--no-fixed-bench-host)).
 
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |
 | **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults, 1 thread | `<= 0.5` | 1.519 | 19/24 vs 23/24 | guided plan9 (aarch64) |
-| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (learned guide) | `< 1.0` | 1.066 | 19/20 vs 20/20 | guided plan11 (x86_64) |
+| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (learned guide) | `< 1.0` | 1.5716 | 19/20 vs 20/20 | guided plan14 (aarch64) |
 | `guided` step | model, 1 thread (`matched-v1`) | `--guide model` | `< 1.0` | 1.592 | 19/20 vs 20/20 | guided plan4 |
 | held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 1.461 | 5/5 | guided plan4 |
 | guard | hand, 1 thread | `--guide hand` | `<= 1.05` | 1.006 | 3/3 vs 3/3 | guided plan4 |
@@ -459,6 +462,7 @@ belong in its footnote or in the plan's `measurements/planN/README.md`.
 | guided plan9 | 2026-12-02 | `best-v1` | `strong-best-v1` (24) | 1 | 3-4-5 | 10 s | 19/24 | **1.5188** |
 | guided plan9 | 2026-12-02 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 19/20 | **1.5785** |
 | guided plan11 | 2026-12-02 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 19/20 | **1.0664** |
+| guided plan14 | 2026-12-03 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 19/20 | **1.5716** |
 
 Foundation plan1 footnote. **Row A (`matched-v1`)**: reference `--guide model`,
 one thread, no tablebases; candidate `--guide hand`, same cap and memory;
@@ -699,6 +703,37 @@ bytes. Time per node, ours / provari's, is 0.95–1.14 per cell (geomean
 sha256 equal to plan 9's. `P = 4`, `N = 1`, cap 10 s, memory 192 MB, seed
 0. See `plans/guided/report11.md` and `plans/guided/measurements/plan11/`.
 
+Guided plan14 footnote. **Memo row (`G8`), aarch64 re-baseline, not a
+search change.** Host: aarch64 (Apple virtual CPU, 6 cores, cgroup quota 4),
+container `1076a72d1e3d`; not plan 14's x86_64 probe host and not plan 13's
+container. `PD19` makes this a per-host reading: on the aarch64 ruler plan
+9's row was **1.5785** (19/20), and a same-session pre-memo baseline reads
+**1.5812**, so the row is **1.5716**, 0.4–0.6% better. Plan 11's x86
+**1.0664** row stays in the ledger, not rewritten. Reference `m1t` (model,
+one thread, 3-4-5), candidate the `bundled-data` default with the automatic
+32 MB memo; 3 interleaved repeats. Coverage **19/20**; geomean **1.5716**
+over 19 claimed cells in cell-id order 1.8074 / 1.5097 / 1.3406 / 1.3021 /
+1.3882 / 1.5301 / 1.9785 / 1.4320 / 1.9603 / 1.0083 / 1.3319 / 1.3484 /
+2.1751 / 1.8783 / 1.5355 / 1.7377 / 2.0685 / 2.0177 / 1.1613; censored
+`1051b3d28a27` bound 1.5375; no unstable cell. Lengths vs mates 28/23, 37/37,
+23/23, 18/18, 13/15, 17/17, 29/25, 17/21, 31/24, 27/35, 11/11, 7/7, 31/31,
+37/36, 13/13, 20/19, 24/24, 34/32, 7/7; `child_evals` 15.66M / 31.42M /
+0.10M / 1.84M / 0.39M / 0.87M / 11.59M / 3.75M / 22.86M / 30.11M / 0.08M /
+0.02M / 31.93M / 47.48M / 0.78M / 8.03M / 19.76M / 28.08M / 0.002M. Every
+claim (19/19) was accepted by both checkers; every reference proof (19/19)
+by `provari check` with tablebases. **Held-out, after strong:** 5/5, geomean
+**1.4494**, delta −0.1222; every claim accepted. **Guard:** `--guide hand`
+3/3, geomean **0.9381**; counters and `.pvr` bytes equal to the baseline on
+the five gate cells. **Memo:** the four-cell wall, baseline `git archive
+HEAD` against the auto 32 MB memo, is 1.0448 / 0.9565 / 0.9696 / 0.9439
+(`18985` / `1afa` / `core` / `db6a`), geomean **0.9779**, with identical
+counters; callgrind `Ir` (perf has no `instructions:u` on this container) is
+0.9662 / 0.9581 / 0.9640 / 0.9552 per node, all four lower. The auto split
+at 10 s is table 128 / proofs 32 / memo 32 MB, proofs still above
+`proofs_needed` 15 MB. The milestone is not reached on either ruler.
+`P = 4`, `N = 1`, cap 10 s, memory 192 MB, seed 0.
+See `plans/guided/report14.md` and `plans/guided/measurements/plan14/`.
+
 ## Pins
 
 | Pin | HEAD | Rows |
@@ -727,6 +762,16 @@ The product rename is decided (`MD4`, 2026-11-19): rows measured before the
 rename keep `470m1`; the first adapter row and later rows use `470MI`.
 
 ## History
+
+- **2026-12-03** — wall memo (`G8`, guided plan14): the learned guide keeps
+  the network's value and the model arm's first-layer dot by position, in a
+  direct-mapped side table from the proof share's surplus; no node, number or
+  proof byte moves. The four-cell wall is **0.9779** of the pre-memo binary;
+  callgrind `Ir` per node is 0.955–0.966. The single-thread line is
+  re-baselined to aarch64: plan 9's **1.5785** -> **1.5716** (19/20), with a
+  same-session pre-memo baseline of 1.5812; plan 11's x86 1.0664 row stays
+  in the ledger. Held-out 1.4494, guard 0.9381. No set, digest or cap
+  change; memory stays 192 MB.
 
 - **2026-12-02** — kernels and a host change (`G8`, guided plan11): the
   single-thread line moves to x86_64 (AMD Ryzen 9 5950X) and is labelled

@@ -147,13 +147,13 @@ impl Model {
         self.attacker.layer.is_some() || self.defender.layer.is_some()
     }
 
-    /// The chance that the position is proven, given the network's first
-    /// layer when the model reads it.
+    /// The chance that the position is proven, given the first layer's dot
+    /// for the model's arm when the model reads the first layer.
     pub fn predict(
         &self,
         attacking: bool,
         features: &[f32; FEATURES],
-        layer: Option<&Transformed>,
+        layer_dot: Option<f32>,
     ) -> f32 {
         let weights = if attacking {
             &self.attacker
@@ -167,10 +167,21 @@ impl Model {
                 .zip(features)
                 .map(|(weight, feature)| weight * feature)
                 .sum::<f32>();
-        if let (Some(weights), Some(layer)) = (&weights.layer, layer) {
-            sum += dot(weights, layer);
+        if let (Some(_), Some(dot)) = (&weights.layer, layer_dot) {
+            sum += dot;
         }
         1.0 / (1.0 + (-sum).exp())
+    }
+
+    /// The first layer's dot for the model's arm, or 0 when that arm reads no
+    /// layer. The memo keeps this beside the network's value.
+    pub fn layer_dot(&self, attacking: bool, layer: &Transformed) -> f32 {
+        let weights = if attacking {
+            &self.attacker
+        } else {
+            &self.defender
+        };
+        weights.layer.as_deref().map_or(0.0, |w| dot(w, layer))
     }
 }
 

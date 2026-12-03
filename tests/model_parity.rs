@@ -66,7 +66,11 @@ fn network_and_model_match_the_pinned_source() {
             );
             assert_eq!(
                 model
-                    .predict(attacking, &features, Some(&transformed))
+                    .predict(
+                        attacking,
+                        &features,
+                        Some(model.layer_dot(attacking, &transformed)),
+                    )
                     .to_bits(),
                 case[with_layer].as_u64().unwrap() as u32,
                 "{fen}: {with_layer}"

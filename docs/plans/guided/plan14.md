@@ -1,10 +1,10 @@
 # Plan 14 — G8: the L1 memo, a pure wall lever
 
-**Item:** G8. **Session:** plan; execution next. **Status:**
-planned 2026-12-02, HEAD `3eec56a`. **Owner:** readback — one thread
+**Item:** G8. **Session:** plan/execution. **Status:**
+planned 2026-12-02, HEAD `3eec56a`; executed 2026-12-03
+([report14](report14.md)). **Owner:** readback — one thread
 **1.07x** provari's time, 19/20 proved, target below 1.0x; this plan should
-move it 2–6%. Plan 13's Direction chose L1, so no new owner
-question.
+move it 2–6%. Plan 13 chose L1; no owner question.
 
 ## Goal
 

@@ -18,6 +18,7 @@ use crate::eval;
 use crate::moves::Mover;
 
 use super::Child;
+use super::memo::MemoStats;
 
 /// The evaluation that decides a position for the hand guide.
 const HAND_DECISIVE: i32 = 500;
@@ -55,6 +56,12 @@ pub trait Guide {
     /// A seed to perturb deterministic tie-breaks, or a model's step. The
     /// hand guide and the control have none.
     fn set_seed(&mut self, _seed: u64) {}
+
+    /// The learned guide's memo counters, when it has a memo. The hand guide
+    /// and the control allocate none.
+    fn memo(&self) -> Option<MemoStats> {
+        None
+    }
 }
 
 /// The hand-crafted evaluation, cheap.

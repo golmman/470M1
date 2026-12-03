@@ -163,6 +163,46 @@ bounded!(
     "needs a positive integer number of megabytes"
 );
 
+/// A memo size in MB, within the range the search supports; zero is allowed
+/// and turns the memo off.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) struct MemoMegabytes(pub usize);
+
+impl TryFrom<i64> for MemoMegabytes {
+    type Error = ValueError;
+    fn try_from(number: i64) -> Result<Self, ValueError> {
+        if !(0..=MOST_MEMORY_MB as i64).contains(&number) {
+            return Err(ValueError(format!(
+                "is 0..={MOST_MEMORY_MB} MB, not {number}"
+            )));
+        }
+        Ok(MemoMegabytes(number as usize))
+    }
+}
+
+impl FromStr for MemoMegabytes {
+    type Err = ValueError;
+    fn from_str(value: &str) -> Result<Self, ValueError> {
+        let number: i64 = value
+            .parse()
+            .map_err(|_| ValueError("needs a non-negative integer number of megabytes".into()))?;
+        MemoMegabytes::try_from(number)
+    }
+}
+
+impl<'de> Deserialize<'de> for MemoMegabytes {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let raw = i64::deserialize(deserializer)?;
+        MemoMegabytes::try_from(raw).map_err(serde::de::Error::custom)
+    }
+}
+
+impl Serialize for MemoMegabytes {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(self.0 as u64)
+    }
+}
+
 /// The checks to run at a time.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(crate) struct Workers(pub usize);
@@ -279,6 +319,15 @@ mod tests {
         assert!("-1".parse::<Megabytes>().is_err());
         assert!("1048577".parse::<Megabytes>().is_err());
         assert!("x".parse::<Megabytes>().is_err());
+    }
+
+    #[test]
+    fn memo_megabytes() {
+        assert_eq!("0".parse(), Ok(MemoMegabytes(0)));
+        assert_eq!("32".parse(), Ok(MemoMegabytes(32)));
+        assert!("-1".parse::<MemoMegabytes>().is_err());
+        assert!("1048577".parse::<MemoMegabytes>().is_err());
+        assert!("x".parse::<MemoMegabytes>().is_err());
     }
 
     #[test]

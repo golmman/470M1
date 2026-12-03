@@ -30,11 +30,20 @@ pub(crate) fn run(file: &ConfigFile, args: &ProveArgs, log: Level) -> Result<Sta
             "--data-digest needs --json: the digests are JSON fields".into(),
         ));
     }
+    let needed = dfpn::proofs_needed(config.seconds.map(|s| s.0), None);
     // The guide is a type parameter of the search, not a value it branches on:
-    // each arm monomorphises the same body.
+    // each arm monomorphises the same body. Only the learned guide takes a
+    // memo from the proof share; the hand guide and the control keep the
+    // historical split.
     match config.guide {
-        Guide::Hand => prove_with(dfpn::Hand, &config, args, None),
-        Guide::None => prove_with(dfpn::NoGuide, &config, args, None),
+        Guide::Hand => {
+            let memory = dfpn::split(config.memory.0, needed);
+            prove_with(dfpn::Hand, &config, args, None, memory)
+        }
+        Guide::None => {
+            let memory = dfpn::split(config.memory.0, needed);
+            prove_with(dfpn::NoGuide, &config, args, None, memory)
+        }
         Guide::Model => {
             let (model, network) = data::load(&config)?;
             // The digests are evidence, not search input: they are opt-in so
@@ -46,8 +55,17 @@ pub(crate) fn run(file: &ConfigFile, args: &ProveArgs, log: Level) -> Result<Sta
             } else {
                 None
             };
-            let guide = dfpn::ModelGuide::new(model, network).with_grade(config.grade);
-            prove_with(guide, &config, args, digests)
+            let memory = dfpn::plan(config.memory.0, needed, config.memo.map(|memo| memo.0));
+            let guide = dfpn::ModelGuide::new(model, network)
+                .with_grade(config.grade)
+                .with_memo(memory.memo_mb);
+            prove_with(
+                guide,
+                &config,
+                args,
+                digests,
+                (memory.table_mb, memory.proofs_mb),
+            )
         }
     }
 }
@@ -58,6 +76,7 @@ fn prove_with<G: dfpn::Guide>(
     config: &config::ProveConfig,
     args: &ProveArgs,
     digests: Option<(String, String)>,
+    (table, proof_mb): (usize, usize),
 ) -> Result<Status, Error> {
     let shown = config_value(config)?;
     let grade = guide.grades();
@@ -75,8 +94,6 @@ fn prove_with<G: dfpn::Guide>(
             .ok_or_else(|| Error::Usage(format!("--seconds is too large: {}", seconds.0)))?,
         None => started + UNBOUNDED,
     };
-    let needed = dfpn::proofs_needed(config.seconds.map(|s| s.0), None);
-    let (table, proof_mb) = dfpn::split(config.memory.0, needed);
     let mut logger = Logger::new(config.log, "prove");
     logger.debug(&format!("searching {}", args.fen));
     let mut search = dfpn::Dfpn::try_new(&root, guide, deadline, (table, proof_mb), &mut logger)
@@ -133,7 +150,13 @@ fn prove_with<G: dfpn::Guide>(
         result["error"] = json!("the proofs filled their memory: give more --memory");
     }
     let (nodes, evals, root_numbers) = (search.nodes, search.evals, search.root_numbers);
+    let memo = search.memo_stats();
     drop(search);
+    let (memo_mb, memo_hits, memo_lookups) =
+        memo.map_or((0, 0, 0), |stats| (stats.mb, stats.hits, stats.lookups));
+    result["memo_mb"] = json!(memo_mb);
+    result["memo_hits"] = json!(memo_hits);
+    result["memo_lookups"] = json!(memo_lookups);
     logger.info(&log::summary_message(mate, nodes, evals));
     logger.debug(&log::root_message(root_numbers));
     if config.json {

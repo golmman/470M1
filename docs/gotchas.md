@@ -13,6 +13,11 @@ or measurement code. Moved from `plans/parity/` (product-wide, `PD11`).
 - **Proofs never live in the TT.** TT partial keys are sound only because a
   collision can cost a win, never invent one. Every proof goes to the
   full-key proof table.
+- **A guide memo caches only the transform-derived part.** The line's
+  accumulator is inherited from the parent's, so a memo hit at depth `d`
+  must still follow the first layer from depth `d-1`; skipping it leaves the
+  children's and the grade step's accumulators stale. Cache the network's
+  value and the model arm's dot by full hash, never the `Transformed`.
 - **The filter changes no result.** A test pins identical counters with the
   filter on and off. A filter may only cause a miss, never a false hit.
 - **A length-bounded pass must not store bound-dependent refutations.** If a

@@ -6,7 +6,9 @@ use std::path::PathBuf;
 use clap::{Args, Parser, Subcommand};
 
 use crate::app::log::Level;
-use crate::app::values::{Evals, Guide, Megabytes, Repeats, Seconds, Until, Workers};
+use crate::app::values::{
+    Evals, Guide, Megabytes, MemoMegabytes, Repeats, Seconds, Until, Workers,
+};
 
 const AFTER_HELP: &str = "\
 Exit codes:
@@ -70,6 +72,9 @@ pub(crate) struct ProveArgs {
     /// the search's memory label
     #[arg(long, value_name = "MB", allow_hyphen_values = true)]
     pub(crate) memory: Option<Megabytes>,
+    /// the learned guide's memo in MB; absent is automatic, 0 turns it off
+    #[arg(long, value_name = "MB", allow_hyphen_values = true)]
+    pub(crate) memo: Option<MemoMegabytes>,
     /// the move-ordering guide
     #[arg(long, value_name = "GUIDE")]
     pub(crate) guide: Option<Guide>,

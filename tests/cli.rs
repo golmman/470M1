@@ -92,6 +92,8 @@ fn prove_flags_land_in_config() {
     let cases: &[(&[&str], &str, serde_json::Value)] = &[
         (&["--seconds", "5"], "seconds", serde_json::json!(5.0)),
         (&["--memory", "64"], "memory", serde_json::json!(64)),
+        (&["--memo", "0"], "memo", serde_json::json!(0)),
+        (&["--memo", "32"], "memo", serde_json::json!(32)),
         (&["--guide", "none"], "guide", serde_json::json!("none")),
         (&["--model", "m.json"], "model", serde_json::json!("m.json")),
         (
@@ -193,6 +195,8 @@ fn bad_flag_values_are_usage_errors() {
         (&["prove", CORE, "--seconds", "1e300"], "--seconds"),
         (&["prove", CORE, "--memory", "0"], "--memory"),
         (&["prove", CORE, "--memory", "1048577"], "--memory"),
+        (&["prove", CORE, "--memo", "-1"], "--memo"),
+        (&["prove", CORE, "--memo", "1048577"], "--memo"),
         (&["prove", CORE, "--seed", "x"], "--seed"),
         (&["prove", CORE, "--evals", "0"], "--evals"),
         (&["check", M2, "--workers", "0"], "--workers"),

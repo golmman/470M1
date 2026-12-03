@@ -1,0 +1,49 @@
+{
+  "column": "plan14-gate",
+  "kind": "strong",
+  "cap_s": 10.0,
+  "memory_mb": 192,
+  "guide": "model",
+  "seed": 0,
+  "threads": 1,
+  "tablebases": null,
+  "corpus_sha256": "9cd0169a30bb7d5b162b6a1ec119fe194b776c8a24a46cdf1582c07062847d0e",
+  "high200_sha256": "857496451612904ef4eddc77a93ae4328f00d603b7755c49b8ae114d89682af6",
+  "members": [
+    "18985b7b1ff9",
+    "1afa6ba696a7",
+    "db6a741c723f",
+    "core",
+    "1eb80b92f92c"
+  ],
+  "strong": [
+    "18985b7b1ff9",
+    "1afa6ba696a7",
+    "db6a741c723f",
+    "core",
+    "1eb80b92f92c"
+  ],
+  "held_out": [],
+  "cells": [
+    {
+      "id": "18985b7b1ff9",
+      "fen": "rnbqk1nr/p2pp2p/2p3p1/1p2Pp2/3P4/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 1"
+    },
+    {
+      "id": "1afa6ba696a7",
+      "fen": "rnbqkb1r/pppp2pp/5n2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1"
+    },
+    {
+      "id": "db6a741c723f",
+      "fen": "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1"
+    },
+    {
+      "id": "core",
+      "fen": "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1"
+    },
+    {
+      "id": "1eb80b92f92c",
+      "fen": "rnbq1b1r/pp1p1kpp/2p1pp1n/8/3PP1P1/2N2N2/PPP2P1P/R1BQKB1R w KQ - 0 1"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ level = "info"
 [prove]
 # seconds: absent — the search is unbounded
 memory = 192
+# memo: absent — automatic, from the proof share's surplus
 guide = "model"
 model = "data/model.json"
 network = "data/network.nnue"

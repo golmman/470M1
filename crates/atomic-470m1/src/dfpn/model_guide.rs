@@ -5,7 +5,9 @@
 //! cache and the scratch layers its grade step needs, so that the search
 //! passes only the expansion. The plain moves are graded only when the model
 //! says so or `--grade` turns it on; the published model leaves them
-//! ungraded.
+//! ungraded. An optional memo keeps the network's value and the model arm's
+//! first-layer dot by position, so a position expanded again skips the
+//! transform and the dense stacks.
 //!
 //! Provenance: adapted from provari `v0.5.0`
 //! (`b87d179c01ef8eae92a8ae93e4ca8b3df924dd71`) `src/dfpn/atomic.rs` (the
@@ -19,6 +21,7 @@ use crate::types::{BitboardExt, attacks};
 
 use super::Child;
 use super::Guide;
+use super::memo::{Memo, MemoStats};
 use super::numbers::{DECISIVE, FITTED_QUIET, QUIET, perturb_model_step};
 
 /// When the plain moves' group opens, the network evaluates the position
@@ -42,6 +45,8 @@ pub struct ModelGuide {
     grade: bool,
     /// The tie-break seed, already spread over all bits; 0 for none.
     seed: u64,
+    /// The position-pure value and dot, when a memo was asked for.
+    memo: Option<Memo>,
 }
 
 impl ModelGuide {
@@ -59,6 +64,7 @@ impl ModelGuide {
             scratch_transformed: Box::new(Transformed::default()),
             grade,
             seed: 0,
+            memo: None,
         }
     }
 
@@ -69,11 +75,20 @@ impl ModelGuide {
         self
     }
 
-    /// The network's evaluation for the side to move, with its first layer
-    /// transformed into `transformed`, where the model reads it. The line's
-    /// first layers follow the search down: this depth's from its parent's,
-    /// which the parent computed when it expanded.
-    fn network_value(&mut self, pos: &Position, depth: u32) -> i32 {
+    /// Keeps the network's value and the model arm's first-layer dot by
+    /// position, in at most `megabytes`; zero leaves the guide unmemoised.
+    /// A refused allocation also leaves it unmemoised: the tree is the same.
+    pub fn with_memo(mut self, megabytes: usize) -> ModelGuide {
+        self.memo = Memo::new(megabytes);
+        self
+    }
+
+    /// The network's evaluation for the side to move and the model arm's
+    /// first-layer dot. The line's first layers follow the search down: this
+    /// depth's from its parent's, which the parent computed when it expanded.
+    /// The accumulator is therefore always followed; only the transform and
+    /// the dense stacks are read from the memo.
+    fn network_value(&mut self, pos: &Position, depth: u32, attacking: bool) -> (i32, f32) {
         let level = depth as usize;
         if self.frames.len() <= level {
             self.frames.resize_with(level + 1, Accumulator::default);
@@ -95,9 +110,25 @@ impl ModelGuide {
                 .refresh(pos, frame)
                 .expect("invariant: a loaded network's accumulator"),
         }
+        let hash = pos.hash();
+        if let Some(memo) = &mut self.memo
+            && let Some((value, dot)) = memo.get(hash)
+        {
+            return (value, dot);
+        }
         self.network.transform(frame, pos, &mut self.transformed);
-        self.network
-            .output_for(&self.transformed, frame, pos.turn())
+        let value = self
+            .network
+            .output_for(&self.transformed, frame, pos.turn());
+        let dot = if self.model.reads_layer() {
+            self.model.layer_dot(attacking, &self.transformed)
+        } else {
+            0.0
+        };
+        if let Some(memo) = &mut self.memo {
+            memo.insert(hash, value, dot);
+        }
+        (value, dot)
     }
 
     /// A position's features for the provability model, from the attacker's
@@ -199,17 +230,16 @@ impl Guide for ModelGuide {
         depth: u32,
     ) -> Option<f32> {
         let attacking = pos.turn() == attacker;
-        let value = self.network_value(pos, depth);
+        let (value, dot) = self.network_value(pos, depth, attacking);
         let features = self.features(pos, mover, attacker, children, plain, value);
-        // The position's first layer, which `network_value` just transformed.
-        let layer = self.model.reads_layer().then_some(&*self.transformed);
+        let layer_dot = self.model.reads_layer().then_some(dot);
         let logit = |chance: f32| {
             let chance = chance.clamp(1e-6, 1.0 - 1e-6);
             (chance / (1.0 - chance)).ln()
         };
         // Centred on the share proven among the model's own positions, so
         // that an average position takes the middle step.
-        let chance = self.model.predict(attacking, &features, layer);
+        let chance = self.model.predict(attacking, &features, layer_dot);
         let centred = logit(chance) - logit(self.model.prior(attacking));
         Some(self.perturb(pos, 2.0 / (1.0 + (-centred).exp())))
     }
@@ -224,6 +254,10 @@ impl Guide for ModelGuide {
 
     fn set_seed(&mut self, seed: u64) {
         self.seed = seed;
+    }
+
+    fn memo(&self) -> Option<MemoStats> {
+        self.memo.as_ref().map(Memo::stats)
     }
 }
 
@@ -312,5 +346,66 @@ mod tests {
         let network = network().expect("the data network");
         let graded = ModelGuide::new(centred_model(), network).with_grade(true);
         assert!(graded.grades());
+    }
+
+    /// A memo hit is the fresh value and the fresh dot to the bit, for a
+    /// position with the search's attacker on either side: castling, a legal
+    /// en passant square, an explosion-adjacent position and the core.
+    #[test]
+    fn a_memo_hit_is_the_fresh_value_and_dot() {
+        let Some(_) = network() else { return };
+        let text = std::fs::read_to_string(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/model.json"),
+        )
+        .expect("the data model");
+        let positions = [
+            ("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1", Color::White),
+            ("4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1", Color::White),
+            ("6rk/8/8/8/8/8/8/6QK w - - 0 1", Color::White),
+            ("6qk/8/8/8/8/8/8/6RK b - - 0 1", Color::Black),
+            (
+                "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+                Color::White,
+            ),
+            (
+                "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+                Color::Black,
+            ),
+        ];
+        for (fen, attacker) in positions {
+            let pos = crate::position(fen).unwrap();
+            let attacking = pos.turn() == attacker;
+            let network = network().expect("the data network");
+            let model = Model::from_text(&text).expect("the data model");
+            let mut guide = ModelGuide::new(model, network).with_memo(1);
+            let (value, dot) = guide.network_value(&pos, 0, attacking);
+            let (hit_value, hit_dot) = guide.network_value(&pos, 0, attacking);
+            assert_eq!(value, hit_value, "{fen}: value moved on a hit");
+            assert_eq!(
+                dot.to_bits(),
+                hit_dot.to_bits(),
+                "{fen}: dot moved on a hit"
+            );
+            assert_eq!(
+                hit_value,
+                guide.network.evaluate(&pos).expect("a fresh value"),
+                "{fen}: a hit differs from Network::evaluate"
+            );
+            let mut accumulator = crate::guide::Accumulator::default();
+            guide
+                .network
+                .refresh(&pos, &mut accumulator)
+                .expect("refresh");
+            let mut transformed = crate::guide::Transformed::default();
+            guide
+                .network
+                .transform(&accumulator, &pos, &mut transformed);
+            assert_eq!(
+                hit_dot.to_bits(),
+                guide.model.layer_dot(attacking, &transformed).to_bits(),
+                "{fen}: a hit differs from a fresh dot"
+            );
+            assert_eq!(Guide::memo(&guide).expect("a memo").hits, 1, "{fen}");
+        }
     }
 }
