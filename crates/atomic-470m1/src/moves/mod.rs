@@ -35,6 +35,8 @@ pub struct Mover<'a> {
     /// The node-local legality context and the counts it was built from.
     context: LegalityContext,
     counts: Counts,
+    /// The side to move is in check.
+    in_check: bool,
     /// The parent's occupancy, shared by legality, the fast path and effects.
     occupied: Bitboard,
     our_king: Option<Square>,
@@ -81,10 +83,11 @@ impl<'a> Mover<'a> {
         let mut state = atomic_movegen::StateInfo::new();
         pos.board().populate_state(&mut state);
         let counts = Counts::from(&state);
+        let in_check = !state.checkers.is_empty();
         let context = pos.board().legality_context_with_state(counts, &state);
         let tested = match our_king {
             _ if touching => Bitboard::EMPTY,
-            _ if !state.checkers.is_empty() => ours,
+            _ if in_check => ours,
             Some(_) => Bitboard(state.pinned.0) & ours,
             None => ours,
         };
@@ -116,6 +119,7 @@ impl<'a> Mover<'a> {
             us,
             context,
             counts,
+            in_check,
             occupied,
             our_king,
             their_king,
@@ -135,6 +139,13 @@ impl<'a> Mover<'a> {
             targets,
             uncovering_targets,
         }
+    }
+
+    /// Whether the side to move is in check, from the context already built
+    /// for legality, so the search does not ask the position again.
+    #[inline]
+    pub fn in_check(&self) -> bool {
+        self.in_check
     }
 
     /// The squares from which one of our roles checks the other king, as the

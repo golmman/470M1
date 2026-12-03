@@ -1,5 +1,6 @@
-//! Adapted from provari `v0.1.0` (`src/eval.rs`): verbatim apart from this
-//! provenance line. See `PROVENANCE.md`.
+//! Adapted from provari `v0.1.0` (`src/eval.rs`): the terms and attacks are
+//! upstream's; `material` sums per-role counts from plan 13. See
+//! `PROVENANCE.md`.
 //! Size note: this is a copied/adapted upstream module, kept whole by plan2.
 //! A hand-crafted Atomic evaluation after Multi-Variant Stockfish's Atomic
 //! terms, to guide the search cheaply: material at Atomic values, then, unless
@@ -26,9 +27,9 @@ const CHECKER: i32 = 60;
 
 /// The material of one side, in the same units as the evaluation.
 pub fn material(pos: &Position, color: Color) -> i32 {
-    (pos.by_color(color) & !pos.by_role(Role::Commoner))
-        .squares()
-        .map(|square| pos.role_at(square).map_or(0, |role| VALUES[role as usize]))
+    ROLES
+        .iter()
+        .map(|&role| pos.by_color_role(color, role).count() as i32 * VALUES[role as usize])
         .sum()
 }
 

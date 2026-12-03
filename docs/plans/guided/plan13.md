@@ -1,7 +1,7 @@
 # Plan 13 — G8: align the expansion boundary, two tree-invariant clean-ups
 
 **Item:** G8 (lever L3). **Session:** plan; execution next. **Status:**
-drafted 2026-12-02, corrected the same day after validation. **Owner:**
+executed 2026-12-02 ([report13](report13.md)). **Owner:**
 readback given — one thread 1.07x, target below 1.0x; Direction: cut the
 scalar arm to a short check plus two clean-ups, no row; the L1 memo is next.
 

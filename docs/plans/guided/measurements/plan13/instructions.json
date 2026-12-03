@@ -1,0 +1,177 @@
+{
+ "session": "guided plan 13",
+ "event": "perf stat -e instructions:u, user space, one process at a time, three repeats per side and cell",
+ "baseline": {
+  "path": "/tmp/470M1-plan13/plain/target/release/470MI",
+  "sha256": "5ce0d3969801caba0fecba4494b6c415ce6bc4069b413fbb862fcff1afcd6c9b"
+ },
+ "arms": {
+  "r1": {
+   "path": "/tmp/470M1-plan13/r1/target/release/470MI",
+   "sha256": "82f05d63d920533caaab94c64946de6bef102f7a34fad7959694a10d87e1c538",
+   "change": "eval::material sums per-role counts"
+  },
+  "r2": {
+   "path": "/tmp/470M1-plan13/r2/target/release/470MI",
+   "sha256": "cd349332becf5ca4df57bdb9b633ffb78adac0d7785e3e9e043569a99b7fb7ca",
+   "change": "Mover caches in_check; features and mid read it"
+  }
+ },
+ "cells": {
+  "18985b7b1ff9": {
+   "baseline": [
+    27749.9,
+    27749.9,
+    27749.9
+   ],
+   "r1": [
+    27573.8,
+    27573.7,
+    27573.9
+   ],
+   "r2": [
+    27519.9,
+    27519.9,
+    27519.9
+   ],
+   "r1_vs_baseline": {
+    "delta_percent": -0.6347,
+    "all_candidate_below_all_baseline": true,
+    "candidate_mean": 27573.8,
+    "baseline_mean": 27749.9
+   },
+   "r2_vs_baseline": {
+    "delta_percent": -0.829,
+    "all_candidate_below_all_baseline": true,
+    "candidate_mean": 27519.9,
+    "baseline_mean": 27749.9
+   },
+   "r2_vs_r1": {
+    "delta_percent": -0.1956,
+    "all_candidate_below_all_baseline": true,
+    "candidate_mean": 27519.9,
+    "baseline_mean": 27573.8
+   },
+   "r1_kept_by_rule": true,
+   "r2_kept_by_rule": true
+  },
+  "1afa6ba696a7": {
+   "baseline": [
+    27947.7,
+    27947.6,
+    27947.2
+   ],
+   "r1": [
+    27784.0,
+    27784.0,
+    27784.0
+   ],
+   "r2": [
+    27740.0,
+    27740.0,
+    27740.0
+   ],
+   "r1_vs_baseline": {
+    "delta_percent": -0.5849,
+    "all_candidate_below_all_baseline": true,
+    "candidate_mean": 27784.0,
+    "baseline_mean": 27947.5
+   },
+   "r2_vs_baseline": {
+    "delta_percent": -0.7424,
+    "all_candidate_below_all_baseline": true,
+    "candidate_mean": 27740.0,
+    "baseline_mean": 27947.5
+   },
+   "r2_vs_r1": {
+    "delta_percent": -0.1585,
+    "all_candidate_below_all_baseline": true,
+    "candidate_mean": 27740.0,
+    "baseline_mean": 27784.0
+   },
+   "r1_kept_by_rule": true,
+   "r2_kept_by_rule": true
+  },
+  "db6a741c723f": {
+   "baseline": [
+    28781.5,
+    28781.5,
+    28781.8
+   ],
+   "r1": [
+    28585.6,
+    28585.4,
+    28585.2
+   ],
+   "r2": [
+    28545.2,
+    28545.1,
+    28545.2
+   ],
+   "r1_vs_baseline": {
+    "delta_percent": -0.6815,
+    "all_candidate_below_all_baseline": true,
+    "candidate_mean": 28585.4,
+    "baseline_mean": 28781.6
+   },
+   "r2_vs_baseline": {
+    "delta_percent": -0.8213,
+    "all_candidate_below_all_baseline": true,
+    "candidate_mean": 28545.2,
+    "baseline_mean": 28781.6
+   },
+   "r2_vs_r1": {
+    "delta_percent": -0.1407,
+    "all_candidate_below_all_baseline": true,
+    "candidate_mean": 28545.2,
+    "baseline_mean": 28585.4
+   },
+   "r1_kept_by_rule": true,
+   "r2_kept_by_rule": true
+  },
+  "core": {
+   "baseline": [
+    28316.6,
+    28316.6,
+    28316.6
+   ],
+   "r1": [
+    28141.8,
+    28141.8,
+    28141.8
+   ],
+   "r2": [
+    28103.8,
+    28103.8,
+    28103.2
+   ],
+   "r1_vs_baseline": {
+    "delta_percent": -0.6172,
+    "all_candidate_below_all_baseline": true,
+    "candidate_mean": 28141.8,
+    "baseline_mean": 28316.6
+   },
+   "r2_vs_baseline": {
+    "delta_percent": -0.7521,
+    "all_candidate_below_all_baseline": true,
+    "candidate_mean": 28103.6,
+    "baseline_mean": 28316.6
+   },
+   "r2_vs_r1": {
+    "delta_percent": -0.1358,
+    "all_candidate_below_all_baseline": true,
+    "candidate_mean": 28103.6,
+    "baseline_mean": 28141.8
+   },
+   "r1_kept_by_rule": true,
+   "r2_kept_by_rule": true
+  }
+ },
+ "keep_rule": "core mean falls >= 0.2% with every candidate repeat below every baseline repeat, and no other cell rises",
+ "decision": {
+  "r1": "keep",
+  "r2": "keep",
+  "r2_incremental_on_core_percent": -0.1358,
+  "r2_incremental_note": "below the 0.2% bar on its own, but the pre-registered comparison is the cumulative build against the baseline"
+ }
+}

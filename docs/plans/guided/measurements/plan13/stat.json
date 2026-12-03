@@ -1,0 +1,213 @@
+{
+ "mode": "stat",
+ "tag": null,
+ "date": "2026-12-02T22:14:57Z",
+ "cells": [
+  "core"
+ ],
+ "repeats": 3,
+ "binaries": {
+  "plain": {
+   "ref": "/tmp/470M1-oracle/provari/target/release/provari",
+   "cand": "/tmp/470M1-plan13/plain/target/release/470MI"
+  },
+  "debug": {
+   "ref": "/tmp/470M1-plan13/provari-target/release/provari",
+   "cand": "/tmp/470M1-plan13/debug/target/release/470MI"
+  }
+ },
+ "rows": [
+  {
+   "wall_s": 0.7919,
+   "returncode": 0,
+   "found": true,
+   "mate": 15,
+   "nodes": 325545,
+   "counts": {
+    "cycles:u": 3362939524,
+    "instructions:u": 9063509103,
+    "branch-misses:u": 18850654,
+    "L1-dcache-load-misses:u": 198591104,
+    "cache-misses:u": 32718260
+   },
+   "stderr_tail": "",
+   "id": "core",
+   "side": "ref",
+   "repeat": 1,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-oracle/provari/target/release/provari",
+    "prove",
+    "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--guide",
+    "model",
+    "--seed",
+    "0",
+    "--json",
+    "--tablebases",
+    "/tmp/470M1-oracle/tablebases/3-4-5"
+   ]
+  },
+  {
+   "wall_s": 0.7693,
+   "returncode": 0,
+   "found": true,
+   "mate": 15,
+   "nodes": 304690,
+   "counts": {
+    "cycles:u": 3313692322,
+    "instructions:u": 8627781511,
+    "branch-misses:u": 19731956,
+    "L1-dcache-load-misses:u": 185228293,
+    "cache-misses:u": 32421993
+   },
+   "stderr_tail": "",
+   "id": "core",
+   "side": "cand",
+   "repeat": 1,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/plain/target/release/470MI",
+    "prove",
+    "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 0.7834,
+   "returncode": 0,
+   "found": true,
+   "mate": 15,
+   "nodes": 325545,
+   "counts": {
+    "cycles:u": 3355804390,
+    "instructions:u": 9063514651,
+    "branch-misses:u": 19199176,
+    "L1-dcache-load-misses:u": 198535666,
+    "cache-misses:u": 33070421
+   },
+   "stderr_tail": "",
+   "id": "core",
+   "side": "ref",
+   "repeat": 2,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-oracle/provari/target/release/provari",
+    "prove",
+    "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--guide",
+    "model",
+    "--seed",
+    "0",
+    "--json",
+    "--tablebases",
+    "/tmp/470M1-oracle/tablebases/3-4-5"
+   ]
+  },
+  {
+   "wall_s": 0.7674,
+   "returncode": 0,
+   "found": true,
+   "mate": 15,
+   "nodes": 304690,
+   "counts": {
+    "cycles:u": 3331205483,
+    "instructions:u": 8627781679,
+    "branch-misses:u": 19975343,
+    "L1-dcache-load-misses:u": 184348481,
+    "cache-misses:u": 31788300
+   },
+   "stderr_tail": "",
+   "id": "core",
+   "side": "cand",
+   "repeat": 2,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/plain/target/release/470MI",
+    "prove",
+    "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 0.7753,
+   "returncode": 0,
+   "found": true,
+   "mate": 15,
+   "nodes": 325545,
+   "counts": {
+    "cycles:u": 3348711650,
+    "instructions:u": 9063505630,
+    "branch-misses:u": 18893853,
+    "L1-dcache-load-misses:u": 198466759,
+    "cache-misses:u": 33326542
+   },
+   "stderr_tail": "",
+   "id": "core",
+   "side": "ref",
+   "repeat": 3,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-oracle/provari/target/release/provari",
+    "prove",
+    "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--guide",
+    "model",
+    "--seed",
+    "0",
+    "--json",
+    "--tablebases",
+    "/tmp/470M1-oracle/tablebases/3-4-5"
+   ]
+  },
+  {
+   "wall_s": 0.7653,
+   "returncode": 0,
+   "found": true,
+   "mate": 15,
+   "nodes": 304690,
+   "counts": {
+    "cycles:u": 3306674602,
+    "instructions:u": 8627674724,
+    "branch-misses:u": 19535917,
+    "L1-dcache-load-misses:u": 184815884,
+    "cache-misses:u": 34448957
+   },
+   "stderr_tail": "",
+   "id": "core",
+   "side": "cand",
+   "repeat": 3,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/plain/target/release/470MI",
+    "prove",
+    "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  }
+ ]
+}

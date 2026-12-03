@@ -15,7 +15,7 @@ checkers ([`product.md`](../product.md)).
 
 ## Where we are
 
-As of `guided` plan 12, 2026-12-02. Re-baselined: the headline moved from
+As of `guided` plan 13, 2026-12-02. Re-baselined: the headline moved from
 the aarch64 (Apple) host to an x86_64 host (AMD Ryzen 9 5950X), where the
 session ran.
 
@@ -27,9 +27,10 @@ session ran.
 In plain words: with default settings `470MI` now takes about 1.07 times as
 long as provari on one thread and proves 19 of the 20 positions provari
 proves. The learned guide now uses provari's fast code for this kind of
-processor. A diagnostic says the rest of the per-node gap is the learned
-model step and number handling; the guide kernels are level with provari's.
-The search is unchanged. The goal row was last read on the Apple machine and
+processor. A diagnostic says the aligned function boundaries carry 0–10% of
+the per-node gap and the rest sits outside them; two clean-ups removed 0.75%
+of the instructions. The guide kernels are level with provari's. The search
+is unchanged. The goal row was last read on the Apple machine and
 is not re-read yet. Every claimed win so far passed both checkers. Scores
 hold per machine; each plan reads them on the machine it runs on and calls a
 new machine a re-baseline.
@@ -49,7 +50,7 @@ Nothing.
 | [`parity`](parity/initiative.md) | founding goal | closed 2026-11-17: as fast as provari's hand guide, 0.945 ([report5](parity/report5.md)) |
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
-| [`guided`](guided/initiative.md) | `beat-provari` | open: headline 1.07x (x86_64); next: port the model step, then numbers ([report12](guided/report12.md)) |
+| [`guided`](guided/initiative.md) | `beat-provari` | open: headline 1.07x (x86_64); scalar road closed, two clean-ups kept; next: L1 memo ([report13](guided/report13.md)) |
 
 ## Milestone map
 

@@ -141,3 +141,4 @@ it.
 | 2026-12-02 | plan10 | `G8`: on x86 the guide carries **96.5%** of the per-node gap, dense stacks 71.7%; time per node 1.97–2.56x; x86-64-v3 build closes 62–72%; no row ([report10](report10.md)) |
 | 2026-12-02 | plan11 | `G8`: provari's AVX2 kernels, trees and `.pvr` identical; x86_64 re-baseline 1.7068 (16/20) → row **1.0664** (19/20); held-out 0.9999, guard 0.9491 ([report11](report11.md)) |
 | 2026-12-02 | plan12 | `G8`: kernels at parity; per-node gap is model step +0.124 and numbers +0.095, legality/allocator −0.087; next lever the model step; per-node parity alone 1.0147 ([report12](report12.md)) |
+| 2026-12-02 | plan13 | `G8`: boundaries aligned; aligned unit carries 0–10% of the cycle gap, 591–857 cycles/node outside it; R1 per-role material and R2 cached in-check kept, −0.75% instructions, wall 0.9918; no row ([report13](report13.md)) |

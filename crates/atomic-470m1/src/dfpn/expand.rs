@@ -9,8 +9,9 @@ use super::*;
 
 impl<G: Guide, O: Observer> Dfpn<G, O> {
     /// Scores a position's moves into `children`, with `remaining` attacker
-    /// moves left, and returns the step its evaluation scaled their starting
-    /// numbers by.
+    /// moves left; returns the step its evaluation scaled their starting
+    /// numbers by, and whether the position is in check, which `mid` needs
+    /// after the expansion and the mover already knows.
     pub(super) fn children(
         &mut self,
         pos: &Position,
@@ -18,7 +19,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
         remaining: u32,
         children: &mut Vec<Child>,
         depth: u32,
-    ) -> Option<f32> {
+    ) -> (Option<f32>, bool) {
         let candidates = pos.pseudo_legal();
         let mover = Mover::new(pos);
         // The attacker's plain moves wait together.
@@ -27,7 +28,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
         let left = remaining.saturating_sub(u32::from(attacking));
         if attacking && left == 0 {
             self.last_children(pos, &mover, children);
-            return None;
+            return (None, mover.in_check());
         }
         // First every legal move's effect and its child's bit in the filter,
         // starting the table reads of the children it may hold: the reads do
@@ -83,7 +84,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
             .guide
             .step(pos, &mover, self.attacker, children, plain, depth);
         scale(children, attacking, step);
-        step
+        (step, mover.in_check())
     }
 
     /// `children` for an attacker position with one move left, where only a

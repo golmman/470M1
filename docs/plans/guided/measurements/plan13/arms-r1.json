@@ -1,0 +1,625 @@
+{
+ "mode": "arms",
+ "tag": "r1",
+ "date": "2026-12-02T22:18:01Z",
+ "cells": [
+  "18985b7b1ff9",
+  "1afa6ba696a7",
+  "db6a741c723f",
+  "core"
+ ],
+ "repeats": 3,
+ "binaries": {
+  "plain": {
+   "ref": "/tmp/470M1-oracle/provari/target/release/provari",
+   "cand": "/tmp/470M1-plan13/r1/target/release/470MI",
+   "base": "/tmp/470M1-plan13/plain/target/release/470MI"
+  },
+  "debug": {
+   "ref": "/tmp/470M1-plan13/provari-target/release/provari",
+   "cand": "/tmp/470M1-plan13/debug/target/release/470MI"
+  }
+ },
+ "rows": [
+  {
+   "wall_s": 2.9369,
+   "returncode": 0,
+   "found": true,
+   "mate": 28,
+   "nodes": 1295847,
+   "counts": {
+    "instructions:u": 35959685743
+   },
+   "stderr_tail": "",
+   "id": "18985b7b1ff9",
+   "side": "base",
+   "repeat": 1,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/plain/target/release/470MI",
+    "prove",
+    "rnbqk1nr/p2pp2p/2p3p1/1p2Pp2/3P4/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 2.8983,
+   "returncode": 0,
+   "found": true,
+   "mate": 28,
+   "nodes": 1295847,
+   "counts": {
+    "instructions:u": 35731428880
+   },
+   "stderr_tail": "",
+   "id": "18985b7b1ff9",
+   "side": "cand",
+   "repeat": 1,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/r1/target/release/470MI",
+    "prove",
+    "rnbqk1nr/p2pp2p/2p3p1/1p2Pp2/3P4/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 5.4325,
+   "returncode": 0,
+   "found": true,
+   "mate": 37,
+   "nodes": 2395622,
+   "counts": {
+    "instructions:u": 66952134067
+   },
+   "stderr_tail": "",
+   "id": "1afa6ba696a7",
+   "side": "base",
+   "repeat": 1,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/plain/target/release/470MI",
+    "prove",
+    "rnbqkb1r/pppp2pp/5n2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 5.3486,
+   "returncode": 0,
+   "found": true,
+   "mate": 37,
+   "nodes": 2395622,
+   "counts": {
+    "instructions:u": 66559897410
+   },
+   "stderr_tail": "",
+   "id": "1afa6ba696a7",
+   "side": "cand",
+   "repeat": 1,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/r1/target/release/470MI",
+    "prove",
+    "rnbqkb1r/pppp2pp/5n2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 1.4867,
+   "returncode": 0,
+   "found": true,
+   "mate": 20,
+   "nodes": 610730,
+   "counts": {
+    "instructions:u": 17577701489
+   },
+   "stderr_tail": "",
+   "id": "db6a741c723f",
+   "side": "base",
+   "repeat": 1,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/plain/target/release/470MI",
+    "prove",
+    "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 1.4638,
+   "returncode": 0,
+   "found": true,
+   "mate": 20,
+   "nodes": 610730,
+   "counts": {
+    "instructions:u": 17458069781
+   },
+   "stderr_tail": "",
+   "id": "db6a741c723f",
+   "side": "cand",
+   "repeat": 1,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/r1/target/release/470MI",
+    "prove",
+    "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 0.7656,
+   "returncode": 0,
+   "found": true,
+   "mate": 15,
+   "nodes": 304690,
+   "counts": {
+    "instructions:u": 8627780982
+   },
+   "stderr_tail": "",
+   "id": "core",
+   "side": "base",
+   "repeat": 1,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/plain/target/release/470MI",
+    "prove",
+    "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 0.7616,
+   "returncode": 0,
+   "found": true,
+   "mate": 15,
+   "nodes": 304690,
+   "counts": {
+    "instructions:u": 8574532344
+   },
+   "stderr_tail": "",
+   "id": "core",
+   "side": "cand",
+   "repeat": 1,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/r1/target/release/470MI",
+    "prove",
+    "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 2.92,
+   "returncode": 0,
+   "found": true,
+   "mate": 28,
+   "nodes": 1295847,
+   "counts": {
+    "instructions:u": 35959658064
+   },
+   "stderr_tail": "",
+   "id": "18985b7b1ff9",
+   "side": "base",
+   "repeat": 2,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/plain/target/release/470MI",
+    "prove",
+    "rnbqk1nr/p2pp2p/2p3p1/1p2Pp2/3P4/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 2.9018,
+   "returncode": 0,
+   "found": true,
+   "mate": 28,
+   "nodes": 1295847,
+   "counts": {
+    "instructions:u": 35731294137
+   },
+   "stderr_tail": "",
+   "id": "18985b7b1ff9",
+   "side": "cand",
+   "repeat": 2,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/r1/target/release/470MI",
+    "prove",
+    "rnbqk1nr/p2pp2p/2p3p1/1p2Pp2/3P4/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 5.4167,
+   "returncode": 0,
+   "found": true,
+   "mate": 37,
+   "nodes": 2395622,
+   "counts": {
+    "instructions:u": 66951784715
+   },
+   "stderr_tail": "",
+   "id": "1afa6ba696a7",
+   "side": "base",
+   "repeat": 2,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/plain/target/release/470MI",
+    "prove",
+    "rnbqkb1r/pppp2pp/5n2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 5.4045,
+   "returncode": 0,
+   "found": true,
+   "mate": 37,
+   "nodes": 2395622,
+   "counts": {
+    "instructions:u": 66560059226
+   },
+   "stderr_tail": "",
+   "id": "1afa6ba696a7",
+   "side": "cand",
+   "repeat": 2,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/r1/target/release/470MI",
+    "prove",
+    "rnbqkb1r/pppp2pp/5n2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 1.4724,
+   "returncode": 0,
+   "found": true,
+   "mate": 20,
+   "nodes": 610730,
+   "counts": {
+    "instructions:u": 17577702173
+   },
+   "stderr_tail": "",
+   "id": "db6a741c723f",
+   "side": "base",
+   "repeat": 2,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/plain/target/release/470MI",
+    "prove",
+    "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 1.4519,
+   "returncode": 0,
+   "found": true,
+   "mate": 20,
+   "nodes": 610730,
+   "counts": {
+    "instructions:u": 17457972693
+   },
+   "stderr_tail": "",
+   "id": "db6a741c723f",
+   "side": "cand",
+   "repeat": 2,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/r1/target/release/470MI",
+    "prove",
+    "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 0.7633,
+   "returncode": 0,
+   "found": true,
+   "mate": 15,
+   "nodes": 304690,
+   "counts": {
+    "instructions:u": 8627781469
+   },
+   "stderr_tail": "",
+   "id": "core",
+   "side": "base",
+   "repeat": 2,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/plain/target/release/470MI",
+    "prove",
+    "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 0.7536,
+   "returncode": 0,
+   "found": true,
+   "mate": 15,
+   "nodes": 304690,
+   "counts": {
+    "instructions:u": 8574532448
+   },
+   "stderr_tail": "",
+   "id": "core",
+   "side": "cand",
+   "repeat": 2,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/r1/target/release/470MI",
+    "prove",
+    "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 2.9139,
+   "returncode": 0,
+   "found": true,
+   "mate": 28,
+   "nodes": 1295847,
+   "counts": {
+    "instructions:u": 35959681858
+   },
+   "stderr_tail": "",
+   "id": "18985b7b1ff9",
+   "side": "base",
+   "repeat": 3,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/plain/target/release/470MI",
+    "prove",
+    "rnbqk1nr/p2pp2p/2p3p1/1p2Pp2/3P4/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 2.8921,
+   "returncode": 0,
+   "found": true,
+   "mate": 28,
+   "nodes": 1295847,
+   "counts": {
+    "instructions:u": 35731611024
+   },
+   "stderr_tail": "",
+   "id": "18985b7b1ff9",
+   "side": "cand",
+   "repeat": 3,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/r1/target/release/470MI",
+    "prove",
+    "rnbqk1nr/p2pp2p/2p3p1/1p2Pp2/3P4/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 5.4451,
+   "returncode": 0,
+   "found": true,
+   "mate": 37,
+   "nodes": 2395622,
+   "counts": {
+    "instructions:u": 66950855735
+   },
+   "stderr_tail": "",
+   "id": "1afa6ba696a7",
+   "side": "base",
+   "repeat": 3,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/plain/target/release/470MI",
+    "prove",
+    "rnbqkb1r/pppp2pp/5n2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 5.3633,
+   "returncode": 0,
+   "found": true,
+   "mate": 37,
+   "nodes": 2395622,
+   "counts": {
+    "instructions:u": 66560061993
+   },
+   "stderr_tail": "",
+   "id": "1afa6ba696a7",
+   "side": "cand",
+   "repeat": 3,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/r1/target/release/470MI",
+    "prove",
+    "rnbqkb1r/pppp2pp/5n2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 1.4818,
+   "returncode": 0,
+   "found": true,
+   "mate": 20,
+   "nodes": 610730,
+   "counts": {
+    "instructions:u": 17577890133
+   },
+   "stderr_tail": "",
+   "id": "db6a741c723f",
+   "side": "base",
+   "repeat": 3,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/plain/target/release/470MI",
+    "prove",
+    "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 1.4518,
+   "returncode": 0,
+   "found": true,
+   "mate": 20,
+   "nodes": 610730,
+   "counts": {
+    "instructions:u": 17457868228
+   },
+   "stderr_tail": "",
+   "id": "db6a741c723f",
+   "side": "cand",
+   "repeat": 3,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/r1/target/release/470MI",
+    "prove",
+    "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 0.7606,
+   "returncode": 0,
+   "found": true,
+   "mate": 15,
+   "nodes": 304690,
+   "counts": {
+    "instructions:u": 8627781767
+   },
+   "stderr_tail": "",
+   "id": "core",
+   "side": "base",
+   "repeat": 3,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/plain/target/release/470MI",
+    "prove",
+    "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  },
+  {
+   "wall_s": 0.7558,
+   "returncode": 0,
+   "found": true,
+   "mate": 15,
+   "nodes": 304690,
+   "counts": {
+    "instructions:u": 8574532099
+   },
+   "stderr_tail": "",
+   "id": "core",
+   "side": "cand",
+   "repeat": 3,
+   "binary": "plain",
+   "command": [
+    "/tmp/470M1-plan13/r1/target/release/470MI",
+    "prove",
+    "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+   ]
+  }
+ ]
+}

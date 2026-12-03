@@ -125,7 +125,9 @@ fn info_prints_one_summary_and_debug_adds_lines() {
     let lines: Vec<&str> = stderr.lines().collect();
     // A mate in one finishes before any tick: one summary, no progress.
     assert_eq!(lines.len(), 1, "{stderr}");
-    assert!(lines[0].starts_with("0.0s info prove: "), "{stderr}");
+    // The elapsed field is one decimal and a loaded host can read 0.1 s for
+    // this mate in one; the line's level and command are what F4 pins.
+    assert!(lines[0].contains(" info prove: "), "{stderr}");
     assert!(lines[0].contains("win in"), "{stderr}");
     assert!(lines[0].contains(" child evals"), "{stderr}");
 

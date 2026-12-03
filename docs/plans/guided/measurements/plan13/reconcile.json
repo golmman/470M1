@@ -1,0 +1,4482 @@
+{
+ "session": "guided plan 13",
+ "status": "diagnostic; no row",
+ "unit": "ours mid+step against provari mid+children+features",
+ "provari_source": "children calls step at src/dfpn/atomic.rs:528 and step calls model.predict at :610; neither step nor predict has a profile symbol, so their work sits in children",
+ "event": "cycles:u,instructions:u -F 4000, user space; source = innermost addr2line inline frame",
+ "cells": {
+  "18985b7b1ff9": {
+   "sides": {
+    "ref": {
+     "nodes": 1232246,
+     "cycles": 35573070853,
+     "instructions": 95253397383,
+     "samples": 30913,
+     "cycles_per_node": 9622.8,
+     "instructions_per_node": 25766.9,
+     "samples_per_node": 0.0084,
+     "named_symbols": {
+      "mid": {
+       "cycles": 1630682850,
+       "instructions": 4371484312,
+       "samples": 1387,
+       "by_file": {
+        "/tmp/470M1-oracle/provari/src/dfpn.rs": {
+         "cycles": 422306472,
+         "instructions": 1125310532,
+         "samples": 359,
+         "cycles_per_node": 114.2,
+         "instructions_per_node": 304.4
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/color.rs": {
+         "cycles": 246787045,
+         "instructions": 711459905,
+         "samples": 210,
+         "cycles_per_node": 66.8,
+         "instructions_per_node": 192.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/option.rs": {
+         "cycles": 167095062,
+         "instructions": 451765232,
+         "samples": 143,
+         "cycles_per_node": 45.2,
+         "instructions_per_node": 122.2
+        },
+        "/tmp/470M1-oracle/provari/src/dfpn/atomic.rs": {
+         "cycles": 142695050,
+         "instructions": 414776947,
+         "samples": 122,
+         "cycles_per_node": 38.6,
+         "instructions_per_node": 112.2
+        },
+        "/tmp/470M1-oracle/provari/src/table.rs": {
+         "cycles": 90096719,
+         "instructions": 183194923,
+         "samples": 76,
+         "cycles_per_node": 24.4,
+         "instructions_per_node": 49.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/sync/mutex/futex.rs": {
+         "cycles": 87206232,
+         "instructions": 247704083,
+         "samples": 75,
+         "cycles_per_node": 23.6,
+         "instructions_per_node": 67.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/bool.rs": {
+         "cycles": 77679342,
+         "instructions": 162857018,
+         "samples": 66,
+         "cycles_per_node": 21.0,
+         "instructions_per_node": 44.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs": {
+         "cycles": 69626263,
+         "instructions": 180486541,
+         "samples": 59,
+         "cycles_per_node": 18.8,
+         "instructions_per_node": 48.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs": {
+         "cycles": 52111428,
+         "instructions": 107423540,
+         "samples": 44,
+         "cycles_per_node": 14.1,
+         "instructions_per_node": 29.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs": {
+         "cycles": 50755861,
+         "instructions": 110867466,
+         "samples": 43,
+         "cycles_per_node": 13.7,
+         "instructions_per_node": 30.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/sync/atomic.rs": {
+         "cycles": 48457876,
+         "instructions": 184248198,
+         "samples": 41,
+         "cycles_per_node": 13.1,
+         "instructions_per_node": 49.8
+        },
+        "/tmp/470M1-oracle/provari/src/pause.rs": {
+         "cycles": 31869695,
+         "instructions": 108631400,
+         "samples": 27,
+         "cycles_per_node": 8.6,
+         "instructions_per_node": 29.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/sync/futex/unix.rs": {
+         "cycles": 22420444,
+         "instructions": 50554223,
+         "samples": 19,
+         "cycles_per_node": 6.1,
+         "instructions_per_node": 13.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/pal/unix/time.rs": {
+         "cycles": 20071440,
+         "instructions": 50505334,
+         "samples": 17,
+         "cycles_per_node": 5.4,
+         "instructions_per_node": 13.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/cmp.rs": {
+         "cycles": 18863880,
+         "instructions": 53394689,
+         "samples": 16,
+         "cycles_per_node": 5.1,
+         "instructions_per_node": 14.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/panicking.rs": {
+         "cycles": 15316463,
+         "instructions": 40622411,
+         "samples": 13,
+         "cycles_per_node": 4.1,
+         "instructions_per_node": 11.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/const_ptr.rs": {
+         "cycles": 10639535,
+         "instructions": 25351970,
+         "samples": 9,
+         "cycles_per_node": 2.9,
+         "instructions_per_node": 6.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/boxed.rs": {
+         "cycles": 10626285,
+         "instructions": 6257142,
+         "samples": 9,
+         "cycles_per_node": 2.9,
+         "instructions_per_node": 1.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/traits/iterator.rs": {
+         "cycles": 8254387,
+         "instructions": 38194546,
+         "samples": 7,
+         "cycles_per_node": 2.2,
+         "instructions_per_node": 10.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/mod.rs": {
+         "cycles": 5911136,
+         "instructions": 25205082,
+         "samples": 5,
+         "cycles_per_node": 1.6,
+         "instructions_per_node": 6.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/mod.rs": {
+         "cycles": 4727005,
+         "instructions": 17359194,
+         "samples": 4,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 4.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/alloc/unix.rs": {
+         "cycles": 4725565,
+         "instructions": 6258347,
+         "samples": 4,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 1.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/index.rs": {
+         "cycles": 4714679,
+         "instructions": 3113968,
+         "samples": 4,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 0.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sync/poison.rs": {
+         "cycles": 4713114,
+         "instructions": 6311515,
+         "samples": 4,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 1.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/raw_vec/mod.rs": {
+         "cycles": 3553105,
+         "instructions": 15575909,
+         "samples": 3,
+         "cycles_per_node": 1.0,
+         "instructions_per_node": 4.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs": {
+         "cycles": 2381086,
+         "instructions": 18754609,
+         "samples": 2,
+         "cycles_per_node": 0.6,
+         "instructions_per_node": 5.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/convert/num.rs": {
+         "cycles": 2359427,
+         "instructions": 9476721,
+         "samples": 2,
+         "cycles_per_node": 0.6,
+         "instructions_per_node": 2.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sync/poison/mutex.rs": {
+         "cycles": 1188447,
+         "instructions": 12649554,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 3.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/sources/repeat_with.rs": {
+         "cycles": 1181480,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 0.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/take.rs": {
+         "cycles": 1174410,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 0.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/intrinsics/mod.rs": {
+         "cycles": 1173917,
+         "instructions": 3173313,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 0.9
+        }
+       },
+       "cycles_per_node": 441.1,
+       "instructions_per_node": 1182.5
+      },
+      "children": {
+       "cycles": 3723934170,
+       "instructions": 9951744585,
+       "samples": 3165,
+       "by_file": {
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/mod.rs": {
+         "cycles": 829636886,
+         "instructions": 2037622201,
+         "samples": 706,
+         "cycles_per_node": 224.4,
+         "instructions_per_node": 551.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs": {
+         "cycles": 712400017,
+         "instructions": 2072293052,
+         "samples": 606,
+         "cycles_per_node": 192.7,
+         "instructions_per_node": 560.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs": {
+         "cycles": 573778928,
+         "instructions": 1600632040,
+         "samples": 489,
+         "cycles_per_node": 155.2,
+         "instructions_per_node": 433.0
+        },
+        "/tmp/470M1-oracle/provari/src/nnue/legacy.rs": {
+         "cycles": 402485948,
+         "instructions": 893265138,
+         "samples": 341,
+         "cycles_per_node": 108.9,
+         "instructions_per_node": 241.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/alloc/unix.rs": {
+         "cycles": 251235233,
+         "instructions": 689873928,
+         "samples": 213,
+         "cycles_per_node": 68.0,
+         "instructions_per_node": 186.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/raw_vec/mod.rs": {
+         "cycles": 142627935,
+         "instructions": 430683379,
+         "samples": 121,
+         "cycles_per_node": 38.6,
+         "instructions_per_node": 116.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs": {
+         "cycles": 141652851,
+         "instructions": 432221244,
+         "samples": 120,
+         "cycles_per_node": 38.3,
+         "instructions_per_node": 116.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/string.rs": {
+         "cycles": 122949565,
+         "instructions": 396199996,
+         "samples": 105,
+         "cycles_per_node": 33.3,
+         "instructions_per_node": 107.2
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/value/ser.rs": {
+         "cycles": 83749299,
+         "instructions": 190411098,
+         "samples": 71,
+         "cycles_per_node": 22.7,
+         "instructions_per_node": 51.5
+        },
+        "/tmp/470M1-oracle/provari/src/dfpn.rs": {
+         "cycles": 82562294,
+         "instructions": 160835317,
+         "samples": 70,
+         "cycles_per_node": 22.3,
+         "instructions_per_node": 43.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/cmp.rs": {
+         "cycles": 64614993,
+         "instructions": 192779057,
+         "samples": 55,
+         "cycles_per_node": 17.5,
+         "instructions_per_node": 52.1
+        },
+        "/tmp/470M1-oracle/provari/src/dfpn/atomic.rs": {
+         "cycles": 50832251,
+         "instructions": 155242183,
+         "samples": 43,
+         "cycles_per_node": 13.8,
+         "instructions_per_node": 42.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/sources/repeat_with.rs": {
+         "cycles": 50151385,
+         "instructions": 120151269,
+         "samples": 42,
+         "cycles_per_node": 13.6,
+         "instructions_per_node": 32.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/option.rs": {
+         "cycles": 42369429,
+         "instructions": 130073688,
+         "samples": 36,
+         "cycles_per_node": 11.5,
+         "instructions_per_node": 35.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/intrinsics/mod.rs": {
+         "cycles": 28267689,
+         "instructions": 63919378,
+         "samples": 24,
+         "cycles_per_node": 7.6,
+         "instructions_per_node": 17.3
+        },
+        "/tmp/470M1-oracle/provari/src/nnue/mod.rs": {
+         "cycles": 19940819,
+         "instructions": 53575527,
+         "samples": 17,
+         "cycles_per_node": 5.4,
+         "instructions_per_node": 14.5
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/crate_root.rs": {
+         "cycles": 17733364,
+         "instructions": 33808293,
+         "samples": 15,
+         "cycles_per_node": 4.8,
+         "instructions_per_node": 9.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs": {
+         "cycles": 15134281,
+         "instructions": 18795000,
+         "samples": 13,
+         "cycles_per_node": 4.1,
+         "instructions_per_node": 5.1
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/map.rs": {
+         "cycles": 12994453,
+         "instructions": 37931220,
+         "samples": 11,
+         "cycles_per_node": 3.5,
+         "instructions_per_node": 10.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs": {
+         "cycles": 12957882,
+         "instructions": 31472769,
+         "samples": 11,
+         "cycles_per_node": 3.5,
+         "instructions_per_node": 8.5
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/bitboard.rs": {
+         "cycles": 11676716,
+         "instructions": 21847053,
+         "samples": 10,
+         "cycles_per_node": 3.2,
+         "instructions_per_node": 5.9
+        },
+        "/tmp/470M1-oracle/provari/src/board.rs": {
+         "cycles": 9429838,
+         "instructions": 25524248,
+         "samples": 8,
+         "cycles_per_node": 2.6,
+         "instructions_per_node": 6.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/sync/atomic.rs": {
+         "cycles": 7077591,
+         "instructions": 33969997,
+         "samples": 6,
+         "cycles_per_node": 1.9,
+         "instructions_per_node": 9.2
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/lib.rs": {
+         "cycles": 7068287,
+         "instructions": 2824797,
+         "samples": 6,
+         "cycles_per_node": 1.9,
+         "instructions_per_node": 0.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/index_range.rs": {
+         "cycles": 6954735,
+         "instructions": 31635796,
+         "samples": 6,
+         "cycles_per_node": 1.9,
+         "instructions_per_node": 8.6
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs": {
+         "cycles": 5913391,
+         "instructions": 9426971,
+         "samples": 5,
+         "cycles_per_node": 1.6,
+         "instructions_per_node": 2.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/mod.rs": {
+         "cycles": 5905272,
+         "instructions": 22116778,
+         "samples": 5,
+         "cycles_per_node": 1.6,
+         "instructions_per_node": 6.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/f64.rs": {
+         "cycles": 2370783,
+         "instructions": 3167195,
+         "samples": 2,
+         "cycles_per_node": 0.6,
+         "instructions_per_node": 0.9
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/value/index.rs": {
+         "cycles": 2364651,
+         "instructions": 12546061,
+         "samples": 2,
+         "cycles_per_node": 0.6,
+         "instructions_per_node": 3.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/traits/iterator.rs": {
+         "cycles": 2364471,
+         "instructions": 3191852,
+         "samples": 2,
+         "cycles_per_node": 0.6,
+         "instructions_per_node": 0.9
+        },
+        "provari.808a2d1463f5941e-cgu.0": {
+         "cycles": 1193289,
+         "instructions": 3139909,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 0.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/mod.rs": {
+         "cycles": 1181488,
+         "instructions": 6503796,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 1.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/range.rs": {
+         "cycles": 1181207,
+         "instructions": 31543026,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 8.5
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/number.rs": {
+         "cycles": 1176949,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 0.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/index.rs": {
+         "cycles": 0,
+         "instructions": 2521329,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 0.7
+        }
+       },
+       "cycles_per_node": 1007.4,
+       "instructions_per_node": 2692.0
+      },
+      "features": {
+       "cycles": 757318274,
+       "instructions": 2257422471,
+       "samples": 644,
+       "by_file": {
+        "/tmp/470M1-oracle/provari/src/dfpn/atomic.rs": {
+         "cycles": 188824736,
+         "instructions": 553435390,
+         "samples": 161,
+         "cycles_per_node": 51.1,
+         "instructions_per_node": 149.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/cmp.rs": {
+         "cycles": 185303058,
+         "instructions": 524550848,
+         "samples": 158,
+         "cycles_per_node": 50.1,
+         "instructions_per_node": 141.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs": {
+         "cycles": 130856200,
+         "instructions": 422924042,
+         "samples": 111,
+         "cycles_per_node": 35.4,
+         "instructions_per_node": 114.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs": {
+         "cycles": 103662461,
+         "instructions": 300335977,
+         "samples": 88,
+         "cycles_per_node": 28.0,
+         "instructions_per_node": 81.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mut_ptr.rs": {
+         "cycles": 49598905,
+         "instructions": 95107586,
+         "samples": 42,
+         "cycles_per_node": 13.4,
+         "instructions_per_node": 25.7
+        },
+        "/tmp/470M1-oracle/provari/src/board.rs": {
+         "cycles": 36570311,
+         "instructions": 97676296,
+         "samples": 31,
+         "cycles_per_node": 9.9,
+         "instructions_per_node": 26.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/mod.rs": {
+         "cycles": 20045835,
+         "instructions": 85965610,
+         "samples": 17,
+         "cycles_per_node": 5.4,
+         "instructions_per_node": 23.3
+        },
+        "/tmp/470M1-oracle/provari/src/dfpn.rs": {
+         "cycles": 12994312,
+         "instructions": 38223366,
+         "samples": 11,
+         "cycles_per_node": 3.5,
+         "instructions_per_node": 10.3
+        },
+        "/tmp/470M1-oracle/provari/src/table.rs": {
+         "cycles": 7091640,
+         "instructions": 40788149,
+         "samples": 6,
+         "cycles_per_node": 1.9,
+         "instructions_per_node": 11.0
+        },
+        "provari.808a2d1463f5941e-cgu.0": {
+         "cycles": 5889251,
+         "instructions": 15752347,
+         "samples": 5,
+         "cycles_per_node": 1.6,
+         "instructions_per_node": 4.3
+        },
+        "/tmp/470M1-oracle/provari/src/moves.rs": {
+         "cycles": 5889107,
+         "instructions": 19265097,
+         "samples": 5,
+         "cycles_per_node": 1.6,
+         "instructions_per_node": 5.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/index.rs": {
+         "cycles": 3554319,
+         "instructions": 9682781,
+         "samples": 3,
+         "cycles_per_node": 1.0,
+         "instructions_per_node": 2.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/option.rs": {
+         "cycles": 2356091,
+         "instructions": 12509334,
+         "samples": 2,
+         "cycles_per_node": 0.6,
+         "instructions_per_node": 3.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter.rs": {
+         "cycles": 2328428,
+         "instructions": 6404704,
+         "samples": 2,
+         "cycles_per_node": 0.6,
+         "instructions_per_node": 1.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs": {
+         "cycles": 1177215,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 0.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/cmp.rs": {
+         "cycles": 1176405,
+         "instructions": 6286637,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 1.7
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/bitboard.rs": {
+         "cycles": 0,
+         "instructions": 15954941,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 4.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs": {
+         "cycles": 0,
+         "instructions": 12559366,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 3.4
+        }
+       },
+       "cycles_per_node": 204.9,
+       "instructions_per_node": 610.7
+      }
+     },
+     "named_resolution": {
+      "resolved_samples": 5196,
+      "unresolved_samples": 0,
+      "resolved_share": 1.0
+     },
+     "cycles_per_node_by_file": {
+      "/tmp/470M1-oracle/provari/src/nnue/sfnnv20.rs": 1465.4,
+      "/tmp/470M1-oracle/provari/src/nnue/mod.rs": 517.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/mod.rs": 310.9,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs": 429.3,
+      "/tmp/470M1-oracle/provari/src/board.rs": 256.5,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/attacks.rs": 178.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/control_flow.rs": 168.1,
+      "/tmp/470M1-oracle/provari/src/format.rs": 185.7,
+      "/tmp/470M1-oracle/provari/src/dfpn/atomic.rs": 317.6,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/bitboard.rs": 210.7,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/cmp.rs": 165.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/option.rs": 244.7,
+      "/tmp/470M1-oracle/provari/src/nnue/legacy.rs": 269.9,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/bool.rs": 157.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/filter_map.rs": 78.9,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/position.rs": 109.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/index_range.rs": 71.7,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zstd-sys-2.1.1+zstd.1.5.7/zstd/lib/decompress/zstd_decompress_block.c": 75.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs": 109.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs": 133.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/zip.rs": 140.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/alloc/unix.rs": 114.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/../../stdarch/crates/core_arch/src/x86/avx2.rs": 58.9,
+      "/tmp/470M1-oracle/provari/src/dfpn.rs": 122.0,
+      "/tmp/470M1-oracle/provari/src/proofs.rs": 77.1,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/square.rs": 59.7,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/color.rs": 97.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/int_macros.rs": 51.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/index.rs": 191.1,
+      "/tmp/470M1-oracle/provari/src/moves.rs": 123.2,
+      "provari.808a2d1463f5941e-cgu.0": 60.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs": 48.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/specialize.rs": 34.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/raw_vec/mod.rs": 139.8,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/str.rs": 48.8,
+      "/tmp/470M1-oracle/provari/src/table.rs": 62.8,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/clone.rs": 23.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mut_ptr.rs": 26.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/sync/atomic.rs": 41.3,
+      "/tmp/470M1-oracle/provari/src/model.rs": 23.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/traits/iterator.rs": 29.8,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/filter.rs": 19.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/convert/num.rs": 51.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/thread/unix.rs": 15.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/tuple.rs": 14.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/const_ptr.rs": 15.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/../../stdarch/crates/core_arch/src/simd.rs": 7.7,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/maybe_uninit.rs": 12.8,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/range.rs": 9.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/../../stdarch/crates/core_arch/src/macros.rs": 7.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs": 36.4,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/board.rs": 7.9,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/arith.rs": 4.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/alloc.rs": 7.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std_detect/src/detect/cache.rs": 11.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/mod.rs": 14.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/internal_macros.rs": 4.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/copied.rs": 4.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/range.rs": 7.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/spec_from_iter_nested.rs": 5.3,
+      "/tmp/470M1-oracle/provari/src/lib.rs": 4.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/sort/unstable/quicksort.rs": 1.9,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/node.rs": 2.4,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/zobrist.rs": 5.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/step_by.rs": 0.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/mod.rs": 1.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/intrinsics/mod.rs": 2.6,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/castling_side.rs": 4.4,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/read.rs": 2.9,
+      "/cargo/registry/25cdd57fae9f0462/hashbrown-0.17.1/src/raw.rs": 0.6,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-syzygy-0.28.1/src/tablebase.rs": 0.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/../../stdarch/crates/core_arch/src/x86/sse.rs": 1.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs": 0.6,
+      "/tmp/470M1-oracle/provari/src/lines.rs": 0.6,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/de.rs": 1.9,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/enumerate.rs": 4.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/traits/double_ended.rs": 1.6,
+      "/tmp/470M1-oracle/provari/src/text.rs": 0.6,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/lib.rs": 1.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/sort/shared/smallsort.rs": 1.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/fmt/mod.rs": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/thread/id.rs": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/set_len_on_drop.rs": 0.0,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.8/src/arrayvec_impl.rs": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/string.rs": 1.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/traits/accum.rs": 0.0,
+      "/tmp/470M1-oracle/provari/src/tablebase.rs": 0.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/into_iter.rs": 0.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/slice.rs": 0.0,
+      "/tmp/470M1-oracle/provari/src/main.rs": 0.0,
+      "/tmp/470M1-oracle/provari/src/eval.rs": 1.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/../../stdarch/crates/core_arch/src/x86/mod.rs": 0.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/env.rs": 0.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/mod.rs": 0.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/hash/mod.rs": 0.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/io/error/repr_bitpacked.rs": 0.6,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/value/de.rs": 0.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/skip.rs": 0.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/fmt/num.rs": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/io/error/unix.rs": 0.0,
+      "/cargo/registry/25cdd57fae9f0462/hashbrown-0.17.1/src/control/bitmask.rs": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/io/error.rs": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/boxed.rs": 0.0,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/value/index.rs": 0.0,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/san.rs": 0.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/personality/gcc.rs": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/str/pattern.rs": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/num/f32.rs": 0.0,
+      "zstd_decompress_block.c": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/f32.rs": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/memchr.rs": 0.0
+     },
+     "outside_aligned_top_files": [],
+     "top_symbols": [
+      {
+       "symbol": "<provari::variant::Atomic as provari::dfpn::Variant>::children",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 973.0,
+       "instructions_per_node": 2588.6,
+       "share": 0.1011
+      },
+      {
+       "symbol": "provari::nnue::sfnnv20::avx2::change_rows",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 774.2,
+       "instructions_per_node": 2311.4,
+       "share": 0.0805
+      },
+      {
+       "symbol": "<provari::board::Position>::checked_after",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 537.1,
+       "instructions_per_node": 1504.1,
+       "share": 0.0558
+      },
+      {
+       "symbol": "<provari::dfpn::Dfpn>::evaluate",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 448.0,
+       "instructions_per_node": 1111.0,
+       "share": 0.0466
+      },
+      {
+       "symbol": "<provari::dfpn::Dfpn>::mid",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 441.1,
+       "instructions_per_node": 1182.5,
+       "share": 0.0458
+      },
+      {
+       "symbol": "provari::nnue::sfnnv20::avx2::first_layer",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 416.0,
+       "instructions_per_node": 1187.5,
+       "share": 0.0432
+      },
+      {
+       "symbol": "<provari::board::Position>::pseudo_legal",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 371.2,
+       "instructions_per_node": 978.6,
+       "share": 0.0386
+      },
+      {
+       "symbol": "shakmaty::attacks::attacks",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 339.1,
+       "instructions_per_node": 875.5,
+       "share": 0.0352
+      },
+      {
+       "symbol": "<provari::board::Position>::effect",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 329.6,
+       "instructions_per_node": 841.8,
+       "share": 0.0343
+      },
+      {
+       "symbol": "__memmove_avx_unaligned_erms",
+       "dso": "/usr/lib64/libc.so.6",
+       "cycles_per_node": 313.4,
+       "instructions_per_node": 811.9,
+       "share": 0.0326
+      },
+      {
+       "symbol": "<provari::moves::Mover>::exposes",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 310.0,
+       "instructions_per_node": 745.1,
+       "share": 0.0322
+      },
+      {
+       "symbol": "<provari::dfpn::Dfpn>::store",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 297.0,
+       "instructions_per_node": 758.3,
+       "share": 0.0309
+      }
+     ]
+    },
+    "cand": {
+     "nodes": 1295847,
+     "cycles": 41101121878,
+     "instructions": 107863095077,
+     "samples": 35493,
+     "cycles_per_node": 10572.5,
+     "instructions_per_node": 27745.8,
+     "samples_per_node": 0.0091,
+     "named_symbols": {
+      "mid": {
+       "cycles": 3209432380,
+       "instructions": 7997928215,
+       "samples": 2732,
+       "by_file": {
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/memory.rs": {
+         "cycles": 1196284119,
+         "instructions": 3072452193,
+         "samples": 1017,
+         "cycles_per_node": 307.7,
+         "instructions_per_node": 790.3
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap_builder-4.6.7/src/error/mod.rs": {
+         "cycles": 462038001,
+         "instructions": 1056040965,
+         "samples": 392,
+         "cycles_per_node": 118.9,
+         "instructions_per_node": 271.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs": {
+         "cycles": 263231863,
+         "instructions": 652194730,
+         "samples": 224,
+         "cycles_per_node": 67.7,
+         "instructions_per_node": 167.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/alloc/unix.rs": {
+         "cycles": 177063122,
+         "instructions": 394036386,
+         "samples": 151,
+         "cycles_per_node": 45.5,
+         "instructions_per_node": 101.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/raw_vec/mod.rs": {
+         "cycles": 165141783,
+         "instructions": 350781774,
+         "samples": 140,
+         "cycles_per_node": 42.5,
+         "instructions_per_node": 90.2
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/mid.rs": {
+         "cycles": 132082484,
+         "instructions": 367637031,
+         "samples": 113,
+         "cycles_per_node": 34.0,
+         "instructions_per_node": 94.6
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/expand.rs": {
+         "cycles": 109692457,
+         "instructions": 267970824,
+         "samples": 94,
+         "cycles_per_node": 28.2,
+         "instructions_per_node": 68.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs": {
+         "cycles": 89691688,
+         "instructions": 271226995,
+         "samples": 76,
+         "cycles_per_node": 23.1,
+         "instructions_per_node": 69.8
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/board.rs": {
+         "cycles": 71913174,
+         "instructions": 132846852,
+         "samples": 61,
+         "cycles_per_node": 18.5,
+         "instructions_per_node": 34.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/option.rs": {
+         "cycles": 67390204,
+         "instructions": 190473353,
+         "samples": 57,
+         "cycles_per_node": 17.3,
+         "instructions_per_node": 49.0
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/types.rs": {
+         "cycles": 54249841,
+         "instructions": 100424866,
+         "samples": 46,
+         "cycles_per_node": 14.0,
+         "instructions_per_node": 25.8
+        },
+        "470MI.ed0ef322aad9bb5a-cgu.0": {
+         "cycles": 47126229,
+         "instructions": 116320224,
+         "samples": 40,
+         "cycles_per_node": 12.1,
+         "instructions_per_node": 29.9
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/tick.rs": {
+         "cycles": 42439447,
+         "instructions": 114754437,
+         "samples": 39,
+         "cycles_per_node": 10.9,
+         "instructions_per_node": 29.5
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap_builder-4.6.7/src/util/flat_map.rs": {
+         "cycles": 37682553,
+         "instructions": 77623087,
+         "samples": 32,
+         "cycles_per_node": 9.7,
+         "instructions_per_node": 20.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/mod.rs": {
+         "cycles": 35375115,
+         "instructions": 117911155,
+         "samples": 30,
+         "cycles_per_node": 9.1,
+         "instructions_per_node": 30.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/../../stdarch/crates/core_arch/src/x86/sse.rs": {
+         "cycles": 32745678,
+         "instructions": 68617563,
+         "samples": 28,
+         "cycles_per_node": 8.4,
+         "instructions_per_node": 17.7
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/table.rs": {
+         "cycles": 25953389,
+         "instructions": 62160261,
+         "samples": 22,
+         "cycles_per_node": 6.7,
+         "instructions_per_node": 16.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs": {
+         "cycles": 24764154,
+         "instructions": 55747114,
+         "samples": 21,
+         "cycles_per_node": 6.4,
+         "instructions_per_node": 14.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/mod.rs": {
+         "cycles": 23611009,
+         "instructions": 98773834,
+         "samples": 20,
+         "cycles_per_node": 6.1,
+         "instructions_per_node": 25.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/index.rs": {
+         "cycles": 21208413,
+         "instructions": 90377211,
+         "samples": 18,
+         "cycles_per_node": 5.5,
+         "instructions_per_node": 23.2
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/numbers.rs": {
+         "cycles": 17697551,
+         "instructions": 25019454,
+         "samples": 16,
+         "cycles_per_node": 4.6,
+         "instructions_per_node": 6.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/cmp.rs": {
+         "cycles": 16533631,
+         "instructions": 83617280,
+         "samples": 14,
+         "cycles_per_node": 4.3,
+         "instructions_per_node": 21.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/sources/repeat_with.rs": {
+         "cycles": 14163365,
+         "instructions": 6138837,
+         "samples": 12,
+         "cycles_per_node": 3.6,
+         "instructions_per_node": 1.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mut_ptr.rs": {
+         "cycles": 14160683,
+         "instructions": 56592450,
+         "samples": 12,
+         "cycles_per_node": 3.6,
+         "instructions_per_node": 14.6
+        },
+        "/tmp/470M1-plan13/debug/src/app/mod.rs": {
+         "cycles": 9425015,
+         "instructions": 34400533,
+         "samples": 8,
+         "cycles_per_node": 2.4,
+         "instructions_per_node": 8.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/pal/unix/time.rs": {
+         "cycles": 8258413,
+         "instructions": 19031852,
+         "samples": 7,
+         "cycles_per_node": 2.1,
+         "instructions_per_node": 4.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs": {
+         "cycles": 8226703,
+         "instructions": 12770549,
+         "samples": 7,
+         "cycles_per_node": 2.1,
+         "instructions_per_node": 3.3
+        },
+        "/tmp/470M1-plan13/debug/src/app/commands/line.rs": {
+         "cycles": 7085906,
+         "instructions": 12160368,
+         "samples": 6,
+         "cycles_per_node": 1.8,
+         "instructions_per_node": 3.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/alloc.rs": {
+         "cycles": 7079421,
+         "instructions": 9337732,
+         "samples": 6,
+         "cycles_per_node": 1.8,
+         "instructions_per_node": 2.4
+        },
+        "/tmp/470M1-plan13/debug/src/app/commands/check.rs": {
+         "cycles": 7067278,
+         "instructions": 9141167,
+         "samples": 6,
+         "cycles_per_node": 1.8,
+         "instructions_per_node": 2.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/intrinsics/mod.rs": {
+         "cycles": 4714852,
+         "instructions": 0,
+         "samples": 4,
+         "cycles_per_node": 1.2,
+         "instructions_per_node": 0.0
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap_builder-4.6.7/src/output/fmt.rs": {
+         "cycles": 2368131,
+         "instructions": 12503389,
+         "samples": 2,
+         "cycles_per_node": 0.6,
+         "instructions_per_node": 3.2
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/simulate.rs": {
+         "cycles": 2359839,
+         "instructions": 6215213,
+         "samples": 2,
+         "cycles_per_node": 0.6,
+         "instructions_per_node": 1.6
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/mates.rs": {
+         "cycles": 2352009,
+         "instructions": 6243773,
+         "samples": 2,
+         "cycles_per_node": 0.6,
+         "instructions_per_node": 1.6
+        },
+        "/tmp/470M1-plan13/debug/src/main.rs": {
+         "cycles": 2350013,
+         "instructions": 9204193,
+         "samples": 2,
+         "cycles_per_node": 0.6,
+         "instructions_per_node": 2.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/boxed.rs": {
+         "cycles": 1187685,
+         "instructions": 3174295,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 0.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/take.rs": {
+         "cycles": 1182863,
+         "instructions": 9352507,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 2.4
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap_builder-4.6.7/src/builder/ext.rs": {
+         "cycles": 1180893,
+         "instructions": 2963702,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 0.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/int_macros.rs": {
+         "cycles": 1177641,
+         "instructions": 6266000,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 1.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/bool.rs": {
+         "cycles": 1175765,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 0.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/convert/num.rs": {
+         "cycles": 0,
+         "instructions": 3092148,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 0.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/time/unix.rs": {
+         "cycles": 0,
+         "instructions": 6264943,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 1.6
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap_builder-4.6.7/src/derive.rs": {
+         "cycles": 0,
+         "instructions": 6066975,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 1.6
+        }
+       },
+       "cycles_per_node": 825.6,
+       "instructions_per_node": 2057.3
+      },
+      "step": {
+       "cycles": 3577166000,
+       "instructions": 9295667838,
+       "samples": 3035,
+       "by_file": {
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/map.rs": {
+         "cycles": 655866675,
+         "instructions": 1887858127,
+         "samples": 556,
+         "cycles_per_node": 168.7,
+         "instructions_per_node": 485.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/sources/repeat_with.rs": {
+         "cycles": 317746522,
+         "instructions": 789718094,
+         "samples": 269,
+         "cycles_per_node": 81.7,
+         "instructions_per_node": 203.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/raw_vec/mod.rs": {
+         "cycles": 312373958,
+         "instructions": 714183029,
+         "samples": 265,
+         "cycles_per_node": 80.4,
+         "instructions_per_node": 183.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs": {
+         "cycles": 297034065,
+         "instructions": 706886296,
+         "samples": 252,
+         "cycles_per_node": 76.4,
+         "instructions_per_node": 181.8
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/lib.rs": {
+         "cycles": 287607067,
+         "instructions": 886152221,
+         "samples": 244,
+         "cycles_per_node": 74.0,
+         "instructions_per_node": 227.9
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/de.rs": {
+         "cycles": 235915712,
+         "instructions": 637008497,
+         "samples": 200,
+         "cycles_per_node": 60.7,
+         "instructions_per_node": 163.9
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/model_guide.rs": {
+         "cycles": 215722319,
+         "instructions": 564942942,
+         "samples": 183,
+         "cycles_per_node": 55.5,
+         "instructions_per_node": 145.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/alloc/unix.rs": {
+         "cycles": 213307805,
+         "instructions": 545850032,
+         "samples": 181,
+         "cycles_per_node": 54.9,
+         "instructions_per_node": 140.4
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/de.rs": {
+         "cycles": 191121755,
+         "instructions": 483907467,
+         "samples": 163,
+         "cycles_per_node": 49.2,
+         "instructions_per_node": 124.5
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/format/decode.rs": {
+         "cycles": 169783957,
+         "instructions": 358765509,
+         "samples": 144,
+         "cycles_per_node": 43.7,
+         "instructions_per_node": 92.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs": {
+         "cycles": 120210374,
+         "instructions": 289701407,
+         "samples": 102,
+         "cycles_per_node": 30.9,
+         "instructions_per_node": 74.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/option.rs": {
+         "cycles": 86912299,
+         "instructions": 252338746,
+         "samples": 74,
+         "cycles_per_node": 22.4,
+         "instructions_per_node": 64.9
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/read.rs": {
+         "cycles": 77220948,
+         "instructions": 259733213,
+         "samples": 66,
+         "cycles_per_node": 19.9,
+         "instructions_per_node": 66.8
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/board.rs": {
+         "cycles": 61310578,
+         "instructions": 133686590,
+         "samples": 52,
+         "cycles_per_node": 15.8,
+         "instructions_per_node": 34.4
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/accumulator.rs": {
+         "cycles": 54268993,
+         "instructions": 151498585,
+         "samples": 46,
+         "cycles_per_node": 14.0,
+         "instructions_per_node": 39.0
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/board.rs": {
+         "cycles": 47194642,
+         "instructions": 83457287,
+         "samples": 40,
+         "cycles_per_node": 12.1,
+         "instructions_per_node": 21.5
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/board.rs": {
+         "cycles": 35320842,
+         "instructions": 75938541,
+         "samples": 30,
+         "cycles_per_node": 9.1,
+         "instructions_per_node": 19.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/mod.rs": {
+         "cycles": 27127090,
+         "instructions": 50015439,
+         "samples": 23,
+         "cycles_per_node": 7.0,
+         "instructions_per_node": 12.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/cmp.rs": {
+         "cycles": 23579640,
+         "instructions": 65262999,
+         "samples": 20,
+         "cycles_per_node": 6.1,
+         "instructions_per_node": 16.8
+        },
+        "470MI.ed0ef322aad9bb5a-cgu.0": {
+         "cycles": 20045116,
+         "instructions": 56534527,
+         "samples": 17,
+         "cycles_per_node": 5.2,
+         "instructions_per_node": 14.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/cmp.rs": {
+         "cycles": 14142503,
+         "instructions": 21837325,
+         "samples": 12,
+         "cycles_per_node": 3.6,
+         "instructions_per_node": 5.6
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/update.rs": {
+         "cycles": 14120813,
+         "instructions": 9323400,
+         "samples": 12,
+         "cycles_per_node": 3.6,
+         "instructions_per_node": 2.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/range.rs": {
+         "cycles": 13005762,
+         "instructions": 39984265,
+         "samples": 11,
+         "cycles_per_node": 3.3,
+         "instructions_per_node": 10.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/io/error.rs": {
+         "cycles": 9555136,
+         "instructions": 10056910,
+         "samples": 8,
+         "cycles_per_node": 2.5,
+         "instructions_per_node": 2.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/node.rs": {
+         "cycles": 9432461,
+         "instructions": 15686681,
+         "samples": 8,
+         "cycles_per_node": 2.4,
+         "instructions_per_node": 4.0
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/inputs.rs": {
+         "cycles": 9409854,
+         "instructions": 28253302,
+         "samples": 8,
+         "cycles_per_node": 2.4,
+         "instructions_per_node": 7.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/index.rs": {
+         "cycles": 8266887,
+         "instructions": 12548708,
+         "samples": 7,
+         "cycles_per_node": 2.1,
+         "instructions_per_node": 3.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs": {
+         "cycles": 7082956,
+         "instructions": 22089799,
+         "samples": 6,
+         "cycles_per_node": 1.8,
+         "instructions_per_node": 5.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/intrinsics/mod.rs": {
+         "cycles": 7060229,
+         "instructions": 24455189,
+         "samples": 6,
+         "cycles_per_node": 1.8,
+         "instructions_per_node": 6.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/mod.rs": {
+         "cycles": 5897226,
+         "instructions": 34227442,
+         "samples": 5,
+         "cycles_per_node": 1.5,
+         "instructions_per_node": 8.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/io/error/repr_bitpacked.rs": {
+         "cycles": 4733042,
+         "instructions": 15493866,
+         "samples": 4,
+         "cycles_per_node": 1.2,
+         "instructions_per_node": 4.0
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/index.rs": {
+         "cycles": 4704348,
+         "instructions": 6210053,
+         "samples": 4,
+         "cycles_per_node": 1.2,
+         "instructions_per_node": 1.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/fmt/mod.rs": {
+         "cycles": 3539332,
+         "instructions": 12348063,
+         "samples": 3,
+         "cycles_per_node": 0.9,
+         "instructions_per_node": 3.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mut_ptr.rs": {
+         "cycles": 2375341,
+         "instructions": 12580487,
+         "samples": 2,
+         "cycles_per_node": 0.6,
+         "instructions_per_node": 3.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/search.rs": {
+         "cycles": 2363850,
+         "instructions": 3049678,
+         "samples": 2,
+         "cycles_per_node": 0.6,
+         "instructions_per_node": 0.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/alloc.rs": {
+         "cycles": 2362193,
+         "instructions": 0,
+         "samples": 2,
+         "cycles_per_node": 0.6,
+         "instructions_per_node": 0.0
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs": {
+         "cycles": 2361759,
+         "instructions": 12366232,
+         "samples": 2,
+         "cycles_per_node": 0.6,
+         "instructions_per_node": 3.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs": {
+         "cycles": 2357325,
+         "instructions": 6372733,
+         "samples": 2,
+         "cycles_per_node": 0.6,
+         "instructions_per_node": 1.6
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/crate_root.rs": {
+         "cycles": 1188007,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 0.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/fmt.rs": {
+         "cycles": 1180914,
+         "instructions": 3059718,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 0.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/set_len_on_drop.rs": {
+         "cycles": 1179286,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 0.0
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/lib.rs": {
+         "cycles": 1176419,
+         "instructions": 9191240,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 2.4
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/number.rs": {
+         "cycles": 0,
+         "instructions": 3093199,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 0.8
+        }
+       },
+       "cycles_per_node": 920.2,
+       "instructions_per_node": 2391.1
+      },
+      "child generation": {
+       "cycles": 7947437254,
+       "instructions": 21108403250,
+       "samples": 6761,
+       "by_file": {
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/types.rs": {
+         "cycles": 1231466469,
+         "instructions": 3195610248,
+         "samples": 1047,
+         "cycles_per_node": 316.8,
+         "instructions_per_node": 822.0
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/mod.rs": {
+         "cycles": 784159114,
+         "instructions": 1964366022,
+         "samples": 665,
+         "cycles_per_node": 201.7,
+         "instructions_per_node": 505.3
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/movegen.rs": {
+         "cycles": 743702548,
+         "instructions": 1864874349,
+         "samples": 634,
+         "cycles_per_node": 191.3,
+         "instructions_per_node": 479.7
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/board.rs": {
+         "cycles": 567390342,
+         "instructions": 1616358210,
+         "samples": 483,
+         "cycles_per_node": 146.0,
+         "instructions_per_node": 415.8
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/position.rs": {
+         "cycles": 473773046,
+         "instructions": 1403901714,
+         "samples": 403,
+         "cycles_per_node": 121.9,
+         "instructions_per_node": 361.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/sort/unstable/quicksort.rs": {
+         "cycles": 437425372,
+         "instructions": 1259026778,
+         "samples": 372,
+         "cycles_per_node": 112.5,
+         "instructions_per_node": 323.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs": {
+         "cycles": 429691997,
+         "instructions": 1182582216,
+         "samples": 365,
+         "cycles_per_node": 110.5,
+         "instructions_per_node": 304.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mut_ptr.rs": {
+         "cycles": 373291869,
+         "instructions": 1124952719,
+         "samples": 317,
+         "cycles_per_node": 96.0,
+         "instructions_per_node": 289.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs": {
+         "cycles": 301796786,
+         "instructions": 698279446,
+         "samples": 256,
+         "cycles_per_node": 77.6,
+         "instructions_per_node": 179.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/tuple.rs": {
+         "cycles": 196669622,
+         "instructions": 446303616,
+         "samples": 171,
+         "cycles_per_node": 50.6,
+         "instructions_per_node": 114.8
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/map.rs": {
+         "cycles": 193341428,
+         "instructions": 511769830,
+         "samples": 167,
+         "cycles_per_node": 49.7,
+         "instructions_per_node": 131.6
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/update.rs": {
+         "cycles": 190342498,
+         "instructions": 541645508,
+         "samples": 163,
+         "cycles_per_node": 49.0,
+         "instructions_per_node": 139.3
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/attacks.rs": {
+         "cycles": 187971465,
+         "instructions": 556644512,
+         "samples": 160,
+         "cycles_per_node": 48.4,
+         "instructions_per_node": 143.2
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/threats.rs": {
+         "cycles": 148482611,
+         "instructions": 476405694,
+         "samples": 126,
+         "cycles_per_node": 38.2,
+         "instructions_per_node": 122.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/node.rs": {
+         "cycles": 137865640,
+         "instructions": 402688190,
+         "samples": 117,
+         "cycles_per_node": 35.5,
+         "instructions_per_node": 103.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs": {
+         "cycles": 133398467,
+         "instructions": 336588628,
+         "samples": 113,
+         "cycles_per_node": 34.3,
+         "instructions_per_node": 86.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/range.rs": {
+         "cycles": 132017907,
+         "instructions": 294696368,
+         "samples": 112,
+         "cycles_per_node": 34.0,
+         "instructions_per_node": 75.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/maybe_uninit.rs": {
+         "cycles": 99093815,
+         "instructions": 225965730,
+         "samples": 84,
+         "cycles_per_node": 25.5,
+         "instructions_per_node": 58.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/raw_vec/mod.rs": {
+         "cycles": 88385864,
+         "instructions": 205495880,
+         "samples": 75,
+         "cycles_per_node": 22.7,
+         "instructions_per_node": 52.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/traits/double_ended.rs": {
+         "cycles": 87234724,
+         "instructions": 239139053,
+         "samples": 74,
+         "cycles_per_node": 22.4,
+         "instructions_per_node": 61.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/option.rs": {
+         "cycles": 74297864,
+         "instructions": 229941503,
+         "samples": 63,
+         "cycles_per_node": 19.1,
+         "instructions_per_node": 59.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/alloc/unix.rs": {
+         "cycles": 71917076,
+         "instructions": 137714845,
+         "samples": 61,
+         "cycles_per_node": 18.5,
+         "instructions_per_node": 35.4
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/accumulator.rs": {
+         "cycles": 69545178,
+         "instructions": 202750114,
+         "samples": 59,
+         "cycles_per_node": 17.9,
+         "instructions_per_node": 52.2
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/material.rs": {
+         "cycles": 61349244,
+         "instructions": 162489203,
+         "samples": 52,
+         "cycles_per_node": 15.8,
+         "instructions_per_node": 41.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/range.rs": {
+         "cycles": 58939339,
+         "instructions": 139690688,
+         "samples": 50,
+         "cycles_per_node": 15.2,
+         "instructions_per_node": 35.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/sort/unstable/heapsort.rs": {
+         "cycles": 58889470,
+         "instructions": 154983531,
+         "samples": 50,
+         "cycles_per_node": 15.1,
+         "instructions_per_node": 39.9
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/impls.rs": {
+         "cycles": 51977053,
+         "instructions": 99272945,
+         "samples": 44,
+         "cycles_per_node": 13.4,
+         "instructions_per_node": 25.5
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/types.rs": {
+         "cycles": 50712083,
+         "instructions": 165306249,
+         "samples": 43,
+         "cycles_per_node": 13.0,
+         "instructions_per_node": 42.5
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1-check/src/run.rs": {
+         "cycles": 47175288,
+         "instructions": 68805618,
+         "samples": 40,
+         "cycles_per_node": 12.1,
+         "instructions_per_node": 17.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/index_range.rs": {
+         "cycles": 47162336,
+         "instructions": 125072471,
+         "samples": 40,
+         "cycles_per_node": 12.1,
+         "instructions_per_node": 32.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/sort/shared/smallsort.rs": {
+         "cycles": 45943548,
+         "instructions": 99384403,
+         "samples": 39,
+         "cycles_per_node": 11.8,
+         "instructions_per_node": 25.6
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/rules.rs": {
+         "cycles": 44765971,
+         "instructions": 129225385,
+         "samples": 38,
+         "cycles_per_node": 11.5,
+         "instructions_per_node": 33.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/bool.rs": {
+         "cycles": 41275009,
+         "instructions": 151440158,
+         "samples": 35,
+         "cycles_per_node": 10.6,
+         "instructions_per_node": 39.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/cmp.rs": {
+         "cycles": 39834989,
+         "instructions": 127255905,
+         "samples": 34,
+         "cycles_per_node": 10.2,
+         "instructions_per_node": 32.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/string.rs": {
+         "cycles": 38881756,
+         "instructions": 90533334,
+         "samples": 33,
+         "cycles_per_node": 10.0,
+         "instructions_per_node": 23.3
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/effects.rs": {
+         "cycles": 31497548,
+         "instructions": 46974881,
+         "samples": 27,
+         "cycles_per_node": 8.1,
+         "instructions_per_node": 12.1
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/magic.rs": {
+         "cycles": 30584312,
+         "instructions": 56802922,
+         "samples": 26,
+         "cycles_per_node": 7.9,
+         "instructions_per_node": 14.6
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/board.rs": {
+         "cycles": 21248903,
+         "instructions": 52963972,
+         "samples": 18,
+         "cycles_per_node": 5.5,
+         "instructions_per_node": 13.6
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/inputs.rs": {
+         "cycles": 18893406,
+         "instructions": 27509532,
+         "samples": 16,
+         "cycles_per_node": 4.9,
+         "instructions_per_node": 7.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/spec_from_iter_nested.rs": {
+         "cycles": 11823183,
+         "instructions": 36968504,
+         "samples": 10,
+         "cycles_per_node": 3.0,
+         "instructions_per_node": 9.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/str/iter.rs": {
+         "cycles": 11821035,
+         "instructions": 24626169,
+         "samples": 10,
+         "cycles_per_node": 3.0,
+         "instructions_per_node": 6.3
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/board.rs": {
+         "cycles": 11793811,
+         "instructions": 46857046,
+         "samples": 10,
+         "cycles_per_node": 3.0,
+         "instructions_per_node": 12.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/control_flow.rs": {
+         "cycles": 10601296,
+         "instructions": 31510085,
+         "samples": 9,
+         "cycles_per_node": 2.7,
+         "instructions_per_node": 8.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs": {
+         "cycles": 10600748,
+         "instructions": 25240141,
+         "samples": 9,
+         "cycles_per_node": 2.7,
+         "instructions_per_node": 6.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/str/pattern.rs": {
+         "cycles": 9451837,
+         "instructions": 9363390,
+         "samples": 8,
+         "cycles_per_node": 2.4,
+         "instructions_per_node": 2.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/unicode/unicode_data.rs": {
+         "cycles": 7057429,
+         "instructions": 12487979,
+         "samples": 6,
+         "cycles_per_node": 1.8,
+         "instructions_per_node": 3.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/char/methods.rs": {
+         "cycles": 5926473,
+         "instructions": 9185330,
+         "samples": 5,
+         "cycles_per_node": 1.5,
+         "instructions_per_node": 2.4
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/lib.rs": {
+         "cycles": 5916381,
+         "instructions": 15482502,
+         "samples": 5,
+         "cycles_per_node": 1.5,
+         "instructions_per_node": 4.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/str/validations.rs": {
+         "cycles": 4704357,
+         "instructions": 15827045,
+         "samples": 4,
+         "cycles_per_node": 1.2,
+         "instructions_per_node": 4.1
+        },
+        "470MI.ed0ef322aad9bb5a-cgu.0": {
+         "cycles": 3535297,
+         "instructions": 9333415,
+         "samples": 3,
+         "cycles_per_node": 0.9,
+         "instructions_per_node": 2.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/const_ptr.rs": {
+         "cycles": 2367559,
+         "instructions": 3097521,
+         "samples": 2,
+         "cycles_per_node": 0.6,
+         "instructions_per_node": 0.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/mod.rs": {
+         "cycles": 2364303,
+         "instructions": 12429467,
+         "samples": 2,
+         "cycles_per_node": 0.6,
+         "instructions_per_node": 3.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/mod.rs": {
+         "cycles": 1185159,
+         "instructions": 3133296,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 0.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/navigate.rs": {
+         "cycles": 1182067,
+         "instructions": 15588186,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 4.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/manually_drop.rs": {
+         "cycles": 1181726,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 0.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/into_iter.rs": {
+         "cycles": 1179057,
+         "instructions": 3135755,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 0.8
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/ser.rs": {
+         "cycles": 1177210,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 0.0
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/lines.rs": {
+         "cycles": 1176369,
+         "instructions": 6133724,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 1.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs": {
+         "cycles": 0,
+         "instructions": 6319980,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 1.6
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs": {
+         "cycles": 0,
+         "instructions": 3054182,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 0.8
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs": {
+         "cycles": 0,
+         "instructions": 3217163,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 0.8
+        }
+       },
+       "cycles_per_node": 2044.3,
+       "instructions_per_node": 5429.8
+      },
+      "legality": {
+       "cycles": 3935396952,
+       "instructions": 9950144640,
+       "samples": 3348,
+       "by_file": {
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/simulate.rs": {
+         "cycles": 516309032,
+         "instructions": 1315453603,
+         "samples": 439,
+         "cycles_per_node": 132.8,
+         "instructions_per_node": 338.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/mod.rs": {
+         "cycles": 398729612,
+         "instructions": 946327301,
+         "samples": 340,
+         "cycles_per_node": 102.6,
+         "instructions_per_node": 243.4
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/board.rs": {
+         "cycles": 388174427,
+         "instructions": 872156074,
+         "samples": 330,
+         "cycles_per_node": 99.9,
+         "instructions_per_node": 224.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/node.rs": {
+         "cycles": 334789664,
+         "instructions": 736829909,
+         "samples": 285,
+         "cycles_per_node": 86.1,
+         "instructions_per_node": 189.5
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/types.rs": {
+         "cycles": 304824148,
+         "instructions": 833350748,
+         "samples": 260,
+         "cycles_per_node": 78.4,
+         "instructions_per_node": 214.4
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/magic.rs": {
+         "cycles": 203817476,
+         "instructions": 437139888,
+         "samples": 173,
+         "cycles_per_node": 52.4,
+         "instructions_per_node": 112.4
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/mates.rs": {
+         "cycles": 184862866,
+         "instructions": 454760212,
+         "samples": 158,
+         "cycles_per_node": 47.6,
+         "instructions_per_node": 117.0
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/types.rs": {
+         "cycles": 183954605,
+         "instructions": 519282493,
+         "samples": 156,
+         "cycles_per_node": 47.3,
+         "instructions_per_node": 133.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/option.rs": {
+         "cycles": 175713488,
+         "instructions": 484817878,
+         "samples": 149,
+         "cycles_per_node": 45.2,
+         "instructions_per_node": 124.7
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/attacks.rs": {
+         "cycles": 160602581,
+         "instructions": 479729680,
+         "samples": 137,
+         "cycles_per_node": 41.3,
+         "instructions_per_node": 123.4
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/check.rs": {
+         "cycles": 160302163,
+         "instructions": 452168203,
+         "samples": 137,
+         "cycles_per_node": 41.2,
+         "instructions_per_node": 116.3
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/table.rs": {
+         "cycles": 125075021,
+         "instructions": 352316676,
+         "samples": 106,
+         "cycles_per_node": 32.2,
+         "instructions_per_node": 90.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs": {
+         "cycles": 117547495,
+         "instructions": 307708636,
+         "samples": 100,
+         "cycles_per_node": 30.2,
+         "instructions_per_node": 79.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/index.rs": {
+         "cycles": 112111763,
+         "instructions": 268323446,
+         "samples": 95,
+         "cycles_per_node": 28.8,
+         "instructions_per_node": 69.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/raw_vec/mod.rs": {
+         "cycles": 112060903,
+         "instructions": 265186742,
+         "samples": 95,
+         "cycles_per_node": 28.8,
+         "instructions_per_node": 68.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/cmp.rs": {
+         "cycles": 111963567,
+         "instructions": 367642498,
+         "samples": 95,
+         "cycles_per_node": 28.8,
+         "instructions_per_node": 94.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs": {
+         "cycles": 87214415,
+         "instructions": 246603048,
+         "samples": 74,
+         "cycles_per_node": 22.4,
+         "instructions_per_node": 63.4
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/record.rs": {
+         "cycles": 76947454,
+         "instructions": 150088643,
+         "samples": 66,
+         "cycles_per_node": 19.8,
+         "instructions_per_node": 38.6
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/board.rs": {
+         "cycles": 69587700,
+         "instructions": 149485362,
+         "samples": 59,
+         "cycles_per_node": 17.9,
+         "instructions_per_node": 38.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/maybe_uninit.rs": {
+         "cycles": 44779336,
+         "instructions": 127335986,
+         "samples": 38,
+         "cycles_per_node": 11.5,
+         "instructions_per_node": 32.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/boxed.rs": {
+         "cycles": 24736703,
+         "instructions": 43286809,
+         "samples": 21,
+         "cycles_per_node": 6.4,
+         "instructions_per_node": 11.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/alloc/unix.rs": {
+         "cycles": 22395914,
+         "instructions": 65026040,
+         "samples": 19,
+         "cycles_per_node": 5.8,
+         "instructions_per_node": 16.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/traits/iterator.rs": {
+         "cycles": 5908168,
+         "instructions": 18626523,
+         "samples": 5,
+         "cycles_per_node": 1.5,
+         "instructions_per_node": 4.8
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/memory.rs": {
+         "cycles": 4723455,
+         "instructions": 6364608,
+         "samples": 4,
+         "cycles_per_node": 1.2,
+         "instructions_per_node": 1.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs": {
+         "cycles": 3548366,
+         "instructions": 9355543,
+         "samples": 3,
+         "cycles_per_node": 0.9,
+         "instructions_per_node": 2.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mut_ptr.rs": {
+         "cycles": 2358450,
+         "instructions": 15786089,
+         "samples": 2,
+         "cycles_per_node": 0.6,
+         "instructions_per_node": 4.1
+        },
+        "470MI.ed0ef322aad9bb5a-cgu.0": {
+         "cycles": 1180490,
+         "instructions": 15649075,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 4.0
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/budget.rs": {
+         "cycles": 1177690,
+         "instructions": 6329780,
+         "samples": 1,
+         "cycles_per_node": 0.3,
+         "instructions_per_node": 1.6
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/rules.rs": {
+         "cycles": 0,
+         "instructions": 3013147,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 0.8
+        }
+       },
+       "cycles_per_node": 1012.3,
+       "instructions_per_node": 2559.5
+      }
+     },
+     "named_resolution": {
+      "resolved_samples": 15876,
+      "unresolved_samples": 0,
+      "resolved_share": 1.0
+     },
+     "cycles_per_node_by_file": {
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/shared.rs": 252.1,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/expand.rs": 240.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs": 410.0,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/types.rs": 567.1,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/replay.rs": 178.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs": 389.7,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/simulate.rs": 154.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/tuple.rs": 197.2,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/transform.rs": 168.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/range.rs": 152.2,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/board.rs": 300.5,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/movegen.rs": 191.3,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/mod.rs": 201.7,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mut_ptr.rs": 304.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/maybe_uninit.rs": 178.6,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/stacks.rs": 142.9,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/sort/unstable/quicksort.rs": 123.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs": 155.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/mod.rs": 153.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/raw_vec/mod.rs": 198.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/cmp.rs": 213.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/int_macros.rs": 84.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/node.rs": 270.4,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/position.rs": 163.4,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zstd-sys-2.1.3+zstd.1.5.7/zstd/lib/decompress/zstd_decompress_block.c": 88.2,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/mates.rs": 138.2,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/lines.rs": 108.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std_detect/src/detect/cache.rs": 97.8,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/into_iter.rs": 49.4,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/types.rs": 116.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/hint.rs": 54.9,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/magic.rs": 184.0,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/board.rs": 85.6,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/attacks.rs": 129.4,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/table.rs": 125.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/index.rs": 147.1,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/update.rs": 55.0,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/map.rs": 49.7,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/intrinsics/mod.rs": 45.1,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/model_guide.rs": 39.8,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/check.rs": 41.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/sort/shared/smallsort.rs": 56.2,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/threats.rs": 50.7,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/alloc/unix.rs": 90.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/range.rs": 37.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/specialize.rs": 37.0,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/threat.rs": 26.7,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/map.rs": 22.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs": 77.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/option.rs": 138.4,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/accumulator.rs": 46.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/traits/double_ended.rs": 22.4,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/board.rs": 66.4,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/evaluate.rs": 27.3,
+      "/cargo/registry/25cdd57fae9f0462/hashbrown-0.17.1/src/raw.rs": 27.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/alloc.rs": 18.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/fmt.rs": 14.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/bool.rs": 26.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/sort/unstable/heapsort.rs": 15.1,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/memory.rs": 39.1,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/record.rs": 34.7,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/exposure.rs": 18.5,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/impls.rs": 20.4,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/rules.rs": 21.8,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/material.rs": 22.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs": 20.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/boxed.rs": 31.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/../../stdarch/crates/core_arch/src/x86/sse.rs": 10.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/index_range.rs": 23.7,
+      "/cargo/registry/25cdd57fae9f0462/hashbrown-0.17.1/src/map.rs": 8.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/char/methods.rs": 9.4,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1-check/src/run.rs": 12.1,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/effects.rs": 8.1,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/inputs.rs": 9.7,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/zip.rs": 11.8,
+      "/cargo/registry/25cdd57fae9f0462/hashbrown-0.17.1/src/control/bitmask.rs": 8.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/string.rs": 20.0,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/explosion.rs": 7.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/navigate.rs": 9.1,
+      "470MI.ed0ef322aad9bb5a-cgu.0": 13.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs": 5.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/convert/num.rs": 1.8,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/lib.rs": 5.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/map/entry.rs": 2.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/mod.rs": 7.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/const_ptr.rs": 2.7,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/unicode/unicode_data.rs": 1.8,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/proofs.rs": 5.1,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/walk.rs": 2.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/mod.rs": 5.0,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/ser.rs": 5.8,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/traits/iterator.rs": 6.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/enumerate.rs": 5.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/str/iter.rs": 3.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/sync/atomic.rs": 8.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/control_flow.rs": 2.7,
+      "/cargo/registry/25cdd57fae9f0462/hashbrown-0.17.1/src/control/tag.rs": 2.4,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/lib.rs": 1.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/spec_from_iter_nested.rs": 4.6,
+      "zstd_decompress_block.c": 0.3,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/budget.rs": 0.3,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/mod.rs": 0.3,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs": 1.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/slice.rs": 0.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/sort/shared/pivot.rs": 2.4,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/toml-1.2.1+spec-1.1.0/src/de/error.rs": 0.1,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap_builder-4.6.7/src/error/mod.rs": 0.0,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/model.rs": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/str/validations.rs": 1.2,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/format.rs": 0.3,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/mid.rs": 0.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/fmt/mod.rs": 1.0,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/rows.rs": 1.7,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/manually_drop.rs": 0.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/str/pattern.rs": 2.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs": 0.6,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs": 0.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/nonzero.rs": 0.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/../../stdarch/crates/core_arch/src/x86/avx2.rs": 0.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/search.rs": 0.0,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/number.rs": 0.0,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/metadata.rs": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/set_len_on_drop.rs": 0.3
+     },
+     "outside_aligned_top_files": [
+      {
+       "file": "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/types.rs",
+       "cycles_per_node": 567.1
+      },
+      {
+       "file": "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/board.rs",
+       "cycles_per_node": 300.5
+      },
+      {
+       "file": "guide/nnue/shared.rs",
+       "cycles_per_node": 252.1
+      },
+      {
+       "file": "dfpn/expand.rs",
+       "cycles_per_node": 240.2
+      },
+      {
+       "file": "moves/mod.rs",
+       "cycles_per_node": 201.7
+      },
+      {
+       "file": "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/movegen.rs",
+       "cycles_per_node": 191.3
+      },
+      {
+       "file": "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/magic.rs",
+       "cycles_per_node": 184.0
+      },
+      {
+       "file": "dfpn/replay.rs",
+       "cycles_per_node": 178.3
+      },
+      {
+       "file": "guide/nnue/transform.rs",
+       "cycles_per_node": 168.6
+      },
+      {
+       "file": "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/position.rs",
+       "cycles_per_node": 163.4
+      }
+     ],
+     "top_symbols": [
+      {
+       "symbol": "<atomic_470m1::dfpn::model_guide::ModelGuide as atomic_470m1::dfpn::guide::Guide>::step",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 920.2,
+       "instructions_per_node": 2391.1,
+       "share": 0.087
+      },
+      {
+       "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::mid",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 825.6,
+       "instructions_per_node": 2057.3,
+       "share": 0.0781
+      },
+      {
+       "symbol": "atomic_470m1::guide::nnue::avx2::layer::change_rows",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 756.5,
+       "instructions_per_node": 2271.4,
+       "share": 0.0716
+      },
+      {
+       "symbol": "<atomic_470m1::moves::Mover>::plain",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 580.0,
+       "instructions_per_node": 1414.7,
+       "share": 0.0549
+      },
+      {
+       "symbol": "<atomic_470m1::moves::Mover>::legal",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 566.7,
+       "instructions_per_node": 1391.7,
+       "share": 0.0536
+      },
+      {
+       "symbol": "<atomic_movegen::board::Board>::child_effect_with_occupancy",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 545.9,
+       "instructions_per_node": 1420.1,
+       "share": 0.0516
+      },
+      {
+       "symbol": "<atomic_470m1::board::Position>::pseudo_legal",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 514.5,
+       "instructions_per_node": 1404.7,
+       "share": 0.0487
+      },
+      {
+       "symbol": "atomic_470m1::guide::nnue::avx2::dense::first_layer",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 409.9,
+       "instructions_per_node": 1267.4,
+       "share": 0.0388
+      },
+      {
+       "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::evaluate",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 404.8,
+       "instructions_per_node": 1115.8,
+       "share": 0.0383
+      },
+      {
+       "symbol": "atomic_470m1::dfpn::numbers::combine",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 337.6,
+       "instructions_per_node": 895.6,
+       "share": 0.0319
+      },
+      {
+       "symbol": "<atomic_470m1::guide::nnue::stacks::Network>::follow",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 294.2,
+       "instructions_per_node": 836.6,
+       "share": 0.0278
+      },
+      {
+       "symbol": "<atomic_470m1::moves::Mover>::new",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 294.0,
+       "instructions_per_node": 770.3,
+       "share": 0.0278
+      }
+     ]
+    }
+   },
+   "cycle_gap_per_node": 949.7,
+   "aligned_unit": {
+    "ref_cycles_per_node": 1653.4,
+    "cand_cycles_per_node": 1745.8,
+    "cycle_gap_per_node": 92.4,
+    "share_of_gap": 0.0973,
+    "ref_instructions_per_node": 4485.2,
+    "cand_instructions_per_node": 4448.4,
+    "instructions_gap_per_node": -36.8
+   },
+   "outside_aligned_unit": {
+    "ref_cycles_per_node": 7969.4,
+    "cand_cycles_per_node": 8826.7,
+    "cycle_gap_per_node": 857.3,
+    "instructions_gap_per_node": 2015.7
+   },
+   "samples": {
+    "ref": 30913,
+    "cand": 35493
+   }
+  },
+  "core": {
+   "sides": {
+    "ref": {
+     "nodes": 325545,
+     "cycles": 10026824817,
+     "instructions": 27165914292,
+     "samples": 9164,
+     "cycles_per_node": 10266.7,
+     "instructions_per_node": 27815.8,
+     "samples_per_node": 0.0094,
+     "named_symbols": {
+      "mid": {
+       "cycles": 392270184,
+       "instructions": 993341980,
+       "samples": 337,
+       "by_file": {
+        "/tmp/470M1-oracle/provari/src/dfpn.rs": {
+         "cycles": 82031545,
+         "instructions": 247636217,
+         "samples": 70,
+         "cycles_per_node": 84.0,
+         "instructions_per_node": 253.6
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/color.rs": {
+         "cycles": 71713652,
+         "instructions": 165303082,
+         "samples": 61,
+         "cycles_per_node": 73.4,
+         "instructions_per_node": 169.3
+        },
+        "/tmp/470M1-oracle/provari/src/dfpn/atomic.rs": {
+         "cycles": 43418153,
+         "instructions": 116905603,
+         "samples": 37,
+         "cycles_per_node": 44.5,
+         "instructions_per_node": 119.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/bool.rs": {
+         "cycles": 37448533,
+         "instructions": 65117487,
+         "samples": 32,
+         "cycles_per_node": 38.3,
+         "instructions_per_node": 66.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/option.rs": {
+         "cycles": 36441657,
+         "instructions": 88273518,
+         "samples": 33,
+         "cycles_per_node": 37.3,
+         "instructions_per_node": 90.4
+        },
+        "/tmp/470M1-oracle/provari/src/table.rs": {
+         "cycles": 19985940,
+         "instructions": 41774039,
+         "samples": 17,
+         "cycles_per_node": 20.5,
+         "instructions_per_node": 42.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/sync/mutex/futex.rs": {
+         "cycles": 15288195,
+         "instructions": 32587207,
+         "samples": 13,
+         "cycles_per_node": 15.7,
+         "instructions_per_node": 33.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs": {
+         "cycles": 14068021,
+         "instructions": 61646863,
+         "samples": 12,
+         "cycles_per_node": 14.4,
+         "instructions_per_node": 63.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs": {
+         "cycles": 12940385,
+         "instructions": 38833211,
+         "samples": 11,
+         "cycles_per_node": 13.2,
+         "instructions_per_node": 39.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs": {
+         "cycles": 10802499,
+         "instructions": 26079232,
+         "samples": 10,
+         "cycles_per_node": 11.1,
+         "instructions_per_node": 26.7
+        },
+        "/tmp/470M1-oracle/provari/src/pause.rs": {
+         "cycles": 8221007,
+         "instructions": 19480504,
+         "samples": 7,
+         "cycles_per_node": 8.4,
+         "instructions_per_node": 19.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/cmp.rs": {
+         "cycles": 7024737,
+         "instructions": 9649615,
+         "samples": 6,
+         "cycles_per_node": 7.2,
+         "instructions_per_node": 9.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/traits/iterator.rs": {
+         "cycles": 5886690,
+         "instructions": 3287672,
+         "samples": 5,
+         "cycles_per_node": 6.0,
+         "instructions_per_node": 3.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/sync/atomic.rs": {
+         "cycles": 5877253,
+         "instructions": 38032147,
+         "samples": 5,
+         "cycles_per_node": 6.0,
+         "instructions_per_node": 38.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/pal/unix/time.rs": {
+         "cycles": 3522941,
+         "instructions": 0,
+         "samples": 3,
+         "cycles_per_node": 3.6,
+         "instructions_per_node": 0.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/sync/futex/unix.rs": {
+         "cycles": 3522644,
+         "instructions": 9505969,
+         "samples": 3,
+         "cycles_per_node": 3.6,
+         "instructions_per_node": 9.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/mod.rs": {
+         "cycles": 3506045,
+         "instructions": 6544801,
+         "samples": 3,
+         "cycles_per_node": 3.6,
+         "instructions_per_node": 6.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/raw_vec/mod.rs": {
+         "cycles": 2350030,
+         "instructions": 0,
+         "samples": 2,
+         "cycles_per_node": 2.4,
+         "instructions_per_node": 0.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs": {
+         "cycles": 2348799,
+         "instructions": 6421803,
+         "samples": 2,
+         "cycles_per_node": 2.4,
+         "instructions_per_node": 6.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sync/poison/mutex.rs": {
+         "cycles": 1176670,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 1.2,
+         "instructions_per_node": 0.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/const_ptr.rs": {
+         "cycles": 1176191,
+         "instructions": 6383999,
+         "samples": 1,
+         "cycles_per_node": 1.2,
+         "instructions_per_node": 6.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/boxed.rs": {
+         "cycles": 1174874,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 1.2,
+         "instructions_per_node": 0.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/mod.rs": {
+         "cycles": 1171923,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 1.2,
+         "instructions_per_node": 0.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/index.rs": {
+         "cycles": 1171800,
+         "instructions": 3396653,
+         "samples": 1,
+         "cycles_per_node": 1.2,
+         "instructions_per_node": 3.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/convert/num.rs": {
+         "cycles": 0,
+         "instructions": 3187612,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 3.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sync/poison.rs": {
+         "cycles": 0,
+         "instructions": 3294746,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 3.4
+        }
+       },
+       "cycles_per_node": 401.7,
+       "instructions_per_node": 1017.1
+      },
+      "children": {
+       "cycles": 920852187,
+       "instructions": 2543887051,
+       "samples": 789,
+       "by_file": {
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/mod.rs": {
+         "cycles": 234963409,
+         "instructions": 685986339,
+         "samples": 200,
+         "cycles_per_node": 240.6,
+         "instructions_per_node": 702.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs": {
+         "cycles": 179011419,
+         "instructions": 423120415,
+         "samples": 152,
+         "cycles_per_node": 183.3,
+         "instructions_per_node": 433.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs": {
+         "cycles": 141189428,
+         "instructions": 358031556,
+         "samples": 120,
+         "cycles_per_node": 144.6,
+         "instructions_per_node": 366.6
+        },
+        "/tmp/470M1-oracle/provari/src/nnue/legacy.rs": {
+         "cycles": 73160353,
+         "instructions": 177554992,
+         "samples": 63,
+         "cycles_per_node": 74.9,
+         "instructions_per_node": 181.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/alloc/unix.rs": {
+         "cycles": 62804436,
+         "instructions": 180546777,
+         "samples": 54,
+         "cycles_per_node": 64.3,
+         "instructions_per_node": 184.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs": {
+         "cycles": 43518908,
+         "instructions": 130096914,
+         "samples": 38,
+         "cycles_per_node": 44.6,
+         "instructions_per_node": 133.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/raw_vec/mod.rs": {
+         "cycles": 36730010,
+         "instructions": 155073717,
+         "samples": 31,
+         "cycles_per_node": 37.6,
+         "instructions_per_node": 158.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/string.rs": {
+         "cycles": 32060187,
+         "instructions": 146292667,
+         "samples": 27,
+         "cycles_per_node": 32.8,
+         "instructions_per_node": 149.8
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/value/ser.rs": {
+         "cycles": 22318276,
+         "instructions": 55264161,
+         "samples": 19,
+         "cycles_per_node": 22.9,
+         "instructions_per_node": 56.6
+        },
+        "/tmp/470M1-oracle/provari/src/dfpn/atomic.rs": {
+         "cycles": 19338718,
+         "instructions": 25909586,
+         "samples": 17,
+         "cycles_per_node": 19.8,
+         "instructions_per_node": 26.5
+        },
+        "/tmp/470M1-oracle/provari/src/dfpn.rs": {
+         "cycles": 16484639,
+         "instructions": 37594467,
+         "samples": 17,
+         "cycles_per_node": 16.9,
+         "instructions_per_node": 38.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/cmp.rs": {
+         "cycles": 15244725,
+         "instructions": 52174339,
+         "samples": 13,
+         "cycles_per_node": 15.6,
+         "instructions_per_node": 53.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/sources/repeat_with.rs": {
+         "cycles": 8228637,
+         "instructions": 22737536,
+         "samples": 7,
+         "cycles_per_node": 8.4,
+         "instructions_per_node": 23.3
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/bitboard.rs": {
+         "cycles": 5878566,
+         "instructions": 3293750,
+         "samples": 5,
+         "cycles_per_node": 6.0,
+         "instructions_per_node": 3.4
+        },
+        "/tmp/470M1-oracle/provari/src/nnue/mod.rs": {
+         "cycles": 5868951,
+         "instructions": 3282466,
+         "samples": 5,
+         "cycles_per_node": 6.0,
+         "instructions_per_node": 3.4
+        },
+        "/tmp/470M1-oracle/provari/src/board.rs": {
+         "cycles": 4716486,
+         "instructions": 3189810,
+         "samples": 4,
+         "cycles_per_node": 4.8,
+         "instructions_per_node": 3.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/option.rs": {
+         "cycles": 4708964,
+         "instructions": 22568417,
+         "samples": 4,
+         "cycles_per_node": 4.8,
+         "instructions_per_node": 23.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/intrinsics/mod.rs": {
+         "cycles": 3525230,
+         "instructions": 22359038,
+         "samples": 3,
+         "cycles_per_node": 3.6,
+         "instructions_per_node": 22.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs": {
+         "cycles": 2875852,
+         "instructions": 3250861,
+         "samples": 3,
+         "cycles_per_node": 2.9,
+         "instructions_per_node": 3.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/mod.rs": {
+         "cycles": 2353814,
+         "instructions": 9624857,
+         "samples": 2,
+         "cycles_per_node": 2.4,
+         "instructions_per_node": 9.9
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/map.rs": {
+         "cycles": 2348410,
+         "instructions": 3229073,
+         "samples": 2,
+         "cycles_per_node": 2.4,
+         "instructions_per_node": 3.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/range.rs": {
+         "cycles": 1176581,
+         "instructions": 6497778,
+         "samples": 1,
+         "cycles_per_node": 1.2,
+         "instructions_per_node": 6.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/index_range.rs": {
+         "cycles": 1174290,
+         "instructions": 9682503,
+         "samples": 1,
+         "cycles_per_node": 1.2,
+         "instructions_per_node": 9.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/sync/atomic.rs": {
+         "cycles": 1171898,
+         "instructions": 3241878,
+         "samples": 1,
+         "cycles_per_node": 1.2,
+         "instructions_per_node": 3.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/f64.rs": {
+         "cycles": 0,
+         "instructions": 3283154,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 3.4
+        }
+       },
+       "cycles_per_node": 942.9,
+       "instructions_per_node": 2604.7
+      },
+      "features": {
+       "cycles": 209005579,
+       "instructions": 548973469,
+       "samples": 180,
+       "by_file": {
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/cmp.rs": {
+         "cycles": 51641466,
+         "instructions": 145131991,
+         "samples": 44,
+         "cycles_per_node": 52.9,
+         "instructions_per_node": 148.6
+        },
+        "/tmp/470M1-oracle/provari/src/dfpn/atomic.rs": {
+         "cycles": 49277206,
+         "instructions": 133321286,
+         "samples": 42,
+         "cycles_per_node": 50.5,
+         "instructions_per_node": 136.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs": {
+         "cycles": 41155126,
+         "instructions": 75387766,
+         "samples": 36,
+         "cycles_per_node": 42.1,
+         "instructions_per_node": 77.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs": {
+         "cycles": 37645334,
+         "instructions": 97450234,
+         "samples": 33,
+         "cycles_per_node": 38.5,
+         "instructions_per_node": 99.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/mod.rs": {
+         "cycles": 9419165,
+         "instructions": 16327940,
+         "samples": 8,
+         "cycles_per_node": 9.6,
+         "instructions_per_node": 16.7
+        },
+        "/tmp/470M1-oracle/provari/src/board.rs": {
+         "cycles": 6932118,
+         "instructions": 22944355,
+         "samples": 6,
+         "cycles_per_node": 7.1,
+         "instructions_per_node": 23.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mut_ptr.rs": {
+         "cycles": 5888225,
+         "instructions": 19349059,
+         "samples": 5,
+         "cycles_per_node": 6.0,
+         "instructions_per_node": 19.8
+        },
+        "/tmp/470M1-oracle/provari/src/table.rs": {
+         "cycles": 2353036,
+         "instructions": 9755575,
+         "samples": 2,
+         "cycles_per_node": 2.4,
+         "instructions_per_node": 10.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs": {
+         "cycles": 1176150,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 1.2,
+         "instructions_per_node": 0.0
+        },
+        "/tmp/470M1-oracle/provari/src/moves.rs": {
+         "cycles": 1174244,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 1.2,
+         "instructions_per_node": 0.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/index.rs": {
+         "cycles": 1173784,
+         "instructions": 3294395,
+         "samples": 1,
+         "cycles_per_node": 1.2,
+         "instructions_per_node": 3.4
+        },
+        "/tmp/470M1-oracle/provari/src/dfpn.rs": {
+         "cycles": 1169725,
+         "instructions": 9576088,
+         "samples": 1,
+         "cycles_per_node": 1.2,
+         "instructions_per_node": 9.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/cmp.rs": {
+         "cycles": 0,
+         "instructions": 3257123,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 3.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/option.rs": {
+         "cycles": 0,
+         "instructions": 9827718,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 10.1
+        },
+        "provari.808a2d1463f5941e-cgu.0": {
+         "cycles": 0,
+         "instructions": 3349939,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 3.4
+        }
+       },
+       "cycles_per_node": 214.0,
+       "instructions_per_node": 562.1
+      }
+     },
+     "named_resolution": {
+      "resolved_samples": 1306,
+      "unresolved_samples": 0,
+      "resolved_share": 1.0
+     },
+     "cycles_per_node_by_file": {
+      "/tmp/470M1-oracle/provari/src/nnue/sfnnv20.rs": 1413.3,
+      "/tmp/470M1-oracle/provari/src/nnue/mod.rs": 659.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/mod.rs": 275.2,
+      "/tmp/470M1-oracle/provari/src/board.rs": 303.1,
+      "/tmp/470M1-oracle/provari/src/format.rs": 229.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/filter_map.rs": 120.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs": 417.5,
+      "provari.808a2d1463f5941e-cgu.0": 140.4,
+      "/tmp/470M1-oracle/provari/src/nnue/legacy.rs": 318.4,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/attacks.rs": 141.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/control_flow.rs": 165.9,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zstd-sys-2.1.1+zstd.1.5.7/zstd/lib/decompress/zstd_decompress_block.c": 80.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs": 182.9,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/color.rs": 164.5,
+      "/tmp/470M1-oracle/provari/src/dfpn/atomic.rs": 345.8,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/index_range.rs": 85.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/cmp.rs": 179.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/option.rs": 216.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs": 111.9,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/bitboard.rs": 240.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/zip.rs": 146.1,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/square.rs": 78.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/alloc/unix.rs": 125.8,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/../../stdarch/crates/core_arch/src/x86/avx2.rs": 57.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs": 54.4,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/position.rs": 80.4,
+      "/tmp/470M1-oracle/provari/src/moves.rs": 132.3,
+      "/tmp/470M1-oracle/provari/src/table.rs": 85.0,
+      "/tmp/470M1-oracle/provari/src/proofs.rs": 68.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/bool.rs": 124.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/clone.rs": 48.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/str.rs": 56.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/specialize.rs": 25.2,
+      "/tmp/470M1-oracle/provari/src/model.rs": 34.9,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/index.rs": 166.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/raw_vec/mod.rs": 143.4,
+      "/tmp/470M1-oracle/provari/src/dfpn.rs": 138.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mut_ptr.rs": 39.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/thread/unix.rs": 43.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/filter.rs": 38.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/node.rs": 12.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/int_macros.rs": 32.1,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/zobrist.rs": 12.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/traits/iterator.rs": 24.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/alloc.rs": 10.8,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/board.rs": 9.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/const_ptr.rs": 16.8,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/sync/atomic.rs": 34.8,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs": 51.7,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/mod.rs": 13.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/enumerate.rs": 14.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/convert/num.rs": 38.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/tuple.rs": 13.2,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/castling_side.rs": 6.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/mod.rs": 4.8,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/range.rs": 12.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/arith.rs": 7.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/set_len_on_drop.rs": 1.9,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/spec_from_iter_nested.rs": 9.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/string.rs": 2.4,
+      "/tmp/470M1-oracle/provari/src/lib.rs": 6.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/intrinsics/mod.rs": 4.8,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/maybe_uninit.rs": 13.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/copied.rs": 2.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std_detect/src/detect/cache.rs": 8.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/../../stdarch/crates/core_arch/src/x86/sse.rs": 4.8,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/internal_macros.rs": 6.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/traits/double_ended.rs": 1.2,
+      "/tmp/470M1-oracle/provari/src/eval.rs": 2.4,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-syzygy-0.28.1/src/tablebase.rs": 2.4,
+      "/tmp/470M1-oracle/provari/src/main.rs": 2.7,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs": 1.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/range.rs": 2.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/traits/accum.rs": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/../../stdarch/crates/core_arch/src/macros.rs": 6.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/hash/mod.rs": 1.2,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/read.rs": 2.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/hint.rs": 1.2,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shakmaty-0.30.2/src/san.rs": 0.0,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/lib.rs": 1.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/sort/unstable/quicksort.rs": 1.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/sort/shared/smallsort.rs": 1.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/unicode/unicode_data.rs": 0.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/thread/id.rs": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/skip.rs": 0.0,
+      "/cargo/registry/25cdd57fae9f0462/hashbrown-0.17.1/src/control/bitmask.rs": 0.0,
+      "/tmp/470M1-oracle/provari/src/tablebase.rs": 1.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/thread/scoped.rs": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/io/error/repr_bitpacked.rs": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/../../stdarch/crates/core_arch/src/simd.rs": 0.0,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/de.rs": 0.0
+     },
+     "outside_aligned_top_files": [],
+     "top_symbols": [
+      {
+       "symbol": "<provari::variant::Atomic as provari::dfpn::Variant>::children",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 901.5,
+       "instructions_per_node": 2511.6,
+       "share": 0.0878
+      },
+      {
+       "symbol": "<provari::board::Position>::checked_after",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 765.1,
+       "instructions_per_node": 2221.7,
+       "share": 0.0745
+      },
+      {
+       "symbol": "provari::nnue::sfnnv20::avx2::change_rows",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 675.5,
+       "instructions_per_node": 2043.8,
+       "share": 0.0658
+      },
+      {
+       "symbol": "<provari::board::Position>::pseudo_legal",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 548.9,
+       "instructions_per_node": 1567.0,
+       "share": 0.0535
+      },
+      {
+       "symbol": "<provari::dfpn::Dfpn>::evaluate",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 506.2,
+       "instructions_per_node": 1291.6,
+       "share": 0.0493
+      },
+      {
+       "symbol": "<provari::dfpn::Dfpn>::mid",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 401.7,
+       "instructions_per_node": 1017.1,
+       "share": 0.0391
+      },
+      {
+       "symbol": "<provari::moves::Mover>::exposes",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 362.6,
+       "instructions_per_node": 1035.9,
+       "share": 0.0353
+      },
+      {
+       "symbol": "<provari::board::Position>::effect",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 361.3,
+       "instructions_per_node": 1093.6,
+       "share": 0.0352
+      },
+      {
+       "symbol": "provari::nnue::sfnnv20::avx2::first_layer",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 343.5,
+       "instructions_per_node": 924.6,
+       "share": 0.0335
+      },
+      {
+       "symbol": "shakmaty::attacks::attacks",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 336.2,
+       "instructions_per_node": 838.5,
+       "share": 0.0327
+      },
+      {
+       "symbol": "__memmove_avx_unaligned_erms",
+       "dso": "/usr/lib64/libc.so.6",
+       "cycles_per_node": 303.2,
+       "instructions_per_node": 904.8,
+       "share": 0.0295
+      },
+      {
+       "symbol": "<provari::board::Position>::legal",
+       "dso": "/tmp/470M1-plan13/provari-target/release/provari",
+       "cycles_per_node": 258.1,
+       "instructions_per_node": 818.8,
+       "share": 0.0251
+      }
+     ]
+    },
+    "cand": {
+     "nodes": 304690,
+     "cycles": 9912519213,
+     "instructions": 25870298455,
+     "samples": 9004,
+     "cycles_per_node": 10844.4,
+     "instructions_per_node": 28302.3,
+     "samples_per_node": 0.0099,
+     "named_symbols": {
+      "mid": {
+       "cycles": 729801040,
+       "instructions": 1872102259,
+       "samples": 622,
+       "by_file": {
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/memory.rs": {
+         "cycles": 282114264,
+         "instructions": 775838273,
+         "samples": 240,
+         "cycles_per_node": 308.6,
+         "instructions_per_node": 848.8
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap_builder-4.6.7/src/error/mod.rs": {
+         "cycles": 78745018,
+         "instructions": 252166215,
+         "samples": 68,
+         "cycles_per_node": 86.1,
+         "instructions_per_node": 275.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs": {
+         "cycles": 71831961,
+         "instructions": 175057759,
+         "samples": 61,
+         "cycles_per_node": 78.6,
+         "instructions_per_node": 191.5
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/mid.rs": {
+         "cycles": 40108719,
+         "instructions": 126675576,
+         "samples": 34,
+         "cycles_per_node": 43.9,
+         "instructions_per_node": 138.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/alloc/unix.rs": {
+         "cycles": 37677067,
+         "instructions": 66042411,
+         "samples": 32,
+         "cycles_per_node": 41.2,
+         "instructions_per_node": 72.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/raw_vec/mod.rs": {
+         "cycles": 29493058,
+         "instructions": 67738495,
+         "samples": 25,
+         "cycles_per_node": 32.3,
+         "instructions_per_node": 74.1
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/expand.rs": {
+         "cycles": 22446878,
+         "instructions": 28368572,
+         "samples": 19,
+         "cycles_per_node": 24.6,
+         "instructions_per_node": 31.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs": {
+         "cycles": 17721106,
+         "instructions": 50507527,
+         "samples": 15,
+         "cycles_per_node": 19.4,
+         "instructions_per_node": 55.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/option.rs": {
+         "cycles": 14131721,
+         "instructions": 15793112,
+         "samples": 12,
+         "cycles_per_node": 15.5,
+         "instructions_per_node": 17.3
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/board.rs": {
+         "cycles": 12869701,
+         "instructions": 30856008,
+         "samples": 11,
+         "cycles_per_node": 14.1,
+         "instructions_per_node": 33.8
+        },
+        "470MI.ed0ef322aad9bb5a-cgu.0": {
+         "cycles": 10629583,
+         "instructions": 15783868,
+         "samples": 9,
+         "cycles_per_node": 11.6,
+         "instructions_per_node": 17.3
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap_builder-4.6.7/src/util/flat_map.rs": {
+         "cycles": 9458393,
+         "instructions": 15799900,
+         "samples": 8,
+         "cycles_per_node": 10.3,
+         "instructions_per_node": 17.3
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/types.rs": {
+         "cycles": 9441361,
+         "instructions": 25298461,
+         "samples": 8,
+         "cycles_per_node": 10.3,
+         "instructions_per_node": 27.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/mod.rs": {
+         "cycles": 9438415,
+         "instructions": 22384173,
+         "samples": 8,
+         "cycles_per_node": 10.3,
+         "instructions_per_node": 24.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/cmp.rs": {
+         "cycles": 9437657,
+         "instructions": 15909711,
+         "samples": 8,
+         "cycles_per_node": 10.3,
+         "instructions_per_node": 17.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/mod.rs": {
+         "cycles": 9419740,
+         "instructions": 18904328,
+         "samples": 8,
+         "cycles_per_node": 10.3,
+         "instructions_per_node": 20.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs": {
+         "cycles": 9412569,
+         "instructions": 16014051,
+         "samples": 8,
+         "cycles_per_node": 10.3,
+         "instructions_per_node": 17.5
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/tick.rs": {
+         "cycles": 8253666,
+         "instructions": 25669083,
+         "samples": 7,
+         "cycles_per_node": 9.0,
+         "instructions_per_node": 28.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/../../stdarch/crates/core_arch/src/x86/sse.rs": {
+         "cycles": 8246709,
+         "instructions": 9324832,
+         "samples": 7,
+         "cycles_per_node": 9.0,
+         "instructions_per_node": 10.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/index.rs": {
+         "cycles": 7092296,
+         "instructions": 13110928,
+         "samples": 6,
+         "cycles_per_node": 7.8,
+         "instructions_per_node": 14.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs": {
+         "cycles": 5902706,
+         "instructions": 9370697,
+         "samples": 5,
+         "cycles_per_node": 6.5,
+         "instructions_per_node": 10.3
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/table.rs": {
+         "cycles": 5886830,
+         "instructions": 31580029,
+         "samples": 6,
+         "cycles_per_node": 6.4,
+         "instructions_per_node": 34.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/convert/num.rs": {
+         "cycles": 4705077,
+         "instructions": 9792248,
+         "samples": 4,
+         "cycles_per_node": 5.1,
+         "instructions_per_node": 10.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/set_len_on_drop.rs": {
+         "cycles": 2362820,
+         "instructions": 0,
+         "samples": 2,
+         "cycles_per_node": 2.6,
+         "instructions_per_node": 0.0
+        },
+        "/tmp/470M1-plan13/debug/src/app/mod.rs": {
+         "cycles": 2362286,
+         "instructions": 6300194,
+         "samples": 2,
+         "cycles_per_node": 2.6,
+         "instructions_per_node": 6.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mut_ptr.rs": {
+         "cycles": 2360343,
+         "instructions": 15788109,
+         "samples": 2,
+         "cycles_per_node": 2.6,
+         "instructions_per_node": 17.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/pal/unix/time.rs": {
+         "cycles": 2359935,
+         "instructions": 12793518,
+         "samples": 2,
+         "cycles_per_node": 2.6,
+         "instructions_per_node": 14.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/sources/repeat_with.rs": {
+         "cycles": 1181151,
+         "instructions": 6489418,
+         "samples": 1,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 7.1
+        },
+        "/tmp/470M1-plan13/debug/src/main.rs": {
+         "cycles": 1180358,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 0.0
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/mates.rs": {
+         "cycles": 1178873,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 0.0
+        },
+        "/tmp/470M1-plan13/debug/src/app/commands/line.rs": {
+         "cycles": 1177988,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 0.0
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/numbers.rs": {
+         "cycles": 1172791,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 0.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/int_macros.rs": {
+         "cycles": 0,
+         "instructions": 3164492,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 3.5
+        },
+        "/tmp/470M1-plan13/debug/src/app/commands/check.rs": {
+         "cycles": 0,
+         "instructions": 6366873,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 7.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/intrinsics/mod.rs": {
+         "cycles": 0,
+         "instructions": 3213398,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 3.5
+        }
+       },
+       "cycles_per_node": 798.4,
+       "instructions_per_node": 2048.1
+      },
+      "step": {
+       "cycles": 682995565,
+       "instructions": 1697910745,
+       "samples": 586,
+       "by_file": {
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/map.rs": {
+         "cycles": 106648759,
+         "instructions": 399325594,
+         "samples": 90,
+         "cycles_per_node": 116.7,
+         "instructions_per_node": 436.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/sources/repeat_with.rs": {
+         "cycles": 64520744,
+         "instructions": 98195930,
+         "samples": 56,
+         "cycles_per_node": 70.6,
+         "instructions_per_node": 107.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs": {
+         "cycles": 62488693,
+         "instructions": 91785890,
+         "samples": 54,
+         "cycles_per_node": 68.4,
+         "instructions_per_node": 100.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/raw_vec/mod.rs": {
+         "cycles": 60141902,
+         "instructions": 152082940,
+         "samples": 51,
+         "cycles_per_node": 65.8,
+         "instructions_per_node": 166.4
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/lib.rs": {
+         "cycles": 53747789,
+         "instructions": 174724246,
+         "samples": 47,
+         "cycles_per_node": 58.8,
+         "instructions_per_node": 191.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/alloc/unix.rs": {
+         "cycles": 43976274,
+         "instructions": 121110883,
+         "samples": 38,
+         "cycles_per_node": 48.1,
+         "instructions_per_node": 132.5
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/format/decode.rs": {
+         "cycles": 43523389,
+         "instructions": 120741001,
+         "samples": 37,
+         "cycles_per_node": 47.6,
+         "instructions_per_node": 132.1
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/de.rs": {
+         "cycles": 43495534,
+         "instructions": 72521018,
+         "samples": 38,
+         "cycles_per_node": 47.6,
+         "instructions_per_node": 79.3
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/de.rs": {
+         "cycles": 43216159,
+         "instructions": 155798379,
+         "samples": 37,
+         "cycles_per_node": 47.3,
+         "instructions_per_node": 170.4
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/model_guide.rs": {
+         "cycles": 30742076,
+         "instructions": 69971378,
+         "samples": 26,
+         "cycles_per_node": 33.6,
+         "instructions_per_node": 76.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/option.rs": {
+         "cycles": 21205918,
+         "instructions": 31864414,
+         "samples": 18,
+         "cycles_per_node": 23.2,
+         "instructions_per_node": 34.9
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/accumulator.rs": {
+         "cycles": 15345588,
+         "instructions": 22154432,
+         "samples": 13,
+         "cycles_per_node": 16.8,
+         "instructions_per_node": 24.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs": {
+         "cycles": 15345205,
+         "instructions": 28010589,
+         "samples": 13,
+         "cycles_per_node": 16.8,
+         "instructions_per_node": 30.6
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/read.rs": {
+         "cycles": 12435243,
+         "instructions": 28797626,
+         "samples": 12,
+         "cycles_per_node": 13.6,
+         "instructions_per_node": 31.5
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/board.rs": {
+         "cycles": 11811753,
+         "instructions": 16004084,
+         "samples": 10,
+         "cycles_per_node": 12.9,
+         "instructions_per_node": 17.5
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/board.rs": {
+         "cycles": 8346445,
+         "instructions": 15852399,
+         "samples": 7,
+         "cycles_per_node": 9.1,
+         "instructions_per_node": 17.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/intrinsics/mod.rs": {
+         "cycles": 7078142,
+         "instructions": 6407819,
+         "samples": 6,
+         "cycles_per_node": 7.7,
+         "instructions_per_node": 7.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/io/error.rs": {
+         "cycles": 7071202,
+         "instructions": 12909909,
+         "samples": 6,
+         "cycles_per_node": 7.7,
+         "instructions_per_node": 14.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/cmp.rs": {
+         "cycles": 5902623,
+         "instructions": 19041851,
+         "samples": 5,
+         "cycles_per_node": 6.5,
+         "instructions_per_node": 20.8
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/board.rs": {
+         "cycles": 4728955,
+         "instructions": 12637518,
+         "samples": 4,
+         "cycles_per_node": 5.2,
+         "instructions_per_node": 13.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/mod.rs": {
+         "cycles": 3544713,
+         "instructions": 6522583,
+         "samples": 3,
+         "cycles_per_node": 3.9,
+         "instructions_per_node": 7.1
+        },
+        "470MI.ed0ef322aad9bb5a-cgu.0": {
+         "cycles": 3544154,
+         "instructions": 3228496,
+         "samples": 3,
+         "cycles_per_node": 3.9,
+         "instructions_per_node": 3.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/index.rs": {
+         "cycles": 2359071,
+         "instructions": 0,
+         "samples": 2,
+         "cycles_per_node": 2.6,
+         "instructions_per_node": 0.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/node.rs": {
+         "cycles": 2358910,
+         "instructions": 3223904,
+         "samples": 2,
+         "cycles_per_node": 2.6,
+         "instructions_per_node": 3.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs": {
+         "cycles": 2355041,
+         "instructions": 3226373,
+         "samples": 2,
+         "cycles_per_node": 2.6,
+         "instructions_per_node": 3.5
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/inputs.rs": {
+         "cycles": 1181537,
+         "instructions": 6310075,
+         "samples": 1,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 6.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/fmt.rs": {
+         "cycles": 1179455,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 0.0
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/index.rs": {
+         "cycles": 1178702,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 0.0
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/update.rs": {
+         "cycles": 1177087,
+         "instructions": 3176742,
+         "samples": 1,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 3.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/io/error/repr_bitpacked.rs": {
+         "cycles": 1176699,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 0.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/mod.rs": {
+         "cycles": 1167803,
+         "instructions": 9436822,
+         "samples": 1,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 10.3
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs": {
+         "cycles": 0,
+         "instructions": 6447051,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 7.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/search.rs": {
+         "cycles": 0,
+         "instructions": 3199405,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 3.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/cmp.rs": {
+         "cycles": 0,
+         "instructions": 3201394,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 3.5
+        }
+       },
+       "cycles_per_node": 747.2,
+       "instructions_per_node": 1857.5
+      },
+      "child generation": {
+       "cycles": 2126629289,
+       "instructions": 5878696531,
+       "samples": 1817,
+       "by_file": {
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/types.rs": {
+         "cycles": 314395743,
+         "instructions": 867526837,
+         "samples": 269,
+         "cycles_per_node": 344.0,
+         "instructions_per_node": 949.1
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/mod.rs": {
+         "cycles": 193485408,
+         "instructions": 548076955,
+         "samples": 164,
+         "cycles_per_node": 211.7,
+         "instructions_per_node": 599.6
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/movegen.rs": {
+         "cycles": 188403681,
+         "instructions": 601158363,
+         "samples": 163,
+         "cycles_per_node": 206.1,
+         "instructions_per_node": 657.7
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/board.rs": {
+         "cycles": 177876118,
+         "instructions": 472317531,
+         "samples": 151,
+         "cycles_per_node": 194.6,
+         "instructions_per_node": 516.7
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/position.rs": {
+         "cycles": 148383873,
+         "instructions": 329986215,
+         "samples": 127,
+         "cycles_per_node": 162.3,
+         "instructions_per_node": 361.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs": {
+         "cycles": 94908459,
+         "instructions": 196848810,
+         "samples": 81,
+         "cycles_per_node": 103.8,
+         "instructions_per_node": 215.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mut_ptr.rs": {
+         "cycles": 91670902,
+         "instructions": 305490840,
+         "samples": 79,
+         "cycles_per_node": 100.3,
+         "instructions_per_node": 334.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/sort/unstable/quicksort.rs": {
+         "cycles": 85792321,
+         "instructions": 244288460,
+         "samples": 73,
+         "cycles_per_node": 93.9,
+         "instructions_per_node": 267.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs": {
+         "cycles": 80292196,
+         "instructions": 163876787,
+         "samples": 68,
+         "cycles_per_node": 87.8,
+         "instructions_per_node": 179.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/tuple.rs": {
+         "cycles": 58959346,
+         "instructions": 155190751,
+         "samples": 51,
+         "cycles_per_node": 64.5,
+         "instructions_per_node": 169.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/traits/double_ended.rs": {
+         "cycles": 58880283,
+         "instructions": 168011081,
+         "samples": 50,
+         "cycles_per_node": 64.4,
+         "instructions_per_node": 183.8
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/threats.rs": {
+         "cycles": 50721357,
+         "instructions": 146371656,
+         "samples": 43,
+         "cycles_per_node": 55.5,
+         "instructions_per_node": 160.1
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/rules.rs": {
+         "cycles": 47198394,
+         "instructions": 122080171,
+         "samples": 41,
+         "cycles_per_node": 51.6,
+         "instructions_per_node": 133.6
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/attacks.rs": {
+         "cycles": 47072907,
+         "instructions": 114391585,
+         "samples": 40,
+         "cycles_per_node": 51.5,
+         "instructions_per_node": 125.1
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/update.rs": {
+         "cycles": 45125742,
+         "instructions": 116229786,
+         "samples": 38,
+         "cycles_per_node": 49.4,
+         "instructions_per_node": 127.2
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/map.rs": {
+         "cycles": 40239721,
+         "instructions": 98967032,
+         "samples": 34,
+         "cycles_per_node": 44.0,
+         "instructions_per_node": 108.3
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/types.rs": {
+         "cycles": 31828480,
+         "instructions": 88867611,
+         "samples": 27,
+         "cycles_per_node": 34.8,
+         "instructions_per_node": 97.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs": {
+         "cycles": 30649036,
+         "instructions": 88420517,
+         "samples": 28,
+         "cycles_per_node": 33.5,
+         "instructions_per_node": 96.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/node.rs": {
+         "cycles": 29626010,
+         "instructions": 72754865,
+         "samples": 25,
+         "cycles_per_node": 32.4,
+         "instructions_per_node": 79.6
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/material.rs": {
+         "cycles": 28383549,
+         "instructions": 47254937,
+         "samples": 25,
+         "cycles_per_node": 31.1,
+         "instructions_per_node": 51.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/maybe_uninit.rs": {
+         "cycles": 27162025,
+         "instructions": 73067236,
+         "samples": 23,
+         "cycles_per_node": 29.7,
+         "instructions_per_node": 79.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/index_range.rs": {
+         "cycles": 21860036,
+         "instructions": 57201300,
+         "samples": 19,
+         "cycles_per_node": 23.9,
+         "instructions_per_node": 62.6
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/magic.rs": {
+         "cycles": 21239956,
+         "instructions": 18983132,
+         "samples": 18,
+         "cycles_per_node": 23.2,
+         "instructions_per_node": 20.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/option.rs": {
+         "cycles": 20159346,
+         "instructions": 56686273,
+         "samples": 17,
+         "cycles_per_node": 22.1,
+         "instructions_per_node": 62.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/range.rs": {
+         "cycles": 20012356,
+         "instructions": 79468683,
+         "samples": 17,
+         "cycles_per_node": 21.9,
+         "instructions_per_node": 86.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/sort/shared/smallsort.rs": {
+         "cycles": 16496344,
+         "instructions": 35844478,
+         "samples": 14,
+         "cycles_per_node": 18.0,
+         "instructions_per_node": 39.2
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/accumulator.rs": {
+         "cycles": 15336206,
+         "instructions": 41340613,
+         "samples": 13,
+         "cycles_per_node": 16.8,
+         "instructions_per_node": 45.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/string.rs": {
+         "cycles": 15325894,
+         "instructions": 44700296,
+         "samples": 13,
+         "cycles_per_node": 16.8,
+         "instructions_per_node": 48.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/cmp.rs": {
+         "cycles": 14121205,
+         "instructions": 70258639,
+         "samples": 12,
+         "cycles_per_node": 15.4,
+         "instructions_per_node": 76.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/range.rs": {
+         "cycles": 12972576,
+         "instructions": 59995806,
+         "samples": 11,
+         "cycles_per_node": 14.2,
+         "instructions_per_node": 65.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/raw_vec/mod.rs": {
+         "cycles": 12970137,
+         "instructions": 67176114,
+         "samples": 11,
+         "cycles_per_node": 14.2,
+         "instructions_per_node": 73.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/bool.rs": {
+         "cycles": 12960632,
+         "instructions": 34940975,
+         "samples": 11,
+         "cycles_per_node": 14.2,
+         "instructions_per_node": 38.2
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1-check/src/run.rs": {
+         "cycles": 11932243,
+         "instructions": 31218230,
+         "samples": 10,
+         "cycles_per_node": 13.1,
+         "instructions_per_node": 34.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/sort/unstable/heapsort.rs": {
+         "cycles": 9460153,
+         "instructions": 53606083,
+         "samples": 8,
+         "cycles_per_node": 10.3,
+         "instructions_per_node": 58.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/alloc/unix.rs": {
+         "cycles": 9419031,
+         "instructions": 41336849,
+         "samples": 8,
+         "cycles_per_node": 10.3,
+         "instructions_per_node": 45.2
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/effects.rs": {
+         "cycles": 7078874,
+         "instructions": 28538862,
+         "samples": 6,
+         "cycles_per_node": 7.7,
+         "instructions_per_node": 31.2
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/board.rs": {
+         "cycles": 5887243,
+         "instructions": 9602811,
+         "samples": 5,
+         "cycles_per_node": 6.4,
+         "instructions_per_node": 10.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/str/iter.rs": {
+         "cycles": 3556729,
+         "instructions": 25444764,
+         "samples": 3,
+         "cycles_per_node": 3.9,
+         "instructions_per_node": 27.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/control_flow.rs": {
+         "cycles": 3553330,
+         "instructions": 12642681,
+         "samples": 3,
+         "cycles_per_node": 3.9,
+         "instructions_per_node": 13.8
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/impls.rs": {
+         "cycles": 3549030,
+         "instructions": 25348340,
+         "samples": 3,
+         "cycles_per_node": 3.9,
+         "instructions_per_node": 27.7
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/spec_from_iter_nested.rs": {
+         "cycles": 3548095,
+         "instructions": 6283687,
+         "samples": 3,
+         "cycles_per_node": 3.9,
+         "instructions_per_node": 6.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs": {
+         "cycles": 2361045,
+         "instructions": 3013878,
+         "samples": 2,
+         "cycles_per_node": 2.6,
+         "instructions_per_node": 3.3
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/board.rs": {
+         "cycles": 2357311,
+         "instructions": 9431344,
+         "samples": 2,
+         "cycles_per_node": 2.6,
+         "instructions_per_node": 10.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/unicode/unicode_data.rs": {
+         "cycles": 2356174,
+         "instructions": 3117336,
+         "samples": 2,
+         "cycles_per_node": 2.6,
+         "instructions_per_node": 3.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/mod.rs": {
+         "cycles": 2351238,
+         "instructions": 3185637,
+         "samples": 2,
+         "cycles_per_node": 2.6,
+         "instructions_per_node": 3.5
+        },
+        "470MI.ed0ef322aad9bb5a-cgu.0": {
+         "cycles": 2342868,
+         "instructions": 0,
+         "samples": 2,
+         "cycles_per_node": 2.6,
+         "instructions_per_node": 0.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/const_ptr.rs": {
+         "cycles": 1187909,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 0.0
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/inputs.rs": {
+         "cycles": 1177777,
+         "instructions": 19251886,
+         "samples": 1,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 21.1
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/navigate.rs": {
+         "cycles": 0,
+         "instructions": 6271650,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 6.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/mod.rs": {
+         "cycles": 0,
+         "instructions": 3163202,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 3.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/index.rs": {
+         "cycles": 0,
+         "instructions": 3132425,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 3.4
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/crate_root.rs": {
+         "cycles": 0,
+         "instructions": 3152880,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 3.4
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/char/methods.rs": {
+         "cycles": 0,
+         "instructions": 3179651,
+         "samples": 0,
+         "cycles_per_node": 0.0,
+         "instructions_per_node": 3.5
+        }
+       },
+       "cycles_per_node": 2326.5,
+       "instructions_per_node": 6431.3
+      },
+      "legality": {
+       "cycles": 1195101316,
+       "instructions": 2984370388,
+       "samples": 1016,
+       "by_file": {
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/simulate.rs": {
+         "cycles": 171075123,
+         "instructions": 413765841,
+         "samples": 145,
+         "cycles_per_node": 187.2,
+         "instructions_per_node": 452.7
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/board.rs": {
+         "cycles": 121039320,
+         "instructions": 316482352,
+         "samples": 103,
+         "cycles_per_node": 132.4,
+         "instructions_per_node": 346.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/mod.rs": {
+         "cycles": 106168291,
+         "instructions": 230553028,
+         "samples": 90,
+         "cycles_per_node": 116.1,
+         "instructions_per_node": 252.2
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/node.rs": {
+         "cycles": 94782283,
+         "instructions": 217261435,
+         "samples": 80,
+         "cycles_per_node": 103.7,
+         "instructions_per_node": 237.7
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/types.rs": {
+         "cycles": 82605401,
+         "instructions": 257095973,
+         "samples": 70,
+         "cycles_per_node": 90.4,
+         "instructions_per_node": 281.3
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/check.rs": {
+         "cycles": 65743915,
+         "instructions": 108136164,
+         "samples": 56,
+         "cycles_per_node": 71.9,
+         "instructions_per_node": 118.3
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/table.rs": {
+         "cycles": 61419372,
+         "instructions": 110566018,
+         "samples": 52,
+         "cycles_per_node": 67.2,
+         "instructions_per_node": 121.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/cmp.rs": {
+         "cycles": 53837459,
+         "instructions": 132800528,
+         "samples": 46,
+         "cycles_per_node": 58.9,
+         "instructions_per_node": 145.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/option.rs": {
+         "cycles": 51595735,
+         "instructions": 144785157,
+         "samples": 45,
+         "cycles_per_node": 56.4,
+         "instructions_per_node": 158.4
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/mates.rs": {
+         "cycles": 49420799,
+         "instructions": 107278794,
+         "samples": 42,
+         "cycles_per_node": 54.1,
+         "instructions_per_node": 117.4
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/attacks.rs": {
+         "cycles": 49402984,
+         "instructions": 126779863,
+         "samples": 42,
+         "cycles_per_node": 54.0,
+         "instructions_per_node": 138.7
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/types.rs": {
+         "cycles": 47164370,
+         "instructions": 152874216,
+         "samples": 40,
+         "cycles_per_node": 51.6,
+         "instructions_per_node": 167.2
+        },
+        "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/magic.rs": {
+         "cycles": 45680830,
+         "instructions": 135867078,
+         "samples": 39,
+         "cycles_per_node": 50.0,
+         "instructions_per_node": 148.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/index.rs": {
+         "cycles": 41274133,
+         "instructions": 78528219,
+         "samples": 35,
+         "cycles_per_node": 45.2,
+         "instructions_per_node": 85.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/raw_vec/mod.rs": {
+         "cycles": 41264169,
+         "instructions": 69379125,
+         "samples": 35,
+         "cycles_per_node": 45.1,
+         "instructions_per_node": 75.9
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs": {
+         "cycles": 25950598,
+         "instructions": 98072863,
+         "samples": 22,
+         "cycles_per_node": 28.4,
+         "instructions_per_node": 107.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs": {
+         "cycles": 23620291,
+         "instructions": 76249669,
+         "samples": 20,
+         "cycles_per_node": 25.8,
+         "instructions_per_node": 83.4
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/record.rs": {
+         "cycles": 20048605,
+         "instructions": 71492407,
+         "samples": 17,
+         "cycles_per_node": 21.9,
+         "instructions_per_node": 78.2
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/board.rs": {
+         "cycles": 15892269,
+         "instructions": 57383041,
+         "samples": 13,
+         "cycles_per_node": 17.4,
+         "instructions_per_node": 62.8
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/maybe_uninit.rs": {
+         "cycles": 11783732,
+         "instructions": 37741578,
+         "samples": 10,
+         "cycles_per_node": 12.9,
+         "instructions_per_node": 41.3
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/alloc/unix.rs": {
+         "cycles": 5915639,
+         "instructions": 16064385,
+         "samples": 5,
+         "cycles_per_node": 6.5,
+         "instructions_per_node": 17.6
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/boxed.rs": {
+         "cycles": 2352470,
+         "instructions": 9244487,
+         "samples": 2,
+         "cycles_per_node": 2.6,
+         "instructions_per_node": 10.1
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/rules.rs": {
+         "cycles": 1188163,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 0.0
+        },
+        "470MI.ed0ef322aad9bb5a-cgu.0": {
+         "cycles": 1179648,
+         "instructions": 9630658,
+         "samples": 2,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 10.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/traits/iterator.rs": {
+         "cycles": 1179464,
+         "instructions": 3198134,
+         "samples": 1,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 3.5
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs": {
+         "cycles": 1177088,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 0.0
+        },
+        "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mut_ptr.rs": {
+         "cycles": 1175037,
+         "instructions": 0,
+         "samples": 1,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 0.0
+        },
+        "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/memory.rs": {
+         "cycles": 1164128,
+         "instructions": 3139375,
+         "samples": 1,
+         "cycles_per_node": 1.3,
+         "instructions_per_node": 3.4
+        }
+       },
+       "cycles_per_node": 1307.5,
+       "instructions_per_node": 3264.9
+      }
+     },
+     "named_resolution": {
+      "resolved_samples": 4041,
+      "unresolved_samples": 0,
+      "resolved_share": 1.0
+     },
+     "cycles_per_node_by_file": {
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/shared.rs": 243.0,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/replay.rs": 208.8,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/types.rs": 578.0,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/expand.rs": 211.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/tuple.rs": 237.7,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/simulate.rs": 212.9,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mut_ptr.rs": 376.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs": 320.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs": 387.4,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/mod.rs": 211.7,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/raw_vec/mod.rs": 214.2,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/movegen.rs": 206.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/mod.rs": 167.8,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/position.rs": 212.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/intrinsics/mod.rs": 158.9,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/board.rs": 379.9,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/node.rs": 292.9,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/transform.rs": 139.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/sort/unstable/quicksort.rs": 105.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs": 154.0,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/lines.rs": 90.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/int_macros.rs": 87.7,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/cmp.rs": 220.2,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/stacks.rs": 126.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/range.rs": 111.7,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zstd-sys-2.1.3+zstd.1.5.7/zstd/lib/decompress/zstd_decompress_block.c": 74.6,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/check.rs": 71.9,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/mates.rs": 135.2,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/magic.rs": 179.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std_detect/src/detect/cache.rs": 81.5,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/table.rs": 159.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/map.rs": 47.7,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/attacks.rs": 145.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/sys/alloc/unix.rs": 71.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/maybe_uninit.rs": 153.6,
+      "/cargo/registry/25cdd57fae9f0462/hashbrown-0.17.1/src/raw.rs": 50.7,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/model_guide.rs": 34.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/hint.rs": 56.7,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/threats.rs": 61.9,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/types.rs": 126.4,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/rules.rs": 59.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/option.rs": 141.7,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/board.rs": 59.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/traits/double_ended.rs": 64.4,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/update.rs": 52.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/index_range.rs": 31.7,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/evaluate.rs": 51.9,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/index.rs": 160.3,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/threat.rs": 24.6,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/memory.rs": 48.7,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/accumulator.rs": 38.7,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/map.rs": 44.0,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/material.rs": 40.0,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/record.rs": 34.8,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/specialize.rs": 21.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs": 64.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/into_iter.rs": 24.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/sort/shared/smallsort.rs": 67.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/string.rs": 21.9,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/board.rs": 71.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/range.rs": 24.5,
+      "/cargo/registry/25cdd57fae9f0462/hashbrown-0.17.1/src/map.rs": 27.8,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/alloc.rs": 22.4,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/ser.rs": 19.3,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/exposure.rs": 16.8,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs": 19.3,
+      "/cargo/registry/25cdd57fae9f0462/hashbrown-0.17.1/src/control/bitmask.rs": 24.8,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/sort/unstable/heapsort.rs": 10.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/mod.rs": 5.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/boxed.rs": 14.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/bool.rs": 18.1,
+      "470MI.ed0ef322aad9bb5a-cgu.0": 19.0,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/walk.rs": 6.9,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/effects.rs": 7.7,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/impls.rs": 9.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/control_flow.rs": 3.9,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/enumerate.rs": 5.2,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/inputs.rs": 3.9,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1-check/src/run.rs": 13.1,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/nonzero.rs": 2.8,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/../../stdarch/crates/core_arch/src/x86/sse.rs": 6.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/unicode/unicode_data.rs": 2.6,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs": 6.5,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/moves/explosion.rs": 6.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/sync/atomic.rs": 3.9,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/traits/iterator.rs": 5.2,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs": 1.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/str/iter.rs": 3.9,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/navigate.rs": 6.5,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/spec_from_iter_nested.rs": 3.9,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/const_ptr.rs": 4.2,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/lib.rs": 6.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/char/methods.rs": 4.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/mod.rs": 3.9,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs": 6.8,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/number.rs": 2.0,
+      "/cargo/registry/25cdd57fae9f0462/hashbrown-0.17.1/src/control/tag.rs": 2.7,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/fmt.rs": 10.4,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/proofs.rs": 3.9,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/lib.rs": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/map/entry.rs": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/zip.rs": 3.9,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/fmt/mod.rs": 0.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/manually_drop.rs": 1.3,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/dfpn/mid.rs": 1.3,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/format.rs": 1.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/vec/set_len_on_drop.rs": 1.3,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs": 2.6,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/sort/shared/pivot.rs": 1.3,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/format/source.rs": 0.4,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/sort/unstable/mod.rs": 0.0,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/slice.rs": 0.0,
+      "/tmp/470M1-plan13/debug/crates/atomic-470m1/src/guide/nnue/rows.rs": 1.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/convert/num.rs": 1.3,
+      "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/../../stdarch/crates/core_arch/src/x86/avx2.rs": 0.0,
+      "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/crate_root.rs": 0.0
+     },
+     "outside_aligned_top_files": [
+      {
+       "file": "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/types.rs",
+       "cycles_per_node": 578.0
+      },
+      {
+       "file": "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/board.rs",
+       "cycles_per_node": 379.9
+      },
+      {
+       "file": "guide/nnue/shared.rs",
+       "cycles_per_node": 243.0
+      },
+      {
+       "file": "dfpn/simulate.rs",
+       "cycles_per_node": 212.9
+      },
+      {
+       "file": "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/position.rs",
+       "cycles_per_node": 212.3
+      },
+      {
+       "file": "moves/mod.rs",
+       "cycles_per_node": 211.7
+      },
+      {
+       "file": "dfpn/expand.rs",
+       "cycles_per_node": 211.2
+      },
+      {
+       "file": "dfpn/replay.rs",
+       "cycles_per_node": 208.8
+      },
+      {
+       "file": "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/movegen.rs",
+       "cycles_per_node": 206.1
+      },
+      {
+       "file": "/opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/magic.rs",
+       "cycles_per_node": 179.1
+      }
+     ],
+     "top_symbols": [
+      {
+       "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::mid",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 798.4,
+       "instructions_per_node": 2048.1,
+       "share": 0.0736
+      },
+      {
+       "symbol": "<atomic_470m1::moves::Mover>::legal",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 775.2,
+       "instructions_per_node": 1831.8,
+       "share": 0.0715
+      },
+      {
+       "symbol": "<atomic_470m1::dfpn::model_guide::ModelGuide as atomic_470m1::dfpn::guide::Guide>::step",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 747.2,
+       "instructions_per_node": 1857.5,
+       "share": 0.0689
+      },
+      {
+       "symbol": "atomic_470m1::guide::nnue::avx2::layer::change_rows",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 696.2,
+       "instructions_per_node": 2029.9,
+       "share": 0.0642
+      },
+      {
+       "symbol": "<atomic_470m1::board::Position>::pseudo_legal",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 680.1,
+       "instructions_per_node": 1749.7,
+       "share": 0.0627
+      },
+      {
+       "symbol": "<atomic_movegen::board::Board>::child_effect_with_occupancy",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 592.3,
+       "instructions_per_node": 1590.7,
+       "share": 0.0546
+      },
+      {
+       "symbol": "<atomic_470m1::moves::Mover>::plain",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 557.2,
+       "instructions_per_node": 1256.4,
+       "share": 0.0514
+      },
+      {
+       "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::evaluate",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 428.1,
+       "instructions_per_node": 1253.1,
+       "share": 0.0395
+      },
+      {
+       "symbol": "<atomic_470m1::moves::Mover>::exposes",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 358.9,
+       "instructions_per_node": 950.1,
+       "share": 0.0331
+      },
+      {
+       "symbol": "atomic_470m1::dfpn::numbers::combine",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 333.7,
+       "instructions_per_node": 860.2,
+       "share": 0.0308
+      },
+      {
+       "symbol": "<atomic_470m1::moves::Mover>::new",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 317.9,
+       "instructions_per_node": 815.3,
+       "share": 0.0293
+      },
+      {
+       "symbol": "atomic_470m1::guide::nnue::avx2::dense::first_layer",
+       "dso": "/tmp/470M1-plan13/debug/target/release/470MI",
+       "cycles_per_node": 296.1,
+       "instructions_per_node": 930.8,
+       "share": 0.0273
+      }
+     ]
+    }
+   },
+   "cycle_gap_per_node": 577.7,
+   "aligned_unit": {
+    "ref_cycles_per_node": 1558.6,
+    "cand_cycles_per_node": 1545.6,
+    "cycle_gap_per_node": -13.0,
+    "share_of_gap": -0.0225,
+    "ref_instructions_per_node": 4183.9,
+    "cand_instructions_per_node": 3905.6,
+    "instructions_gap_per_node": -278.3
+   },
+   "outside_aligned_unit": {
+    "ref_cycles_per_node": 8708.1,
+    "cand_cycles_per_node": 9298.8,
+    "cycle_gap_per_node": 590.7,
+    "instructions_gap_per_node": 764.8
+   },
+   "samples": {
+    "ref": 9164,
+    "cand": 9004
+   }
+  }
+ },
+ "stat_core": {
+  "ref": {
+   "cycles:u": 10308.266,
+   "instructions:u": 27841.033,
+   "branch-misses:u": 58.038,
+   "L1-dcache-load-misses:u": 609.856,
+   "cache-misses:u": 101.585,
+   "nodes": 325545
+  },
+  "cand": {
+   "cycles:u": 10875.619,
+   "instructions:u": 28316.589,
+   "branch-misses:u": 64.761,
+   "L1-dcache-load-misses:u": 606.57,
+   "cache-misses:u": 106.41,
+   "nodes": 304690
+  }
+ },
+ "gates": {
+  "samples_min": 9004,
+  "named_resolution_min": 1.0,
+  "debug_same_tree": true
+ }
+}

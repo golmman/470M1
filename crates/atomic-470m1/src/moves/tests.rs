@@ -130,6 +130,27 @@ fn evasion_context_matches_position_legal() {
     }
 }
 
+/// The checkers computation cached by `Mover` agrees with the position it
+/// was built from: quiet positions, a slider and a knight check, a double
+/// check, castling in check, a touched-king position and en passant.
+#[test]
+fn mover_in_check_matches_position() {
+    for fen in [
+        "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "rn2k2r/pp3ppp/2p5/3pP3/8/2N5/PPP2PPP/R3K2R w KQkq d6 0 1",
+        "r3k2r/8/8/3qQ3/8/8/8/R3K2R b KQkq - 0 1",
+        "4k3/8/8/8/4r3/8/8/R2BK3 w - - 0 1",
+        "4k3/8/8/8/8/5n2/8/R3K3 w - - 0 1",
+        "4k3/8/8/8/4r3/5n2/8/R3K2R w KQ - 0 1",
+        "4r1k1/8/8/8/8/8/8/4K2R w K - 0 1",
+        "k7/r5K1/8/3Pp3/8/8/8/8 w - e6 0 1",
+        "8/6kp/5n2/6P1/4N3/8/8/K7 b - - 0 1",
+    ] {
+        let pos = Position::from_fen(fen).unwrap();
+        assert_eq!(Mover::new(&pos).in_check(), pos.in_check(), "{fen}");
+    }
+}
+
 /// Random games, checking every move's scoring against the position it
 /// leads to, and the move list against the search's own helpers.
 #[test]

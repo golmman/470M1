@@ -106,6 +106,7 @@ impl ModelGuide {
     fn features(
         &self,
         pos: &Position,
+        mover: &Mover,
         attacker: Color,
         children: &[Child],
         plain: u32,
@@ -158,7 +159,7 @@ impl ModelGuide {
             clip(material as f32 / 3000.0),
             pos.occupied().count() as f32 / 32.0,
             f32::from(kings_touch),
-            f32::from(pos.in_check()),
+            f32::from(mover.in_check()),
             ln(moves) / 4.0,
             ln(forcing) / 3.0,
             strong.min(4) as f32 / 4.0,
@@ -191,7 +192,7 @@ impl Guide for ModelGuide {
     fn step(
         &mut self,
         pos: &Position,
-        _mover: &Mover,
+        mover: &Mover,
         attacker: Color,
         children: &[Child],
         plain: u32,
@@ -199,7 +200,7 @@ impl Guide for ModelGuide {
     ) -> Option<f32> {
         let attacking = pos.turn() == attacker;
         let value = self.network_value(pos, depth);
-        let features = self.features(pos, attacker, children, plain, value);
+        let features = self.features(pos, mover, attacker, children, plain, value);
         // The position's first layer, which `network_value` just transformed.
         let layer = self.model.reads_layer().then_some(&*self.transformed);
         let logit = |chance: f32| {

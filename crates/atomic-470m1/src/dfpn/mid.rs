@@ -45,15 +45,15 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
         }
         let mut children = std::mem::take(&mut self.buffers[level]);
         let depth = level as u32;
-        let step = self.children(pos, attacking, remaining, &mut children, depth);
-        if !attacking && known.is_none() && !children.is_empty() && !pos.in_check() {
+        let (step, in_check) = self.children(pos, attacking, remaining, &mut children, depth);
+        if !attacking && known.is_none() && !children.is_empty() && !in_check {
             self.replay_threat(pos, remaining, &mut children);
         }
         if children.is_empty() {
             self.buffers[level] = children;
             // A mate is settled before the search reaches it, except at the
             // root; anything else is a stalemate, a draw.
-            let value = if pos.in_check() {
+            let value = if in_check {
                 self.mated(pos).unwrap_or(Value::DRAWN)
             } else {
                 Value::DRAWN
