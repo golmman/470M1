@@ -122,7 +122,7 @@ pub(crate) struct ProveConfig {
     pub(crate) seconds: Option<Seconds>,
     pub(crate) log: Level,
     pub(crate) memory: Megabytes,
-    /// The learned guide's memo in MB; `None` is automatic, `Some(0)` off.
+    /// The learned guide's memo in MB; `None` is automatic (1 MB), `Some(0)` off.
     pub(crate) memo: Option<MemoMegabytes>,
     pub(crate) guide: Guide,
     pub(crate) model: PathBuf,

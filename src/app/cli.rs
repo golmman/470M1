@@ -72,7 +72,7 @@ pub(crate) struct ProveArgs {
     /// the search's memory label
     #[arg(long, value_name = "MB", allow_hyphen_values = true)]
     pub(crate) memory: Option<Megabytes>,
-    /// the learned guide's memo in MB; absent is automatic, 0 turns it off
+    /// the learned guide's memo in MB; absent is automatic (1 MB), 0 turns it off
     #[arg(long, value_name = "MB", allow_hyphen_values = true)]
     pub(crate) memo: Option<MemoMegabytes>,
     /// the move-ordering guide

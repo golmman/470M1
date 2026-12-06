@@ -25,6 +25,7 @@ binds only that initiative.
 | PD17 | Goal | Reference frozen | provari `v0.5.0` and `.pvr` v1, no re-pin date; an upgrade is an owner-triggered plan |
 | PD18 | Direction | Owner interface | decision levels; five-line owner summary; dashboard with one headline; goal readback; intent-only kickoff prompts |
 | PD19 | Goal | No fixed bench host | each session probes its machine; scores hold per host; a host change re-baselines without asking; no build-time CPU assumption |
+| PD20 | Detail | Memo default | the learned guide's automatic memo is 1 MB when the proof share has a surplus, else 0; `--memo` overrides |
 
 ## PD1 — Reference and goal metric
 
@@ -246,6 +247,20 @@ there against 1.63–1.89x on aarch64, so a score carried across hosts misleads.
 **Consequences.** The scoreboard and dashboard name each score's host; the
 open bench-host question is withdrawn; `-C target-cpu` builds stay
 diagnostics, never product rows.
+
+## PD20 — Memo default
+
+**Resolution (2026-12-06).** The learned guide's automatic memo is 1 MB when
+the proof share has a surplus above `proofs_needed`, else 0. `--memo` keeps
+its explicit override and 0 turns it off; the table stays 128 MB at the
+192 MB canonical budget.
+**Why.** The NEON/dotprod kernels made the network cheap enough that the
+32 MB memo's cache misses cost more than its saved work: `--memo 1` reads
+0.964 of `--memo 32` on four cells with identical trees, and the product row
+moves 1.0919 -> 1.0698. A 1 MB memo keeps most hits (plan16 census).
+**Consequences.** The `--memo` flag and its clamp are unchanged; the auto
+path's tests pin 192/10, 192/30, 192/60, 64 and 16 MB. A later plan may test
+a larger memo per host; it is a bench event, never a silent default.
 
 ## Carried forward from closed initiatives
 

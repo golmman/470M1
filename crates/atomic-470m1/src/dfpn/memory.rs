@@ -163,8 +163,10 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
 }
 
 /// The memo's automatic size: the proof share's surplus above the search's
-/// budget, at most this many megabytes.
-pub const AUTO_MEMO_MB: usize = 32;
+/// budget, at most this many megabytes. The guide's kernels made the network
+/// cheap enough that a larger memo's cache misses cost more than its saved
+/// work (plan16: 32 MB reads 0.964 of 1 MB on four cells, identical trees).
+pub const AUTO_MEMO_MB: usize = 1;
 
 /// How `--memory` divides between the table and the proofs: the proofs get
 /// what the search's budget needs (`proofs_needed`), up to three quarters,
@@ -208,8 +210,9 @@ pub struct MemoryPlan {
     pub memo_mb: usize,
 }
 
-/// `split`, then the memo's share: the proof surplus up to `AUTO_MEMO_MB` by
-/// default, or the largest power of two not above an explicit `--memo`.
+/// `split`, then the memo's share: 1 MB when the proof share has any surplus
+/// above `needed_mb`, else 0; or the largest power of two not above an
+/// explicit `--memo`.
 pub fn plan(memory_mb: usize, needed_mb: usize, memo: Option<usize>) -> MemoryPlan {
     let (table_mb, proofs_mb) = split(memory_mb, needed_mb);
     let room = proofs_mb.saturating_sub(1);
@@ -242,11 +245,27 @@ const MOST_ONE: usize = isize::MAX as usize >> 20;
 
 #[cfg(test)]
 mod tests {
-    use super::{plan, split};
+    use super::{MemoryPlan, plan, proofs_needed, split};
+
+    fn plan_of(table_mb: usize, proofs_mb: usize, memo_mb: usize) -> MemoryPlan {
+        MemoryPlan {
+            table_mb,
+            proofs_mb,
+            memo_mb,
+        }
+    }
 
     #[test]
     fn the_auto_memo_keeps_the_proofs_supplied_and_the_total_within_memory() {
-        for (memory, needed) in [(192, 15), (192, 45), (192, 90), (192, 0), (64, 10), (16, 1)] {
+        let cases = [
+            (192, proofs_needed(Some(10.0), None)),
+            (192, proofs_needed(Some(30.0), None)),
+            (192, proofs_needed(Some(60.0), None)),
+            (192, 0),
+            (64, 10),
+            (16, 1),
+        ];
+        for (memory, needed) in cases {
             let planned = plan(memory, needed, None);
             assert!(
                 planned.table_mb + planned.proofs_mb + planned.memo_mb <= memory,
@@ -256,12 +275,13 @@ mod tests {
                 planned.proofs_mb >= needed,
                 "{memory}/{needed}: {planned:?}"
             );
-            assert_eq!(planned.memo_mb % 2, 0, "{planned:?}");
         }
-        assert_eq!(plan(192, 15, None).memo_mb, 32);
-        assert_eq!(plan(192, 45, None).memo_mb, 16);
-        assert_eq!(plan(192, 90, None).memo_mb, 0);
-        assert_eq!(plan(192, 0, None).memo_mb, 32);
+        // 10 s and 30 s leave a surplus, so the memo is 1 MB; 60 s needs it all.
+        assert_eq!(plan(192, 15, None), plan_of(128, 63, 1));
+        assert_eq!(plan(192, 45, None), plan_of(128, 63, 1));
+        assert_eq!(plan(192, 90, None), plan_of(102, 90, 0));
+        assert_eq!(plan(64, 10, None), plan_of(32, 31, 1));
+        assert_eq!(plan(16, 1, None), plan_of(8, 7, 1));
     }
 
     #[test]

@@ -1,0 +1,250 @@
+{
+  "128": {
+    "model": {
+      "18985b7b1ff9": {
+        "wall": 2.844,
+        "found": true,
+        "mate": 28,
+        "nodes": 1295847,
+        "child_evals": 15660342,
+        "expansions": 1035372
+      },
+      "1afa6ba696a7": {
+        "wall": 5.366,
+        "found": true,
+        "mate": 37,
+        "nodes": 2395622,
+        "child_evals": 31416081,
+        "expansions": 1551904
+      },
+      "db6a741c723f": {
+        "wall": 1.398,
+        "found": true,
+        "mate": 20,
+        "nodes": 610730,
+        "child_evals": 8025821,
+        "expansions": 374151
+      },
+      "core": {
+        "wall": 0.745,
+        "found": true,
+        "mate": 15,
+        "nodes": 304690,
+        "child_evals": 3929183,
+        "expansions": 177479
+      }
+    },
+    "hand": {
+      "core": {
+        "wall": 0.492,
+        "found": true,
+        "mate": 14,
+        "nodes": 350430,
+        "child_evals": 3896430,
+        "expansions": 191557
+      },
+      "1eb80b92f92c": {
+        "wall": 0.163,
+        "found": true,
+        "mate": 18,
+        "nodes": 68692,
+        "child_evals": 904368,
+        "expansions": 53237
+      },
+      "db6a741c723f": {
+        "wall": 5.231,
+        "found": true,
+        "mate": 20,
+        "nodes": 3553009,
+        "child_evals": 44828946,
+        "expansions": 2487550
+      }
+    }
+  },
+  "144": {
+    "model": {
+      "18985b7b1ff9": {
+        "wall": 2.863,
+        "found": true,
+        "mate": 28,
+        "nodes": 1295845,
+        "child_evals": 15660301,
+        "expansions": 1035370
+      },
+      "1afa6ba696a7": {
+        "wall": 4.175,
+        "found": true,
+        "mate": 37,
+        "nodes": 1883961,
+        "child_evals": 24879822,
+        "expansions": 1226437
+      },
+      "db6a741c723f": {
+        "wall": 1.424,
+        "found": true,
+        "mate": 20,
+        "nodes": 610730,
+        "child_evals": 8025821,
+        "expansions": 374151
+      },
+      "core": {
+        "wall": 0.719,
+        "found": true,
+        "mate": 15,
+        "nodes": 304690,
+        "child_evals": 3929183,
+        "expansions": 177479
+      }
+    },
+    "hand": {
+      "core": {
+        "wall": 0.545,
+        "found": true,
+        "mate": 14,
+        "nodes": 350430,
+        "child_evals": 3896430,
+        "expansions": 191557
+      },
+      "1eb80b92f92c": {
+        "wall": 0.112,
+        "found": true,
+        "mate": 18,
+        "nodes": 68692,
+        "child_evals": 904368,
+        "expansions": 53237
+      },
+      "db6a741c723f": {
+        "wall": 5.428,
+        "found": true,
+        "mate": 20,
+        "nodes": 3670147,
+        "child_evals": 46216032,
+        "expansions": 2560782
+      }
+    }
+  },
+  "160": {
+    "model": {
+      "18985b7b1ff9": {
+        "wall": 2.848,
+        "found": true,
+        "mate": 28,
+        "nodes": 1295845,
+        "child_evals": 15660301,
+        "expansions": 1035370
+      },
+      "1afa6ba696a7": {
+        "wall": 4.191,
+        "found": true,
+        "mate": 37,
+        "nodes": 1883962,
+        "child_evals": 24879854,
+        "expansions": 1226438
+      },
+      "db6a741c723f": {
+        "wall": 1.392,
+        "found": true,
+        "mate": 20,
+        "nodes": 610730,
+        "child_evals": 8025821,
+        "expansions": 374151
+      },
+      "core": {
+        "wall": 0.711,
+        "found": true,
+        "mate": 15,
+        "nodes": 304690,
+        "child_evals": 3929183,
+        "expansions": 177479
+      }
+    },
+    "hand": {
+      "core": {
+        "wall": 0.496,
+        "found": true,
+        "mate": 14,
+        "nodes": 350430,
+        "child_evals": 3896430,
+        "expansions": 191557
+      },
+      "1eb80b92f92c": {
+        "wall": 0.167,
+        "found": true,
+        "mate": 18,
+        "nodes": 68692,
+        "child_evals": 904368,
+        "expansions": 53237
+      },
+      "db6a741c723f": {
+        "wall": 5.137,
+        "found": true,
+        "mate": 20,
+        "nodes": 3479710,
+        "child_evals": 43820236,
+        "expansions": 2413650
+      }
+    }
+  },
+  "176": {
+    "model": {
+      "18985b7b1ff9": {
+        "wall": 2.823,
+        "found": true,
+        "mate": 28,
+        "nodes": 1295845,
+        "child_evals": 15660301,
+        "expansions": 1035370
+      },
+      "1afa6ba696a7": {
+        "wall": 4.232,
+        "found": true,
+        "mate": 37,
+        "nodes": 1883959,
+        "child_evals": 24879762,
+        "expansions": 1226435
+      },
+      "db6a741c723f": {
+        "wall": 1.389,
+        "found": true,
+        "mate": 20,
+        "nodes": 610730,
+        "child_evals": 8025821,
+        "expansions": 374151
+      },
+      "core": {
+        "wall": 0.71,
+        "found": true,
+        "mate": 15,
+        "nodes": 304690,
+        "child_evals": 3929183,
+        "expansions": 177479
+      }
+    },
+    "hand": {
+      "core": {
+        "wall": 0.543,
+        "found": true,
+        "mate": 14,
+        "nodes": 350430,
+        "child_evals": 3896430,
+        "expansions": 191557
+      },
+      "1eb80b92f92c": {
+        "wall": 0.158,
+        "found": true,
+        "mate": 18,
+        "nodes": 68692,
+        "child_evals": 904368,
+        "expansions": 53237
+      },
+      "db6a741c723f": {
+        "wall": 5.187,
+        "found": true,
+        "mate": 20,
+        "nodes": 3479720,
+        "child_evals": 43821642,
+        "expansions": 2413660
+      }
+    }
+  }
+}

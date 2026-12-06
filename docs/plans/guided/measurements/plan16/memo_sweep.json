@@ -1,0 +1,352 @@
+{
+  "0": {
+    "18985b7b1ff9": {
+      "wall": 2.835,
+      "found": true,
+      "mate": 28,
+      "nodes": 1295847,
+      "child_evals": 15660342,
+      "expansions": 1035372,
+      "root": null,
+      "memo_mb": 0,
+      "memo_hits": 0,
+      "memo_lookups": 0
+    },
+    "1afa6ba696a7": {
+      "wall": 5.313,
+      "found": true,
+      "mate": 37,
+      "nodes": 2395622,
+      "child_evals": 31416081,
+      "expansions": 1551904,
+      "root": null,
+      "memo_mb": 0,
+      "memo_hits": 0,
+      "memo_lookups": 0
+    },
+    "db6a741c723f": {
+      "wall": 1.414,
+      "found": true,
+      "mate": 20,
+      "nodes": 610730,
+      "child_evals": 8025821,
+      "expansions": 374151,
+      "root": null,
+      "memo_mb": 0,
+      "memo_hits": 0,
+      "memo_lookups": 0
+    },
+    "core": {
+      "wall": 0.716,
+      "found": true,
+      "mate": 15,
+      "nodes": 304690,
+      "child_evals": 3929183,
+      "expansions": 177479,
+      "root": null,
+      "memo_mb": 0,
+      "memo_hits": 0,
+      "memo_lookups": 0
+    }
+  },
+  "1": {
+    "18985b7b1ff9": {
+      "wall": 2.826,
+      "found": true,
+      "mate": 28,
+      "nodes": 1295847,
+      "child_evals": 15660342,
+      "expansions": 1035372,
+      "root": null,
+      "memo_mb": 1,
+      "memo_hits": 264342,
+      "memo_lookups": 1035372
+    },
+    "1afa6ba696a7": {
+      "wall": 5.356,
+      "found": true,
+      "mate": 37,
+      "nodes": 2395622,
+      "child_evals": 31416081,
+      "expansions": 1551904,
+      "root": null,
+      "memo_mb": 1,
+      "memo_hits": 294547,
+      "memo_lookups": 1551904
+    },
+    "db6a741c723f": {
+      "wall": 1.403,
+      "found": true,
+      "mate": 20,
+      "nodes": 610730,
+      "child_evals": 8025821,
+      "expansions": 374151,
+      "root": null,
+      "memo_mb": 1,
+      "memo_hits": 81679,
+      "memo_lookups": 374151
+    },
+    "core": {
+      "wall": 0.713,
+      "found": true,
+      "mate": 15,
+      "nodes": 304690,
+      "child_evals": 3929183,
+      "expansions": 177479,
+      "root": null,
+      "memo_mb": 1,
+      "memo_hits": 36185,
+      "memo_lookups": 177479
+    }
+  },
+  "2": {
+    "18985b7b1ff9": {
+      "wall": 2.847,
+      "found": true,
+      "mate": 28,
+      "nodes": 1295847,
+      "child_evals": 15660342,
+      "expansions": 1035372,
+      "root": null,
+      "memo_mb": 2,
+      "memo_hits": 295001,
+      "memo_lookups": 1035372
+    },
+    "1afa6ba696a7": {
+      "wall": 5.427,
+      "found": true,
+      "mate": 37,
+      "nodes": 2395622,
+      "child_evals": 31416081,
+      "expansions": 1551904,
+      "root": null,
+      "memo_mb": 2,
+      "memo_hits": 325936,
+      "memo_lookups": 1551904
+    },
+    "db6a741c723f": {
+      "wall": 1.41,
+      "found": true,
+      "mate": 20,
+      "nodes": 610730,
+      "child_evals": 8025821,
+      "expansions": 374151,
+      "root": null,
+      "memo_mb": 2,
+      "memo_hits": 88478,
+      "memo_lookups": 374151
+    },
+    "core": {
+      "wall": 0.719,
+      "found": true,
+      "mate": 15,
+      "nodes": 304690,
+      "child_evals": 3929183,
+      "expansions": 177479,
+      "root": null,
+      "memo_mb": 2,
+      "memo_hits": 38347,
+      "memo_lookups": 177479
+    }
+  },
+  "4": {
+    "18985b7b1ff9": {
+      "wall": 2.833,
+      "found": true,
+      "mate": 28,
+      "nodes": 1295847,
+      "child_evals": 15660342,
+      "expansions": 1035372,
+      "root": null,
+      "memo_mb": 4,
+      "memo_hits": 318253,
+      "memo_lookups": 1035372
+    },
+    "1afa6ba696a7": {
+      "wall": 5.429,
+      "found": true,
+      "mate": 37,
+      "nodes": 2395622,
+      "child_evals": 31416081,
+      "expansions": 1551904,
+      "root": null,
+      "memo_mb": 4,
+      "memo_hits": 353370,
+      "memo_lookups": 1551904
+    },
+    "db6a741c723f": {
+      "wall": 1.442,
+      "found": true,
+      "mate": 20,
+      "nodes": 610730,
+      "child_evals": 8025821,
+      "expansions": 374151,
+      "root": null,
+      "memo_mb": 4,
+      "memo_hits": 92705,
+      "memo_lookups": 374151
+    },
+    "core": {
+      "wall": 0.728,
+      "found": true,
+      "mate": 15,
+      "nodes": 304690,
+      "child_evals": 3929183,
+      "expansions": 177479,
+      "root": null,
+      "memo_mb": 4,
+      "memo_hits": 39673,
+      "memo_lookups": 177479
+    }
+  },
+  "8": {
+    "18985b7b1ff9": {
+      "wall": 2.857,
+      "found": true,
+      "mate": 28,
+      "nodes": 1295847,
+      "child_evals": 15660342,
+      "expansions": 1035372,
+      "root": null,
+      "memo_mb": 8,
+      "memo_hits": 333034,
+      "memo_lookups": 1035372
+    },
+    "1afa6ba696a7": {
+      "wall": 5.464,
+      "found": true,
+      "mate": 37,
+      "nodes": 2395622,
+      "child_evals": 31416081,
+      "expansions": 1551904,
+      "root": null,
+      "memo_mb": 8,
+      "memo_hits": 374392,
+      "memo_lookups": 1551904
+    },
+    "db6a741c723f": {
+      "wall": 1.45,
+      "found": true,
+      "mate": 20,
+      "nodes": 610730,
+      "child_evals": 8025821,
+      "expansions": 374151,
+      "root": null,
+      "memo_mb": 8,
+      "memo_hits": 95396,
+      "memo_lookups": 374151
+    },
+    "core": {
+      "wall": 0.697,
+      "found": true,
+      "mate": 15,
+      "nodes": 304690,
+      "child_evals": 3929183,
+      "expansions": 177479,
+      "root": null,
+      "memo_mb": 8,
+      "memo_hits": 40422,
+      "memo_lookups": 177479
+    }
+  },
+  "16": {
+    "18985b7b1ff9": {
+      "wall": 2.888,
+      "found": true,
+      "mate": 28,
+      "nodes": 1295847,
+      "child_evals": 15660342,
+      "expansions": 1035372,
+      "root": null,
+      "memo_mb": 16,
+      "memo_hits": 341625,
+      "memo_lookups": 1035372
+    },
+    "1afa6ba696a7": {
+      "wall": 5.412,
+      "found": true,
+      "mate": 37,
+      "nodes": 2395622,
+      "child_evals": 31416081,
+      "expansions": 1551904,
+      "root": null,
+      "memo_mb": 16,
+      "memo_hits": 387388,
+      "memo_lookups": 1551904
+    },
+    "db6a741c723f": {
+      "wall": 1.446,
+      "found": true,
+      "mate": 20,
+      "nodes": 610730,
+      "child_evals": 8025821,
+      "expansions": 374151,
+      "root": null,
+      "memo_mb": 16,
+      "memo_hits": 96687,
+      "memo_lookups": 374151
+    },
+    "core": {
+      "wall": 0.691,
+      "found": true,
+      "mate": 15,
+      "nodes": 304690,
+      "child_evals": 3929183,
+      "expansions": 177479,
+      "root": null,
+      "memo_mb": 16,
+      "memo_hits": 40841,
+      "memo_lookups": 177479
+    }
+  },
+  "32": {
+    "18985b7b1ff9": {
+      "wall": 2.863,
+      "found": true,
+      "mate": 28,
+      "nodes": 1295847,
+      "child_evals": 15660342,
+      "expansions": 1035372,
+      "root": null,
+      "memo_mb": 32,
+      "memo_hits": 346517,
+      "memo_lookups": 1035372
+    },
+    "1afa6ba696a7": {
+      "wall": 5.446,
+      "found": true,
+      "mate": 37,
+      "nodes": 2395622,
+      "child_evals": 31416081,
+      "expansions": 1551904,
+      "root": null,
+      "memo_mb": 32,
+      "memo_hits": 395196,
+      "memo_lookups": 1551904
+    },
+    "db6a741c723f": {
+      "wall": 1.414,
+      "found": true,
+      "mate": 20,
+      "nodes": 610730,
+      "child_evals": 8025821,
+      "expansions": 374151,
+      "root": null,
+      "memo_mb": 32,
+      "memo_hits": 97396,
+      "memo_lookups": 374151
+    },
+    "core": {
+      "wall": 0.696,
+      "found": true,
+      "mate": 15,
+      "nodes": 304690,
+      "child_evals": 3929183,
+      "expansions": 177479,
+      "root": null,
+      "memo_mb": 32,
+      "memo_hits": 41073,
+      "memo_lookups": 177479
+    }
+  }
+}

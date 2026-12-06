@@ -1,0 +1,250 @@
+{
+  "cases": [
+    {
+      "case": "18985b7b1ff9 memo 1 vs 32 @ 60s/200k",
+      "equal": true,
+      "moved": {},
+      "a": {
+        "found": false,
+        "mate": null,
+        "nodes": 10145,
+        "child_evals": 200042,
+        "expansions": 7409,
+        "root": [
+          1152,
+          6287
+        ]
+      },
+      "b": {
+        "found": false,
+        "mate": null,
+        "nodes": 10145,
+        "child_evals": 200042,
+        "expansions": 7409,
+        "root": [
+          1152,
+          6287
+        ]
+      }
+    },
+    {
+      "case": "1afa6ba696a7 memo 1 vs 32 @ 60s/200k",
+      "equal": true,
+      "moved": {},
+      "a": {
+        "found": false,
+        "mate": null,
+        "nodes": 17099,
+        "child_evals": 200050,
+        "expansions": 8004,
+        "root": [
+          616,
+          5329
+        ]
+      },
+      "b": {
+        "found": false,
+        "mate": null,
+        "nodes": 17099,
+        "child_evals": 200050,
+        "expansions": 8004,
+        "root": [
+          616,
+          5329
+        ]
+      }
+    },
+    {
+      "case": "db6a741c723f memo 1 vs 32 @ 60s/200k",
+      "equal": true,
+      "moved": {},
+      "a": {
+        "found": false,
+        "mate": null,
+        "nodes": 14215,
+        "child_evals": 200045,
+        "expansions": 8572,
+        "root": [
+          1036,
+          4291
+        ]
+      },
+      "b": {
+        "found": false,
+        "mate": null,
+        "nodes": 14215,
+        "child_evals": 200045,
+        "expansions": 8572,
+        "root": [
+          1036,
+          4291
+        ]
+      }
+    },
+    {
+      "case": "core memo 1 vs 32 @ 60s/200k",
+      "equal": true,
+      "moved": {},
+      "a": {
+        "found": false,
+        "mate": null,
+        "nodes": 13559,
+        "child_evals": 200069,
+        "expansions": 7631,
+        "root": [
+          483,
+          9194
+        ]
+      },
+      "b": {
+        "found": false,
+        "mate": null,
+        "nodes": 13559,
+        "child_evals": 200069,
+        "expansions": 7631,
+        "root": [
+          483,
+          9194
+        ]
+      }
+    },
+    {
+      "case": "1eb80b92f92c memo 1 vs 32 @ 60s/200k",
+      "equal": true,
+      "moved": {},
+      "a": {
+        "found": true,
+        "mate": 23,
+        "nodes": 8631,
+        "child_evals": 102854,
+        "expansions": 5163,
+        "root": null
+      },
+      "b": {
+        "found": true,
+        "mate": 23,
+        "nodes": 8631,
+        "child_evals": 102854,
+        "expansions": 5163,
+        "root": null
+      }
+    },
+    {
+      "case": "18985b7b1ff9 memo 1 vs 32 @ 10s",
+      "equal": true,
+      "moved": {},
+      "a": {
+        "found": true,
+        "mate": 28,
+        "nodes": 1295847,
+        "child_evals": 15660342,
+        "expansions": 1035372,
+        "root": null,
+        "proof_sha256": "d0044232d971c38a08d89fb1da14c4deb427148a11d5c131adb8a088209dbcee"
+      },
+      "b": {
+        "found": true,
+        "mate": 28,
+        "nodes": 1295847,
+        "child_evals": 15660342,
+        "expansions": 1035372,
+        "root": null,
+        "proof_sha256": "d0044232d971c38a08d89fb1da14c4deb427148a11d5c131adb8a088209dbcee"
+      }
+    },
+    {
+      "case": "1afa6ba696a7 memo 1 vs 32 @ 10s",
+      "equal": true,
+      "moved": {},
+      "a": {
+        "found": true,
+        "mate": 37,
+        "nodes": 2395622,
+        "child_evals": 31416081,
+        "expansions": 1551904,
+        "root": null,
+        "proof_sha256": "0edec914f67d7a876f29ab7e36e1a117332d6f1257de22fdd6c1c3f4100b8897"
+      },
+      "b": {
+        "found": true,
+        "mate": 37,
+        "nodes": 2395622,
+        "child_evals": 31416081,
+        "expansions": 1551904,
+        "root": null,
+        "proof_sha256": "0edec914f67d7a876f29ab7e36e1a117332d6f1257de22fdd6c1c3f4100b8897"
+      }
+    },
+    {
+      "case": "db6a741c723f memo 1 vs 32 @ 10s",
+      "equal": true,
+      "moved": {},
+      "a": {
+        "found": true,
+        "mate": 20,
+        "nodes": 610730,
+        "child_evals": 8025821,
+        "expansions": 374151,
+        "root": null,
+        "proof_sha256": "0f5cf9af31b85dfb6079e6eb4e98f9dfbe4aa6e43e281b1c5d58cb966c3d0b59"
+      },
+      "b": {
+        "found": true,
+        "mate": 20,
+        "nodes": 610730,
+        "child_evals": 8025821,
+        "expansions": 374151,
+        "root": null,
+        "proof_sha256": "0f5cf9af31b85dfb6079e6eb4e98f9dfbe4aa6e43e281b1c5d58cb966c3d0b59"
+      }
+    },
+    {
+      "case": "core memo 1 vs 32 @ 10s",
+      "equal": true,
+      "moved": {},
+      "a": {
+        "found": true,
+        "mate": 15,
+        "nodes": 304690,
+        "child_evals": 3929183,
+        "expansions": 177479,
+        "root": null,
+        "proof_sha256": "512eb76da964928b95e0138418dede05108cae084f16afbb13daa9a1a07334c5"
+      },
+      "b": {
+        "found": true,
+        "mate": 15,
+        "nodes": 304690,
+        "child_evals": 3929183,
+        "expansions": 177479,
+        "root": null,
+        "proof_sha256": "512eb76da964928b95e0138418dede05108cae084f16afbb13daa9a1a07334c5"
+      }
+    },
+    {
+      "case": "1eb80b92f92c memo 1 vs 32 @ 10s",
+      "equal": true,
+      "moved": {},
+      "a": {
+        "found": true,
+        "mate": 23,
+        "nodes": 8631,
+        "child_evals": 102854,
+        "expansions": 5163,
+        "root": null,
+        "proof_sha256": "64feec6a13ae7463ac23e8bc7a68df4badee42c3e4ddc3e00f2bab1a55446f65"
+      },
+      "b": {
+        "found": true,
+        "mate": 23,
+        "nodes": 8631,
+        "child_evals": 102854,
+        "expansions": 5163,
+        "root": null,
+        "proof_sha256": "64feec6a13ae7463ac23e8bc7a68df4badee42c3e4ddc3e00f2bab1a55446f65"
+      }
+    }
+  ],
+  "failed": [],
+  "passed": true
+}

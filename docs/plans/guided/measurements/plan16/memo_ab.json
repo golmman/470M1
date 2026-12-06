@@ -1,0 +1,158 @@
+{
+  "cells": {
+    "18985b7b1ff9": {
+      "memo32": {
+        "wall": 2.867,
+        "mate": 28,
+        "found": true,
+        "nodes": 1295847,
+        "child_evals": 15660342,
+        "expansions": 1035372,
+        "root": null,
+        "memo_mb": 32,
+        "memo_hits": 346517,
+        "memo_lookups": 1035372,
+        "walls": [
+          2.862,
+          2.897,
+          2.867
+        ]
+      },
+      "memo1": {
+        "wall": 2.822,
+        "mate": 28,
+        "found": true,
+        "nodes": 1295847,
+        "child_evals": 15660342,
+        "expansions": 1035372,
+        "root": null,
+        "memo_mb": 1,
+        "memo_hits": 264342,
+        "memo_lookups": 1035372,
+        "walls": [
+          2.856,
+          2.822,
+          2.802
+        ]
+      },
+      "factor": 0.9843041506801535,
+      "tree_equal": true
+    },
+    "1afa6ba696a7": {
+      "memo32": {
+        "wall": 5.443,
+        "mate": 37,
+        "found": true,
+        "nodes": 2395622,
+        "child_evals": 31416081,
+        "expansions": 1551904,
+        "root": null,
+        "memo_mb": 32,
+        "memo_hits": 395196,
+        "memo_lookups": 1551904,
+        "walls": [
+          5.446,
+          5.435,
+          5.443
+        ]
+      },
+      "memo1": {
+        "wall": 5.318,
+        "mate": 37,
+        "found": true,
+        "nodes": 2395622,
+        "child_evals": 31416081,
+        "expansions": 1551904,
+        "root": null,
+        "memo_mb": 1,
+        "memo_hits": 294547,
+        "memo_lookups": 1551904,
+        "walls": [
+          5.318,
+          5.318,
+          5.353
+        ]
+      },
+      "factor": 0.977034723498071,
+      "tree_equal": true
+    },
+    "db6a741c723f": {
+      "memo32": {
+        "wall": 1.446,
+        "mate": 20,
+        "found": true,
+        "nodes": 610730,
+        "child_evals": 8025821,
+        "expansions": 374151,
+        "root": null,
+        "memo_mb": 32,
+        "memo_hits": 97396,
+        "memo_lookups": 374151,
+        "walls": [
+          1.496,
+          1.446,
+          1.414
+        ]
+      },
+      "memo1": {
+        "wall": 1.384,
+        "mate": 20,
+        "found": true,
+        "nodes": 610730,
+        "child_evals": 8025821,
+        "expansions": 374151,
+        "root": null,
+        "memo_mb": 1,
+        "memo_hits": 81679,
+        "memo_lookups": 374151,
+        "walls": [
+          1.383,
+          1.384,
+          1.414
+        ]
+      },
+      "factor": 0.9571230982019363,
+      "tree_equal": true
+    },
+    "core": {
+      "memo32": {
+        "wall": 0.724,
+        "mate": 15,
+        "found": true,
+        "nodes": 304690,
+        "child_evals": 3929183,
+        "expansions": 177479,
+        "root": null,
+        "memo_mb": 32,
+        "memo_hits": 41073,
+        "memo_lookups": 177479,
+        "walls": [
+          0.727,
+          0.724,
+          0.695
+        ]
+      },
+      "memo1": {
+        "wall": 0.68,
+        "mate": 15,
+        "found": true,
+        "nodes": 304690,
+        "child_evals": 3929183,
+        "expansions": 177479,
+        "root": null,
+        "memo_mb": 1,
+        "memo_hits": 36185,
+        "memo_lookups": 177479,
+        "walls": [
+          0.692,
+          0.68,
+          0.68
+        ]
+      },
+      "factor": 0.9392265193370166,
+      "tree_equal": true
+    }
+  },
+  "geomean": 0.9642604734310227,
+  "all_tree_equal": true
+}

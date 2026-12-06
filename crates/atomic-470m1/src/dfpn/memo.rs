@@ -6,7 +6,8 @@
 //! dense stacks a second time. The search's tree, numbers and proof bytes do
 //! not see the memo: a hit returns what a fresh computation returns, to the
 //! bit. The memo is a direct-mapped side table outside `--memory`'s table and
-//! proof split; `memory::plan` sizes it from the proof share's surplus.
+//! proof split; `memory::plan` gives it 1 MB when the proof share has a
+//! surplus, else nothing.
 //!
 //! The accumulator is still followed on every expansion, because the line's
 //! child accumulators are inherited from it. Only the transform-derived part
@@ -104,15 +105,14 @@ impl Memo {
     }
 }
 
-/// The memo's auto size: the proof share's surplus above what the search's
-/// budget needs, at most [`AUTO_MEMO_MB`].
+/// The memo's auto size: 1 MB when the proof share has a surplus above what
+/// the search's budget needs, else 0. A 1 MB memo keeps most of the hits in
+/// cache; larger ones miss more than they save (plan16 census).
 pub(super) fn auto_mb(proofs_mb: usize, needed_mb: usize) -> usize {
-    let surplus = proofs_mb.saturating_sub(needed_mb).min(AUTO_MEMO_MB);
-    // `Memo` keeps a power of two of entries, so subtract only what it takes.
-    if surplus == 0 {
-        0
+    if proofs_mb > needed_mb {
+        AUTO_MEMO_MB
     } else {
-        1usize << (usize::BITS - 1 - surplus.leading_zeros())
+        0
     }
 }
 
@@ -146,10 +146,11 @@ mod tests {
     }
 
     #[test]
-    fn auto_uses_the_surplus_up_to_the_cap() {
-        assert_eq!(auto_mb(64, 15), 32);
-        assert_eq!(auto_mb(64, 45), 16);
+    fn auto_uses_one_megabyte_when_the_proofs_have_a_surplus() {
+        assert_eq!(auto_mb(64, 15), 1);
+        assert_eq!(auto_mb(64, 45), 1);
         assert_eq!(auto_mb(90, 90), 0);
-        assert_eq!(auto_mb(64, 0), 32);
+        assert_eq!(auto_mb(64, 0), 1);
+        assert_eq!(auto_mb(1, 0), 1);
     }
 }

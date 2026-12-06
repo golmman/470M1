@@ -1,0 +1,558 @@
+{
+  "core": {
+    "32": {
+      "top": [
+        {
+          "share": 11.9,
+          "symbol": "<atomic_470m1::dfpn::model_guide::ModelGuide"
+        },
+        {
+          "share": 8.37,
+          "symbol": "<atomic_470m1::guide::nnue::stacks::Network>::follow"
+        },
+        {
+          "share": 7.7,
+          "symbol": "<atomic_470m1::board::Position>::pseudo_legal"
+        },
+        {
+          "share": 6.85,
+          "symbol": "<atomic_movegen::board::Board>::child_effect_with_occupancy"
+        },
+        {
+          "share": 6.26,
+          "symbol": "atomic_470m1::dfpn::numbers::combine"
+        },
+        {
+          "share": 5.4,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 5.29,
+          "symbol": "<atomic_470m1::moves::Mover>::legal"
+        },
+        {
+          "share": 5.24,
+          "symbol": "<atomic_470m1::moves::Mover>::exposes"
+        },
+        {
+          "share": 4.19,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 3.91,
+          "symbol": "<atomic_470m1::moves::Mover>::plain"
+        },
+        {
+          "share": 3.33,
+          "symbol": "<atomic_470m1::moves::Mover>::new"
+        },
+        {
+          "share": 2.82,
+          "symbol": "atomic_470m1::guide::nnue::neon::dense::first_layer"
+        },
+        {
+          "share": 2.18,
+          "symbol": "<atomic_470m1::board::Position>::play"
+        },
+        {
+          "share": 1.87,
+          "symbol": "<atomic_470m1::moves::Mover>::gives_check"
+        },
+        {
+          "share": 1.8,
+          "symbol": "<atomic_470m1::board::Position>::attackers_to"
+        },
+        {
+          "share": 1.55,
+          "symbol": "<atomic_470m1::proofs::Proofs>::get"
+        },
+        {
+          "share": 1.55,
+          "symbol": "atomic_470m1::moves::material::replies"
+        },
+        {
+          "share": 1.27,
+          "symbol": "atomic_movegen::position::legal_in::<atomic_movegen::position::LegalNode>"
+        },
+        {
+          "share": 1.27,
+          "symbol": "<atomic_470m1::guide::nnue::board::Board>::row"
+        },
+        {
+          "share": 1.22,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 1.19,
+          "symbol": "atomic_movegen::board::castling_rights_after"
+        },
+        {
+          "share": 1.12,
+          "symbol": "<atomic_movegen::position::PositionView>::blast_casualties"
+        },
+        {
+          "share": 1.1,
+          "symbol": "__memcpy_generic"
+        },
+        {
+          "share": 0.87,
+          "symbol": "<atomic_470m1::guide::nnue::stacks::Network>::sum_threats"
+        },
+        {
+          "share": 0.8,
+          "symbol": "atomic_470m1::dfpn::numbers::scale"
+        },
+        {
+          "share": 0.69,
+          "symbol": "<atomic_470m1::moves::Mover>::connectable"
+        },
+        {
+          "share": 0.69,
+          "symbol": "<atomic_470m1::moves::Mover>::threats"
+        },
+        {
+          "share": 0.68,
+          "symbol": "atomic_470m1::guide::nnue::neon::dense::later_layers"
+        },
+        {
+          "share": 0.62,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 0.62,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 0.61,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 0.58,
+          "symbol": "logf@@GLIBC_2.27"
+        },
+        {
+          "share": 0.58,
+          "symbol": "<atomic_470m1::guide::nnue::stacks::Network>::restart_piece_squares"
+        },
+        {
+          "share": 0.54,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 0.54,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        }
+      ]
+    },
+    "1": {
+      "top": [
+        {
+          "share": 10.34,
+          "symbol": "<atomic_470m1::dfpn::model_guide::ModelGuide"
+        },
+        {
+          "share": 7.7,
+          "symbol": "<atomic_470m1::guide::nnue::stacks::Network>::follow"
+        },
+        {
+          "share": 7.51,
+          "symbol": "<atomic_470m1::board::Position>::pseudo_legal"
+        },
+        {
+          "share": 6.63,
+          "symbol": "<atomic_470m1::moves::Mover>::legal"
+        },
+        {
+          "share": 5.93,
+          "symbol": "atomic_470m1::dfpn::numbers::combine"
+        },
+        {
+          "share": 5.82,
+          "symbol": "<atomic_movegen::board::Board>::child_effect_with_occupancy"
+        },
+        {
+          "share": 5.74,
+          "symbol": "<atomic_470m1::moves::Mover>::exposes"
+        },
+        {
+          "share": 4.63,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 4.52,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 4.15,
+          "symbol": "atomic_470m1::guide::nnue::neon::dense::first_layer"
+        },
+        {
+          "share": 4.03,
+          "symbol": "<atomic_470m1::moves::Mover>::plain"
+        },
+        {
+          "share": 2.9,
+          "symbol": "<atomic_470m1::moves::Mover>::new"
+        },
+        {
+          "share": 2.76,
+          "symbol": "<atomic_470m1::board::Position>::play"
+        },
+        {
+          "share": 2.0,
+          "symbol": "<atomic_470m1::board::Position>::attackers_to"
+        },
+        {
+          "share": 1.93,
+          "symbol": "atomic_470m1::moves::material::replies"
+        },
+        {
+          "share": 1.85,
+          "symbol": "<atomic_470m1::moves::Mover>::gives_check"
+        },
+        {
+          "share": 1.78,
+          "symbol": "<atomic_470m1::proofs::Proofs>::get"
+        },
+        {
+          "share": 1.56,
+          "symbol": "atomic_movegen::board::castling_rights_after"
+        },
+        {
+          "share": 1.56,
+          "symbol": "atomic_movegen::position::legal_in::<atomic_movegen::position::LegalNode>"
+        },
+        {
+          "share": 1.22,
+          "symbol": "<atomic_movegen::position::PositionView>::blast_casualties"
+        },
+        {
+          "share": 1.15,
+          "symbol": "<atomic_470m1::guide::nnue::board::Board>::row"
+        },
+        {
+          "share": 1.07,
+          "symbol": "__memcpy_generic"
+        },
+        {
+          "share": 0.89,
+          "symbol": "<atomic_470m1::guide::nnue::stacks::Network>::sum_threats"
+        },
+        {
+          "share": 0.88,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 0.85,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 0.85,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 0.71,
+          "symbol": "atomic_470m1::guide::nnue::neon::dense::later_layers"
+        },
+        {
+          "share": 0.7,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 0.63,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 0.59,
+          "symbol": "atomic_470m1::dfpn::numbers::scale"
+        },
+        {
+          "share": 0.59,
+          "symbol": "<atomic_470m1::guide::nnue::stacks::Network>::restart_piece_squares"
+        }
+      ]
+    }
+  },
+  "dfc0cc9f9cf8": {
+    "32": {
+      "top": [
+        {
+          "share": 13.24,
+          "symbol": "<atomic_470m1::dfpn::model_guide::ModelGuide"
+        },
+        {
+          "share": 9.0,
+          "symbol": "<atomic_470m1::guide::nnue::stacks::Network>::follow"
+        },
+        {
+          "share": 7.19,
+          "symbol": "atomic_470m1::dfpn::numbers::combine"
+        },
+        {
+          "share": 5.96,
+          "symbol": "<atomic_movegen::board::Board>::child_effect_with_occupancy"
+        },
+        {
+          "share": 5.79,
+          "symbol": "<atomic_470m1::moves::Mover>::exposes"
+        },
+        {
+          "share": 5.77,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 5.49,
+          "symbol": "<atomic_470m1::board::Position>::pseudo_legal"
+        },
+        {
+          "share": 4.73,
+          "symbol": "<atomic_470m1::moves::Mover>::plain"
+        },
+        {
+          "share": 4.48,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 4.39,
+          "symbol": "<atomic_470m1::moves::Mover>::legal"
+        },
+        {
+          "share": 3.41,
+          "symbol": "atomic_470m1::guide::nnue::neon::dense::first_layer"
+        },
+        {
+          "share": 2.82,
+          "symbol": "<atomic_470m1::moves::Mover>::new"
+        },
+        {
+          "share": 2.44,
+          "symbol": "<atomic_470m1::board::Position>::attackers_to"
+        },
+        {
+          "share": 2.05,
+          "symbol": "<atomic_470m1::board::Position>::play"
+        },
+        {
+          "share": 1.94,
+          "symbol": "<atomic_470m1::moves::Mover>::gives_check"
+        },
+        {
+          "share": 1.37,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 1.18,
+          "symbol": "<atomic_470m1::moves::Mover>::threats"
+        },
+        {
+          "share": 1.17,
+          "symbol": "atomic_movegen::board::castling_rights_after"
+        },
+        {
+          "share": 1.05,
+          "symbol": "<atomic_movegen::position::PositionView>::blast_casualties"
+        },
+        {
+          "share": 1.04,
+          "symbol": "<atomic_470m1::guide::nnue::board::Board>::row"
+        },
+        {
+          "share": 1.03,
+          "symbol": "__memcpy_generic"
+        },
+        {
+          "share": 1.02,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 1.0,
+          "symbol": "<atomic_470m1::guide::nnue::stacks::Network>::restart_piece_squares"
+        },
+        {
+          "share": 0.93,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 0.89,
+          "symbol": "<atomic_470m1::proofs::Proofs>::get"
+        },
+        {
+          "share": 0.87,
+          "symbol": "atomic_470m1::moves::material::replies"
+        },
+        {
+          "share": 0.77,
+          "symbol": "atomic_470m1::guide::nnue::neon::dense::later_layers"
+        },
+        {
+          "share": 0.77,
+          "symbol": "atomic_470m1::dfpn::numbers::scale"
+        },
+        {
+          "share": 0.74,
+          "symbol": "atomic_movegen::position::legal_in::<atomic_movegen::position::LegalNode>"
+        },
+        {
+          "share": 0.67,
+          "symbol": "<atomic_470m1::table::Table>::get"
+        },
+        {
+          "share": 0.57,
+          "symbol": "logf@@GLIBC_2.27"
+        },
+        {
+          "share": 0.56,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 0.55,
+          "symbol": "<atomic_470m1::moves::Mover>::connectable"
+        },
+        {
+          "share": 0.52,
+          "symbol": "<atomic_movegen::board::Board>::populate_state"
+        }
+      ]
+    },
+    "1": {
+      "top": [
+        {
+          "share": 11.05,
+          "symbol": "<atomic_470m1::dfpn::model_guide::ModelGuide"
+        },
+        {
+          "share": 9.06,
+          "symbol": "<atomic_470m1::guide::nnue::stacks::Network>::follow"
+        },
+        {
+          "share": 7.82,
+          "symbol": "atomic_470m1::dfpn::numbers::combine"
+        },
+        {
+          "share": 5.96,
+          "symbol": "<atomic_movegen::board::Board>::child_effect_with_occupancy"
+        },
+        {
+          "share": 5.86,
+          "symbol": "<atomic_470m1::board::Position>::pseudo_legal"
+        },
+        {
+          "share": 5.81,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 5.78,
+          "symbol": "<atomic_470m1::moves::Mover>::exposes"
+        },
+        {
+          "share": 4.76,
+          "symbol": "<atomic_470m1::moves::Mover>::plain"
+        },
+        {
+          "share": 4.57,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 4.24,
+          "symbol": "<atomic_470m1::moves::Mover>::legal"
+        },
+        {
+          "share": 3.34,
+          "symbol": "atomic_470m1::guide::nnue::neon::dense::first_layer"
+        },
+        {
+          "share": 2.84,
+          "symbol": "<atomic_470m1::board::Position>::attackers_to"
+        },
+        {
+          "share": 2.72,
+          "symbol": "<atomic_470m1::moves::Mover>::new"
+        },
+        {
+          "share": 2.16,
+          "symbol": "<atomic_470m1::board::Position>::play"
+        },
+        {
+          "share": 2.01,
+          "symbol": "<atomic_470m1::moves::Mover>::gives_check"
+        },
+        {
+          "share": 1.45,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 1.24,
+          "symbol": "<atomic_470m1::moves::Mover>::threats"
+        },
+        {
+          "share": 1.2,
+          "symbol": "<atomic_movegen::position::PositionView>::blast_casualties"
+        },
+        {
+          "share": 1.18,
+          "symbol": "atomic_movegen::board::castling_rights_after"
+        },
+        {
+          "share": 1.1,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 1.05,
+          "symbol": "__memcpy_generic"
+        },
+        {
+          "share": 1.04,
+          "symbol": "<atomic_470m1::guide::nnue::board::Board>::row"
+        },
+        {
+          "share": 1.01,
+          "symbol": "<atomic_470m1::proofs::Proofs>::get"
+        },
+        {
+          "share": 0.98,
+          "symbol": "<atomic_470m1::guide::nnue::stacks::Network>::restart_piece_squares"
+        },
+        {
+          "share": 0.94,
+          "symbol": "atomic_470m1::guide::nnue::neon::dense::later_layers"
+        },
+        {
+          "share": 0.92,
+          "symbol": "atomic_470m1::moves::material::replies"
+        },
+        {
+          "share": 0.89,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 0.81,
+          "symbol": "atomic_movegen::position::legal_in::<atomic_movegen::position::LegalNode>"
+        },
+        {
+          "share": 0.74,
+          "symbol": "<atomic_470m1::table::Table>::get"
+        },
+        {
+          "share": 0.73,
+          "symbol": "atomic_470m1::dfpn::numbers::scale"
+        },
+        {
+          "share": 0.62,
+          "symbol": "<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide,"
+        },
+        {
+          "share": 0.59,
+          "symbol": "logf@@GLIBC_2.27"
+        },
+        {
+          "share": 0.56,
+          "symbol": "<atomic_movegen::board::Board>::populate_state"
+        },
+        {
+          "share": 0.5,
+          "symbol": "<atomic_470m1::moves::Mover>::connectable"
+        }
+      ]
+    }
+  }
+}

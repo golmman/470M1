@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "case": "core hand @ 60s/100M",
+      "equal": true,
+      "moved": {},
+      "a": {
+        "found": true,
+        "mate": 14,
+        "nodes": 350430,
+        "child_evals": 3896430,
+        "expansions": 191557,
+        "root": null,
+        "proof_sha256": "714723211c7a024663881606b621b250234c83b92df9290ab3311396e0cb54b3"
+      },
+      "b": {
+        "found": true,
+        "mate": 14,
+        "nodes": 350430,
+        "child_evals": 3896430,
+        "expansions": 191557,
+        "root": null,
+        "proof_sha256": "714723211c7a024663881606b621b250234c83b92df9290ab3311396e0cb54b3"
+      }
+    },
+    {
+      "case": "1eb80b92f92c hand @ 60s/100M",
+      "equal": true,
+      "moved": {},
+      "a": {
+        "found": true,
+        "mate": 18,
+        "nodes": 68692,
+        "child_evals": 904368,
+        "expansions": 53237,
+        "root": null,
+        "proof_sha256": "32ffb30d96ccb172d406faeee0c8f1c33c31b4bb2944bb463ca9ba89b9918684"
+      },
+      "b": {
+        "found": true,
+        "mate": 18,
+        "nodes": 68692,
+        "child_evals": 904368,
+        "expansions": 53237,
+        "root": null,
+        "proof_sha256": "32ffb30d96ccb172d406faeee0c8f1c33c31b4bb2944bb463ca9ba89b9918684"
+      }
+    },
+    {
+      "case": "db6a741c723f hand @ 60s/100M",
+      "equal": true,
+      "moved": {},
+      "a": {
+        "found": true,
+        "mate": 22,
+        "nodes": 3449150,
+        "child_evals": 43504963,
+        "expansions": 2404780,
+        "root": null,
+        "proof_sha256": "a8cc8ef70a7ca0ef8383908df2cae62fb29caa4932c86d54db0c120173dc4268"
+      },
+      "b": {
+        "found": true,
+        "mate": 22,
+        "nodes": 3449150,
+        "child_evals": 43504963,
+        "expansions": 2404780,
+        "root": null,
+        "proof_sha256": "a8cc8ef70a7ca0ef8383908df2cae62fb29caa4932c86d54db0c120173dc4268"
+      }
+    }
+  ],
+  "failed": [],
+  "passed": true
+}

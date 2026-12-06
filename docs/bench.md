@@ -69,7 +69,7 @@ a plan on another host re-reads the lines it compares against first
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |
 | **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults, 1 thread | `<= 0.5` | 1.519 | 19/24 vs 23/24 | guided plan9 (aarch64) |
-| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (learned guide) | `< 1.0` | 1.0919 | 19/20 vs 20/20 | guided plan15 (aarch64) |
+| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (learned guide) | `< 1.0` | 1.0698 | 19/20 vs 20/20 | guided plan16 (aarch64) |
 | `guided` step | model, 1 thread (`matched-v1`) | `--guide model` | `< 1.0` | 1.592 | 19/20 vs 20/20 | guided plan4 |
 | held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 1.461 | 5/5 | guided plan4 |
 | guard | hand, 1 thread | `--guide hand` | `<= 1.05` | 1.006 | 3/3 vs 3/3 | guided plan4 |
@@ -464,6 +464,7 @@ belong in its footnote or in the plan's `measurements/planN/README.md`.
 | guided plan11 | 2026-12-02 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 19/20 | **1.0664** |
 | guided plan14 | 2026-12-03 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 19/20 | **1.5716** |
 | guided plan15 | 2026-12-06 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 19/20 | **1.0919** |
+| guided plan16 | 2026-12-06 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 19/20 | **1.0698** |
 
 Foundation plan1 footnote. **Row A (`matched-v1`)**: reference `--guide model`,
 one thread, no tablebases; candidate `--guide hand`, same cap and memory;
@@ -766,6 +767,38 @@ the guide at 32.3% of `Ir` before (dense stacks 21.9%) and 15.7% after (dense
 6.1%). `P = 4`, `N = 1`, cap 10 s, memory 192 MB, seed 0.
 See `plans/guided/report15.md` and `plans/guided/measurements/plan15/`.
 
+Guided plan16 footnote. **Memo row (`G8`), aarch64, not a search change.**
+The learned guide's automatic memo falls from 32 MB to 1 MB when the proof
+share has a surplus, else 0; `--memo` keeps its explicit override. Host
+`f2b6c2efbcae`, the same aarch64 M1 as plan15, so the comparison is the
+1.0919 row and no re-baseline is needed. Reference `m1t` (model, one thread,
+3-4-5), candidate the `bundled-data` default with the 1 MB memo; 3
+interleaved repeats. Coverage **19/20**; geomean **1.0698** over the 19
+claimed cells in cell-id order 1.1354 / 0.9762 / 1.0184 / 0.8288 / 0.9139 /
+0.9906 / 1.2598 / 0.9013 / 1.2553 / 0.7127 / 1.0128 / 1.1250 / 1.3257 /
+1.2200 / 0.9691 / 1.1291 / 1.3248 / 1.4821 / 1.0582; censored
+`1051b3d28a27` bound 1.1091; no unstable cell. Lengths vs mates 28/23, 37/37,
+23/23, 18/18, 13/15, 17/17, 29/25, 17/21, 31/24, 27/35, 11/11, 7/7, 31/31,
+37/36, 13/13, 20/19, 24/24, 34/32, 7/7; `child_evals` 15.66M / 31.42M /
+0.10M / 1.84M / 0.39M / 0.87M / 11.59M / 3.75M / 22.86M / 30.11M / 0.08M /
+0.02M / 31.93M / 47.48M / 0.78M / 8.03M / 19.76M / 28.08M / 0.002M. Every
+claim (19/19) was accepted by both checkers; every reference proof (19/19)
+by `provari check` with tablebases. **Held-out, after strong:** 5/5, geomean
+**0.9872**, delta −0.0826; every claim accepted. **Guard:** `--guide hand`
+3/3, geomean **0.9542**; candidate vs baseline 3/3 with identical counters
+(`core` 1.005, `db6a` 1.000; the 0.12 s `1eb` cell is bimodal and lifts the
+geomean to 1.0698). **Memo:** `--memo 1` against `--memo 32` on the four
+cells is geomean **0.9643**, trees identical; the size sweep puts 1 MB at
+**0.9982** of 0 MB. The four-cell wall, baseline `git archive HEAD` against
+the candidate, is 0.9767 / 0.9882 / 0.9842 / 0.9808 (`18985` / `1afa` /
+`core` / `db6a`), geomean **0.9825**, counters identical; per node,
+`instructions:u` is 1.0083, `cycles:u` **0.9798** (all four fall) and
+callgrind `Ir` 1.0002. **Table finding, not adopted:** a forced 144 MB table
+cuts `1afa` model nodes 2.396M -> 1.884M and its wall 5.37 -> 4.18 s, but
+moves hand `db6a` nodes 3.553M -> 3.670M; the table lever needs its own plan
+and guard. `P = 4`, `N = 1`, cap 10 s, memory 192 MB, seed 0.
+See `plans/guided/report16.md` and `plans/guided/measurements/plan16/`.
+
 ## Pins
 
 | Pin | HEAD | Rows |
@@ -790,11 +823,22 @@ See `plans/guided/report15.md` and `plans/guided/measurements/plan15/`.
 | `470MI@<sha>` | _owner commits the guided plan9 tree (default switch and tests) | guided plan9 |
 | `470MI@<sha>` | _owner commits the guided plan11 tree (AVX2 kernels and tests) | guided plan11 |
 | `470MI@<sha>` | _owner commits the guided plan15 tree (NEON/dotprod kernels and tests) | guided plan15 |
+| `470MI@<sha>` | _owner commits the guided plan16 tree (1 MB auto memo and tests) | guided plan16 |
 
 The product rename is decided (`MD4`, 2026-11-19): rows measured before the
 rename keep `470m1`; the first adapter row and later rows use `470MI`.
 
 ## History
+
+- **2026-12-06** — the 1 MB auto memo (`G8`, guided plan16): the learned
+  guide's saved-position memory drops from 32 MB to 1 MB when the proof share
+  has a surplus; `--memo` keeps its override and the table stays 128 MB. The
+  four-cell wall is **0.9825** of the 32 MB binary with identical counters;
+  `cycles:u` per node is 0.9798 while `instructions:u` is 1.0083, so the gain
+  is the memo's cache misses. The single-thread line moves **1.0919 ->
+  1.0698** (19/20); held-out 0.9872, guard 0.9542. A forced 144 MB table cuts
+  `1afa` by 22% but moves the hand tree on `db6a`; reported, not adopted. No
+  set, digest, cap or table change.
 
 - **2026-12-06** — aarch64 guide kernels (`G8`, guided plan15): the
   portable first-layer, transform, changed-rows, nonzero-list and dense
