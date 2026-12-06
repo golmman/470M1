@@ -93,6 +93,13 @@ pub(super) fn change_rows(
         unsafe { super::avx2::change_rows(weights, from, to, removed, added) };
         return;
     }
+    #[cfg(target_arch = "aarch64")]
+    if std::arch::is_aarch64_feature_detected!("neon") {
+        // SAFETY: the processor has NEON, and every row lies inside
+        // `weights`.
+        unsafe { super::neon::change_rows(weights, from, to, removed, added) };
+        return;
+    }
     change_rows_portable(weights, from, to, removed, added);
 }
 

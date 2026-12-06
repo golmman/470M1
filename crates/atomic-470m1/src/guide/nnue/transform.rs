@@ -57,6 +57,12 @@ pub(super) fn products(
         unsafe { super::avx2::products(piece_squares, threats, output) };
         return;
     }
+    #[cfg(target_arch = "aarch64")]
+    if std::arch::is_aarch64_feature_detected!("neon") {
+        // SAFETY: the processor has NEON.
+        unsafe { super::neon::products(piece_squares, threats, output) };
+        return;
+    }
     products_portable(piece_squares, threats, output);
 }
 

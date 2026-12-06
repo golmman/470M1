@@ -56,6 +56,14 @@ pub(super) fn first_layer(weights: &[i8], transformed: &Transformed, sums: &mut 
         unsafe { super::avx2::first_layer(weights, transformed, sums) };
         return;
     }
+    #[cfg(target_arch = "aarch64")]
+    if std::arch::is_aarch64_feature_detected!("neon")
+        && std::arch::is_aarch64_feature_detected!("dotprod")
+    {
+        // SAFETY: the processor has NEON and dotprod.
+        unsafe { super::neon::first_layer(weights, transformed, sums) };
+        return;
+    }
     first_layer_portable(weights, transformed, sums);
 }
 
@@ -85,6 +93,13 @@ pub(super) fn later_layers(stack: &Stack, sums: &[i32; FC0]) -> i32 {
     if std::arch::is_x86_feature_detected!("avx2") {
         // SAFETY: the processor has AVX2.
         return unsafe { super::avx2::later_layers(stack, sums) };
+    }
+    #[cfg(target_arch = "aarch64")]
+    if std::arch::is_aarch64_feature_detected!("neon")
+        && std::arch::is_aarch64_feature_detected!("dotprod")
+    {
+        // SAFETY: the processor has NEON and dotprod.
+        return unsafe { super::neon::later_layers(stack, sums) };
     }
     later_layers_portable(stack, sums)
 }

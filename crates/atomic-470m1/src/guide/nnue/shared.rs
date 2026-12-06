@@ -131,6 +131,12 @@ impl Transformed {
             self.counts = unsafe { super::avx2::list(&self.values, &mut self.chunks) };
             return;
         }
+        #[cfg(target_arch = "aarch64")]
+        if std::arch::is_aarch64_feature_detected!("neon") {
+            // SAFETY: the processor has NEON.
+            self.counts = unsafe { super::neon::list(&self.values, &mut self.chunks) };
+            return;
+        }
         self.list_portable();
     }
 

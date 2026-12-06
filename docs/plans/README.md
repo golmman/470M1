@@ -15,26 +15,26 @@ checkers ([`product.md`](../product.md)).
 
 ## Where we are
 
-As of `guided` plan 14, 2026-12-03. Re-baselined: the headline moved back
-from the x86_64 host (AMD Ryzen 9 5950X) to an aarch64 host, where the
-session ran; the aarch64 platform's plan 9 row read 1.58x.
+As of `guided` plan 15, 2026-12-06. Re-baselined: this session's aarch64
+host reads the pre-change row at 1.39x and the NEON-kernel row at 1.09x, so
+the plan 14 reading of 1.57x is not comparable across the two sessions.
 
 | Score | Now | Before | Target |
 | --- | --- | --- | --- |
-| **Headline: one thread, defaults** (aarch64) | **1.57x** provari's time, 19/20 proved | 1.58x (same aarch64 host, plan 9); 1.07x on the x86 host (plan 11) | below 1.0x |
+| **Headline: one thread, defaults** (aarch64) | **1.09x** provari's time, 19/20 proved | 1.39x (same session, pre-NEON baseline); 1.57x (plan 14, different session) | below 1.0x |
 | Goal: provari at its best (aarch64) | 1.52x, 19/24 proved | 2.28x, 15/24 (`guided` plan 8) | 0.5x or less |
 
-In plain words: with default settings `470MI` takes about 1.57 times as
+In plain words: with default settings `470MI` now takes about 1.09 times as
 long as provari on one thread and proves 19 of the 20 positions provari
-proves. The learned guide now remembers each position's network value and
-its last scoring step, so a position searched twice costs that work once;
-on four measured positions that took 2.2% of the wall and 3.9% of the
-instructions, and moved no node or proof. It is not enough to pass provari.
-The earlier 1.07x reading was on a different processor and cannot be
-compared with this one. The goal row is
-still the old aarch64 reading. Every claimed win passed both checkers.
-Scores hold per machine; each plan reads them on the machine it runs on and
-calls a new machine a re-baseline.
+proves. The learned guide's last scoring step now uses the processor's
+vector instructions, so the same search costs about 27% less wall on four
+measured positions and about 17% fewer instructions per node; it moved no
+node or proof byte. On this session's machine that took the score from 1.39x
+to 1.09x; it is close to, but not yet past, provari. The earlier 1.57x and
+1.07x readings were on different machines and cannot be compared with this
+one. The goal row is still the old aarch64 reading. Every claimed win passed
+both checkers. Scores hold per machine; each plan reads them on the machine
+it runs on and calls a new machine a re-baseline.
 
 ## Waiting for you
 
@@ -51,7 +51,7 @@ Nothing.
 | [`parity`](parity/initiative.md) | founding goal | closed 2026-11-17: as fast as provari's hand guide, 0.945 ([report5](parity/report5.md)) |
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
-| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.57x (aarch64); memo 0.9779 on four cells; next: tree lever ([report14](guided/report14.md)) |
+| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.09x (aarch64); kernels 0.734 on four cells; next: tree lever ([report15](guided/report15.md)) |
 
 ## Milestone map
 

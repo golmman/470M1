@@ -1,0 +1,51 @@
+{
+  "host": "f2b6c2efbcae, aarch64 Apple M1, 8 online cores, cgroup quota 4 CPUs (nproc 4)",
+  "pinning": "CPU 4 (Firestorm, capacity 1024); Icestorm 0-3 capacity 493",
+  "command": "taskset -c 4 BIN prove core --seconds 60 --evals 200000 --json",
+  "callgrind": {
+    "baseline": {
+      "ir": 495752282,
+      "guide_ir": 160290535,
+      "guide_share": 0.3233278813227934,
+      "dense_ir": 108802043,
+      "dense_share": 0.21946856716637364
+    },
+    "candidate": {
+      "ir": 413323470,
+      "guide_ir": 64839888,
+      "guide_share": 0.15687444025377992,
+      "dense_ir": 25328634,
+      "dense_share": 0.06128041555443246
+    },
+    "ir_ratio": 0.8337298384841323
+  },
+  "probe": {
+    "note": "pre-NEON baseline vs provari model, no tablebases, 10 s, 3 interleaved repeats, pinned CPU 4",
+    "cells": {
+      "18985b7b1ff9": 1.6302,
+      "1afa6ba696a7": 1.3497,
+      "core": 1.3226,
+      "db6a741c723f": 1.535
+    },
+    "geomean": 1.4538,
+    "candidate_over_reference": {
+      "18985b7b1ff9": 1.1564638800000002,
+      "1afa6ba696a7": 0.9854159699999999,
+      "core": 0.9952564999999999,
+      "db6a741c723f": 1.1458775
+    },
+    "candidate_over_reference_geomean": 1.0677171558815624
+  },
+  "row_effect": {
+    "common_cells": 18,
+    "baseline_row_geomean_common": 1.386915135183289,
+    "candidate_row_geomean_common": 1.0840759338792048,
+    "candidate_over_baseline": 0.7816454708571174
+  },
+  "stop_rule": {
+    "guide_share": 0.3233278813227934,
+    "dense_share": 0.21946856716637364,
+    "guide_above_30pct": true,
+    "dense_largest": true
+  }
+}

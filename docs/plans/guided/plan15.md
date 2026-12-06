@@ -1,9 +1,9 @@
 # Plan 15 — G8: the aarch64 guide kernels, a per-node lever
 
-**Item:** G8. **Session:** plan/execution. **Status:** planned 2026-12-06,
-HEAD `62726bc`. **Owner:** readback — one thread **1.57x** provari's time on
-the aarch64 scoreboard, 19/20 proved, target below 1.0x; this plan should move
-it 15–25%. No owner question.
+**Item:** G8. **Session:** plan/execution. **Status:** executed 2026-12-06
+([report15](report15.md)); HEAD `62726bc`. **Owner:** readback — one thread
+**1.57x** on this aarch64 scoreboard, 19/20 proved, target below 1.0x;
+expected 15–25%. No owner question.
 
 ## Goal
 

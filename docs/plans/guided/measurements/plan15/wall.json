@@ -1,0 +1,35 @@
+{
+  "note": "pre-NEON baseline (git archive HEAD) vs the NEON candidate, 10 s, 3 interleaved repeats, both pinned to CPU 4; counters identical on every cell",
+  "cells": {
+    "18985b7b1ff9": {
+      "wall": 4.0588,
+      "cand_wall": 2.8793,
+      "factor": 0.7094,
+      "nodes": 1295847,
+      "counters_identical": true
+    },
+    "1afa6ba696a7": {
+      "wall": 7.4089,
+      "cand_wall": 5.4096,
+      "factor": 0.7301,
+      "nodes": 2395622,
+      "counters_identical": true
+    },
+    "core": {
+      "wall": 0.9415,
+      "cand_wall": 0.7085,
+      "factor": 0.7525,
+      "nodes": 304690,
+      "counters_identical": true
+    },
+    "db6a741c723f": {
+      "wall": 1.9156,
+      "cand_wall": 1.43,
+      "factor": 0.7465,
+      "nodes": 610730,
+      "counters_identical": true
+    }
+  },
+  "geomean_wall": 0.7344,
+  "coverage": "4/4"
+}

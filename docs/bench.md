@@ -61,7 +61,7 @@ ledger row updates its line and the [dashboard](plans/README.md); each
 value must match its row. The dashboard headline is the single-thread line
 (the next milestone); the multi-thread line is the goal. Each line names
 its host: the single-thread line was re-read on aarch64 Linux by guided
-plan 14 (its x86_64 1.0664 row from plan 11 stays in the ledger), and the
+plans 14 and 15 (plan 11's x86_64 1.0664 row stays in the ledger), and the
 multi-thread line was read on the same aarch64 platform by plans 4, 8 and 9;
 a plan on another host re-reads the lines it compares against first
 ([`PD19`](decisions.md#pd19--no-fixed-bench-host)).
@@ -69,7 +69,7 @@ a plan on another host re-reads the lines it compares against first
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |
 | **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults, 1 thread | `<= 0.5` | 1.519 | 19/24 vs 23/24 | guided plan9 (aarch64) |
-| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (learned guide) | `< 1.0` | 1.5716 | 19/20 vs 20/20 | guided plan14 (aarch64) |
+| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (learned guide) | `< 1.0` | 1.0919 | 19/20 vs 20/20 | guided plan15 (aarch64) |
 | `guided` step | model, 1 thread (`matched-v1`) | `--guide model` | `< 1.0` | 1.592 | 19/20 vs 20/20 | guided plan4 |
 | held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 1.461 | 5/5 | guided plan4 |
 | guard | hand, 1 thread | `--guide hand` | `<= 1.05` | 1.006 | 3/3 vs 3/3 | guided plan4 |
@@ -463,6 +463,7 @@ belong in its footnote or in the plan's `measurements/planN/README.md`.
 | guided plan9 | 2026-12-02 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 19/20 | **1.5785** |
 | guided plan11 | 2026-12-02 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 19/20 | **1.0664** |
 | guided plan14 | 2026-12-03 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 19/20 | **1.5716** |
+| guided plan15 | 2026-12-06 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 19/20 | **1.0919** |
 
 Foundation plan1 footnote. **Row A (`matched-v1`)**: reference `--guide model`,
 one thread, no tablebases; candidate `--guide hand`, same cap and memory;
@@ -734,6 +735,37 @@ at 10 s is table 128 / proofs 32 / memo 32 MB, proofs still above
 `P = 4`, `N = 1`, cap 10 s, memory 192 MB, seed 0.
 See `plans/guided/report14.md` and `plans/guided/measurements/plan14/`.
 
+Guided plan15 footnote. **NEON/dotprod guide kernels (`G8`), aarch64
+re-baseline, not a search change.** Host: aarch64 Apple M1, 8 cores, cgroup
+quota 4; both sides pinned to Firestorm CPU 4. The plan's readback was
+1.5716; this session's same-reference pre-NEON baseline row reads **1.3869**
+(18/20), so the reference is re-read on this host and build. Reference `m1t`
+(model, one thread, 3-4-5), candidate the `bundled-data` default; 3
+interleaved repeats. Coverage **19/20**; geomean **1.0919** over 19 claimed
+cells in cell-id order 1.1505 / 0.9879 / 1.0291 / 0.8458 / 0.9435 / 1.0077 /
+1.2852 / 0.9260 / 1.2822 / 0.7299 / 1.1145 / 1.1566 / 1.3476 / 1.2424 /
+0.9836 / 1.1493 / 1.3502 / 1.4943 / 1.0303; censored `1051b3d28a27` bound
+1.1069; no unstable cell. Lengths vs mates 28/23, 37/37, 23/23, 18/18, 13/15,
+17/17, 29/25, 17/21, 31/24, 27/35, 11/11, 7/7, 31/31, 37/36, 13/13, 20/19,
+24/24, 34/32, 7/7; `child_evals` 15.66M / 31.42M / 0.10M / 1.84M / 0.39M /
+0.87M / 11.59M / 3.75M / 22.86M / 30.11M / 0.08M / 0.02M / 31.93M / 47.48M /
+0.78M / 8.03M / 19.76M / 28.08M / 0.002M. Every claim (19/19) was accepted by
+both checkers; every reference proof (19/19) by `provari check` with
+tablebases. The same-session pre-NEON baseline row is **1.3869** (18/20); on
+the 18 common claimed cells the candidate row is **0.7816** of it. **Held-out,
+after strong:** 5/5, geomean **1.0064**, delta −0.0855; every claim accepted.
+**Guard:** `--guide hand` 3/3, geomean **0.9526**; candidate vs baseline 3/3,
+geomean **0.9989** with identical counters, and the 100M-eval hand pass has
+identical `.pvr` sha256. **Mechanism:** the four-cell wall, baseline `git
+archive HEAD` against the NEON candidate, is 0.7094 / 0.7301 / 0.7525 /
+0.7465 (`18985` / `1afa` / `core` / `db6a`), geomean **0.7344**, counters
+identical; `perf` `instructions:u` per node is 0.8272 / 0.8310 / 0.8337 /
+0.8226 and `cycles:u` 0.7588 / 0.7755 / 0.7793 / 0.7623, all four lower;
+callgrind `Ir` is 0.8273 / 0.8310 / 0.8337 / 0.8226. The `core` census puts
+the guide at 32.3% of `Ir` before (dense stacks 21.9%) and 15.7% after (dense
+6.1%). `P = 4`, `N = 1`, cap 10 s, memory 192 MB, seed 0.
+See `plans/guided/report15.md` and `plans/guided/measurements/plan15/`.
+
 ## Pins
 
 | Pin | HEAD | Rows |
@@ -757,11 +789,23 @@ See `plans/guided/report14.md` and `plans/guided/measurements/plan14/`.
 | `470MI@<sha>` | _owner commits the guided plan8 tree (driver and tests only) | guided plan8 |
 | `470MI@<sha>` | _owner commits the guided plan9 tree (default switch and tests) | guided plan9 |
 | `470MI@<sha>` | _owner commits the guided plan11 tree (AVX2 kernels and tests) | guided plan11 |
+| `470MI@<sha>` | _owner commits the guided plan15 tree (NEON/dotprod kernels and tests) | guided plan15 |
 
 The product rename is decided (`MD4`, 2026-11-19): rows measured before the
 rename keep `470m1`; the first adapter row and later rows use `470MI`.
 
 ## History
+
+- **2026-12-06** — aarch64 guide kernels (`G8`, guided plan15): the
+  portable first-layer, transform, changed-rows, nonzero-list and dense
+  kernels gain NEON twins, the dense ones on `dotprod`, behind run-time
+  detection with bit-identical portable fallbacks. The four-cell wall is
+  **0.7344** of the pre-NEON binary; `instructions:u` and `cycles:u` per node
+  are 0.8286 and 0.7689, all four lower; counters and `.pvr` bytes are
+  identical. The single-thread line is re-baselined on this session's host:
+  a pre-NEON baseline row of **1.3869** (18/20) becomes **1.0919** (19/20);
+  plan14's 1.5716 and plan11's x86 1.0664 stay in the ledger. Held-out
+  1.0064, guard 0.9526. No set, digest, cap or memory change.
 
 - **2026-12-03** — wall memo (`G8`, guided plan14): the learned guide keeps
   the network's value and the model arm's first-layer dot by position, in a

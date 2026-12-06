@@ -1,0 +1,268 @@
+{
+  "command": "taskset -c 4 perf stat -e instructions:u,cycles:u -- BIN prove FEN --seconds 60 --evals 200000 --json",
+  "callgrind": "taskset -c 4 valgrind --tool=callgrind ... same command",
+  "cells": {
+    "18985b7b1ff9": {
+      "perf": {
+        "plain": {
+          "instructions": [
+            446617943,
+            446617774,
+            446616272
+          ],
+          "cycles": [
+            136586282,
+            136123194,
+            135118744
+          ],
+          "nodes": [
+            10145,
+            10145,
+            10145
+          ]
+        },
+        "candidate": {
+          "instructions": [
+            369449914,
+            369450913,
+            369451720
+          ],
+          "cycles": [
+            103303790,
+            103286123,
+            102437730
+          ],
+          "nodes": [
+            10145,
+            10145,
+            10145
+          ]
+        }
+      },
+      "median": {
+        "plain": {
+          "instructions": 446617774,
+          "cycles": 136123194,
+          "nodes": 10145
+        },
+        "candidate": {
+          "instructions": 369450913,
+          "cycles": 103286123,
+          "nodes": 10145
+        }
+      },
+      "callgrind": {
+        "plain": {
+          "ir": 446714435,
+          "nodes": 10145
+        },
+        "candidate": {
+          "ir": 369551419,
+          "nodes": 10145
+        }
+      },
+      "instructions_ratio": 0.8272194581311043,
+      "cycles_ratio": 0.758769464372104,
+      "ir_ratio": 0.8272654520331316
+    },
+    "1afa6ba696a7": {
+      "perf": {
+        "plain": {
+          "instructions": [
+            510138690,
+            510137195,
+            510139747
+          ],
+          "cycles": [
+            157295055,
+            159335144,
+            157760641
+          ],
+          "nodes": [
+            17099,
+            17099,
+            17099
+          ]
+        },
+        "candidate": {
+          "instructions": [
+            423912546,
+            423910457,
+            423911117
+          ],
+          "cycles": [
+            124337121,
+            121460920,
+            122349734
+          ],
+          "nodes": [
+            17099,
+            17099,
+            17099
+          ]
+        }
+      },
+      "median": {
+        "plain": {
+          "instructions": 510138690,
+          "cycles": 157760641,
+          "nodes": 17099
+        },
+        "candidate": {
+          "instructions": 423911117,
+          "cycles": 122349734,
+          "nodes": 17099
+        }
+      },
+      "callgrind": {
+        "plain": {
+          "ir": 510239065,
+          "nodes": 17099
+        },
+        "candidate": {
+          "ir": 424010505,
+          "nodes": 17099
+        }
+      },
+      "instructions_ratio": 0.830972293044466,
+      "cycles_ratio": 0.7755402946163232,
+      "ir_ratio": 0.8310036100430688
+    },
+    "db6a741c723f": {
+      "perf": {
+        "plain": {
+          "instructions": [
+            507330805,
+            507337526,
+            507329000
+          ],
+          "cycles": [
+            155361226,
+            154504312,
+            154960470
+          ],
+          "nodes": [
+            14215,
+            14215,
+            14215
+          ]
+        },
+        "candidate": {
+          "instructions": [
+            417308664,
+            417308026,
+            417306684
+          ],
+          "cycles": [
+            118133943,
+            117229291,
+            118432336
+          ],
+          "nodes": [
+            14215,
+            14215,
+            14215
+          ]
+        }
+      },
+      "median": {
+        "plain": {
+          "instructions": 507330805,
+          "cycles": 154960470,
+          "nodes": 14215
+        },
+        "candidate": {
+          "instructions": 417308026,
+          "cycles": 118133943,
+          "nodes": 14215
+        }
+      },
+      "callgrind": {
+        "plain": {
+          "ir": 507431841,
+          "nodes": 14215
+        },
+        "candidate": {
+          "ir": 417406382,
+          "nodes": 14215
+        }
+      },
+      "instructions_ratio": 0.8225560559051801,
+      "cycles_ratio": 0.7623488945277463,
+      "ir_ratio": 0.8225861057071505
+    },
+    "core": {
+      "perf": {
+        "plain": {
+          "instructions": [
+            495654477,
+            495654585,
+            495652550
+          ],
+          "cycles": [
+            150649284,
+            151199317,
+            150320534
+          ],
+          "nodes": [
+            13559,
+            13559,
+            13559
+          ]
+        },
+        "candidate": {
+          "instructions": [
+            413228194,
+            413226023,
+            413221479
+          ],
+          "cycles": [
+            118178719,
+            116455962,
+            117398108
+          ],
+          "nodes": [
+            13559,
+            13559,
+            13559
+          ]
+        }
+      },
+      "median": {
+        "plain": {
+          "instructions": 495654477,
+          "cycles": 150649284,
+          "nodes": 13559
+        },
+        "candidate": {
+          "instructions": 413226023,
+          "cycles": 117398108,
+          "nodes": 13559
+        }
+      },
+      "callgrind": {
+        "plain": {
+          "ir": 495752474,
+          "nodes": 13559
+        },
+        "candidate": {
+          "ir": 413323717,
+          "nodes": 13559
+        }
+      },
+      "instructions_ratio": 0.8336977515084566,
+      "cycles_ratio": 0.7792808892473727,
+      "ir_ratio": 0.8337300138213732
+    }
+  },
+  "geomean": {
+    "instructions": 0.8286008124819396,
+    "cycles": 0.7689365473019554,
+    "ir": 0.8286357209648998
+  },
+  "all_fall": {
+    "instructions": true,
+    "cycles": true,
+    "ir": true
+  }
+}

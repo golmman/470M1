@@ -15,6 +15,8 @@ mod format;
 mod inputs;
 #[cfg(test)]
 mod kernel_tests;
+#[cfg(target_arch = "aarch64")]
+mod neon;
 mod rows;
 mod shared;
 mod stacks;
