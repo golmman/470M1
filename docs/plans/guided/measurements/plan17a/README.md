@@ -1,4 +1,4 @@
-# `guided` plan18 evidence — the 144 MB short-search cost
+# `guided` report17a evidence — the 144 MB short-search cost
 
 Profile session, 2026-12-06, aarch64 host `f2b6c2efbcae`, CPU 4 pinned,
 `N = 1`, cap 10 s, 192 MB, seed 0. The two plan17 binaries are reused

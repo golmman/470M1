@@ -1,11 +1,12 @@
 # Plan 18 — G8: the 144 MB table retry
 
 **Item:** G8. **Session:** plan/execution. **Status:** planned 2026-12-06,
-HEAD `1eb60b8`. **Owner:** readback — one thread **1.07x** provari's time,
-19/20 proved, target below 1.0x; this plan should move it about 2%, to
-~1.045.
+HEAD `1eb60b8` (reworded to `a9b8ee6`, message only; re-read in step 1).
+**Owner:** readback — one
+thread **1.07x** provari's time, 19/20 proved, target below 1.0x; this plan
+should move it about 2%, to ~1.045.
 
-**Owner question (Direction, from report 18).** May a short plan re-apply
+**Owner question (Direction, from report 17a).** May a short plan re-apply
 plan17's 144 MB table split and adopt it if five-repeat strong `<= 0.99`,
 held-out no worse, every claim accepted and the hand guard `<= 1.05`?
 **Recommendation: yes** — the same plan17 binaries now read strong **0.9776**
@@ -32,11 +33,11 @@ build reads 1.1283). Size and index are adopted together.
 
 | Fact | Value |
 | --- | --- |
-| Host | aarch64 Apple M1, container `f2b6c2efbcae` (plans 15–17, report18), 8 cores: Firestorm 4–7 capacity 1024 at 2.99 GHz, Icestorm 0–3 capacity 493 at 2.06 GHz; cgroup quota 4 CPUs (`cpu.max` 400000/100000, `nproc` 4); `memory.max` 8 GiB (15 GiB total, 4.2 GiB available); `/tmp` tmpfs 7.7 GiB (3.1 GiB free); workspace 302 GiB free; governor `schedutil` |
+| Host | aarch64 Apple M1, container `f2b6c2efbcae` (plans 15–17, report17a), 8 cores: Firestorm 4–7 capacity 1024 at 2.99 GHz, Icestorm 0–3 capacity 493 at 2.06 GHz; cgroup quota 4 CPUs (`cpu.max` 400000/100000, `nproc` 4); `memory.max` 8 GiB (15 GiB total, 4.2 GiB available); `/tmp` tmpfs 7.7 GiB (3.1 GiB free); workspace 302 GiB free; governor `schedutil` |
 | OS/tools | Fedora 44, Linux 7.3.4-401.asahi.fc44.aarch64+16k, glibc 2.43; rustc/cargo 1.100.1, python 3.14.10, perf 7.3.7 (Apple PMU; `instructions:u`/`cycles:u`/`perf record` work; paranoid 2), callgrind 3.27.1, gcc 16.2.1, clang 22.1.8, make, jq, git, taskset; no `hostname` binary |
 | Network | github reachable (HTTP 200); `data/fetch.sh` usable; not assumed for a timed run |
 | Oracle/data | `/workspace/.oracle` (symlink `/tmp/470M1-oracle`): provari `v0.5.0` `b87d179`, binary `19816d03…7504fec`, 146 3-4-5 tablebases; `data/network.nnue` `3d76258c…5c40b1`, `data/model.json` `51be8f47…31882b` |
-| Repo | clean HEAD `1eb60b8` (plan17 finish + report18 docs); `target/release/470MI` is stale `adadb86c…97051b49` (plan15's pre-NEON baseline), rebuild both sides |
+| Repo | clean HEAD `1eb60b8` (`a9b8ee6` after the message-only reword; plan17 finish + report17a docs); `target/release/470MI` is stale `adadb86c…97051b49` (plan15's pre-NEON baseline), rebuild both sides |
 | Sandbox | root in the container, no cpuset restriction (affinity 0–7), 4-CPU quota; perf per-process; no x86 host; one process at a time, pinned CPU 4 |
 
 ## Decisions (Detail, recorded)
@@ -80,11 +81,11 @@ build reads 1.1283). Size and index are adopted together.
 7. **Row (50 min).** If adopted: `goal-v1` strong 20 against provari, 3
    interleaved repeats, defaults and bundled; coverage, geomean, proof
    lengths; every claim accepted. Ledger, scoreboard, dashboard.
-8. **Report (25 min).** `report19.md` (report18 is the profile session),
-   `measurements/plan18/retry/` (env, build, gate2, determinism, strong,
-   held-out, guard, row; report18's profile files stay in
-   `measurements/plan18/`), initiative History, decisions if the table
-   default moves.
+8. **Report (25 min).** `report18.md` and
+   `measurements/plan18/` (env, build, gate2, determinism, strong,
+   held-out, guard, row); report17a's profile files stay in
+   `measurements/plan17a/`. Then initiative History, and decisions if the
+   table default moves.
 
 ## Gates (pre-registered, in this order)
 

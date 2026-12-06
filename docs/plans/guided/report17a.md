@@ -1,8 +1,10 @@
-# Report 18 — `G8`: the 144 MB short-search cost
+# Report 17a — `G8`: the 144 MB short-search cost
 
 **Plan:** none — owner-directed execution follow-up of [report17](report17.md)
-next step 1. **Session:** execution, 2026-12-06. **Elapsed time:** ~1 h,
-including the two diagnostic builds, the short profile, the five-repeat
+next step 1. Numbered `17a`, not `18`, because it has no plan of its own: a
+plan-less session takes a letter on the plan it follows, so `planN` and
+`reportN` stay paired. **Session:** execution, 2026-12-06. **Elapsed time:**
+~1 h, including the two diagnostic builds, the short profile, the five-repeat
 strong/guard reruns and the index isolation. **Status:** profile complete;
 no product change, no row. **Decision: a 144 MB table retry is worth a short
 plan.**
@@ -30,8 +32,9 @@ Goal: explain the 16–30 ms that plan17's 144 MB candidate lost on sub-0.2 s
 cells, split by allocation, first touch, huge pages and index; then decide
 whether a table retry deserves a plan. **Met.** None of the four mechanisms
 carries the loss in a fresh session, and the same binary passes both
-retry gates. Evidence: [`measurements/plan18/`](measurements/plan18/README.md);
-host, hashes and method in `env.json`.
+retry gates. Evidence:
+[`measurements/plan17a/`](measurements/plan17a/README.md); host, hashes and
+method in `env.json`.
 
 ## Results
 

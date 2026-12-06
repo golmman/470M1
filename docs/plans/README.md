@@ -49,7 +49,7 @@ them on the machine it runs on and calls a new machine a re-baseline.
 
 - Answered 2026-12-06 (Goal): a table change may use a wall/claims guard
   instead of tree identity ([`PD21`](../decisions.md#pd21--table-size-and-the-hand-guard));
-  the 144 MB default is re-measured in [report18](guided/report18.md).
+  the 144 MB default is re-measured in [report17a](guided/report17a.md).
 - Answered 2026-12-02 (Goal): no fixed bench host; each session checks its
   machine and measures there ([`PD19`](../decisions.md#pd19--no-fixed-bench-host)).
 - Answered 2026-12-02 (Direction): stay on `guided` and find where the time per node goes before `parallel` ([report10](guided/report10.md)).
@@ -61,7 +61,7 @@ them on the machine it runs on and calls a new machine a re-baseline.
 | [`parity`](parity/initiative.md) | founding goal | closed 2026-11-17: as fast as provari's hand guide, 0.945 ([report5](parity/report5.md)) |
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
-| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.07x (aarch64); memo 0.982; table 144 re-read 0.978/1.010 after the short-cost profile, short retry plan next ([report18](guided/report18.md)) |
+| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.07x (aarch64); memo 0.982; table 144 re-read 0.978/1.010 after the short-cost profile, short retry plan next ([report17a](guided/report17a.md)) |
 
 ## Milestone map
 

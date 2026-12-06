@@ -49,6 +49,12 @@ Other documents link to the home instead of repeating it. `README.md` and
 | audit | runs one checklist below; implements nothing | `docs/audits/auditN.md` |
 | documentation / ideation | aligns docs or explores options; no code | the touched docs |
 
+**Numbering.** Plans and reports are paired: plan `N`'s execution writes
+`reportN.md` and its evidence goes in `measurements/planN/`. A session with
+no plan of its own takes a letter on the plan it follows — report17a, not
+report18 — so the pairing never drifts and `planN`'s report is always
+`reportN`.
+
 **A plan states:** item and goal; the expected outcome (a gain with an
 estimate, or "likely negative"), so a result surprises nobody; scope and
 non-goals; the steps; the gates (correctness first, then tests, then
