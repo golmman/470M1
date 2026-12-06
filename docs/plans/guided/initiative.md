@@ -44,7 +44,8 @@ digests driver-gated, earlier rows never rewritten.
    reference's and geomean no more than 0.15 above the strong reading. A miss
    blocks the milestone claim, not the initiative.
 6. **Guard.** `--guide hand`, 3 cells, geomean `<= 1.05`; counters and proof
-   bytes identical to the pre-initiative tree.
+   bytes identical to the pre-initiative tree. A table-size change is a tree
+   change: its guard is wall/claims only ([`PD21`](../../decisions.md#pd21--table-size-and-the-hand-guard)).
 7. **Determinism.** At `--threads 1`, three repeats of a completed search
    give identical counters; logging, proof collection and configuration do
    not move the trajectory.
@@ -145,3 +146,4 @@ it.
 | 2026-12-03 | plan14 | `G8`: L1 memo of the network value and model-arm dot, auto 32 MB from the proof surplus; tree, numbers and `.pvr` identical; four-cell wall 0.9779, callgrind `Ir` 0.955–0.966 per node; aarch64 row **1.5716** (19/20), held-out 1.4494, guard 0.9381; x86 1.0664 row kept ([report14](report14.md)) |
 | 2026-12-06 | plan15 | `G8`: NEON/dotprod twins of the five guide kernels behind run-time detection, bit-identical; four-cell wall **0.7344**, `instructions:u`/`cycles:u` per node 0.8286/0.7689 all lower; same-session pre-NEON row 1.3869 (18/20) → row **1.0919** (19/20), held-out 1.0064, guard 0.9526; reference re-baselined per host ([report15](report15.md)) |
 | 2026-12-06 | plan16 | `G8`: the learned guide's auto memo falls 32 MB → 1 MB, tree and `.pvr` identical; four-cell wall **0.9825**, `cycles:u` per node 0.9798; row **1.0698** (19/20), held-out 0.9872, guard 0.9542; a forced 144 MB table cuts `1afa` 22% but moves the hand tree, reported not adopted ([report16](report16.md)) |
+| 2026-12-06 | plan17 | `G8`: the 144 MB auto split tried; forced 128/144/160/176 sweep reads 0.926 on four model cells but the strong-20 baseline A/B is **1.0049** (0.970 on cells ≥0.3 s, 1.16–1.30 below 0.2 s) and the hand guard **1.0654**; not adopted, no row; `PD21` grants the wall/claims guard for a table change ([report17](report17.md)) |

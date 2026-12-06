@@ -26,6 +26,7 @@ binds only that initiative.
 | PD18 | Direction | Owner interface | decision levels; five-line owner summary; dashboard with one headline; goal readback; intent-only kickoff prompts |
 | PD19 | Goal | No fixed bench host | each session probes its machine; scores hold per host; a host change re-baselines without asking; no build-time CPU assumption |
 | PD20 | Detail | Memo default | the learned guide's automatic memo is 1 MB when the proof share has a surplus, else 0; `--memo` overrides |
+| PD21 | Goal | Table size and the hand guard | a table-size change is a tree change: its hand guard is wall plus claims, not tree identity; the 144 MB auto split was tried and not adopted (neutral on strong 20, worse on the guard) |
 
 ## PD1 — Reference and goal metric
 
@@ -261,6 +262,25 @@ moves 1.0919 -> 1.0698. A 1 MB memo keeps most hits (plan16 census).
 **Consequences.** The `--memo` flag and its clamp are unchanged; the auto
 path's tests pin 192/10, 192/30, 192/60, 64 and 16 MB. A later plan may test
 a larger memo per host; it is a bench event, never a silent default.
+
+## PD21 — Table size and the hand guard
+
+**Resolution (2026-12-06).** Owner answer to the Goal question in report16,
+confirmed at the plan17 execution kickoff: a table-size change is a tree
+change, and its hand guard is wall `<= 1.05` with claims accepted;
+"counters and proof bytes identical" no longer applies to a table row. The
+144 MB auto split was implemented, measured and **not adopted**: the strong
+20 read 1.0049 against a same-session 128 MB baseline (0.970 on cells of
+0.3 s or more, but 1.16-1.30 on sub-0.2 s cells), and the hand guard read
+1.0654. The product table stays 128 MB at the 192 MB budget.
+**Why.** A forced 144 MB table cuts `1afa` model nodes 2.396M -> 1.884M and
+wall 5.37 -> 4.18 s, but the larger table also adds a fixed cost that the
+short strong cells pay; the guard exists to catch slowdowns, not to freeze
+the tree, and it did catch one.
+**Consequences.** PD20's table clause stands. `split`/`plan` are unchanged
+and their tests pin 192/10, 192/30, 192/60, 128/10, 64 and 16 MB. A future
+table plan must first remove or measure the short-search cost, and may use
+the wall/claims guard granted here.
 
 ## Carried forward from closed initiatives
 

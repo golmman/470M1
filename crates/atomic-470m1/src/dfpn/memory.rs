@@ -280,8 +280,18 @@ mod tests {
         assert_eq!(plan(192, 15, None), plan_of(128, 63, 1));
         assert_eq!(plan(192, 45, None), plan_of(128, 63, 1));
         assert_eq!(plan(192, 90, None), plan_of(102, 90, 0));
+        assert_eq!(plan(128, 15, None), plan_of(64, 63, 1));
         assert_eq!(plan(64, 10, None), plan_of(32, 31, 1));
         assert_eq!(plan(16, 1, None), plan_of(8, 7, 1));
+        // A proof need beyond the memory leaves the table empty, and no value
+        // panics or overflows the total.
+        for (memory, needed) in [(128, 1000), (0, 0), (usize::MAX, 0)] {
+            let planned = plan(memory, needed, None);
+            assert!(
+                planned.table_mb + planned.proofs_mb + planned.memo_mb <= memory,
+                "{memory}/{needed}: {planned:?}"
+            );
+        }
     }
 
     #[test]
@@ -304,5 +314,9 @@ mod tests {
     fn split_is_unchanged() {
         assert_eq!(split(192, 15), (128, 64));
         assert_eq!(split(192, 90), (102, 90));
+        assert_eq!(split(128, 15), (64, 64));
+        assert_eq!(split(64, 10), (32, 32));
+        assert_eq!(split(16, 1), (8, 8));
+        assert_eq!(split(127, 10), (64, 63));
     }
 }

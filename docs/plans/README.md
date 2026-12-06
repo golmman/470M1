@@ -15,7 +15,7 @@ checkers ([`product.md`](../product.md)).
 
 ## Where we are
 
-As of `guided` plan 16, 2026-12-06. Same aarch64 host as plan 15, so the
+As of `guided` plan 17, 2026-12-06. Same aarch64 host as plan 15, so the
 comparison is 1.09x; plan 14's 1.57x was another session and is not
 comparable.
 
@@ -28,22 +28,24 @@ In plain words: with default settings `470MI` now takes about 1.07 times as
 long as provari on one thread and proves 19 of the 20 positions provari
 proves. The learned guide keeps a 1 MB note of positions it has already
 scored instead of a 32 MB one; the same search costs about 2% less wall on
-four measured positions and moved no node or proof byte. A bigger table for
-the search, tested only as a diagnostic, looks worth another 2–4% but changes
-which moves the hand guide tries, so it needs its own plan and guard. The
-earlier 1.09x, 1.39x and 1.57x readings are on this dashboard's history. The
-goal row is still the old aarch64 reading. Every claimed win passed both
-checkers. Scores hold per machine; each plan reads them on the machine it
-runs on and calls a new machine a re-baseline.
+four measured positions and moved no node or proof byte. A 144 MB search
+table was then tried: it is 7% faster on its four-cell probe and 3% faster on
+strong cells of 0.3 s or more, but slower on the sub-0.2 s cells, so the
+strong 20 is neutral and the hand guard is worse; it is not adopted and no
+row is booked. The earlier 1.09x, 1.39x and 1.57x readings are on this
+dashboard's history. The goal row is still the old aarch64 reading. Every
+claimed win passed both checkers. Scores hold per machine; each plan reads
+them on the machine it runs on and calls a new machine a re-baseline.
 
 ## Waiting for you
 
-- **Goal:** may a later plan treat the table size as a tree change and
-  replace the hand guard's "counters and proof bytes identical" clause with a
-  wall/claims guard? **Recommendation: yes** — the table lever is worth 2–4%
-  and the guard exists to catch slowdowns, not to freeze the table. If you say
-  nothing, the table lever waits and the 1 MB memo stands.
+- Nothing. The table question is answered: a table-size change is a tree
+  change with a wall/claims guard, but this 144 MB default did not pass it
+  and is not adopted.
 
+- Answered 2026-12-06 (Goal): a table change may use a wall/claims guard
+  instead of tree identity; the 144 MB default itself was measured and not
+  adopted ([`PD21`](../decisions.md#pd21--table-size-and-the-hand-guard)).
 - Answered 2026-12-02 (Goal): no fixed bench host; each session checks its
   machine and measures there ([`PD19`](../decisions.md#pd19--no-fixed-bench-host)).
 - Answered 2026-12-02 (Direction): stay on `guided` and find where the time per node goes before `parallel` ([report10](guided/report10.md)).
@@ -55,7 +57,7 @@ runs on and calls a new machine a re-baseline.
 | [`parity`](parity/initiative.md) | founding goal | closed 2026-11-17: as fast as provari's hand guide, 0.945 ([report5](parity/report5.md)) |
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
-| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.07x (aarch64); memo 0.982 on four cells; next: table lever ([report16](guided/report16.md)) |
+| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.07x (aarch64); memo 0.982 on four cells; table 144 tried, neutral, no row; next: short-search cost ([report17](guided/report17.md)) |
 
 ## Milestone map
 

@@ -1,0 +1,60 @@
+{
+  "core": {
+    "runs": [
+      {
+        "found": true,
+        "mate": 15,
+        "nodes": 304690,
+        "child_evals": 3929183,
+        "expansions": 177479,
+        "seed": 0
+      },
+      {
+        "found": true,
+        "mate": 15,
+        "nodes": 304690,
+        "child_evals": 3929183,
+        "expansions": 177479,
+        "seed": 0
+      },
+      {
+        "found": true,
+        "mate": 15,
+        "nodes": 304690,
+        "child_evals": 3929183,
+        "expansions": 177479,
+        "seed": 0
+      }
+    ],
+    "identical": true
+  },
+  "18985": {
+    "runs": [
+      {
+        "found": true,
+        "mate": 28,
+        "nodes": 1295845,
+        "child_evals": 15660301,
+        "expansions": 1035370,
+        "seed": 0
+      },
+      {
+        "found": true,
+        "mate": 28,
+        "nodes": 1295845,
+        "child_evals": 15660301,
+        "expansions": 1035370,
+        "seed": 0
+      },
+      {
+        "found": true,
+        "mate": 28,
+        "nodes": 1295845,
+        "child_evals": 15660301,
+        "expansions": 1035370,
+        "seed": 0
+      }
+    ],
+    "identical": true
+  }
+}

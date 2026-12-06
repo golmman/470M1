@@ -1,0 +1,56 @@
+[
+  {
+    "memory_mb": 192,
+    "seconds": 10,
+    "returncode": 0,
+    "found": true,
+    "mate": 15,
+    "ms": 676,
+    "memo_mb": 1
+  },
+  {
+    "memory_mb": 192,
+    "seconds": 30,
+    "returncode": 0,
+    "found": true,
+    "mate": 15,
+    "ms": 695,
+    "memo_mb": 1
+  },
+  {
+    "memory_mb": 192,
+    "seconds": 60,
+    "returncode": 0,
+    "found": true,
+    "mate": 15,
+    "ms": 697,
+    "memo_mb": 1
+  },
+  {
+    "memory_mb": 128,
+    "seconds": 10,
+    "returncode": 0,
+    "found": true,
+    "mate": 15,
+    "ms": 692,
+    "memo_mb": 1
+  },
+  {
+    "memory_mb": 64,
+    "seconds": 10,
+    "returncode": 0,
+    "found": true,
+    "mate": 15,
+    "ms": 691,
+    "memo_mb": 1
+  },
+  {
+    "memory_mb": 16,
+    "seconds": 1,
+    "returncode": 0,
+    "found": true,
+    "mate": 15,
+    "ms": 679,
+    "memo_mb": 1
+  }
+]

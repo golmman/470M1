@@ -457,6 +457,29 @@ mod tests {
         }
     }
 
+    /// A 144 MB table, not a power of two, allocates and indexes by a
+    /// multiply and a shift rather than a mask.
+    #[test]
+    fn a_144_megabyte_table_allocates_by_multiply_shift() {
+        let mut table = Table::new(144).expect("144 MB");
+        assert_eq!(table.clusters.len(), 144 << 20 >> 6);
+        assert_eq!(table.turn, 0);
+        for i in 0..8 {
+            let held = 0x0123_4567_89ab_cdef_u64.wrapping_add(i);
+            table.put(
+                held,
+                Known::Open {
+                    proof: 2,
+                    disproof: 3,
+                },
+                1,
+            );
+            assert!(table.get(held).is_some());
+        }
+        assert_eq!(table.index(0), 0);
+        assert_eq!(table.index(u64::from(u32::MAX)), table.clusters.len() - 1);
+    }
+
     /// A dropped filter is rebuilt and read again when the positions held
     /// would set at most a quarter of its bits, and stays dropped otherwise.
     #[test]
