@@ -1,0 +1,82 @@
+{
+  "base": {
+    "runs": [
+      {
+        "page-faults": 9901,
+        "minor-faults": 9901,
+        "instructions": 784645776,
+        "cycles": 224090633
+      },
+      {
+        "page-faults": 9899,
+        "minor-faults": 9899,
+        "instructions": 776749458,
+        "cycles": 219729776
+      },
+      {
+        "page-faults": 9898,
+        "minor-faults": 9898,
+        "instructions": 776749919,
+        "cycles": 220623286
+      },
+      {
+        "page-faults": 9905,
+        "minor-faults": 9905,
+        "instructions": 776750758,
+        "cycles": 221107773
+      },
+      {
+        "page-faults": 7853,
+        "minor-faults": 7853,
+        "instructions": 784163380,
+        "cycles": 223173206
+      }
+    ],
+    "median": {
+      "page-faults": 9899,
+      "minor-faults": 9899,
+      "instructions": 776750758,
+      "cycles": 221107773
+    }
+  },
+  "cand": {
+    "runs": [
+      {
+        "page-faults": 9901,
+        "minor-faults": 9901,
+        "instructions": 776751052,
+        "cycles": 211927015
+      },
+      {
+        "page-faults": 9897,
+        "minor-faults": 9897,
+        "instructions": 776750503,
+        "cycles": 210348707
+      },
+      {
+        "page-faults": 11945,
+        "minor-faults": 11945,
+        "instructions": 785168472,
+        "cycles": 223333420
+      },
+      {
+        "page-faults": 9899,
+        "minor-faults": 9899,
+        "instructions": 784790119,
+        "cycles": 208441694
+      },
+      {
+        "page-faults": 11948,
+        "minor-faults": 11948,
+        "instructions": 776753452,
+        "cycles": 213150402
+      }
+    ],
+    "median": {
+      "page-faults": 9901,
+      "minor-faults": 9901,
+      "instructions": 776753452,
+      "cycles": 211927015
+    }
+  }
+}

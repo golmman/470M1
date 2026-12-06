@@ -1,0 +1,227 @@
+{
+  "repeats": 5,
+  "claimed": 16,
+  "geomean": 0.9776,
+  "cells": [
+    {
+      "id": "1051b3d28a27",
+      "base_ms": 10000,
+      "cand_ms": 9500,
+      "factor": null,
+      "status": "censored",
+      "base_nodes": 4028416,
+      "cand_nodes": 3861620,
+      "base_found": 0,
+      "cand_found": 5
+    },
+    {
+      "id": "18985b7b1ff9",
+      "base_ms": 2881,
+      "cand_ms": 2884,
+      "factor": 1.001,
+      "status": "claimed",
+      "base_nodes": 1295847,
+      "cand_nodes": 1295845,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "1afa6ba696a7",
+      "base_ms": 5469,
+      "cand_ms": 4289,
+      "factor": 0.7842,
+      "status": "claimed",
+      "base_nodes": 2395622,
+      "cand_nodes": 1883961,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "1eb80b92f92c",
+      "base_ms": 30,
+      "cand_ms": 30,
+      "factor": null,
+      "status": "unstable",
+      "base_nodes": 8631,
+      "cand_nodes": 8631,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "3f93a07c874f",
+      "base_ms": 344,
+      "cand_ms": 340,
+      "factor": 0.9884,
+      "status": "claimed",
+      "base_nodes": 150477,
+      "cand_nodes": 150477,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "4445f150cfad",
+      "base_ms": 83,
+      "cand_ms": 84,
+      "factor": 1.012,
+      "status": "claimed",
+      "base_nodes": 30782,
+      "cand_nodes": 30782,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "4610032faa96",
+      "base_ms": 179,
+      "cand_ms": 172,
+      "factor": 0.9609,
+      "status": "claimed",
+      "base_nodes": 77839,
+      "cand_nodes": 77839,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "61e7a0c5244b",
+      "base_ms": 2053,
+      "cand_ms": 2044,
+      "factor": 0.9956,
+      "status": "claimed",
+      "base_nodes": 906649,
+      "cand_nodes": 906649,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "69b38a99ef0a",
+      "base_ms": 651,
+      "cand_ms": 660,
+      "factor": 1.0138,
+      "status": "claimed",
+      "base_nodes": 265648,
+      "cand_nodes": 265648,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "889610a7f3d7",
+      "base_ms": 4524,
+      "cand_ms": 4150,
+      "factor": 0.9173,
+      "status": "claimed",
+      "base_nodes": 1929901,
+      "cand_nodes": 1768155,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "8ac94bdaadd9",
+      "base_ms": 5033,
+      "cand_ms": 5066,
+      "factor": 1.0066,
+      "status": "claimed",
+      "base_nodes": 2167389,
+      "cand_nodes": 2170229,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "9a8566095b1f",
+      "base_ms": 23,
+      "cand_ms": 24,
+      "factor": null,
+      "status": "unstable",
+      "base_nodes": 5228,
+      "cand_nodes": 5228,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "ae8763570b09",
+      "base_ms": 13,
+      "cand_ms": 13,
+      "factor": 1.0,
+      "status": "claimed",
+      "base_nodes": 979,
+      "cand_nodes": 979,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "b9a7ed7eb368",
+      "base_ms": 6058,
+      "cand_ms": 6231,
+      "factor": 1.0286,
+      "status": "claimed",
+      "base_nodes": 2680334,
+      "cand_nodes": 2744838,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "c2bf494a61e0",
+      "base_ms": 8083,
+      "cand_ms": 8027,
+      "factor": 0.9931,
+      "status": "claimed",
+      "base_nodes": 3467569,
+      "cand_nodes": 3422996,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "c5809c3fdba1",
+      "base_ms": 135,
+      "cand_ms": 135,
+      "factor": 1.0,
+      "status": "claimed",
+      "base_nodes": 46207,
+      "cand_nodes": 46207,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "db6a741c723f",
+      "base_ms": 1432,
+      "cand_ms": 1445,
+      "factor": 1.0091,
+      "status": "claimed",
+      "base_nodes": 610730,
+      "cand_nodes": 610730,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "dd3f89766a40",
+      "base_ms": 3827,
+      "cand_ms": 3870,
+      "factor": 1.0112,
+      "status": "claimed",
+      "base_nodes": 1614170,
+      "cand_nodes": 1614161,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "dfc0cc9f9cf8",
+      "base_ms": 4539,
+      "cand_ms": 4310,
+      "factor": 0.9495,
+      "status": "claimed",
+      "base_nodes": 1840242,
+      "cand_nodes": 1726140,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "e026f93c8241",
+      "base_ms": 11,
+      "cand_ms": 11,
+      "factor": null,
+      "status": "unstable",
+      "base_nodes": 161,
+      "cand_nodes": 161,
+      "base_found": 5,
+      "cand_found": 5
+    }
+  ]
+}

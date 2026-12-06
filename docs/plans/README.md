@@ -15,9 +15,9 @@ checkers ([`product.md`](../product.md)).
 
 ## Where we are
 
-As of `guided` plan 17, 2026-12-06. Same aarch64 host as plan 15, so the
-comparison is 1.09x; plan 14's 1.57x was another session and is not
-comparable.
+As of the 2026-12-06 table profile (`guided` plan 17's row is unchanged). Same
+aarch64 host as plan 15, so the comparison is 1.09x; plan 14's 1.57x was
+another session and is not comparable.
 
 | Score | Now | Before | Target |
 | --- | --- | --- | --- |
@@ -29,23 +29,27 @@ long as provari on one thread and proves 19 of the 20 positions provari
 proves. The learned guide keeps a 1 MB note of positions it has already
 scored instead of a 32 MB one; the same search costs about 2% less wall on
 four measured positions and moved no node or proof byte. A 144 MB search
-table was then tried: it is 7% faster on its four-cell probe and 3% faster on
-strong cells of 0.3 s or more, but slower on the sub-0.2 s cells, so the
-strong 20 is neutral and the hand guard is worse; it is not adopted and no
-row is booked. The earlier 1.09x, 1.39x and 1.57x readings are on this
+table was tried and is not adopted yet. A 2026-12-06 profile re-ran the same
+two binaries: the strong 20 reads **0.978** and the hand guard **1.010**, so
+the earlier sub-0.2 s loss was a session artifact. The tree win is mostly the
+flat index; a 128 MB flat-index build fails the hand guard. A short retry
+plan is next. The earlier 1.09x, 1.39x and 1.57x readings are on this
 dashboard's history. The goal row is still the old aarch64 reading. Every
 claimed win passed both checkers. Scores hold per machine; each plan reads
 them on the machine it runs on and calls a new machine a re-baseline.
 
 ## Waiting for you
 
-- Nothing. The table question is answered: a table-size change is a tree
-  change with a wall/claims guard, but this 144 MB default did not pass it
-  and is not adopted.
+- **Direction:** May a short plan re-run the 144 MB table row with five
+  repeats, adopt it if strong `<= 0.99`, held-out no worse, every claim
+  accepted and guard `<= 1.05`, then book the row? **Recommendation: yes** —
+  the same binaries now read strong 0.978 and guard 1.010, and the 16 MB is
+  what keeps the hand `db6a` tree inside its guard. If you say nothing,
+  plan18 is written next session.
 
 - Answered 2026-12-06 (Goal): a table change may use a wall/claims guard
-  instead of tree identity; the 144 MB default itself was measured and not
-  adopted ([`PD21`](../decisions.md#pd21--table-size-and-the-hand-guard)).
+  instead of tree identity ([`PD21`](../decisions.md#pd21--table-size-and-the-hand-guard));
+  the 144 MB default is re-measured in [report18](guided/report18.md).
 - Answered 2026-12-02 (Goal): no fixed bench host; each session checks its
   machine and measures there ([`PD19`](../decisions.md#pd19--no-fixed-bench-host)).
 - Answered 2026-12-02 (Direction): stay on `guided` and find where the time per node goes before `parallel` ([report10](guided/report10.md)).
@@ -57,7 +61,7 @@ them on the machine it runs on and calls a new machine a re-baseline.
 | [`parity`](parity/initiative.md) | founding goal | closed 2026-11-17: as fast as provari's hand guide, 0.945 ([report5](parity/report5.md)) |
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
-| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.07x (aarch64); memo 0.982 on four cells; table 144 tried, neutral, no row; next: short-search cost ([report17](guided/report17.md)) |
+| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.07x (aarch64); memo 0.982; table 144 re-read 0.978/1.010 after the short-cost profile, short retry plan next ([report18](guided/report18.md)) |
 
 ## Milestone map
 

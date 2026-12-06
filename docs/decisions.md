@@ -26,7 +26,7 @@ binds only that initiative.
 | PD18 | Direction | Owner interface | decision levels; five-line owner summary; dashboard with one headline; goal readback; intent-only kickoff prompts |
 | PD19 | Goal | No fixed bench host | each session probes its machine; scores hold per host; a host change re-baselines without asking; no build-time CPU assumption |
 | PD20 | Detail | Memo default | the learned guide's automatic memo is 1 MB when the proof share has a surplus, else 0; `--memo` overrides |
-| PD21 | Goal | Table size and the hand guard | a table-size change is a tree change: its hand guard is wall plus claims, not tree identity; the 144 MB auto split was tried and not adopted (neutral on strong 20, worse on the guard) |
+| PD21 | Goal | Table size and the hand guard | a table-size change is a tree change: its hand guard is wall plus claims, not tree identity; the 144 MB auto split was tried and not adopted (first reading neutral on strong 20, worse on guard; re-measured 0.9776 / 1.0105 in report18, no adoption yet) |
 
 ## PD1 — Reference and goal metric
 
@@ -281,6 +281,11 @@ the tree, and it did catch one.
 and their tests pin 192/10, 192/30, 192/60, 128/10, 64 and 16 MB. A future
 table plan must first remove or measure the short-search cost, and may use
 the wall/claims guard granted here.
+**Re-measured (2026-12-06, [report18](plans/guided/report18.md)).** The
+short-search cost was not reproducible: the same plan17 binaries read strong
+0.9776 (5 repeats) and guard 1.0105. The tree win is mostly the flat index; a
+128 MB flat-index build fails the guard (1.1283), so the 16 MB is what keeps
+`db6a` inside it. No adoption yet; a short retry plan is next.
 
 ## Carried forward from closed initiatives
 

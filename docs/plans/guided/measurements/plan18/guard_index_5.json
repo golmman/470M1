@@ -1,0 +1,40 @@
+{
+  "repeats": 5,
+  "claimed": 3,
+  "geomean": 1.1283,
+  "cells": [
+    {
+      "id": "1eb80b92f92c",
+      "base_ms": 115,
+      "cand_ms": 116,
+      "factor": 1.0087,
+      "status": "claimed",
+      "base_nodes": 68692,
+      "cand_nodes": 68692,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "core",
+      "base_ms": 523,
+      "cand_ms": 526,
+      "factor": 1.0057,
+      "status": "claimed",
+      "base_nodes": 350430,
+      "cand_nodes": 350430,
+      "base_found": 5,
+      "cand_found": 5
+    },
+    {
+      "id": "db6a741c723f",
+      "base_ms": 5419,
+      "cand_ms": 7673,
+      "factor": 1.4159,
+      "status": "claimed",
+      "base_nodes": 3553009,
+      "cand_nodes": 5007294,
+      "base_found": 5,
+      "cand_found": 5
+    }
+  ]
+}

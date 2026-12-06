@@ -1,0 +1,428 @@
+{
+  "1afa6ba696a7": {
+    "base": [
+      {
+        "ms": 5441,
+        "nodes": 2395622,
+        "evals": 31416081,
+        "mate": 37,
+        "found": true
+      },
+      {
+        "ms": 5419,
+        "nodes": 2395622,
+        "evals": 31416081,
+        "mate": 37,
+        "found": true
+      },
+      {
+        "ms": 5522,
+        "nodes": 2395622,
+        "evals": 31416081,
+        "mate": 37,
+        "found": true
+      }
+    ],
+    "c128flat": [
+      {
+        "ms": 4268,
+        "nodes": 1883965,
+        "evals": 24879939,
+        "mate": 37,
+        "found": true
+      },
+      {
+        "ms": 4268,
+        "nodes": 1883965,
+        "evals": 24879939,
+        "mate": 37,
+        "found": true
+      },
+      {
+        "ms": 4379,
+        "nodes": 1883965,
+        "evals": 24879939,
+        "mate": 37,
+        "found": true
+      }
+    ],
+    "c144": [
+      {
+        "ms": 4295,
+        "nodes": 1883961,
+        "evals": 24879822,
+        "mate": 37,
+        "found": true
+      },
+      {
+        "ms": 4271,
+        "nodes": 1883961,
+        "evals": 24879822,
+        "mate": 37,
+        "found": true
+      },
+      {
+        "ms": 4282,
+        "nodes": 1883961,
+        "evals": 24879822,
+        "mate": 37,
+        "found": true
+      }
+    ]
+  },
+  "889610a7f3d7": {
+    "base": [
+      {
+        "ms": 4428,
+        "nodes": 1929901,
+        "evals": 22864604,
+        "mate": 31,
+        "found": true
+      },
+      {
+        "ms": 4441,
+        "nodes": 1929901,
+        "evals": 22864604,
+        "mate": 31,
+        "found": true
+      },
+      {
+        "ms": 4497,
+        "nodes": 1929901,
+        "evals": 22864604,
+        "mate": 31,
+        "found": true
+      }
+    ],
+    "c128flat": [
+      {
+        "ms": 4056,
+        "nodes": 1768167,
+        "evals": 21073728,
+        "mate": 29,
+        "found": true
+      },
+      {
+        "ms": 4087,
+        "nodes": 1768167,
+        "evals": 21073728,
+        "mate": 29,
+        "found": true
+      },
+      {
+        "ms": 4075,
+        "nodes": 1768167,
+        "evals": 21073728,
+        "mate": 29,
+        "found": true
+      }
+    ],
+    "c144": [
+      {
+        "ms": 4075,
+        "nodes": 1768155,
+        "evals": 21073564,
+        "mate": 29,
+        "found": true
+      },
+      {
+        "ms": 4119,
+        "nodes": 1768155,
+        "evals": 21073564,
+        "mate": 29,
+        "found": true
+      },
+      {
+        "ms": 4087,
+        "nodes": 1768155,
+        "evals": 21073564,
+        "mate": 29,
+        "found": true
+      }
+    ]
+  },
+  "dfc0cc9f9cf8": {
+    "base": [
+      {
+        "ms": 4456,
+        "nodes": 1840242,
+        "evals": 28082237,
+        "mate": 34,
+        "found": true
+      },
+      {
+        "ms": 4462,
+        "nodes": 1840242,
+        "evals": 28082237,
+        "mate": 34,
+        "found": true
+      },
+      {
+        "ms": 4501,
+        "nodes": 1840242,
+        "evals": 28082237,
+        "mate": 34,
+        "found": true
+      }
+    ],
+    "c128flat": [
+      {
+        "ms": 4270,
+        "nodes": 1726256,
+        "evals": 26779348,
+        "mate": 31,
+        "found": true
+      },
+      {
+        "ms": 4244,
+        "nodes": 1726256,
+        "evals": 26779348,
+        "mate": 31,
+        "found": true
+      },
+      {
+        "ms": 4259,
+        "nodes": 1726256,
+        "evals": 26779348,
+        "mate": 31,
+        "found": true
+      }
+    ],
+    "c144": [
+      {
+        "ms": 4312,
+        "nodes": 1726140,
+        "evals": 26778022,
+        "mate": 31,
+        "found": true
+      },
+      {
+        "ms": 4294,
+        "nodes": 1726140,
+        "evals": 26778022,
+        "mate": 31,
+        "found": true
+      },
+      {
+        "ms": 4274,
+        "nodes": 1726140,
+        "evals": 26778022,
+        "mate": 31,
+        "found": true
+      }
+    ]
+  },
+  "c2bf494a61e0": {
+    "base": [
+      {
+        "ms": 8209,
+        "nodes": 3467569,
+        "evals": 47478091,
+        "mate": 37,
+        "found": true
+      },
+      {
+        "ms": 7956,
+        "nodes": 3467569,
+        "evals": 47478091,
+        "mate": 37,
+        "found": true
+      },
+      {
+        "ms": 8117,
+        "nodes": 3467569,
+        "evals": 47478091,
+        "mate": 37,
+        "found": true
+      }
+    ],
+    "c128flat": [
+      {
+        "ms": 7215,
+        "nodes": 3116501,
+        "evals": 43234031,
+        "mate": 36,
+        "found": true
+      },
+      {
+        "ms": 7332,
+        "nodes": 3116501,
+        "evals": 43234031,
+        "mate": 36,
+        "found": true
+      },
+      {
+        "ms": 7377,
+        "nodes": 3116501,
+        "evals": 43234031,
+        "mate": 36,
+        "found": true
+      }
+    ],
+    "c144": [
+      {
+        "ms": 7827,
+        "nodes": 3422996,
+        "evals": 46985529,
+        "mate": 34,
+        "found": true
+      },
+      {
+        "ms": 7993,
+        "nodes": 3422996,
+        "evals": 46985529,
+        "mate": 34,
+        "found": true
+      },
+      {
+        "ms": 7849,
+        "nodes": 3422996,
+        "evals": 46985529,
+        "mate": 34,
+        "found": true
+      }
+    ]
+  },
+  "8ac94bdaadd9": {
+    "base": [
+      {
+        "ms": 5027,
+        "nodes": 2167389,
+        "evals": 30110809,
+        "mate": 27,
+        "found": true
+      },
+      {
+        "ms": 5030,
+        "nodes": 2167389,
+        "evals": 30110809,
+        "mate": 27,
+        "found": true
+      },
+      {
+        "ms": 5072,
+        "nodes": 2167389,
+        "evals": 30110809,
+        "mate": 27,
+        "found": true
+      }
+    ],
+    "c128flat": [
+      {
+        "ms": 5101,
+        "nodes": 2169850,
+        "evals": 30146827,
+        "mate": 29,
+        "found": true
+      },
+      {
+        "ms": 5019,
+        "nodes": 2169850,
+        "evals": 30146827,
+        "mate": 29,
+        "found": true
+      },
+      {
+        "ms": 5095,
+        "nodes": 2169850,
+        "evals": 30146827,
+        "mate": 29,
+        "found": true
+      }
+    ],
+    "c144": [
+      {
+        "ms": 5043,
+        "nodes": 2170229,
+        "evals": 30150381,
+        "mate": 29,
+        "found": true
+      },
+      {
+        "ms": 5090,
+        "nodes": 2170229,
+        "evals": 30150381,
+        "mate": 29,
+        "found": true
+      },
+      {
+        "ms": 5120,
+        "nodes": 2170229,
+        "evals": 30150381,
+        "mate": 29,
+        "found": true
+      }
+    ]
+  },
+  "b9a7ed7eb368": {
+    "base": [
+      {
+        "ms": 6083,
+        "nodes": 2680334,
+        "evals": 31933575,
+        "mate": 31,
+        "found": true
+      },
+      {
+        "ms": 6009,
+        "nodes": 2680334,
+        "evals": 31933575,
+        "mate": 31,
+        "found": true
+      },
+      {
+        "ms": 6085,
+        "nodes": 2680334,
+        "evals": 31933575,
+        "mate": 31,
+        "found": true
+      }
+    ],
+    "c128flat": [
+      {
+        "ms": 6268,
+        "nodes": 2750470,
+        "evals": 32834711,
+        "mate": 26,
+        "found": true
+      },
+      {
+        "ms": 6183,
+        "nodes": 2750470,
+        "evals": 32834711,
+        "mate": 26,
+        "found": true
+      },
+      {
+        "ms": 6194,
+        "nodes": 2750470,
+        "evals": 32834711,
+        "mate": 26,
+        "found": true
+      }
+    ],
+    "c144": [
+      {
+        "ms": 6191,
+        "nodes": 2744838,
+        "evals": 32786490,
+        "mate": 25,
+        "found": true
+      },
+      {
+        "ms": 6161,
+        "nodes": 2744838,
+        "evals": 32786490,
+        "mate": 25,
+        "found": true
+      },
+      {
+        "ms": 6106,
+        "nodes": 2744838,
+        "evals": 32786490,
+        "mate": 25,
+        "found": true
+      }
+    ]
+  }
+}

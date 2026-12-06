@@ -1,0 +1,272 @@
+[
+  {
+    "id": "core",
+    "side": "base",
+    "repeat": 1,
+    "ms": 497,
+    "nodes": 350430,
+    "found": true,
+    "mate": 14
+  },
+  {
+    "id": "core",
+    "side": "cand",
+    "repeat": 1,
+    "ms": 509,
+    "nodes": 350430,
+    "found": true,
+    "mate": 14
+  },
+  {
+    "id": "core",
+    "side": "base",
+    "repeat": 2,
+    "ms": 512,
+    "nodes": 350430,
+    "found": true,
+    "mate": 14
+  },
+  {
+    "id": "core",
+    "side": "cand",
+    "repeat": 2,
+    "ms": 506,
+    "nodes": 350430,
+    "found": true,
+    "mate": 14
+  },
+  {
+    "id": "core",
+    "side": "base",
+    "repeat": 3,
+    "ms": 508,
+    "nodes": 350430,
+    "found": true,
+    "mate": 14
+  },
+  {
+    "id": "core",
+    "side": "cand",
+    "repeat": 3,
+    "ms": 498,
+    "nodes": 350430,
+    "found": true,
+    "mate": 14
+  },
+  {
+    "id": "core",
+    "side": "base",
+    "repeat": 4,
+    "ms": 510,
+    "nodes": 350430,
+    "found": true,
+    "mate": 14
+  },
+  {
+    "id": "core",
+    "side": "cand",
+    "repeat": 4,
+    "ms": 505,
+    "nodes": 350430,
+    "found": true,
+    "mate": 14
+  },
+  {
+    "id": "core",
+    "side": "base",
+    "repeat": 5,
+    "ms": 512,
+    "nodes": 350430,
+    "found": true,
+    "mate": 14
+  },
+  {
+    "id": "core",
+    "side": "cand",
+    "repeat": 5,
+    "ms": 498,
+    "nodes": 350430,
+    "found": true,
+    "mate": 14
+  },
+  {
+    "id": "1eb80b92f92c",
+    "side": "base",
+    "repeat": 1,
+    "ms": 112,
+    "nodes": 68692,
+    "found": true,
+    "mate": 18
+  },
+  {
+    "id": "1eb80b92f92c",
+    "side": "cand",
+    "repeat": 1,
+    "ms": 124,
+    "nodes": 68692,
+    "found": true,
+    "mate": 18
+  },
+  {
+    "id": "1eb80b92f92c",
+    "side": "base",
+    "repeat": 2,
+    "ms": 112,
+    "nodes": 68692,
+    "found": true,
+    "mate": 18
+  },
+  {
+    "id": "1eb80b92f92c",
+    "side": "cand",
+    "repeat": 2,
+    "ms": 113,
+    "nodes": 68692,
+    "found": true,
+    "mate": 18
+  },
+  {
+    "id": "1eb80b92f92c",
+    "side": "base",
+    "repeat": 3,
+    "ms": 113,
+    "nodes": 68692,
+    "found": true,
+    "mate": 18
+  },
+  {
+    "id": "1eb80b92f92c",
+    "side": "cand",
+    "repeat": 3,
+    "ms": 113,
+    "nodes": 68692,
+    "found": true,
+    "mate": 18
+  },
+  {
+    "id": "1eb80b92f92c",
+    "side": "base",
+    "repeat": 4,
+    "ms": 112,
+    "nodes": 68692,
+    "found": true,
+    "mate": 18
+  },
+  {
+    "id": "1eb80b92f92c",
+    "side": "cand",
+    "repeat": 4,
+    "ms": 114,
+    "nodes": 68692,
+    "found": true,
+    "mate": 18
+  },
+  {
+    "id": "1eb80b92f92c",
+    "side": "base",
+    "repeat": 5,
+    "ms": 124,
+    "nodes": 68692,
+    "found": true,
+    "mate": 18
+  },
+  {
+    "id": "1eb80b92f92c",
+    "side": "cand",
+    "repeat": 5,
+    "ms": 113,
+    "nodes": 68692,
+    "found": true,
+    "mate": 18
+  },
+  {
+    "id": "db6a741c723f",
+    "side": "base",
+    "repeat": 1,
+    "ms": 5255,
+    "nodes": 3553009,
+    "found": true,
+    "mate": 20
+  },
+  {
+    "id": "db6a741c723f",
+    "side": "cand",
+    "repeat": 1,
+    "ms": 5427,
+    "nodes": 3670147,
+    "found": true,
+    "mate": 20
+  },
+  {
+    "id": "db6a741c723f",
+    "side": "base",
+    "repeat": 2,
+    "ms": 5251,
+    "nodes": 3553009,
+    "found": true,
+    "mate": 20
+  },
+  {
+    "id": "db6a741c723f",
+    "side": "cand",
+    "repeat": 2,
+    "ms": 5410,
+    "nodes": 3670147,
+    "found": true,
+    "mate": 20
+  },
+  {
+    "id": "db6a741c723f",
+    "side": "base",
+    "repeat": 3,
+    "ms": 5262,
+    "nodes": 3553009,
+    "found": true,
+    "mate": 20
+  },
+  {
+    "id": "db6a741c723f",
+    "side": "cand",
+    "repeat": 3,
+    "ms": 5422,
+    "nodes": 3670147,
+    "found": true,
+    "mate": 20
+  },
+  {
+    "id": "db6a741c723f",
+    "side": "base",
+    "repeat": 4,
+    "ms": 5245,
+    "nodes": 3553009,
+    "found": true,
+    "mate": 20
+  },
+  {
+    "id": "db6a741c723f",
+    "side": "cand",
+    "repeat": 4,
+    "ms": 5453,
+    "nodes": 3670147,
+    "found": true,
+    "mate": 20
+  },
+  {
+    "id": "db6a741c723f",
+    "side": "base",
+    "repeat": 5,
+    "ms": 5355,
+    "nodes": 3553009,
+    "found": true,
+    "mate": 20
+  },
+  {
+    "id": "db6a741c723f",
+    "side": "cand",
+    "repeat": 5,
+    "ms": 5427,
+    "nodes": 3670147,
+    "found": true,
+    "mate": 20
+  }
+]
