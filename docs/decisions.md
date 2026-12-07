@@ -28,6 +28,7 @@ binds only that initiative.
 | PD20 | Detail | Memo default | the learned guide's automatic memo is 1 MB when the proof share has a surplus, else 0; `--memo` overrides |
 | PD21 | Goal | Table size and the hand guard | a table-size change is a tree change: its hand guard is wall plus claims, not tree identity; the 144 MB auto split was tried and not adopted (plan17: 1.0049 strong, 1.0654 guard; plan17a: 0.9776 internal `ms` / 1.0105; plan18: 0.9901 wall / 1.0178 guard, over its 0.99 gate) |
 | PD22 | Direction | Measurement tools | check and extend the tested tools in `bench/` and `scripts/` before writing a measuring script; a second copy becomes a tool |
+| PD23 | Direction | Park `guided`, `parallel` next | `guided` parked at 1.0477, not closed; plan 23 dropped; one re-entry plan (length-capped first pass, bar `<= 0.95`); amends `PD4` |
 
 ## PD1 — Reference and goal metric
 
@@ -320,6 +321,32 @@ and `AGENTS.md`. The tree golden is versioned: a plan that deliberately
 changes the tree writes the next `bench/golden/tree-vN.json` from its own
 run. Each tool lists its blind spots in its docstring, so a later plan can
 question the method instead of inheriting it.
+
+## PD23 — Park `guided`, `parallel` next
+
+**Resolution (2026-12-07).** Owner answer (Direction) to the question whether
+`guided` had become a micro-optimisation loop: `guided` is parked at the
+single-thread score 1.0477 (20/20), not closed; plan 23 (the 144 MB table
+retry) is dropped; the next initiative is `parallel`. `guided` resumes through
+one plan only: a cold first pass with a proof-length cap, kept only if the
+strong-20 A/B reads `<= 0.95`, a bar that crosses 1.0 on its own; a miss
+closes L4. Amends `PD4` and `PD13`'s consequence: `parallel` also serves the
+multi-thread score, not only the opening milestones. The product goal, the
+milestones and the rulers are unchanged; `beat-provari` stays open and unmet.
+**Why.** Of plans 16–22 two were adopted, three missed their bars at about
+this host's noise (the A/A read 1.0042 once) and two changed no product code.
+Report 22 shows our search is the reference's algorithm with its numbers, so
+the census ceiling is about 0.99 (1.0095 one class removed, 0.9879 both),
+reachable only by stacking ~1% levers. The goal is the multi-thread score,
+1.519 against 0.5, and provari's best on that host is one thread (plan 8); an
+early probe read 2.6–3.3x from 4 threads on provari's own search
+([`notes/ideas.md`](notes/ideas.md)), an estimate, not our measurement.
+**Consequences.** `guided`'s done definition stands; its closure waits until
+it resumes or is stopped. Table-size work waits for `parallel`'s shared table.
+Whether the default thread count changes, and how that meets the
+`--threads 1` determinism rule, is a Goal question for `parallel`'s opening
+plan. Its candidate first experiment: a shared table and proofs at
+`--threads 2`, stopped if `deep-win` is not below 0.75x of its one-thread wall.
 
 ## Carried forward from closed initiatives
 

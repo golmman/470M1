@@ -1,7 +1,7 @@
 # Initiative: `guided` — the learned guide, and the lever that beats it
 
 **Serves:** `beat-provari`, at `N = 1` on both sides ([`PD13`](../../decisions.md#pd13--threads-for-beat-provari)).
-**Opened:** 2026-11-30. **Status:** open.
+**Opened:** 2026-11-30. **Status:** parked 2026-12-07 ([`PD23`](../../decisions.md#pd23--park-guided-parallel-next)).
 
 ## Goal
 
@@ -85,6 +85,12 @@ draw/loss proofs.
 
 ## Direction and open work (2026-12-07)
 
+**Parked (2026-12-07, `PD23`).** No `guided` plan runs until `parallel` has
+opened. Plan 23 (L5, the 144 MB retry) is dropped; table-size work waits for
+the shared table. The one re-entry is a cold first pass with a proof-length
+cap (L4), kept only at a strong-20 A/B `<= 0.95`; a miss closes L4. The
+ladder below is the state at parking.
+
 The port removed the guide difference, not the gap (`PD13`). Per-node work
 is now close to provari's, and report 12 showed that per-node parity alone
 leaves our node ratio above 1.0, so `< 1.0` also needs fewer nodes. The
@@ -109,9 +115,9 @@ but coverage is 20/20: `1051` is proved) and 9 (closure).
 
 **Open work.** L4 is explained (plan 22): the longer first proofs are an
 exact-tie ordering artifact, and the model-path order alignment misses its
-bar; a cold bounded first pass is the open L4 experiment. Next is L5 (the
-144 MB table, now without a fixed allocation cost); `1051` is proved; the CPU families never
-measured for the kernels and memo (x86, non-`dotprod` aarch64); the goal
+bar; a cold bounded first pass is the open L4 experiment. L5 was next
+before parking (the 144 MB table, now without a fixed allocation cost);
+`1051` is proved; the CPU families never measured for the kernels and memo (x86, non-`dotprod` aarch64); the goal
 score, last read in plan 9. Plan 20 adopted the lazy pages and re-read the
 single-thread, matched, held-out and guard lines.
 
@@ -156,3 +162,4 @@ single-thread, matched, held-out and guard lines.
 | 2026-12-07 | plan20 | `G8`: L6 adopted; table/filter/proof shares mapped lazily (`Pages<T>`), tree and `.pvr` identical (48/48), fixed cost **−0.005/0.136 ms**, strong A/B **0.9381**; row **1.0477** (20/20), matched 1.0675 (20/20), held-out 0.9881, guard 0.9228 ([report20](report20.md)) |
 | 2026-12-07 | plan21 | `G13`: five tested tools (`build_bin.sh`, `ab.py`, `identity.py` + `tree-v1.json`, `census.py`, `divergence.py`) reproduce their readings: 48/48 trees, census exact, allocation 0.36/0.49 ms; HEAD builds to plan20's binary; plan20 census longer 0.742 (removed 1.0095); reuse rule `PD22`; no row ([report21](report21.md)) |
 | 2026-12-07 | plan22 | `G8`: L4 explained; the policy is the pin's, the searches are identical to an exact tie resolved by the rules layer's move order, then a Kawano simulation; a model-path order hook A/B **1.0907** and is reverted, no row; `shorten` finds 14-24 against first proofs 29-37 ([report22](report22.md)) |
+| 2026-12-07 | decision | parked at 1.0477 (20/20): the remaining levers are ~1%, near this host's noise; `parallel` next, one L4 re-entry plan (`PD23`) |

@@ -40,7 +40,26 @@ model-path order alignment made the search slower (1.0907) and was reverted.
 
 ## Waiting for you
 
-- Nothing open.
+- **Goal (question 1): should `470MI` use all of the machine's cores by
+  default once threads work?** Recommendation: yes. Runs with defaults would
+  then vary a little from run to run, and every win would still pass both
+  checkers; one-thread runs stay exactly repeatable, and the single-thread
+  score would run `470MI` set to one thread. If you say nothing, threads
+  stay off by default and the switch waits for your yes.
+- **Goal (question 2): keep measuring the goal against provari on one
+  thread?** provari itself runs about 2.2 times faster on 4 threads, but its
+  4-thread times varied too much to count (plan 8), so the goal compares
+  against its one-thread time. If our threads give the same speed-up, we
+  reach 0.5 while being about as fast as provari on 4 threads.
+  Recommendation: keep the goal as it is and always show our 4 threads
+  against provari's 4 threads beside it; the alternative, provari on 4
+  threads as the reference, would mean reaching about 0.22 on today's ruler,
+  which threads alone cannot reach. If you say nothing: keep, and show both.
+
+- Answered 2026-12-07 (Direction): `guided` is parked at 1.0477 and
+  `parallel` opens next; the 144 MB retry is dropped; `guided` resumes only
+  through a length-capped first pass that must read 0.95 or less
+  ([`PD23`](../decisions.md#pd23--park-guided-parallel-next)).
 
 - Answered 2026-12-07 (Direction): build the measuring tools first, then the
   longer-mate work. The tools landed in plan 21 ([report21](guided/report21.md));
@@ -72,15 +91,16 @@ model-path order alignment made the search slower (1.0907) and was reverted.
 | [`parity`](parity/initiative.md) | founding goal | closed 2026-11-17: as fast as provari's hand guide, 0.945 ([report5](parity/report5.md)) |
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
-| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.0477x (macOS VM); longer mates explained, the order lever missed ([report22](guided/report22.md)); next L5 |
+| [`guided`](guided/initiative.md) | `beat-provari` | parked 2026-12-07 at 1.0477x (macOS VM); re-entry: a length-capped first pass (`PD23`) |
+| [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | open 2026-12-07: [plan1](parallel/plan1.md) drafted, threads opt-in; two Goal questions |
 
 ## Milestone map
 
 | Milestone | Planned initiatives (`PD4`) |
 | --- | --- |
-| `beat-provari` | `foundation` -> `guided` (learned guide, then default `G11`), at `N = 1`; best provari via `G12` (`PD16`), no re-pin (`PD17`) |
+| `beat-provari` | `foundation` -> `guided` (learned guide, then default `G11`), at `N = 1`; best provari via `G12` (`PD16`), no re-pin (`PD17`); `guided` parked (`PD23`) |
 | `proof-db` | `proof-db` |
-| `nf3-d6` | `parallel` (shared-table threads), then an openings initiative on `parallel` + `proof-db` |
+| `nf3-d6` | `parallel` (shared-table threads; next, `PD23`, and also the goal score), then an openings initiative on `parallel` + `proof-db` |
 | `start` | continues `nf3-d6` |
 
 Initiatives after `foundation` are candidates, not commitments; their

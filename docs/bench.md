@@ -49,6 +49,7 @@ sections below.
 | nodes, `child_evals` | work counters: how much the search examined; identical on every one-thread run |
 | row, ledger | a row is one dated measurement; the ledger lists them and is never rewritten |
 | time per node | a side's time divided by its nodes; a score is time per node times the node ratio |
+| threads | how many processor cores one search uses at once; `--threads 1` is one core, and only one-thread runs repeat exactly |
 | host, bench host | the machine a score is measured on; scores compare only within one host. No host is fixed: each plan uses the machine it runs on (`PD19`) |
 | dense layers, kernels | the learned guide's last scoring step; kernels are its hand-vectorised versions for one CPU family |
 
