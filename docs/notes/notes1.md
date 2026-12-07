@@ -302,3 +302,8 @@ My understanding:
 My questions:
 Why is provari faster?
 Why is the recommendation to start `parallel` instead of working on wall-time parity?
+
+---
+
+Analyze the plans and reports: are we missing tools for recurring tasks?
+Should we add a `tools` initiative which adds e.g. `examples/` that can be used for upcoming work?
