@@ -1,0 +1,74 @@
+{
+  "61e7a0c5244b": {
+    "base": {
+      "median_wall_s": 1.4156876950291917,
+      "mates": [
+        29
+      ],
+      "found": 5
+    },
+    "lever": {
+      "median_wall_s": 1.4395734439603984,
+      "mates": [
+        26
+      ],
+      "found": 5
+    },
+    "ratio": 1.0168721879939164,
+    "reference_mate_plan20": 25
+  },
+  "889610a7f3d7": {
+    "base": {
+      "median_wall_s": 3.101393213029951,
+      "mates": [
+        31
+      ],
+      "found": 5
+    },
+    "lever": {
+      "median_wall_s": 2.8799502690089867,
+      "mates": [
+        28
+      ],
+      "found": 5
+    },
+    "ratio": 0.9285988815959837,
+    "reference_mate_plan20": 24
+  },
+  "c2bf494a61e0": {
+    "base": {
+      "median_wall_s": 5.575596856011543,
+      "mates": [
+        37
+      ],
+      "found": 5
+    },
+    "lever": {
+      "median_wall_s": 6.210671007982455,
+      "mates": [
+        43
+      ],
+      "found": 5
+    },
+    "ratio": 1.1139024517682232,
+    "reference_mate_plan20": 36
+  },
+  "dfc0cc9f9cf8": {
+    "base": {
+      "median_wall_s": 3.094816469005309,
+      "mates": [
+        34
+      ],
+      "found": 5
+    },
+    "lever": {
+      "median_wall_s": 3.271267167001497,
+      "mates": [
+        37
+      ],
+      "found": 5
+    },
+    "ratio": 1.0570149150243149,
+    "reference_mate_plan20": 32
+  }
+}

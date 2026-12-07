@@ -1,0 +1,70 @@
+===== 61e7
+shorten: 28 moves, 908294 nodes, 1371 ms
+shorten: 27 moves, 910269 nodes, 1375 ms
+shorten: 26 moves, 913283 nodes, 1379 ms
+shorten: 25 moves, 914789 nodes, 1382 ms
+shorten: 24 moves, 921682 nodes, 1392 ms
+shorten: 23 moves, 930924 nodes, 1408 ms
+shorten: 22 moves, 947920 nodes, 1435 ms
+shorten: 21 moves, 1014822 nodes, 1536 ms
+shorten: 20 moves, 1062962 nodes, 1608 ms
+shorten: 19 moves, 2729479 nodes, 4259 ms
+shorten: 18 moves, 4546080 nodes, 7363 ms
+shorten: 17 moves, 5975142 nodes, 9874 ms
+shorten: 16 moves, 6593885 nodes, 11023 ms
+shorten: 15 moves, 29955220 nodes, 54928 ms
+shorten: 14 moves, 31328183 nodes, 57721 ms
+shorten: length 14 passes 16 shortest false nodes 31522407 ms 60000
+===== 8896
+shorten: 28 moves, 1940228 nodes, 3099 ms
+shorten: 25 moves, 1942980 nodes, 3102 ms
+shorten: 24 moves, 1945901 nodes, 3107 ms
+shorten: 23 moves, 1946963 nodes, 3109 ms
+shorten: 22 moves, 1952888 nodes, 3118 ms
+shorten: 21 moves, 1956147 nodes, 3125 ms
+shorten: 20 moves, 1965464 nodes, 3141 ms
+shorten: 19 moves, 1974760 nodes, 3157 ms
+shorten: 18 moves, 1986914 nodes, 3178 ms
+shorten: 17 moves, 2019897 nodes, 3234 ms
+shorten: 16 moves, 2136120 nodes, 3429 ms
+shorten: length 16 passes 12 shortest false nodes 29210111 ms 60000
+===== c2bf
+shorten: 35 moves, 3174291 nodes, 5097 ms
+shorten: 34 moves, 3174378 nodes, 5097 ms
+shorten: 33 moves, 3205141 nodes, 5148 ms
+shorten: 32 moves, 3215584 nodes, 5165 ms
+shorten: 31 moves, 3235372 nodes, 5200 ms
+shorten: 30 moves, 3284369 nodes, 5283 ms
+shorten: 29 moves, 3299082 nodes, 5307 ms
+shorten: 28 moves, 3307833 nodes, 5323 ms
+shorten: 27 moves, 3387734 nodes, 5450 ms
+shorten: 26 moves, 3396056 nodes, 5464 ms
+shorten: 25 moves, 3869918 nodes, 6165 ms
+shorten: 24 moves, 3894118 nodes, 6209 ms
+shorten: 23 moves, 3914007 nodes, 6245 ms
+shorten: 22 moves, 5094519 nodes, 8104 ms
+shorten: 21 moves, 5099009 nodes, 8112 ms
+shorten: 20 moves, 5176960 nodes, 8242 ms
+shorten: 19 moves, 6797967 nodes, 10988 ms
+shorten: 18 moves, 6867068 nodes, 11109 ms
+shorten: 17 moves, 6940884 nodes, 11242 ms
+shorten: 16 moves, 7228009 nodes, 11770 ms
+shorten: 15 moves, 7691224 nodes, 12599 ms
+shorten: 14 moves, 10991064 nodes, 18245 ms
+shorten: length 14 passes 23 shortest false nodes 27397456 ms 60001
+===== dfc0
+shorten: 30 moves, 1733276 nodes, 2922 ms
+shorten: 29 moves, 1738548 nodes, 2933 ms
+shorten: 28 moves, 1743892 nodes, 2943 ms
+shorten: 27 moves, 1751566 nodes, 2957 ms
+shorten: 26 moves, 1768316 nodes, 2982 ms
+shorten: 25 moves, 1775746 nodes, 2996 ms
+shorten: 24 moves, 1803778 nodes, 3038 ms
+shorten: 23 moves, 1863455 nodes, 3126 ms
+shorten: 22 moves, 2018641 nodes, 3350 ms
+shorten: 21 moves, 2147920 nodes, 3545 ms
+shorten: 20 moves, 2345151 nodes, 3846 ms
+shorten: 19 moves, 3087680 nodes, 4946 ms
+shorten: 18 moves, 12786470 nodes, 20213 ms
+shorten: 17 moves, 14331813 nodes, 22854 ms
+shorten: length 17 passes 15 shortest false nodes 33971507 ms 60000

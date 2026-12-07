@@ -1,0 +1,56 @@
+{
+  "base": {
+    "name": "base",
+    "date": "2026-12-07T18:02:34+00:00",
+    "source": {
+      "rev": "HEAD",
+      "commit": "4f828e00fc1b0fad70f68a7ffcf2c69f364669a5"
+    },
+    "patches": [],
+    "features": [
+      "bundled-data"
+    ],
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "binary_sha256": "0a0969a765e9876ea616ec5237fe2451d5a252fdd788bc475b4ea0d968d2318d",
+    "binary_bytes": 73648120,
+    "build_seconds": 22
+  },
+  "lever": {
+    "name": "lever",
+    "date": "2026-12-07T18:39:01+00:00",
+    "source": {
+      "rev": "worktree",
+      "commit": "4f828e00fc1b0fad70f68a7ffcf2c69f364669a5",
+      "dirty": 6
+    },
+    "patches": [],
+    "features": [
+      "bundled-data"
+    ],
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "binary_sha256": "0ed2debd60ddfd0dbda2b89dc8f77f35e40395f4f81773cc59570065921cbbbe",
+    "binary_bytes": 73650360,
+    "build_seconds": 20
+  },
+  "probe": {
+    "name": "base-probe",
+    "date": "2026-12-07T18:48:28+00:00",
+    "source": {
+      "rev": "worktree",
+      "commit": "4f828e00fc1b0fad70f68a7ffcf2c69f364669a5",
+      "dirty": 3
+    },
+    "patches": [],
+    "features": [
+      "bundled-data"
+    ],
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "binary_sha256": "9ba5c934f523efc83d9bf7344b8f445d2a7a7dcd964469d7b3b43524a5a263c3",
+    "binary_bytes": 73650968,
+    "build_seconds": 20
+  },
+  "note": "base is HEAD (4f828e0) with `git archive`; lever is the worktree with the model-path order hook; probe is the worktree with the read-only dump and shorten flags. base's digest equals plan21's HEAD binary 0a0969a7."
+}

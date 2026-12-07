@@ -1,0 +1,82 @@
+diff --git a/crates/atomic-470m1/src/dfpn/mid.rs b/crates/atomic-470m1/src/dfpn/mid.rs
+index dc76c40..f2c7f4d 100644
+--- a/crates/atomic-470m1/src/dfpn/mid.rs
++++ b/crates/atomic-470m1/src/dfpn/mid.rs
+@@ -46,6 +46,26 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
+         let mut children = std::mem::take(&mut self.buffers[level]);
+         let depth = level as u32;
+         let (step, in_check) = self.children(pos, attacking, remaining, &mut children, depth);
++        if depth == 0 && std::env::var_os("DUMP_ROOT").is_some() {
++            eprintln!(
++                "DUMP {} attacking={} remaining={} step={:?}",
++                pos.to_fen(), attacking, remaining, step
++            );
++            for (index, child) in children.iter().enumerate() {
++                eprintln!(
++                    "  [{}] {} proof={} disproof={} fresh={} group={} score={} exploded={} winning={}",
++                    index,
++                    if child.group { "GROUP".to_string() } else { child.m.to_uci() },
++                    child.value.numbers.proof,
++                    child.value.numbers.disproof,
++                    child.fresh,
++                    child.group,
++                    child.score,
++                    child.exploded,
++                    child.winning
++                );
++            }
++        }
+         if !attacking && known.is_none() && !children.is_empty() && !in_check {
+             self.replay_threat(pos, remaining, &mut children);
+         }
+@@ -62,8 +82,20 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
+         }
+         self.path.push(hash);
+         let mut opened = None;
++        let mut dumped = false;
+         let (value, best) = loop {
+             let (value, best, second) = combine(&children, attacking, self.seed);
++            if depth == 0 && !dumped && std::env::var_os("DUMP_ROOT").is_some() {
++                dumped = true;
++                eprintln!(
++                    "  -> first best={} {} second={} proof={} disproof={}",
++                    best,
++                    if children[best].group { "GROUP".to_string() } else { children[best].m.to_uci() },
++                    second,
++                    value.numbers.proof,
++                    value.numbers.disproof
++                );
++            }
+             if depth == 0 {
+                 self.live_root = Some((value.numbers.proof, value.numbers.disproof));
+             }
+diff --git a/src/app/commands/prove.rs b/src/app/commands/prove.rs
+index e1bcdfd..a6ee99f 100644
+--- a/src/app/commands/prove.rs
++++ b/src/app/commands/prove.rs
+@@ -103,6 +103,25 @@ fn prove_with<G: dfpn::Guide>(
+         search.set_eval_limit(evals.0);
+     }
+     let moves = search.solve(&root);
++    if std::env::var_os("SHORTEN").is_some()
++        && let Some(length) = moves
++    {
++        let before = search.nodes;
++        let shortening = search.shorten(&root, length, |search, shorter| {
++            eprintln!(
++                "shorten: {} moves, {} nodes, {} ms",
++                shorter, search.nodes, started.elapsed().as_millis()
++            );
++        });
++        eprintln!(
++            "shorten: length {} passes {} shortest {} nodes {} ms {}",
++            shortening.length,
++            shortening.passes,
++            shortening.shortest,
++            search.nodes - before,
++            started.elapsed().as_millis()
++        );
++    }
+     let elapsed = started.elapsed().as_millis() as u64;
+     let mut written = None;
+     if let (Some(_), Some(path)) = (moves, &config.proofs) {

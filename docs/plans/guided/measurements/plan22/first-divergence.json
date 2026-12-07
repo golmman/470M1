@@ -1,0 +1,78 @@
+{
+  "61e7a0c5244b": {
+    "line": 14,
+    "ours": {
+      "depth": 2,
+      "best": "a2a4",
+      "second": 74,
+      "n": 27,
+      "proof": 74,
+      "disproof": 196
+    },
+    "theirs": {
+      "depth": 2,
+      "best": "b2b3",
+      "second": 74,
+      "n": 27,
+      "proof": 74,
+      "disproof": 196
+    }
+  },
+  "889610a7f3d7": {
+    "line": 22,
+    "ours": {
+      "depth": 2,
+      "best": "a2a4",
+      "second": 88,
+      "n": 27,
+      "proof": 88,
+      "disproof": 166
+    },
+    "theirs": {
+      "depth": 2,
+      "best": "b2b3",
+      "second": 88,
+      "n": 27,
+      "proof": 88,
+      "disproof": 166
+    }
+  },
+  "c2bf494a61e0": {
+    "line": 20,
+    "ours": {
+      "depth": 0,
+      "best": "a2a4",
+      "second": 54,
+      "n": 32,
+      "proof": 54,
+      "disproof": 686
+    },
+    "theirs": {
+      "depth": 0,
+      "best": "b2b3",
+      "second": 54,
+      "n": 32,
+      "proof": 54,
+      "disproof": 686
+    }
+  },
+  "dfc0cc9f9cf8": {
+    "line": 54,
+    "ours": {
+      "depth": 5,
+      "best": "c6d5",
+      "second": 13,
+      "n": 38,
+      "proof": 6,
+      "disproof": 13
+    },
+    "theirs": {
+      "depth": 5,
+      "best": "e6d5",
+      "second": 13,
+      "n": 38,
+      "proof": 6,
+      "disproof": 13
+    }
+  }
+}

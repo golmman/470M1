@@ -80,6 +80,7 @@ Not committed; fetched by `data/fetch.sh` (network and model) and
 | provari `data/network.nnue` | `3d76258c556ce216d088f89ff094dadab4310e3838110c64f66049b6ab5c40b1` |
 | provari `data/model.json` | `51be8f472304ce535a385ad88906c75a976e5c8d2b267162bd9818a59231882b` |
 | Lichess Atomic `3-4-5/3-4-5.atbw.md5` | `a0c7a69bc720dae8c77a776810d2f33486c153655cebdef229e27a40fdeefc37` |
+| `docs/plans/guided/measurements/plan22/lever.patch` | provari `v0.5.0` `src/board.rs` (`pseudo_legal`, `pawn_moves`, `pawn_moves_to`) | `598ab83c11407d6ce5764dbf998291d3717175fb58887f972eb203ce3013140b` | 2026-12-07 | adapted: the generation order as a sort key for a model-path prototype; **measurement record only**, reverted by plan 22 and not shipped |
 
 ## Independent material
 

@@ -1,0 +1,131 @@
+diff --git a/crates/atomic-470m1/src/dfpn/expand.rs b/crates/atomic-470m1/src/dfpn/expand.rs
+index 3d3c0cb..5730231 100644
+--- a/crates/atomic-470m1/src/dfpn/expand.rs
++++ b/crates/atomic-470m1/src/dfpn/expand.rs
+@@ -58,6 +58,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
+             children.push(self.evaluate(pos, &mover, m, &effect, seen, attacking, left, EVASIONS));
+         }
+         self.scratch = legal;
++        self.guide.order(pos, children);
+         if plain > 0 {
+             let key = self.key(pos.hash(), remaining) ^ GROUP;
+             let counter = pos.halfmoves();
+@@ -148,6 +149,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
+         }
+         self.scratch = plain;
+         scale(&mut children[first..], true, step);
++        self.guide.order(pos, &mut children[first..]);
+         self.guide.grade(pos, &mut children[first..], depth);
+     }
+ }
+diff --git a/crates/atomic-470m1/src/dfpn/guide.rs b/crates/atomic-470m1/src/dfpn/guide.rs
+index e70a363..0464083 100644
+--- a/crates/atomic-470m1/src/dfpn/guide.rs
++++ b/crates/atomic-470m1/src/dfpn/guide.rs
+@@ -47,6 +47,12 @@ pub trait Guide {
+     /// group as it is; a model grades only when its file or `--grade` says so.
+     fn grade(&mut self, _pos: &Position, _plain: &mut [Child], _depth: u32) {}
+ 
++    /// Puts an expansion's children in this guide's order, so that an exact
++    /// tie — equal deciding number and equal history — goes the way it wants;
++    /// `combine` otherwise leaves such a tie to the move generator's order.
++    /// The hand guide and the control leave the order as it is.
++    fn order(&mut self, _pos: &Position, _children: &mut [Child]) {}
++
+     /// Whether this guide grades the plain-move group; it is reported in
+     /// `--json` and only a grading guide's `grade` does anything.
+     fn grades(&self) -> bool {
+diff --git a/crates/atomic-470m1/src/dfpn/mid.rs b/crates/atomic-470m1/src/dfpn/mid.rs
+index dc76c40..1357e5d 100644
+--- a/crates/atomic-470m1/src/dfpn/mid.rs
++++ b/crates/atomic-470m1/src/dfpn/mid.rs
+@@ -49,6 +49,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
+         if !attacking && known.is_none() && !children.is_empty() && !in_check {
+             self.replay_threat(pos, remaining, &mut children);
+         }
++        self.guide.order(pos, &mut children);
+         if children.is_empty() {
+             self.buffers[level] = children;
+             // A mate is settled before the search reaches it, except at the
+diff --git a/crates/atomic-470m1/src/dfpn/model_guide.rs b/crates/atomic-470m1/src/dfpn/model_guide.rs
+index bef9cab..c611afc 100644
+--- a/crates/atomic-470m1/src/dfpn/model_guide.rs
++++ b/crates/atomic-470m1/src/dfpn/model_guide.rs
+@@ -28,6 +28,7 @@ use super::numbers::{DECISIVE, FITTED_QUIET, QUIET, perturb_model_step};
+ /// after each, and all but the best `GRADED` start at `UNGRADED` times their
+ /// number.
+ mod grade;
++pub(super) mod order;
+ 
+ /// The learned guide: provari's provability model and the pruned SFNNv20
+ /// network it reads, with one first layer per search depth and the refresh
+@@ -248,6 +249,14 @@ impl Guide for ModelGuide {
+         self.grade_plain(pos, plain, depth);
+     }
+ 
++    fn order(&mut self, pos: &Position, children: &mut [Child]) {
++        let moves = children
++            .iter()
++            .rposition(|child| !child.group)
++            .map_or(0, |last| last + 1);
++        children[..moves].sort_by_key(|child| order::key(pos, child.m));
++    }
++
+     fn grades(&self) -> bool {
+         self.grade
+     }
+diff --git a/crates/atomic-470m1/src/dfpn/model_guide/order.rs b/crates/atomic-470m1/src/dfpn/model_guide/order.rs
+new file mode 100644
+index 0000000..5f59a1e
+--- /dev/null
++++ b/crates/atomic-470m1/src/dfpn/model_guide/order.rs
+@@ -0,0 +1,49 @@
++//! The learned guide's order for the children of an expansion: provari's
++//! move-generation order, so that an exact tie — equal deciding number and
++//! equal history — goes the way the reference's does.
++//!
++//! Provenance: adapted from provari `v0.5.0`
++//! (`b87d179c01ef8eae92a8ae93e4ca8b3df924dd71`) `src/board.rs`
++//! (`pseudo_legal`, `pawn_moves` and `pawn_moves_to`, the generation order);
++//! see `PROVENANCE.md`.
++
++use crate::board::{Move, Position, Role};
++
++/// A move's place in provari's generation order: en passant, pawn captures
++/// towards the a-file, pawn captures towards the h-file, pawn single pushes,
++/// pawn double pushes, then knights, bishops, rooks, queens, the commoner and
++/// castling. Within a stage, by destination square; a promotion after the
++/// plain move to the same square, queen, rook, bishop, knight.
++pub(super) fn key(pos: &Position, m: Move) -> (u8, u8, u16, u16) {
++    let (from, to) = (m.from() as u8, m.to() as u8);
++    if m.is_en_passant() {
++        return (0, 0, u16::from(from), 0);
++    }
++    let promoted = u8::from(m.promotion().is_some());
++    let piece = match m.promotion() {
++        Some(Role::Rook) => 1,
++        Some(Role::Bishop) => 2,
++        Some(Role::Knight) => 3,
++        _ => 0,
++    };
++    let square = u16::from(from) * 64 + u16::from(to);
++    match pos.role_at(m.from()) {
++        Some(Role::Pawn) => {
++            if pos.piece_at(m.to()).is_some() {
++                let west = to & 7 < from & 7;
++                (if west { 1 } else { 2 }, promoted, u16::from(to), piece)
++            } else if (to >> 3).abs_diff(from >> 3) == 2 {
++                (4, 0, u16::from(to), 0)
++            } else {
++                (3, promoted, u16::from(to), piece)
++            }
++        }
++        Some(Role::Knight) => (5, 0, square, 0),
++        Some(Role::Bishop) => (6, 0, square, 0),
++        Some(Role::Rook) => (7, 0, square, 0),
++        Some(Role::Queen) => (8, 0, square, 0),
++        Some(Role::Commoner) if m.is_castle() => (10, 0, u16::from(u8::from(to > from)), 0),
++        Some(Role::Commoner) => (9, 0, square, 0),
++        _ => (u8::MAX, 0, 0, 0),
++    }
++}

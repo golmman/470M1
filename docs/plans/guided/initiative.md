@@ -95,7 +95,7 @@ ladder:
 | L1 — memoise the position-pure network term | done: the 1 MB auto memo (plans 14, 16) |
 | L2 — network grading (plain moves, defender replies) | measured and rejected (plans 3, 6) |
 | L3 — inference cost | done: AVX2 and NEON kernels (plans 11, 15); the model step is still above provari's (report 12) |
-| L4 — node count | open; on plan20's row (plan21 census): longer proofs carry 0.742 of the log node excess, wider trees 0.434; removing the longer excess reads 1.0095, both 0.9879 (plan19's row: 1.0654); the four longer cells' proofs part from provari's after 2-5 shared attacker moves |
+| L4 — node count | open; plan21 census: longer proofs carry 0.742 of the log node excess, wider trees 0.434; removing the longer excess reads 1.0095, both 0.9879. Plan 22 explained it: the policy matches the pin and the searches are identical to an exact tie resolved by the rules layer's move order, then a Kawano simulation; a model-path order hook reads 1.0907 and is reverted; the open idea is a cold bounded first pass (shorten finds 14-24 against first proofs 29-37) |
 | L5 — table size, 144 MB | about 1% on the wall; no stall on the 4 KB-page macOS VM (plan19), so the M1 stall is host-specific; the leading cause is the 2 MB huge-page advice on a 32 MB-page kernel |
 | L6 — allocation fixed cost | done: plan20 maps the table, filter and proof shares; fixed cost 4.8/4.6 ms -> −0.005/0.136 ms, strong A/B 0.9381, row **1.0477** (20/20) |
 
@@ -107,9 +107,10 @@ on its 0.004 bar once, at 1.0042, then read 0.9998). Open: 3 (`matched-v1`
 re-read at 1.0675 on the macOS VM, still above 1.0), 4 (1.0477, above 1.0,
 but coverage is 20/20: `1051` is proved) and 9 (closure).
 
-**Open work.** The next lever is L4 (why the search settles on longer mates,
-1.0095 with that excess removed on plan 20's row, plan 21), then L5 (the 144 MB table, now
-without a fixed allocation cost); `1051` is proved; the CPU families never
+**Open work.** L4 is explained (plan 22): the longer first proofs are an
+exact-tie ordering artifact, and the model-path order alignment misses its
+bar; a cold bounded first pass is the open L4 experiment. Next is L5 (the
+144 MB table, now without a fixed allocation cost); `1051` is proved; the CPU families never
 measured for the kernels and memo (x86, non-`dotprod` aarch64); the goal
 score, last read in plan 9. Plan 20 adopted the lazy pages and re-read the
 single-thread, matched, held-out and guard lines.
@@ -154,3 +155,4 @@ single-thread, matched, held-out and guard lines.
 | 2026-12-07 | plan19 | `G8`: macOS-VM re-baseline; A/A **0.9996** (host gates 1%); row **1.1056** (20/20), matched 1.1077 (20/20), held-out 1.0235, guard 0.9326; no stall (`4445` 1.0145); allocation fixed cost 4.5–5.4 ms (L6, ~1.03); census longer 0.742 vs wider 0.412 (1.0654) ([report19](report19.md)) |
 | 2026-12-07 | plan20 | `G8`: L6 adopted; table/filter/proof shares mapped lazily (`Pages<T>`), tree and `.pvr` identical (48/48), fixed cost **−0.005/0.136 ms**, strong A/B **0.9381**; row **1.0477** (20/20), matched 1.0675 (20/20), held-out 0.9881, guard 0.9228 ([report20](report20.md)) |
 | 2026-12-07 | plan21 | `G13`: five tested tools (`build_bin.sh`, `ab.py`, `identity.py` + `tree-v1.json`, `census.py`, `divergence.py`) reproduce their readings: 48/48 trees, census exact, allocation 0.36/0.49 ms; HEAD builds to plan20's binary; plan20 census longer 0.742 (removed 1.0095); reuse rule `PD22`; no row ([report21](report21.md)) |
+| 2026-12-07 | plan22 | `G8`: L4 explained; the policy is the pin's, the searches are identical to an exact tie resolved by the rules layer's move order, then a Kawano simulation; a model-path order hook A/B **1.0907** and is reverted, no row; `shorten` finds 14-24 against first proofs 29-37 ([report22](report22.md)) |

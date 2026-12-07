@@ -33,7 +33,10 @@ more work, it is still mostly because it settles on longer mates, not because
 it looks at more positions. Every claimed win passed both checkers. Plan 21
 changed no product code: it turned the measuring scripts into tested tools.
 Read with them, removing the longer-mate extra work alone would bring the
-number to about 1.01, not below 1.0.
+number to about 1.01, not below 1.0. Plan 22 explained the longer mates: the
+search matches the reference's policy and numbers and first differs only where
+two moves are exactly tied, which the move generator's order settles; a
+model-path order alignment made the search slower (1.0907) and was reverted.
 
 ## Waiting for you
 
@@ -41,7 +44,8 @@ number to about 1.01, not below 1.0.
 
 - Answered 2026-12-07 (Direction): build the measuring tools first, then the
   longer-mate work. The tools landed in plan 21 ([report21](guided/report21.md));
-  the longer-mate work is plan 22.
+  the longer-mate work ran as plan 22 ([report22](guided/report22.md)): the
+  explanation landed, the order lever missed, no product change.
 
 - Answered 2026-12-07 (Direction): silence on plan 19's question meant the
   lazy allocation. It ran as plan 20 and was adopted: 1.1056 -> 1.0477.
@@ -68,7 +72,7 @@ number to about 1.01, not below 1.0.
 | [`parity`](parity/initiative.md) | founding goal | closed 2026-11-17: as fast as provari's hand guide, 0.945 ([report5](parity/report5.md)) |
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
-| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.0477x (macOS VM); tools landed ([report21](guided/report21.md)); next the longer-mate work |
+| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.0477x (macOS VM); longer mates explained, the order lever missed ([report22](guided/report22.md)); next L5 |
 
 ## Milestone map
 

@@ -1,0 +1,42 @@
+{
+  "core": {
+    "guide": "hand",
+    "base": {
+      "found": true,
+      "mate": 14,
+      "nodes": 350430,
+      "child_evals": 3896430,
+      "expansions": 191557,
+      "proof_sha256": "714723211c7a024663881606b621b250234c83b92df9290ab3311396e0cb54b3"
+    },
+    "lever": {
+      "found": true,
+      "mate": 14,
+      "nodes": 350430,
+      "child_evals": 3896430,
+      "expansions": 191557,
+      "proof_sha256": "714723211c7a024663881606b621b250234c83b92df9290ab3311396e0cb54b3"
+    },
+    "identical": true
+  },
+  "18985b7b1ff9": {
+    "guide": "hand",
+    "base": {
+      "found": true,
+      "mate": 35,
+      "nodes": 4251355,
+      "child_evals": 57049872,
+      "expansions": 3340512,
+      "proof_sha256": "5509509de7222347969a9f36d51200cc907209d91834a2f220ff88440c5b5c3c"
+    },
+    "lever": {
+      "found": true,
+      "mate": 35,
+      "nodes": 4251355,
+      "child_evals": 57049872,
+      "expansions": 3340512,
+      "proof_sha256": "5509509de7222347969a9f36d51200cc907209d91834a2f220ff88440c5b5c3c"
+    },
+    "identical": true
+  }
+}
