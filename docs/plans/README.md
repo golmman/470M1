@@ -15,38 +15,38 @@ checkers ([`product.md`](../product.md)).
 
 ## Where we are
 
-As of the 2026-12-06 table retry (`guided` plan 16's row is unchanged). Same
-aarch64 host as plans 15–17, so the comparison is 1.09x; plan 14's 1.57x was
-another session and is not comparable.
+As of the 2026-12-07 re-baseline (`guided` plan 19). This is a different
+machine from plans 15–17 (an Apple VM with 4 KB pages), so the headline is
+re-read here, not compared with the M1: **1.07x -> 1.11x because the machine
+changed**.
 
 | Score | Now | Before | Target |
 | --- | --- | --- | --- |
-| **Headline: one thread, defaults** (aarch64) | **1.07x** provari's time, 19/20 proved | 1.09x (plan 15, same host); 1.39x (pre-NEON baseline) | below 1.0x |
-| Goal: provari at its best (aarch64) | 1.52x, 19/24 proved | 2.28x, 15/24 (`guided` plan 8) | 0.5x or less |
+| **Headline: one thread, defaults** (macOS VM) | **1.11x** provari's time, 20/20 proved | 1.07x (M1, plan 16); 1.39x (pre-NEON baseline) | below 1.0x |
+| Goal: provari at its best (M1) | 1.52x, 19/24 proved | 2.28x, 15/24 (`guided` plan 8) | 0.5x or less |
 
-In plain words: with default settings `470MI` now takes about 1.07 times as
-long as provari on one thread and proves 19 of the 20 positions provari
-proves. The learned guide keeps a 1 MB note of positions it has already
-scored instead of a 32 MB one; the same search costs about 2% less wall on
-four measured positions and moved no node or proof byte. A 144 MB search
-table was tried twice and is not adopted: the retry read **0.990** on the
-wall over five repeats, just over its own 0.99 bar, though coverage, claims,
-held-out and the hand guard all held. The earlier 0.978 was the binary's
-internal timer, not the wall clock. The table's gain is real on long
-searches, and one 0.09 s position pays a bimodal 40–55 ms stall; fixing that
-stall is the named next lever. The earlier 1.09x, 1.39x and 1.57x readings
-are on this dashboard's history. The goal row is still the old aarch64
-reading. Every claimed win passed both checkers. Scores hold per machine;
-each plan reads them on the machine it runs on and calls a new machine a
-re-baseline.
+In plain words: with default settings `470MI` now takes about 1.11 times as
+long as provari on one thread and proves all 20 positions provari proves.
+The 1.07x before it was measured on a different machine, so this is a
+re-baseline, not a slowdown. On this machine the short-search stall with the
+larger table does not happen, and the machine is quiet enough to tell a 1%
+change from noise. The largest single cost found is not the search: about
+5 ms per run goes on writing the 128 MB table before the search starts, and
+on the shortest positions that is a third of the time. Where our search does
+more work, it is mostly because it settles on longer mates, not because it
+looks at more positions. Every claimed win passed both checkers.
 
 ## Waiting for you
 
-- **Direction** ([plan19](guided/plan19.md)): should the next plan spend its
-  lever time finding out why short searches stall with the larger table and
-  where our extra nodes come from, instead of trying a lever directly?
-  Recommendation: yes. If you say nothing, it runs as written; it changes no
-  product code.
+- **Direction** ([report19](guided/report19.md)): which lever next — the
+  lazy table and proof allocation, which saves the fixed ~5 ms and reads
+  about 1.03 (recommended), or the longer-mate search work, which reads about
+  1.065 if its extra nodes go? **If you say nothing:** the allocation fix,
+  with its own row.
+
+- Answered 2026-12-07 (Direction): spend the plan's time on diagnosis, the
+  stall test and the node census rather than a direct lever. It ran as
+  written and changed no product code ([report19](guided/report19.md)).
 
 - Answered 2026-12-06 (Direction): the 144 MB retry was approved at the
   plan18 kickoff; it missed its own 0.99 wall bar at 0.9901, so nothing was
@@ -66,7 +66,7 @@ re-baseline.
 | [`parity`](parity/initiative.md) | founding goal | closed 2026-11-17: as fast as provari's hand guide, 0.945 ([report5](parity/report5.md)) |
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
-| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.07x (M1); plan19 next: re-baseline on the macOS VM, stall test, node census ([plan19](guided/plan19.md)) |
+| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.11x (macOS VM); next lever named in [report19](guided/report19.md) |
 
 ## Milestone map
 

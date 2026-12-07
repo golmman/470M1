@@ -1,0 +1,173 @@
+{
+  "core": {
+    "guide": "default",
+    "runs": [
+      {
+        "found": true,
+        "mate": 15,
+        "nodes": 304690,
+        "child_evals": 3929183,
+        "expansions": 177479,
+        "seed": 0,
+        "memo_mb": 1,
+        "returncode": 0,
+        "proof_sha256": "512eb76da964928b95e0138418dede05108cae084f16afbb13daa9a1a07334c5"
+      },
+      {
+        "found": true,
+        "mate": 15,
+        "nodes": 304690,
+        "child_evals": 3929183,
+        "expansions": 177479,
+        "seed": 0,
+        "memo_mb": 1,
+        "returncode": 0,
+        "proof_sha256": "512eb76da964928b95e0138418dede05108cae084f16afbb13daa9a1a07334c5"
+      },
+      {
+        "found": true,
+        "mate": 15,
+        "nodes": 304690,
+        "child_evals": 3929183,
+        "expansions": 177479,
+        "seed": 0,
+        "memo_mb": 1,
+        "returncode": 0,
+        "proof_sha256": "512eb76da964928b95e0138418dede05108cae084f16afbb13daa9a1a07334c5"
+      }
+    ],
+    "identical": true,
+    "proof_bytes_identical": true,
+    "plain_run": {
+      "found": true,
+      "mate": 15,
+      "nodes": 304690,
+      "child_evals": 3929183,
+      "expansions": 177479,
+      "seed": 0,
+      "memo_mb": 1,
+      "returncode": 0
+    },
+    "logging_and_proofs_do_not_move": true,
+    "plan16": {
+      "mate": 15,
+      "nodes": 304690,
+      "child_evals": 3929183
+    },
+    "matches_plan16": true
+  },
+  "18985": {
+    "guide": "default",
+    "runs": [
+      {
+        "found": true,
+        "mate": 28,
+        "nodes": 1295847,
+        "child_evals": 15660342,
+        "expansions": 1035372,
+        "seed": 0,
+        "memo_mb": 1,
+        "returncode": 0,
+        "proof_sha256": "d0044232d971c38a08d89fb1da14c4deb427148a11d5c131adb8a088209dbcee"
+      },
+      {
+        "found": true,
+        "mate": 28,
+        "nodes": 1295847,
+        "child_evals": 15660342,
+        "expansions": 1035372,
+        "seed": 0,
+        "memo_mb": 1,
+        "returncode": 0,
+        "proof_sha256": "d0044232d971c38a08d89fb1da14c4deb427148a11d5c131adb8a088209dbcee"
+      },
+      {
+        "found": true,
+        "mate": 28,
+        "nodes": 1295847,
+        "child_evals": 15660342,
+        "expansions": 1035372,
+        "seed": 0,
+        "memo_mb": 1,
+        "returncode": 0,
+        "proof_sha256": "d0044232d971c38a08d89fb1da14c4deb427148a11d5c131adb8a088209dbcee"
+      }
+    ],
+    "identical": true,
+    "proof_bytes_identical": true,
+    "plain_run": {
+      "found": true,
+      "mate": 28,
+      "nodes": 1295847,
+      "child_evals": 15660342,
+      "expansions": 1035372,
+      "seed": 0,
+      "memo_mb": 1,
+      "returncode": 0
+    },
+    "logging_and_proofs_do_not_move": true,
+    "plan16": {
+      "mate": 28,
+      "nodes": 1295847,
+      "child_evals": 15660342
+    },
+    "matches_plan16": true
+  },
+  "hand-core": {
+    "guide": "hand",
+    "runs": [
+      {
+        "found": true,
+        "mate": 14,
+        "nodes": 350430,
+        "child_evals": 3896430,
+        "expansions": 191557,
+        "seed": 0,
+        "memo_mb": 0,
+        "returncode": 0,
+        "proof_sha256": "714723211c7a024663881606b621b250234c83b92df9290ab3311396e0cb54b3"
+      },
+      {
+        "found": true,
+        "mate": 14,
+        "nodes": 350430,
+        "child_evals": 3896430,
+        "expansions": 191557,
+        "seed": 0,
+        "memo_mb": 0,
+        "returncode": 0,
+        "proof_sha256": "714723211c7a024663881606b621b250234c83b92df9290ab3311396e0cb54b3"
+      },
+      {
+        "found": true,
+        "mate": 14,
+        "nodes": 350430,
+        "child_evals": 3896430,
+        "expansions": 191557,
+        "seed": 0,
+        "memo_mb": 0,
+        "returncode": 0,
+        "proof_sha256": "714723211c7a024663881606b621b250234c83b92df9290ab3311396e0cb54b3"
+      }
+    ],
+    "identical": true,
+    "proof_bytes_identical": true,
+    "plain_run": {
+      "found": true,
+      "mate": 14,
+      "nodes": 350430,
+      "child_evals": 3896430,
+      "expansions": 191557,
+      "seed": 0,
+      "memo_mb": 0,
+      "returncode": 0
+    },
+    "logging_and_proofs_do_not_move": true,
+    "plan16": {
+      "mate": 14,
+      "nodes": 350430,
+      "child_evals": 3896430
+    },
+    "matches_plan16": true
+  }
+}

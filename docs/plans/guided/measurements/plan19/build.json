@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-07T13:00:00+00:00",
+  "source": "git archive HEAD (dd9d602) + data/, for both sides",
+  "features": "bundled-data",
+  "base": {
+    "sha256": "23645d63c206a706081bf19e8c9a66f40889b76bb1fc3e0dc7542a4f1fbd0ff7",
+    "bytes": 73647296,
+    "split": "the shipped 128 MB power-of-two rule (192/10 -> 128/63/1)"
+  },
+  "c144": {
+    "sha256": "e0b236837f3c6b7e55571e94974e1bb09276cc0aa9178bdc92235cfc0f4e5f6e",
+    "bytes": 73647296,
+    "split": "plan18's 16 MB step from 128 MB up (192/10 -> 144/47/1)"
+  },
+  "diff": "crates/atomic-470m1/src/dfpn/memory.rs only: `split` for `--memory >= 128` takes the largest 16 MB multiple at most min(3/4 memory, memory - proofs_needed), plus the test pins. See c144.diff. Diagnostic, never shipped.",
+  "build_time_s": {
+    "base": 23.8,
+    "c144": 21.1
+  },
+  "product_source": "identical to plan 16's tree (4e87d59): `git diff 4e87d59 HEAD -- crates src` is two test functions in memory.rs and table.rs",
+  "tests": {
+    "make_test": "green (fmt, clippy -D warnings, licence, cargo test --workspace, bench unit tests)",
+    "make_test_full": "green (slow tests, unsafe-feature gate, veto: all fixtures accepted, all controls rejected)"
+  }
+}

@@ -1,0 +1,42 @@
+--- /tmp/470M1-plan19/base/crates/atomic-470m1/src/dfpn/memory.rs	2026-12-07 10:47:40.000000000 +0000
++++ /tmp/470M1-plan19/c144/crates/atomic-470m1/src/dfpn/memory.rs	2026-12-07 12:54:11.967482484 +0000
+@@ -175,6 +175,11 @@
+ /// mates in one are dropped, while a full table costs little. Each takes at
+ /// most `MOST_ONE` megabytes.
+ pub fn split(memory_mb: usize, needed_mb: usize) -> (usize, usize) {
++    if memory_mb >= 128 {
++        let most = (memory_mb - memory_mb / 4).min(memory_mb - needed_mb);
++        let table = (most / 16 * 16).min(MOST_ONE);
++        return (table, (memory_mb - table).min(MOST_ONE));
++    }
+     let table = match memory_mb.saturating_mul(2) / 3 {
+         0 => 0,
+         most => (1 << most.ilog2()).min(MOST_ONE),
+@@ -277,10 +282,10 @@
+             );
+         }
+         // 10 s and 30 s leave a surplus, so the memo is 1 MB; 60 s needs it all.
+-        assert_eq!(plan(192, 15, None), plan_of(128, 63, 1));
+-        assert_eq!(plan(192, 45, None), plan_of(128, 63, 1));
+-        assert_eq!(plan(192, 90, None), plan_of(102, 90, 0));
+-        assert_eq!(plan(128, 15, None), plan_of(64, 63, 1));
++        assert_eq!(plan(192, 15, None), plan_of(144, 47, 1));
++        assert_eq!(plan(192, 45, None), plan_of(144, 47, 1));
++        assert_eq!(plan(192, 90, None), plan_of(96, 95, 1));
++        assert_eq!(plan(128, 15, None), plan_of(96, 31, 1));
+         assert_eq!(plan(64, 10, None), plan_of(32, 31, 1));
+         assert_eq!(plan(16, 1, None), plan_of(8, 7, 1));
+         // A proof need beyond the memory leaves the table empty, and no value
+@@ -312,9 +317,9 @@
+ 
+     #[test]
+     fn split_is_unchanged() {
+-        assert_eq!(split(192, 15), (128, 64));
+-        assert_eq!(split(192, 90), (102, 90));
+-        assert_eq!(split(128, 15), (64, 64));
++        assert_eq!(split(192, 15), (144, 48));
++        assert_eq!(split(192, 90), (96, 96));
++        assert_eq!(split(128, 15), (96, 32));
+         assert_eq!(split(64, 10), (32, 32));
+         assert_eq!(split(16, 1), (8, 8));
+         assert_eq!(split(127, 10), (64, 63));

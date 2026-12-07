@@ -61,18 +61,19 @@ ledger row updates its line and the [dashboard](plans/README.md); each
 value must match its row. The dashboard headline is the single-thread line
 (the next milestone); the multi-thread line is the goal. Each line names
 its host: the single-thread line was re-read on aarch64 Linux by guided
-plans 14 and 15 (plan 11's x86_64 1.0664 row stays in the ledger), and the
-multi-thread line was read on the same aarch64 platform by plans 4, 8 and 9;
-a plan on another host re-reads the lines it compares against first
+plans 14 and 15 and re-baselined on the macOS VM by plan 19 (plan 11's
+x86_64 1.0664 row stays in the ledger), and the multi-thread line was read
+on the M1 aarch64 platform by plans 4, 8 and 9; a plan on another host
+re-reads the lines it compares against first
 ([`PD19`](decisions.md#pd19--no-fixed-bench-host)).
 
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |
 | **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults, 1 thread | `<= 0.5` | 1.519 | 19/24 vs 23/24 | guided plan9 (aarch64) |
-| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (learned guide) | `< 1.0` | 1.0698 | 19/20 vs 20/20 | guided plan16 (aarch64) |
-| `guided` step | model, 1 thread (`matched-v1`) | `--guide model` | `< 1.0` | 1.592 | 19/20 vs 20/20 | guided plan4 |
-| held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 1.461 | 5/5 | guided plan4 |
-| guard | hand, 1 thread | `--guide hand` | `<= 1.05` | 1.006 | 3/3 vs 3/3 | guided plan4 |
+| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (learned guide) | `< 1.0` | 1.1056 | 20/20 vs 20/20 | guided plan19 (macOS VM) |
+| `guided` step | model, 1 thread (`matched-v1`) | defaults (model) | `< 1.0` | 1.1077 | 20/20 vs 20/20 | guided plan19 (macOS VM) |
+| held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 1.0171 | 5/5 | guided plan19 (macOS VM) |
+| guard | hand, 1 thread | `--guide hand` | `<= 1.05` | 0.9326 | 3/3 vs 3/3 | guided plan19 (macOS VM) |
 
 ### Provari ladder (`G12`)
 
@@ -465,6 +466,9 @@ belong in its footnote or in the plan's `measurements/planN/README.md`.
 | guided plan14 | 2026-12-03 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 19/20 | **1.5716** |
 | guided plan15 | 2026-12-06 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 19/20 | **1.0919** |
 | guided plan16 | 2026-12-06 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 19/20 | **1.0698** |
+| guided plan19 | 2026-12-07 | `matched-v1` | `strong-matched-v1` (20) | 1 | none | 10 s | 20/20 | **1.1077** |
+| guided plan19 | 2026-12-07 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 20/20 | **1.1056** |
+| guided plan19 | 2026-12-07 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **0.9326** |
 
 Foundation plan1 footnote. **Row A (`matched-v1`)**: reference `--guide model`,
 one thread, no tablebases; candidate `--guide hand`, same cap and memory;
@@ -799,6 +803,47 @@ moves hand `db6a` nodes 3.553M -> 3.670M; the table lever needs its own plan
 and guard. `P = 4`, `N = 1`, cap 10 s, memory 192 MB, seed 0.
 See `plans/guided/report16.md` and `plans/guided/measurements/plan16/`.
 
+Guided plan19 footnote. **Re-baseline row (`G8`), macOS VM, not a product
+change.** Host: aarch64 Apple Virtualization VM on a macOS host (Apple CPU,
+`asimddp`/`i8mm`/`bf16`/`sme2`, 6 cores, cgroup quota 4, **4 KB pages**, THP
+`madvise`, 2 MB huge pages), container `c4e248ae7528`, one process pinned to
+CPU 1. This is not plans 15–18's M1 container; `PD19` makes the row a
+per-host reading, so the 1.0698 M1 row is not comparable. The source is plan
+16's tree (later commits add tests only). Reference `m1t` (model, one thread,
+3-4-5), candidate the `bundled-data` default, 3 interleaved repeats. **Host
+resolution:** an A/A of the base binary against itself over the `goal-v1`
+strong 20, 5 repeats, reads **0.9996** with no unstable cell, so this host
+resolves a 1% lever. **`goal-v1` strong:** coverage **20/20**; geomean
+**1.1056** over all 20 cells in cell-id order 1.1170 / 1.1171 / 0.9519 /
+1.1673 / 0.8397 / 0.9344 / 0.9849 / 1.2317 / 0.9039 / 1.2435 / 0.7000 /
+1.1333 / 1.2984 / 1.3163 / 1.2138 / 0.9937 / 1.1432 / 1.2891 / 1.4685 /
+1.4196; no unstable cell, no censored cell (`1051b3d28a27` is proved here in
+7.07 s). Lengths vs same-session reference mates 37/32, 28/23, 37/37, 23/23,
+18/18, 13/15, 17/17, 29/25, 17/21, 31/24, 27/35, 11/11, 7/7, 31/31, 37/36,
+13/13, 20/19, 24/24, 34/32, 7/7; `child_evals` 61,951,078 / 15,660,342 /
+31,416,081 / 102,854 / 1,843,794 / 386,576 / 870,476 / 11,586,871 /
+3,753,655 / 22,864,604 / 30,110,809 / 77,439 / 15,543 / 31,933,575 /
+47,478,091 / 778,764 / 8,025,821 / 19,762,478 / 28,082,237 / 2,947. Every
+claim (20/20) accepted by both checkers; every reference proof (20/20) by
+`provari check` with tablebases. **Held-out, after strong:** 5/5, geomean
+**1.0235**, delta −0.0821 vs strong, every claim accepted. **`matched-v1`
+strong:** **1.1077**, 20/20, claims 20/20; its held-out 5 read **1.0171**,
+5/5. **Guard:** `--guide hand` 3/3, geomean **0.9326** (`core` 0.9915,
+`1eb` 1.0147, `db6a` 0.8063), candidate lengths 18/14/20 against mates
+15/17/22, `child_evals` 904,368 / 3,896,430 / 44,828,946, claims 3/3.
+**Determinism:** three repeats of model `core`/`18985` and hand `core` are
+identical in counters and `.pvr` bytes, and all 47 searches comparable with
+plan 16 have its `nodes`, `child_evals` and `mate`. **Diagnostics, no row:**
+`c144` (144/47/1) has no short-search stall on this 4 KB-page host (`4445`
+median ratio 1.0145, no cell with 2 of 10 runs 20 ms over base's maximum);
+base's system-time share is 8–66% on the seven short cells, and the 192 MB
+allocation costs 4.5–5.4 ms over `--memory 1` at one eval; the node census
+puts more log node excess in longer proofs (0.742) than wider trees (0.412),
+and removing the longer class's excess reads 1.0654. Host identity is the
+candidate binary sha256 `23645d63…bd0ff7`, the platform string and the
+`core` reading. See `plans/guided/report19.md` and
+`plans/guided/measurements/plan19/`.
+
 ## Pins
 
 | Pin | HEAD | Rows |
@@ -824,11 +869,27 @@ See `plans/guided/report16.md` and `plans/guided/measurements/plan16/`.
 | `470MI@<sha>` | _owner commits the guided plan11 tree (AVX2 kernels and tests) | guided plan11 |
 | `470MI@<sha>` | _owner commits the guided plan15 tree (NEON/dotprod kernels and tests) | guided plan15 |
 | `470MI@<sha>` | _owner commits the guided plan16 tree (1 MB auto memo and tests) | guided plan16 |
+| `470MI@<sha>` | _owner commits the guided plan19 tree (no product change; plan16's source) | guided plan19 |
 
 The product rename is decided (`MD4`, 2026-11-19): rows measured before the
 rename keep `470m1`; the first adapter row and later rows use `470MI`.
 
 ## History
+
+- **2026-12-07** — macOS-VM re-baseline (`G8`, guided plan19): the lines are
+  re-read on an Apple Virtualization VM with 4 KB pages, container
+  `c4e248ae7528`, one process pinned to CPU 1. The A/A reads **0.9996**, so
+  this host gates a 1% lever. The single-thread line moves **1.0698 ->
+  1.1056** (19/20 -> 20/20; `1051` is proved here) and the `guided` step to
+  **1.1077** (20/20); held-out **1.0235**, guard **0.9326**. The 144 MB
+  table's short-search stall does not reproduce (no cell with 2 of 10 runs
+  20 ms over base's maximum; `4445` 1.0145), so it is host-specific; the
+  leading hypothesis is the 2 MB-aligned huge-page advice on a 16 KB kernel
+  with 32 MB pages. The allocation's fixed cost is 4.5–5.4 ms per run
+  (`--evals 1`, 192 MB vs 1 MB) and is the named next lever (~1.03); the
+  node census puts more log node excess in longer proofs (0.742) than wider
+  trees (0.412), the next L4 plan (1.0654 with that excess removed). No
+  product change; no set, digest, cap or memory change.
 
 - **2026-12-06** — the 1 MB auto memo (`G8`, guided plan16): the learned
   guide's saved-position memory drops from 32 MB to 1 MB when the proof share

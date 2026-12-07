@@ -94,20 +94,23 @@ ladder:
 | L1 — memoise the position-pure network term | done: the 1 MB auto memo (plans 14, 16) |
 | L2 — network grading (plain moves, defender replies) | measured and rejected (plans 3, 6) |
 | L3 — inference cost | done: AVX2 and NEON kernels (plans 11, 15); the model step is still above provari's (report 12) |
-| L4 — node count | open, never measured directly: six `goal-v1` strong cells carry more than the whole node excess (report 12) |
-| L5 — table size, 144 MB | about 1% on the wall, blocked by a short-search stall (plans 17, 18, `PD21`) |
+| L4 — node count | open, measured (plan19): longer proofs carry 0.742 of the log node excess, wider trees 0.412; removing the longer excess reads 1.0654 |
+| L5 — table size, 144 MB | about 1% on the wall; no stall on the 4 KB-page macOS VM (plan19), so the M1 stall is host-specific; the leading cause is the 2 MB huge-page advice on a 32 MB-page kernel |
+| L6 — allocation fixed cost | open, measured (plan19): the 192 MB table and proof shares cost 4.5–5.4 ms per run, up to a third of the shortest cells; lazy pages read ~1.03 |
 
-The likely path is L4 plus L5; on the M1 readings neither alone reaches
-`< 1.0`.
+The likely path is L6, then L4, with L5 behind them; on this host's readings
+none of L4, L5 or L6 alone reaches `< 1.0`.
 
-**Gates.** 1, 2, 7 and 8 are met; 5 and 6 hold at the last row. Open: 3
-(`matched-v1`, not re-read since plan 4), 4 (above 1.0, and coverage 19/20:
-`1051` misses the cap) and 9 (closure).
+**Gates.** 1, 2, 7 and 8 are met; 5 and 6 hold at plan 19's row. Open: 3
+(`matched-v1` re-read at 1.1077 on the macOS VM, still above 1.0), 4 (above
+1.0, but coverage is now 20/20: `1051` is proved) and 9 (closure).
 
-**Open work.** Re-read the single-thread line and gate 3 on the macOS VM
-host (`PD19`); the stall test; the L4 census; `1051`; the CPU families never
+**Open work.** The next lever is L6 (lazy table/proof pages, ~1.03), then L4
+(why the search settles on longer mates, 1.0654 with that excess removed),
+then L5 behind a fixed allocation; `1051` is proved; the CPU families never
 measured for the kernels and memo (x86, non-`dotprod` aarch64); the goal
-score, last read in plan 9. Plan 19 takes the first three.
+score, last read in plan 9. Plan 19 re-read the single-thread line and gate 3
+on the macOS VM, ran the stall test and the L4 census.
 
 ## Risks
 
@@ -146,3 +149,4 @@ score, last read in plan 9. Plan 19 takes the first three.
 | 2026-12-06 | plan17 | `G8`: the 144 MB auto split tried; forced 128/144/160/176 sweep reads 0.926 on four model cells but the strong-20 baseline A/B is **1.0049** (0.970 on cells ≥0.3 s, 1.16–1.30 below 0.2 s) and the hand guard **1.0654**; not adopted, no row; `PD21` grants the wall/claims guard for a table change ([report17](report17.md)) |
 | 2026-12-06 | report17a | `G8`: the short-cell loss is not reproducible; the same plan17 binaries read strong **0.9776** (5 repeats) and guard **1.0105**; flat index at 128 MB drives the tree but fails the hand guard **1.1283**, while 144 MB keeps `db6a` at 3.670M nodes; a 144 MB retry is worth a short plan ([report17a](report17a.md)) |
 | 2026-12-06 | plan18 | `G8`: the 16 MB split re-tried; strong wall A/B **0.9901** over 5 repeats misses the pre-registered 0.99 by 0.0001, so not adopted and no row; coverage 20/20 vs 19/20, claims 14/14, held-out 0.9981, guard 1.0178; plan17a's 0.9776 was the binary's internal `ms`, not wall; the short-search stall is reproducible and bimodal on `4445` ([report18](report18.md)) |
+| 2026-12-07 | plan19 | `G8`: macOS-VM re-baseline; A/A **0.9996** (host gates 1%); row **1.1056** (20/20), matched 1.1077 (20/20), held-out 1.0235, guard 0.9326; no stall (`4445` 1.0145); allocation fixed cost 4.5–5.4 ms (L6, ~1.03); census longer 0.742 vs wider 0.412 (1.0654) ([report19](report19.md)) |
