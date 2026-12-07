@@ -15,8 +15,8 @@ checkers ([`product.md`](../product.md)).
 
 ## Where we are
 
-As of the 2026-12-06 table profile (`guided` plan 17's row is unchanged). Same
-aarch64 host as plan 15, so the comparison is 1.09x; plan 14's 1.57x was
+As of the 2026-12-06 table retry (`guided` plan 16's row is unchanged). Same
+aarch64 host as plans 15–17, so the comparison is 1.09x; plan 14's 1.57x was
 another session and is not comparable.
 
 | Score | Now | Before | Target |
@@ -29,23 +29,24 @@ long as provari on one thread and proves 19 of the 20 positions provari
 proves. The learned guide keeps a 1 MB note of positions it has already
 scored instead of a 32 MB one; the same search costs about 2% less wall on
 four measured positions and moved no node or proof byte. A 144 MB search
-table was tried and is not adopted yet. A 2026-12-06 profile re-ran the same
-two binaries: the strong 20 reads **0.978** and the hand guard **1.010**, so
-the earlier sub-0.2 s loss was a session artifact. The tree win is mostly the
-flat index; a 128 MB flat-index build fails the hand guard. A short retry
-plan is next. The earlier 1.09x, 1.39x and 1.57x readings are on this
-dashboard's history. The goal row is still the old aarch64 reading. Every
-claimed win passed both checkers. Scores hold per machine; each plan reads
-them on the machine it runs on and calls a new machine a re-baseline.
+table was tried twice and is not adopted: the retry read **0.990** on the
+wall over five repeats, just over its own 0.99 bar, though coverage, claims,
+held-out and the hand guard all held. The earlier 0.978 was the binary's
+internal timer, not the wall clock. The table's gain is real on long
+searches, and one 0.09 s position pays a bimodal 40–55 ms stall; fixing that
+stall is the named next lever. The earlier 1.09x, 1.39x and 1.57x readings
+are on this dashboard's history. The goal row is still the old aarch64
+reading. Every claimed win passed both checkers. Scores hold per machine;
+each plan reads them on the machine it runs on and calls a new machine a
+re-baseline.
 
 ## Waiting for you
 
-- **Direction:** May a short plan re-run the 144 MB table row with five
-  repeats, adopt it if strong `<= 0.99`, held-out no worse, every claim
-  accepted and guard `<= 1.05`, then book the row? **Recommendation: yes** —
-  the same binaries now read strong 0.978 and guard 1.010, and the 16 MB is
-  what keeps the hand `db6a` tree inside its guard. If you say nothing,
-  plan18 is written next session.
+- Nothing open.
+
+- Answered 2026-12-06 (Direction): the 144 MB retry was approved at the
+  plan18 kickoff; it missed its own 0.99 wall bar at 0.9901, so nothing was
+  adopted ([report18](guided/report18.md)).
 
 - Answered 2026-12-06 (Goal): a table change may use a wall/claims guard
   instead of tree identity ([`PD21`](../decisions.md#pd21--table-size-and-the-hand-guard));
@@ -61,7 +62,7 @@ them on the machine it runs on and calls a new machine a re-baseline.
 | [`parity`](parity/initiative.md) | founding goal | closed 2026-11-17: as fast as provari's hand guide, 0.945 ([report5](parity/report5.md)) |
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
-| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.07x (aarch64); memo 0.982; table 144 re-read 0.978/1.010 after the short-cost profile, short retry plan next ([report17a](guided/report17a.md)) |
+| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.07x (aarch64); memo 0.982; table retry 0.9901 wall, not adopted; short-search stall next ([report18](guided/report18.md)) |
 
 ## Milestone map
 

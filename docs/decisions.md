@@ -26,7 +26,7 @@ binds only that initiative.
 | PD18 | Direction | Owner interface | decision levels; five-line owner summary; dashboard with one headline; goal readback; intent-only kickoff prompts |
 | PD19 | Goal | No fixed bench host | each session probes its machine; scores hold per host; a host change re-baselines without asking; no build-time CPU assumption |
 | PD20 | Detail | Memo default | the learned guide's automatic memo is 1 MB when the proof share has a surplus, else 0; `--memo` overrides |
-| PD21 | Goal | Table size and the hand guard | a table-size change is a tree change: its hand guard is wall plus claims, not tree identity; the 144 MB auto split was tried and not adopted (first reading neutral on strong 20, worse on guard; re-measured 0.9776 / 1.0105 in report17a, no adoption yet) |
+| PD21 | Goal | Table size and the hand guard | a table-size change is a tree change: its hand guard is wall plus claims, not tree identity; the 144 MB auto split was tried and not adopted (plan17: 1.0049 strong, 1.0654 guard; plan17a: 0.9776 internal `ms` / 1.0105; plan18: 0.9901 wall / 1.0178 guard, over its 0.99 gate) |
 
 ## PD1 — Reference and goal metric
 
@@ -286,6 +286,18 @@ short-search cost was not reproducible: the same plan17 binaries read strong
 0.9776 (5 repeats) and guard 1.0105. The tree win is mostly the flat index; a
 128 MB flat-index build fails the guard (1.1283), so the 16 MB is what keeps
 `db6a` inside it. No adoption yet; a short retry plan is next.
+
+**Retried and still not adopted (2026-12-06, [report18](plans/guided/report18.md)).**
+Approved at the plan18 execution kickoff, the 16 MB split was re-applied and
+measured with the row-grade wall driver over 5 interleaved repeats: the `goal-v1` strong 20 read **0.9901** against a
+same-session 128 MB baseline, 0.0001 over the pre-registered `<= 0.99`, so
+the split was reverted and no row was booked. Coverage did not fall (20/20
+vs 19/20), every claim (14/14) passed both checkers, held-out read 0.9981 and
+the hand guard 1.0178. plan17a's 0.9776 was the binary's internal `ms`, not
+wall; on the wall the lever is ~1%. The short-search stall is reproducible:
+`4445` (0.09 s) pays 40-55 ms on 2 of 5 runs with identical counters, and the
+other 13 claimed cells read 0.9716. The product table stays 128 MB; the next
+table plan must remove that stall first.
 
 ## Carried forward from closed initiatives
 

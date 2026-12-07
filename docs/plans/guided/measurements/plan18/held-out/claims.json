@@ -1,0 +1,98 @@
+{
+  "reference": [],
+  "candidate": [
+    {
+      "id": "62e7209914b8",
+      "run": {
+        "wall_s": 2.0023,
+        "returncode": 0,
+        "found": true,
+        "mate": 27,
+        "nodes": 791243,
+        "child_evals": 10682416,
+        "expansions": 510305,
+        "ms": 1857,
+        "error": null,
+        "command": [
+          "/tmp/470M1-plan18/candidate/target/release/470MI",
+          "prove",
+          "r1b1kbnr/pppp2pp/n4q2/4ppN1/1P1P4/8/P1P1PPPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--proofs",
+          "held-out/proofs/candidate/62e7209914b8.pvr"
+        ]
+      },
+      "proof": "held-out/proofs/candidate/62e7209914b8.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    },
+    {
+      "id": "acb4a127c8c8",
+      "run": {
+        "wall_s": 0.8253,
+        "returncode": 0,
+        "found": true,
+        "mate": 27,
+        "nodes": 374406,
+        "child_evals": 4115841,
+        "expansions": 256753,
+        "ms": 757,
+        "error": null,
+        "command": [
+          "/tmp/470M1-plan18/candidate/target/release/470MI",
+          "prove",
+          "r1bqkbnr/p1p3pp/n7/1p1pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--proofs",
+          "held-out/proofs/candidate/acb4a127c8c8.pvr"
+        ]
+      },
+      "proof": "held-out/proofs/candidate/acb4a127c8c8.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    },
+    {
+      "id": "core",
+      "run": {
+        "wall_s": 0.744,
+        "returncode": 0,
+        "found": true,
+        "mate": 15,
+        "nodes": 304690,
+        "child_evals": 3929183,
+        "expansions": 177479,
+        "ms": 687,
+        "error": null,
+        "command": [
+          "/tmp/470M1-plan18/candidate/target/release/470MI",
+          "prove",
+          "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--proofs",
+          "held-out/proofs/candidate/core.pvr"
+        ]
+      },
+      "proof": "held-out/proofs/candidate/core.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    }
+  ]
+}

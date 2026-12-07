@@ -1,0 +1,75 @@
+{
+  "reference": [],
+  "candidate": [
+    {
+      "id": "core",
+      "run": {
+        "wall_s": 0.5482,
+        "returncode": 0,
+        "found": true,
+        "mate": 14,
+        "nodes": 350430,
+        "child_evals": 3896430,
+        "expansions": 191557,
+        "ms": 498,
+        "error": null,
+        "command": [
+          "/tmp/470M1-plan18/candidate/target/release/470MI",
+          "prove",
+          "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--guide",
+          "hand",
+          "--seed",
+          "0",
+          "--proofs",
+          "guard/proofs/candidate/core.pvr"
+        ]
+      },
+      "proof": "guard/proofs/candidate/core.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    },
+    {
+      "id": "db6a741c723f",
+      "run": {
+        "wall_s": 5.6058,
+        "returncode": 0,
+        "found": true,
+        "mate": 20,
+        "nodes": 3670147,
+        "child_evals": 46216032,
+        "expansions": 2560782,
+        "ms": 5450,
+        "error": null,
+        "command": [
+          "/tmp/470M1-plan18/candidate/target/release/470MI",
+          "prove",
+          "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--guide",
+          "hand",
+          "--seed",
+          "0",
+          "--proofs",
+          "guard/proofs/candidate/db6a741c723f.pvr"
+        ]
+      },
+      "proof": "guard/proofs/candidate/db6a741c723f.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    }
+  ]
+}

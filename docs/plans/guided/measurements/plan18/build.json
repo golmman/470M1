@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-06T21:20:00+00:00",
+  "source": "git archive HEAD (d29a856) + data/ for both sides",
+  "features": "bundled-data",
+  "baseline": {
+    "sha256": "df4b8e2b7e2581ca2f26db290e63a266191fb148b949e70e596e7774dec42d58",
+    "split": "the shipped 128 MB power-of-two rule (192/10 -> 128/63/1)",
+    "bytes": 73647328
+  },
+  "candidate": {
+    "sha256": "7e69306ebdbc64766404354e220ca4b3e90a0e59966721a4523881d91c095aae",
+    "split": "the 16 MB step from 128 MB up (192/10 -> 144/47/1)",
+    "bytes": 73647328
+  },
+  "diff": "crates/atomic-470m1/src/dfpn/memory.rs only: the split body and its doc comment, plus the test pins for the new plan values. Semantically the plan17 candidate. Reverted after gate 6, so the shipped tree is the baseline source.",
+  "build_time_s": [27.3, 27.2],
+  "note": "Both binaries are byte-stable rebuilds of the same source except memory.rs; the baseline sha256 equals plan17's recorded baseline."
+}
