@@ -307,3 +307,7 @@ Why is the recommendation to start `parallel` instead of working on wall-time pa
 
 Analyze the plans and reports: are we missing tools for recurring tasks?
 Should we add a `tools` initiative which adds e.g. `examples/` that can be used for upcoming work?
+
+---
+
+I am worried we are in a micro-optimisation loop in `guided`. Should we leave it as is for now and come back later?
