@@ -42,7 +42,11 @@ re-baseline.
 
 ## Waiting for you
 
-- Nothing open.
+- **Direction** ([plan19](guided/plan19.md)): should the next plan spend its
+  lever time finding out why short searches stall with the larger table and
+  where our extra nodes come from, instead of trying a lever directly?
+  Recommendation: yes. If you say nothing, it runs as written; it changes no
+  product code.
 
 - Answered 2026-12-06 (Direction): the 144 MB retry was approved at the
   plan18 kickoff; it missed its own 0.99 wall bar at 0.9901, so nothing was
@@ -62,7 +66,7 @@ re-baseline.
 | [`parity`](parity/initiative.md) | founding goal | closed 2026-11-17: as fast as provari's hand guide, 0.945 ([report5](parity/report5.md)) |
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
-| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.07x (aarch64); memo 0.982; table retry 0.9901 wall, not adopted; short-search stall next ([report18](guided/report18.md)) |
+| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.07x (M1); plan19 next: re-baseline on the macOS VM, stall test, node census ([plan19](guided/plan19.md)) |
 
 ## Milestone map
 

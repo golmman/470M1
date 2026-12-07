@@ -82,36 +82,32 @@ draw/loss proofs.
 | G12 | **Best provari** | plan 8: reference-side, owner-triggered, outside the done definition |
 | C3 | **Crate name** | rename `atomic470mi` to `atomic-470m1`/`-check`/`-app`, the repo string verbatim ([`PD15`](../../decisions.md#pd15--crate-naming)); a `C1`/`C2` carry-over, no row; plan 2 |
 
-## The lever needed beyond the port
+## Direction and open work (2026-12-07)
 
-The port removes the guide difference; it does not create speed. `PD13` says
-so: the port closes the matched gap, and `< 1.0` needs a lever beyond it. The
-ladder, cheapest first:
+The port removed the guide difference, not the gap (`PD13`). Per-node work
+is now close to provari's, and report 12 showed that per-node parity alone
+leaves our node ratio above 1.0, so `< 1.0` also needs fewer nodes. The
+ladder:
 
-- **L1 — memoise the position-pure network term.** The network value and the
-  model's two 1024-weight dots are a function of the board and side to move;
-  the model step is not (it reads the children's numbers). If our search
-  re-expands a position many times per proof — counted, not assumed — then
-  provari's per-expansion recomputation is wasted work. Caching the pure part
-  at the table entry (≈12 B) leaves every number and proof byte identical and
-  is a pure wall lever. *Cheapest
-  decisive experiment:* count `expansions` against distinct expanded positions
-  on `core` and `deep-win`; if the ratio is `< 1.2`, drop L1 before coding it.
-  *Estimated gain:* the ratio minus one, minus the lookup cost; measured, not
-  assumed.
-- **L2 — network-driven plain-move grading.** The published model sets
-  `"grade": false`, so provari leaves the plain-move group ungraded even
-  though its network carries ordering signal (laid out in
-  [`ideas.md` §1](../../notes/ideas.md): network-only guide ≈ 0.79 of hand).
-  Our port may grade and re-open the group by the network, a tree change of
-  its own row. *Cheapest decisive experiment:* `--guide model --grade` on
-  `deep-win` and the `strong` set; continue only if coverage is not worse and
-  the common-cell geomean falls.
-- **L3 — inference cost.** After parity, profile the model step; only then
-  consider a cheaper packed first layer or a smaller kept-output set.
+| Lever | State |
+| --- | --- |
+| L1 — memoise the position-pure network term | done: the 1 MB auto memo (plans 14, 16) |
+| L2 — network grading (plain moves, defender replies) | measured and rejected (plans 3, 6) |
+| L3 — inference cost | done: AVX2 and NEON kernels (plans 11, 15); the model step is still above provari's (report 12) |
+| L4 — node count | open, never measured directly: six `goal-v1` strong cells carry more than the whole node excess (report 12) |
+| L5 — table size, 144 MB | about 1% on the wall, blocked by a short-search stall (plans 17, 18, `PD21`) |
 
-Each lever is opt-in, its own row, with the guard and held-out read beside
-it.
+The likely path is L4 plus L5; on the M1 readings neither alone reaches
+`< 1.0`.
+
+**Gates.** 1, 2, 7 and 8 are met; 5 and 6 hold at the last row. Open: 3
+(`matched-v1`, not re-read since plan 4), 4 (above 1.0, and coverage 19/20:
+`1051` misses the cap) and 9 (closure).
+
+**Open work.** Re-read the single-thread line and gate 3 on the macOS VM
+host (`PD19`); the stall test; the L4 census; `1051`; the CPU families never
+measured for the kernels and memo (x86, non-`dotprod` aarch64); the goal
+score, last read in plan 9. Plan 19 takes the first three.
 
 ## Risks
 
@@ -125,6 +121,7 @@ it.
 | The port lands at `>= 1.0` | that is the expected finding, not a failure: L1/L2 measured next; no cap or set change |
 | (`C1` debt) a touched file is over budget | `eval.rs` gains one small function; `dfpn` files stay small; no split needed here |
 | `serde_json` f32 parsing drifts | pinned from plan1; parity fixtures catch it |
+| A host cannot resolve a 1% lever (a VM, unpinnable cores) | an A/A reading before any keep-rule A/B (plan 19) |
 
 ## History
 
