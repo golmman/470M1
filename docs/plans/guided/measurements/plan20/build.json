@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-07T14:10:00+00:00",
+  "source": "base: `git archive HEAD` (9f6b8e7) + data/; mapped: the working tree with the plan20 `Pages` change, same data",
+  "features": "bundled-data",
+  "base": {
+    "sha256": "23645d63c206a706081bf19e8c9a66f40889b76bb1fc3e0dc7542a4f1fbd0ff7",
+    "bytes": 73647296,
+    "split": "the shipped 128 MB power-of-two rule (192/10 -> 128/63/1)"
+  },
+  "zeroed": {
+    "sha256": "735c10a5751f6b14faf00bcb4f05acbca676f1ae9a00573e17784bec083cdc78",
+    "bytes": 73647304,
+    "split": "same; Option A `alloc_zeroed`, rejected by gate 6"
+  },
+  "mapped": {
+    "sha256": "0a0969a765e9876ea616ec5237fe2451d5a252fdd788bc475b4ea0d968d2318d",
+    "bytes": 73647304,
+    "split": "same; Option B anonymous `mmap`, adopted"
+  },
+  "diff": "crates/atomic-470m1/src/table.rs and proofs.rs only: `large` becomes `Pages<T>` over an anonymous mapping; a sealed `Zeroed` marker for `Cluster`, `Entry` and `u64`; the eager `Vec` fallback. The memo is unchanged.",
+  "build_time_s": {
+    "base": 21.3,
+    "zeroed": 21.2,
+    "mapped": 20.9
+  },
+  "tests": {
+    "make_test": "green (fmt, clippy -D warnings, licence, cargo test --workspace, bench unit tests)",
+    "make_test_full": "green (slow tests, unsafe-feature gate, veto: all fixtures accepted, all controls rejected)",
+    "zeroed_test": "green: `large` hands out zeroed elements and drops every one"
+  }
+}

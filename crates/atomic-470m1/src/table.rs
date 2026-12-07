@@ -9,6 +9,8 @@
 //! redo.
 
 use std::collections::TryReserveError;
+use std::ops::{Deref, DerefMut};
+use std::ptr::NonNull;
 
 /// What the table knows about a position.
 #[derive(Clone, Copy)]
@@ -62,7 +64,7 @@ struct Cluster {
 }
 
 pub struct Table {
-    clusters: Vec<Cluster>,
+    clusters: Pages<Cluster>,
     /// The bits `index` turns a hash's low half by: as many as the clusters
     /// have where they are a power of two, so that the half's lowest bits
     /// pick the cluster, as a mask would; else none.
@@ -234,7 +236,7 @@ impl Table {
             return;
         }
         self.filter.clear();
-        for cluster in &self.clusters {
+        for cluster in self.clusters.iter() {
             for slot in &cluster.slots {
                 if slot.check != 0 {
                     self.filter.insert(slot.check);
@@ -283,14 +285,143 @@ pub fn prefetch<T>(item: &T) {
     let _ = address;
 }
 
+mod zeroed {
+    /// A type whose all-zero bit pattern is a valid value and its default.
+    ///
+    /// # Safety
+    /// `T::default()` must equal the all-zero bit pattern, and every bit
+    /// pattern of all zeros must be a valid `T`.
+    pub(crate) unsafe trait Zeroed: Default {}
+}
+
+pub(crate) use zeroed::Zeroed;
+
+// SAFETY: every field of `Slot` and `Cluster` is an integer whose default is
+// zero, and all zeros is a valid value of each.
+unsafe impl Zeroed for Cluster {}
+
+// SAFETY: an integer's default is zero, and all zeros is a valid `u64`.
+unsafe impl Zeroed for u64 {}
+
+/// An owned, fixed-length run of one of the search's large tables.
+///
+/// On Linux it is an anonymous `mmap`: the kernel supplies zeroed pages on
+/// first write, so a table the search barely touches costs almost nothing up
+/// front. Everywhere else, or if the mapping fails, it is an eager `Vec` of
+/// default values, exactly the old path.
+pub(crate) struct Pages<T> {
+    storage: Storage<T>,
+}
+
+enum Storage<T> {
+    #[cfg(all(
+        target_os = "linux",
+        any(target_arch = "aarch64", target_arch = "x86_64")
+    ))]
+    Mapped {
+        pointer: NonNull<T>,
+        length: usize,
+    },
+    Owned(Vec<T>),
+}
+
+impl<T: Zeroed> Pages<T> {
+    fn new(count: usize) -> Result<Pages<T>, TryReserveError> {
+        #[cfg(all(
+            target_os = "linux",
+            any(target_arch = "aarch64", target_arch = "x86_64")
+        ))]
+        if let Some(pages) = mapped(count) {
+            return Ok(pages);
+        }
+        eager(count)
+    }
+}
+
+impl<T> Deref for Pages<T> {
+    type Target = [T];
+
+    fn deref(&self) -> &[T] {
+        match &self.storage {
+            #[cfg(all(
+                target_os = "linux",
+                any(target_arch = "aarch64", target_arch = "x86_64")
+            ))]
+            // SAFETY: the mapping is `length / size_of::<T>()` zeroed values,
+            // valid because `T: Zeroed`.
+            Storage::Mapped { pointer, length } => unsafe {
+                std::slice::from_raw_parts(pointer.as_ptr(), length / size_of::<T>())
+            },
+            Storage::Owned(values) => values,
+        }
+    }
+}
+
+impl<T> DerefMut for Pages<T> {
+    fn deref_mut(&mut self) -> &mut [T] {
+        match &mut self.storage {
+            #[cfg(all(
+                target_os = "linux",
+                any(target_arch = "aarch64", target_arch = "x86_64")
+            ))]
+            // SAFETY: as `deref`, and the owner is unique.
+            Storage::Mapped { pointer, length } => unsafe {
+                std::slice::from_raw_parts_mut(pointer.as_ptr(), *length / size_of::<T>())
+            },
+            Storage::Owned(values) => values,
+        }
+    }
+}
+
+#[cfg(all(
+    target_os = "linux",
+    any(target_arch = "aarch64", target_arch = "x86_64")
+))]
+unsafe extern "C" {
+    fn munmap(address: *mut std::ffi::c_void, length: usize) -> i32;
+}
+
+impl<T> Drop for Pages<T> {
+    fn drop(&mut self) {
+        #[cfg(all(
+            target_os = "linux",
+            any(target_arch = "aarch64", target_arch = "x86_64")
+        ))]
+        if let Storage::Mapped { pointer, length } = &self.storage {
+            // SAFETY: every element is a valid zeroed `T`, and the mapping
+            // came from `mmap` with this length.
+            unsafe {
+                std::ptr::drop_in_place(std::ptr::slice_from_raw_parts_mut(
+                    pointer.as_ptr(),
+                    *length / size_of::<T>(),
+                ));
+                munmap(pointer.as_ptr().cast(), *length);
+            }
+        }
+    }
+}
+
+// SAFETY: `Pages` uniquely owns its mapping (or vector), so moving it between
+// threads moves the only handle.
+unsafe impl<T: Send> Send for Pages<T> {}
+// SAFETY: sharing `&Pages` only shares reads of the values, as `Vec` does.
+unsafe impl<T: Sync> Sync for Pages<T> {}
+
 /// `count` default values for one of the search's large tables, unless the
-/// memory cannot be had, as a browser may refuse it. On Linux their pages are
-/// first asked to be huge, as Stockfish asks for its hash: with small pages a
-/// table of a gigabyte misses the processor's address translations on almost
-/// every lookup, and Linux gives transparent huge pages by default only to
-/// memory that asks for them. Where the kernel declines, the pages are the
-/// usual ones.
-pub fn large<T: Copy + Default>(count: usize) -> Result<Vec<T>, TryReserveError> {
+/// memory cannot be had, as a browser may refuse it. On Linux the pages come
+/// from an anonymous mapping, so they are zero on first write, and are first
+/// asked to be huge, as Stockfish asks for its hash: with small pages a table
+/// of a gigabyte misses the processor's address translations on almost every
+/// lookup, and Linux gives transparent huge pages by default only to memory
+/// that asks for them. Where the kernel declines, the pages are the usual
+/// ones. A failed mapping falls back to the eager path.
+pub(crate) fn large<T: Zeroed>(count: usize) -> Result<Pages<T>, TryReserveError> {
+    Pages::new(count)
+}
+
+/// The eager path: reserve and write every element, for a host whose kernel
+/// cannot hand out zeroed pages lazily.
+fn eager<T: Default>(count: usize) -> Result<Pages<T>, TryReserveError> {
     let mut values = Vec::<T>::new();
     values.try_reserve_exact(count)?;
     #[cfg(all(
@@ -298,8 +429,63 @@ pub fn large<T: Copy + Default>(count: usize) -> Result<Vec<T>, TryReserveError>
         any(target_arch = "aarch64", target_arch = "x86_64")
     ))]
     advise_huge_pages(values.as_mut_ptr().cast(), count * size_of::<T>());
-    values.resize(count, T::default());
-    Ok(values)
+    values.resize_with(count, T::default);
+    Ok(Pages {
+        storage: Storage::Owned(values),
+    })
+}
+
+/// A fresh anonymous mapping, zeroed by the kernel on first write, or nothing
+/// if the kernel refuses it.
+#[cfg(all(
+    target_os = "linux",
+    any(target_arch = "aarch64", target_arch = "x86_64")
+))]
+fn mapped<T>(count: usize) -> Option<Pages<T>> {
+    use std::ffi::{c_int, c_long, c_void};
+    unsafe extern "C" {
+        fn mmap(
+            address: *mut c_void,
+            length: usize,
+            protection: c_int,
+            flags: c_int,
+            descriptor: c_int,
+            offset: c_long,
+        ) -> *mut c_void;
+    }
+    const PROT_READ: c_int = 0x1;
+    const PROT_WRITE: c_int = 0x2;
+    const MAP_PRIVATE: c_int = 0x2;
+    const MAP_ANONYMOUS: c_int = 0x20;
+    const MAP_NORESERVE: c_int = 0x4000;
+    let length = count.checked_mul(size_of::<T>())?;
+    if length == 0 {
+        return None;
+    }
+    // SAFETY: an anonymous private mapping with no file, no fixed address and
+    // no reserve; a failure returns `MAP_FAILED`, which is checked.
+    let pointer = unsafe {
+        mmap(
+            std::ptr::null_mut(),
+            length,
+            PROT_READ | PROT_WRITE,
+            MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE,
+            -1,
+            0,
+        )
+    };
+    if pointer.is_null() || pointer as usize == usize::MAX {
+        return None;
+    }
+    debug_assert_eq!(pointer.addr() % align_of::<T>(), 0);
+    advise_huge_pages(pointer.cast(), length);
+    Some(Pages {
+        // SAFETY: the kernel returned a page-aligned address, never null.
+        storage: Storage::Mapped {
+            pointer: unsafe { NonNull::new_unchecked(pointer.cast::<T>()) },
+            length,
+        },
+    })
 }
 
 /// Asks Linux to back the whole huge pages inside these bytes with huge
@@ -335,7 +521,7 @@ fn advise_huge_pages(start: *mut u8, length: usize) {
 /// A one-hash Bloom filter over check bits: a clear bit means a position is
 /// held nowhere, which a bit in the cache tells sooner than the table.
 struct Filter {
-    words: Vec<u64>,
+    words: Pages<u64>,
     mask: u32,
     /// The bits set.
     set: usize,
@@ -379,7 +565,48 @@ impl Filter {
 
 #[cfg(test)]
 mod tests {
-    use super::{Known, Table};
+    use super::{Known, Table, Zeroed, large};
+    use std::sync::atomic::{AtomicUsize, Ordering};
+
+    static DROPS: AtomicUsize = AtomicUsize::new(0);
+
+    /// A value that counts its drops, so the test sees every element go.
+    #[derive(Default)]
+    struct Counted(u64);
+
+    impl Drop for Counted {
+        fn drop(&mut self) {
+            DROPS.fetch_add(1, Ordering::Relaxed);
+        }
+    }
+
+    // SAFETY: `Counted`'s only field is a `u64` whose default is zero.
+    unsafe impl Zeroed for Counted {}
+
+    /// The eager fallback also hands out zeroed elements and drops them.
+    #[test]
+    fn the_eager_fallback_is_zeroed_and_drops() {
+        DROPS.store(0, Ordering::Relaxed);
+        {
+            let values = super::eager::<Counted>(16).expect("eager allocation");
+            assert_eq!(values.len(), 16);
+            assert!(values.iter().all(|value| value.0 == 0));
+        }
+        assert_eq!(DROPS.load(Ordering::Relaxed), 16);
+    }
+
+    /// `large` hands out zeroed elements and drops every one of them.
+    #[test]
+    fn large_allocates_zeroed_values_that_drop() {
+        DROPS.store(0, Ordering::Relaxed);
+        {
+            let values = large::<Counted>(1024).expect("zeroed allocation");
+            assert_eq!(values.len(), 1024);
+            assert!(values.iter().all(|value| value.0 == 0));
+            assert_eq!(DROPS.load(Ordering::Relaxed), 0);
+        }
+        assert_eq!(DROPS.load(Ordering::Relaxed), 1024);
+    }
 
     /// A hash whose check bits, and so whose filter bit, are `check`.
     fn hash(check: u64) -> u64 {

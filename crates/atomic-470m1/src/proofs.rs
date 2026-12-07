@@ -41,6 +41,10 @@ struct Entry {
     rest: u32,
 }
 
+// SAFETY: `Entry` is a `u64` and a `u32`, each zero by default, and all zeros
+// is a valid entry (the free-slot key).
+unsafe impl crate::table::Zeroed for Entry {}
+
 const _: () = assert!(size_of::<Entry>() == 12);
 
 const MOVE_BITS: u32 = 15;
@@ -115,7 +119,7 @@ impl Entry {
 }
 
 pub struct Proofs {
-    entries: Vec<Entry>,
+    entries: crate::table::Pages<Entry>,
     /// Slots taken, replaced ones included, and the most there may be.
     used: usize,
     most: usize,
@@ -302,7 +306,7 @@ fn key(hash: u64) -> u64 {
 
 #[cfg(test)]
 mod tests {
-    use super::{Entry, Proof, Proofs};
+    use super::{Proof, Proofs};
     use crate::board::Move;
 
     fn proof(length: u32, limit: u32) -> Proof {
@@ -319,7 +323,7 @@ mod tests {
         /// A table of `size` slots, for tests.
         fn sized(size: usize) -> Proofs {
             Proofs {
-                entries: vec![Entry::default(); size],
+                entries: crate::table::large(size).expect("test table"),
                 used: 0,
                 most: size - (size / 10).max(1),
             }

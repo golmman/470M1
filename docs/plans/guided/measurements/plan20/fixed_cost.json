@@ -1,0 +1,1791 @@
+{
+  "repeats": 10,
+  "rows": [
+    {
+      "wall_s": 0.0014059660024940968,
+      "ms": null,
+      "found": null,
+      "minflt": 173,
+      "utime_s": 0.0,
+      "stime_s": 0.0011049999999999999,
+      "returncode": 0,
+      "case": "base-version",
+      "repeat": 1
+    },
+    {
+      "wall_s": 0.019185564015060663,
+      "ms": 5,
+      "found": false,
+      "minflt": 3910,
+      "utime_s": 0.006893,
+      "stime_s": 0.011878999999999999,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem192-evals1",
+      "repeat": 1
+    },
+    {
+      "wall_s": 0.011158437002450228,
+      "ms": 0,
+      "found": false,
+      "minflt": 2572,
+      "utime_s": 0.0009809999999999992,
+      "stime_s": 0.009818,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem1-evals1",
+      "repeat": 1
+    },
+    {
+      "wall_s": 0.016688550007529557,
+      "ms": 4,
+      "found": false,
+      "minflt": 3916,
+      "utime_s": 0.002038,
+      "stime_s": 0.014201999999999996,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem192-evals1",
+      "repeat": 1
+    },
+    {
+      "wall_s": 0.01205827499506995,
+      "ms": 0,
+      "found": false,
+      "minflt": 2581,
+      "utime_s": 0.003863,
+      "stime_s": 0.007763000000000006,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem1-evals1",
+      "repeat": 1
+    },
+    {
+      "wall_s": 0.0013662570272572339,
+      "ms": null,
+      "found": null,
+      "minflt": 173,
+      "utime_s": 0.0011029999999999998,
+      "stime_s": 0.0,
+      "returncode": 0,
+      "case": "zeroed-version",
+      "repeat": 1
+    },
+    {
+      "wall_s": 0.015119458024855703,
+      "ms": 2,
+      "found": false,
+      "minflt": 3157,
+      "utime_s": 0.002940999999999999,
+      "stime_s": 0.011767999999999994,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem192-evals1",
+      "repeat": 1
+    },
+    {
+      "wall_s": 0.011213228979613632,
+      "ms": 0,
+      "found": false,
+      "minflt": 2840,
+      "utime_s": 0.0029619999999999994,
+      "stime_s": 0.007870000000000009,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem1-evals1",
+      "repeat": 1
+    },
+    {
+      "wall_s": 0.012982946005649865,
+      "ms": 2,
+      "found": false,
+      "minflt": 3131,
+      "utime_s": 0.003897000000000001,
+      "stime_s": 0.008715999999999988,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem192-evals1",
+      "repeat": 1
+    },
+    {
+      "wall_s": 0.011041228019166738,
+      "ms": 0,
+      "found": false,
+      "minflt": 2832,
+      "utime_s": 0.006794000000000001,
+      "stime_s": 0.0038960000000000106,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem1-evals1",
+      "repeat": 1
+    },
+    {
+      "wall_s": 0.0011720900074578822,
+      "ms": null,
+      "found": null,
+      "minflt": 174,
+      "utime_s": 0.0009549999999999975,
+      "stime_s": 0.0,
+      "returncode": 0,
+      "case": "mapped-version",
+      "repeat": 1
+    },
+    {
+      "wall_s": 0.021353576972614974,
+      "ms": 0,
+      "found": false,
+      "minflt": 3099,
+      "utime_s": 0.0028429999999999983,
+      "stime_s": 0.018115999999999993,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem192-evals1",
+      "repeat": 1
+    },
+    {
+      "wall_s": 0.00848371401662007,
+      "ms": 0,
+      "found": false,
+      "minflt": 2470,
+      "utime_s": 0.0030630000000000032,
+      "stime_s": 0.005090999999999998,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem1-evals1",
+      "repeat": 1
+    },
+    {
+      "wall_s": 0.008683547959662974,
+      "ms": 0,
+      "found": false,
+      "minflt": 2652,
+      "utime_s": 0.0018449999999999994,
+      "stime_s": 0.006491999999999998,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem192-evals1",
+      "repeat": 1
+    },
+    {
+      "wall_s": 0.008658922975882888,
+      "ms": 0,
+      "found": false,
+      "minflt": 2885,
+      "utime_s": 0.0027700000000000016,
+      "stime_s": 0.005537,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem1-evals1",
+      "repeat": 1
+    },
+    {
+      "wall_s": 0.0010859650210477412,
+      "ms": null,
+      "found": null,
+      "minflt": 172,
+      "utime_s": 0.0008610000000000007,
+      "stime_s": 0.0,
+      "returncode": 0,
+      "case": "base-version",
+      "repeat": 2
+    },
+    {
+      "wall_s": 0.01660250802524388,
+      "ms": 4,
+      "found": false,
+      "minflt": 4819,
+      "utime_s": 0.005072,
+      "stime_s": 0.011180999999999996,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem192-evals1",
+      "repeat": 2
+    },
+    {
+      "wall_s": 0.010831559950020164,
+      "ms": 0,
+      "found": false,
+      "minflt": 2643,
+      "utime_s": 0.0020799999999999985,
+      "stime_s": 0.00841900000000001,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem1-evals1",
+      "repeat": 2
+    },
+    {
+      "wall_s": 0.016238547977991402,
+      "ms": 4,
+      "found": false,
+      "minflt": 5002,
+      "utime_s": 0.0031749999999999973,
+      "stime_s": 0.012667999999999985,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem192-evals1",
+      "repeat": 2
+    },
+    {
+      "wall_s": 0.011531439027749002,
+      "ms": 0,
+      "found": false,
+      "minflt": 2589,
+      "utime_s": 0.001010999999999998,
+      "stime_s": 0.010106000000000004,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem1-evals1",
+      "repeat": 2
+    },
+    {
+      "wall_s": 0.0011170899961143732,
+      "ms": null,
+      "found": null,
+      "minflt": 172,
+      "utime_s": 0.0,
+      "stime_s": 0.0009020000000000139,
+      "returncode": 0,
+      "case": "zeroed-version",
+      "repeat": 2
+    },
+    {
+      "wall_s": 0.013866409950423986,
+      "ms": 2,
+      "found": false,
+      "minflt": 3661,
+      "utime_s": 0.002914,
+      "stime_s": 0.010645999999999989,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem192-evals1",
+      "repeat": 2
+    },
+    {
+      "wall_s": 0.011058977048378438,
+      "ms": 0,
+      "found": false,
+      "minflt": 2605,
+      "utime_s": 0.0019480000000000053,
+      "stime_s": 0.008756000000000014,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem1-evals1",
+      "repeat": 2
+    },
+    {
+      "wall_s": 0.013448781974148005,
+      "ms": 2,
+      "found": false,
+      "minflt": 3133,
+      "utime_s": 0.0037430000000000033,
+      "stime_s": 0.009367999999999987,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem192-evals1",
+      "repeat": 2
+    },
+    {
+      "wall_s": 0.010937394050415605,
+      "ms": 0,
+      "found": false,
+      "minflt": 2916,
+      "utime_s": 0.004825999999999997,
+      "stime_s": 0.005767999999999995,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem1-evals1",
+      "repeat": 2
+    },
+    {
+      "wall_s": 0.0010493809822946787,
+      "ms": null,
+      "found": null,
+      "minflt": 171,
+      "utime_s": 0.0008409999999999945,
+      "stime_s": 0.0,
+      "returncode": 0,
+      "case": "mapped-version",
+      "repeat": 2
+    },
+    {
+      "wall_s": 0.00807821104535833,
+      "ms": 0,
+      "found": false,
+      "minflt": 2079,
+      "utime_s": 0.0019640000000000074,
+      "stime_s": 0.005860000000000004,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem192-evals1",
+      "repeat": 2
+    },
+    {
+      "wall_s": 0.00819992000469938,
+      "ms": 0,
+      "found": false,
+      "minflt": 2278,
+      "utime_s": 0.003929999999999989,
+      "stime_s": 0.003911999999999999,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem1-evals1",
+      "repeat": 2
+    },
+    {
+      "wall_s": 0.009440385038033128,
+      "ms": 0,
+      "found": false,
+      "minflt": 2589,
+      "utime_s": 0.0029760000000000064,
+      "stime_s": 0.005924000000000013,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem192-evals1",
+      "repeat": 2
+    },
+    {
+      "wall_s": 0.008951757976319641,
+      "ms": 0,
+      "found": false,
+      "minflt": 2901,
+      "utime_s": 0.001904000000000003,
+      "stime_s": 0.0066699999999999815,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem1-evals1",
+      "repeat": 2
+    },
+    {
+      "wall_s": 0.0011382140219211578,
+      "ms": null,
+      "found": null,
+      "minflt": 172,
+      "utime_s": 0.0,
+      "stime_s": 0.0009030000000000149,
+      "returncode": 0,
+      "case": "base-version",
+      "repeat": 3
+    },
+    {
+      "wall_s": 0.01561983599094674,
+      "ms": 4,
+      "found": false,
+      "minflt": 3957,
+      "utime_s": 0.007093000000000002,
+      "stime_s": 0.00814899999999999,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem192-evals1",
+      "repeat": 3
+    },
+    {
+      "wall_s": 0.011308895947877318,
+      "ms": 0,
+      "found": false,
+      "minflt": 3192,
+      "utime_s": 0.004979999999999998,
+      "stime_s": 0.005950000000000011,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem1-evals1",
+      "repeat": 3
+    },
+    {
+      "wall_s": 0.016116213984787464,
+      "ms": 4,
+      "found": false,
+      "minflt": 4443,
+      "utime_s": 0.004908999999999997,
+      "stime_s": 0.010765999999999998,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem192-evals1",
+      "repeat": 3
+    },
+    {
+      "wall_s": 0.010778393014334142,
+      "ms": 0,
+      "found": false,
+      "minflt": 2583,
+      "utime_s": 0.001910999999999996,
+      "stime_s": 0.008517999999999998,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem1-evals1",
+      "repeat": 3
+    },
+    {
+      "wall_s": 0.0010891719721257687,
+      "ms": null,
+      "found": null,
+      "minflt": 172,
+      "utime_s": 0.0008470000000000005,
+      "stime_s": 0.0,
+      "returncode": 0,
+      "case": "zeroed-version",
+      "repeat": 3
+    },
+    {
+      "wall_s": 0.0132549480185844,
+      "ms": 2,
+      "found": false,
+      "minflt": 3168,
+      "utime_s": 0.0020010000000000028,
+      "stime_s": 0.010924000000000017,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem192-evals1",
+      "repeat": 3
+    },
+    {
+      "wall_s": 0.01173056400148198,
+      "ms": 0,
+      "found": false,
+      "minflt": 2424,
+      "utime_s": 0.004095000000000001,
+      "stime_s": 0.007235999999999965,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem1-evals1",
+      "repeat": 3
+    },
+    {
+      "wall_s": 0.013379240990616381,
+      "ms": 2,
+      "found": false,
+      "minflt": 3258,
+      "utime_s": 0.0039889999999999926,
+      "stime_s": 0.008972000000000036,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem192-evals1",
+      "repeat": 3
+    },
+    {
+      "wall_s": 0.010157973039895296,
+      "ms": 0,
+      "found": false,
+      "minflt": 2135,
+      "utime_s": 0.003917000000000004,
+      "stime_s": 0.005872999999999962,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem1-evals1",
+      "repeat": 3
+    },
+    {
+      "wall_s": 0.0010533389868214726,
+      "ms": null,
+      "found": null,
+      "minflt": 173,
+      "utime_s": 0.0,
+      "stime_s": 0.0008380000000000054,
+      "returncode": 0,
+      "case": "mapped-version",
+      "repeat": 3
+    },
+    {
+      "wall_s": 0.008441339014098048,
+      "ms": 0,
+      "found": false,
+      "minflt": 2541,
+      "utime_s": 0.0041029999999999955,
+      "stime_s": 0.004083000000000003,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem192-evals1",
+      "repeat": 3
+    },
+    {
+      "wall_s": 0.008523213036824018,
+      "ms": 0,
+      "found": false,
+      "minflt": 2785,
+      "utime_s": 0.0009160000000000001,
+      "stime_s": 0.007298000000000027,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem1-evals1",
+      "repeat": 3
+    },
+    {
+      "wall_s": 0.008686339017003775,
+      "ms": 0,
+      "found": false,
+      "minflt": 3099,
+      "utime_s": 0.0027840000000000087,
+      "stime_s": 0.005576999999999999,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem192-evals1",
+      "repeat": 3
+    },
+    {
+      "wall_s": 0.00842779700178653,
+      "ms": 0,
+      "found": false,
+      "minflt": 2856,
+      "utime_s": 0.002028999999999989,
+      "stime_s": 0.0060909999999999576,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem1-evals1",
+      "repeat": 3
+    },
+    {
+      "wall_s": 0.0011109640472568572,
+      "ms": null,
+      "found": null,
+      "minflt": 173,
+      "utime_s": 0.0,
+      "stime_s": 0.0008610000000000007,
+      "returncode": 0,
+      "case": "base-version",
+      "repeat": 4
+    },
+    {
+      "wall_s": 0.015921130019705743,
+      "ms": 4,
+      "found": false,
+      "minflt": 3966,
+      "utime_s": 0.0038660000000000083,
+      "stime_s": 0.011715000000000031,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem192-evals1",
+      "repeat": 4
+    },
+    {
+      "wall_s": 0.01140043797204271,
+      "ms": 0,
+      "found": false,
+      "minflt": 2637,
+      "utime_s": 0.005519999999999997,
+      "stime_s": 0.005473999999999979,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem1-evals1",
+      "repeat": 4
+    },
+    {
+      "wall_s": 0.016036130022257566,
+      "ms": 4,
+      "found": false,
+      "minflt": 3949,
+      "utime_s": 0.0038880000000000026,
+      "stime_s": 0.011715000000000031,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem192-evals1",
+      "repeat": 4
+    },
+    {
+      "wall_s": 0.010495891037862748,
+      "ms": 0,
+      "found": false,
+      "minflt": 2058,
+      "utime_s": 0.0010179999999999911,
+      "stime_s": 0.009142999999999957,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem1-evals1",
+      "repeat": 4
+    },
+    {
+      "wall_s": 0.0010500060161575675,
+      "ms": null,
+      "found": null,
+      "minflt": 171,
+      "utime_s": 0.0008460000000000134,
+      "stime_s": 0.0,
+      "returncode": 0,
+      "case": "zeroed-version",
+      "repeat": 4
+    },
+    {
+      "wall_s": 0.013274656026624143,
+      "ms": 2,
+      "found": false,
+      "minflt": 3118,
+      "utime_s": 0.0019909999999999928,
+      "stime_s": 0.010902999999999996,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem192-evals1",
+      "repeat": 4
+    },
+    {
+      "wall_s": 0.010600349982269108,
+      "ms": 0,
+      "found": false,
+      "minflt": 2598,
+      "utime_s": 0.0041019999999999945,
+      "stime_s": 0.006121000000000043,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem1-evals1",
+      "repeat": 4
+    },
+    {
+      "wall_s": 0.013602449966128916,
+      "ms": 2,
+      "found": false,
+      "minflt": 3662,
+      "utime_s": 0.004071000000000019,
+      "stime_s": 0.009131999999999973,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem192-evals1",
+      "repeat": 4
+    },
+    {
+      "wall_s": 0.011648273037280887,
+      "ms": 0,
+      "found": false,
+      "minflt": 2363,
+      "utime_s": 0.0018419999999999825,
+      "stime_s": 0.009328000000000003,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem1-evals1",
+      "repeat": 4
+    },
+    {
+      "wall_s": 0.0010533800232224166,
+      "ms": null,
+      "found": null,
+      "minflt": 172,
+      "utime_s": 0.0008190000000000142,
+      "stime_s": 0.0,
+      "returncode": 0,
+      "case": "mapped-version",
+      "repeat": 4
+    },
+    {
+      "wall_s": 0.008511171967256814,
+      "ms": 0,
+      "found": false,
+      "minflt": 2654,
+      "utime_s": 0.005168999999999979,
+      "stime_s": 0.0030879999999999797,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem192-evals1",
+      "repeat": 4
+    },
+    {
+      "wall_s": 0.008610463992226869,
+      "ms": 0,
+      "found": false,
+      "minflt": 2790,
+      "utime_s": 0.0036560000000000203,
+      "stime_s": 0.004579,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem1-evals1",
+      "repeat": 4
+    },
+    {
+      "wall_s": 0.008839381975121796,
+      "ms": 0,
+      "found": false,
+      "minflt": 3054,
+      "utime_s": 0.002823999999999993,
+      "stime_s": 0.005644000000000038,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem192-evals1",
+      "repeat": 4
+    },
+    {
+      "wall_s": 0.007903251971583813,
+      "ms": 0,
+      "found": false,
+      "minflt": 2045,
+      "utime_s": 0.0028489999999999904,
+      "stime_s": 0.00470799999999999,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem1-evals1",
+      "repeat": 4
+    },
+    {
+      "wall_s": 0.0012656319886446,
+      "ms": null,
+      "found": null,
+      "minflt": 172,
+      "utime_s": 0.0,
+      "stime_s": 0.0010390000000000121,
+      "returncode": 0,
+      "case": "base-version",
+      "repeat": 5
+    },
+    {
+      "wall_s": 0.01565692003350705,
+      "ms": 4,
+      "found": false,
+      "minflt": 4018,
+      "utime_s": 0.004798999999999998,
+      "stime_s": 0.010509999999999964,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem192-evals1",
+      "repeat": 5
+    },
+    {
+      "wall_s": 0.01065618300344795,
+      "ms": 0,
+      "found": false,
+      "minflt": 2088,
+      "utime_s": 0.0030799999999999994,
+      "stime_s": 0.007199000000000011,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem1-evals1",
+      "repeat": 5
+    },
+    {
+      "wall_s": 0.016802800993900746,
+      "ms": 4,
+      "found": false,
+      "minflt": 4423,
+      "utime_s": 0.005111000000000004,
+      "stime_s": 0.011253999999999986,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem192-evals1",
+      "repeat": 5
+    },
+    {
+      "wall_s": 0.01130527100758627,
+      "ms": 0,
+      "found": false,
+      "minflt": 2654,
+      "utime_s": 0.005973000000000006,
+      "stime_s": 0.004946000000000006,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem1-evals1",
+      "repeat": 5
+    },
+    {
+      "wall_s": 0.001100339984986931,
+      "ms": null,
+      "found": null,
+      "minflt": 173,
+      "utime_s": 0.0,
+      "stime_s": 0.0008690000000000087,
+      "returncode": 0,
+      "case": "zeroed-version",
+      "repeat": 5
+    },
+    {
+      "wall_s": 0.013432240986730903,
+      "ms": 2,
+      "found": false,
+      "minflt": 3182,
+      "utime_s": 0.008064999999999989,
+      "stime_s": 0.005045000000000022,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem192-evals1",
+      "repeat": 5
+    },
+    {
+      "wall_s": 0.010990851966198534,
+      "ms": 0,
+      "found": false,
+      "minflt": 2594,
+      "utime_s": 0.002132999999999996,
+      "stime_s": 0.008523000000000003,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem1-evals1",
+      "repeat": 5
+    },
+    {
+      "wall_s": 0.013553116004914045,
+      "ms": 2,
+      "found": false,
+      "minflt": 3658,
+      "utime_s": 0.00608800000000001,
+      "stime_s": 0.007108000000000003,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem192-evals1",
+      "repeat": 5
+    },
+    {
+      "wall_s": 0.010762684978544712,
+      "ms": 0,
+      "found": false,
+      "minflt": 2882,
+      "utime_s": 0.002832000000000001,
+      "stime_s": 0.00754699999999997,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem1-evals1",
+      "repeat": 5
+    },
+    {
+      "wall_s": 0.0010915889870375395,
+      "ms": null,
+      "found": null,
+      "minflt": 172,
+      "utime_s": 0.0,
+      "stime_s": 0.0008549999999999947,
+      "returncode": 0,
+      "case": "mapped-version",
+      "repeat": 5
+    },
+    {
+      "wall_s": 0.008333878999110311,
+      "ms": 0,
+      "found": false,
+      "minflt": 2523,
+      "utime_s": 0.002020999999999995,
+      "stime_s": 0.006035000000000013,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem192-evals1",
+      "repeat": 5
+    },
+    {
+      "wall_s": 0.008507004997227341,
+      "ms": 0,
+      "found": false,
+      "minflt": 2852,
+      "utime_s": 0.002734000000000014,
+      "stime_s": 0.005427000000000015,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem1-evals1",
+      "repeat": 5
+    },
+    {
+      "wall_s": 0.009324760001618415,
+      "ms": 0,
+      "found": false,
+      "minflt": 2658,
+      "utime_s": 0.0,
+      "stime_s": 0.008888000000000007,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem192-evals1",
+      "repeat": 5
+    },
+    {
+      "wall_s": 0.009774720994755626,
+      "ms": 0,
+      "found": false,
+      "minflt": 2361,
+      "utime_s": 0.003150999999999987,
+      "stime_s": 0.0061989999999999545,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem1-evals1",
+      "repeat": 5
+    },
+    {
+      "wall_s": 0.0011721310438588262,
+      "ms": null,
+      "found": null,
+      "minflt": 173,
+      "utime_s": 0.0,
+      "stime_s": 0.0009470000000000312,
+      "returncode": 0,
+      "case": "base-version",
+      "repeat": 6
+    },
+    {
+      "wall_s": 0.015863045991864055,
+      "ms": 4,
+      "found": false,
+      "minflt": 3917,
+      "utime_s": 0.0038749999999999896,
+      "stime_s": 0.011642999999999959,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem192-evals1",
+      "repeat": 6
+    },
+    {
+      "wall_s": 0.011537189013324678,
+      "ms": 0,
+      "found": false,
+      "minflt": 3142,
+      "utime_s": 0.00371100000000002,
+      "stime_s": 0.007430000000000048,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem1-evals1",
+      "repeat": 6
+    },
+    {
+      "wall_s": 0.01584954501595348,
+      "ms": 4,
+      "found": false,
+      "minflt": 3909,
+      "utime_s": 0.0038459999999999883,
+      "stime_s": 0.011597999999999997,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem192-evals1",
+      "repeat": 6
+    },
+    {
+      "wall_s": 0.012049024982843548,
+      "ms": 0,
+      "found": false,
+      "minflt": 2647,
+      "utime_s": 0.001915,
+      "stime_s": 0.00960099999999997,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem1-evals1",
+      "repeat": 6
+    },
+    {
+      "wall_s": 0.0014332569553516805,
+      "ms": null,
+      "found": null,
+      "minflt": 172,
+      "utime_s": 0.0,
+      "stime_s": 0.0011170000000000346,
+      "returncode": 0,
+      "case": "zeroed-version",
+      "repeat": 6
+    },
+    {
+      "wall_s": 0.013911202026065439,
+      "ms": 2,
+      "found": false,
+      "minflt": 3162,
+      "utime_s": 0.0038750000000000173,
+      "stime_s": 0.009585999999999983,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem192-evals1",
+      "repeat": 6
+    },
+    {
+      "wall_s": 0.011976815992966294,
+      "ms": 0,
+      "found": false,
+      "minflt": 2575,
+      "utime_s": 0.004183999999999993,
+      "stime_s": 0.007299999999999973,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem1-evals1",
+      "repeat": 6
+    },
+    {
+      "wall_s": 0.014245577971450984,
+      "ms": 2,
+      "found": false,
+      "minflt": 3152,
+      "utime_s": 0.002920000000000006,
+      "stime_s": 0.010790999999999995,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem192-evals1",
+      "repeat": 6
+    },
+    {
+      "wall_s": 0.012713487027212977,
+      "ms": 0,
+      "found": false,
+      "minflt": 2823,
+      "utime_s": 0.0,
+      "stime_s": 0.012199999999999989,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem1-evals1",
+      "repeat": 6
+    },
+    {
+      "wall_s": 0.001179839950054884,
+      "ms": null,
+      "found": null,
+      "minflt": 173,
+      "utime_s": 0.0,
+      "stime_s": 0.0009090000000000487,
+      "returncode": 0,
+      "case": "mapped-version",
+      "repeat": 6
+    },
+    {
+      "wall_s": 0.00858779699774459,
+      "ms": 0,
+      "found": false,
+      "minflt": 2587,
+      "utime_s": 0.0020689999999999875,
+      "stime_s": 0.006207999999999991,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem192-evals1",
+      "repeat": 6
+    },
+    {
+      "wall_s": 0.009159924986306578,
+      "ms": 0,
+      "found": false,
+      "minflt": 2432,
+      "utime_s": 0.0019409999999999983,
+      "stime_s": 0.0068270000000000275,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem1-evals1",
+      "repeat": 6
+    },
+    {
+      "wall_s": 0.00966217799577862,
+      "ms": 0,
+      "found": false,
+      "minflt": 3146,
+      "utime_s": 0.0041190000000000115,
+      "stime_s": 0.005124999999999935,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem192-evals1",
+      "repeat": 6
+    },
+    {
+      "wall_s": 0.009247051028069109,
+      "ms": 0,
+      "found": false,
+      "minflt": 2884,
+      "utime_s": 0.005556000000000005,
+      "stime_s": 0.003282000000000007,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem1-evals1",
+      "repeat": 6
+    },
+    {
+      "wall_s": 0.0014311750419437885,
+      "ms": null,
+      "found": null,
+      "minflt": 172,
+      "utime_s": 0.0,
+      "stime_s": 0.0011260000000000714,
+      "returncode": 0,
+      "case": "base-version",
+      "repeat": 7
+    },
+    {
+      "wall_s": 0.017060636018868536,
+      "ms": 4,
+      "found": false,
+      "minflt": 4414,
+      "utime_s": 0.004880999999999969,
+      "stime_s": 0.011710999999999916,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem192-evals1",
+      "repeat": 7
+    },
+    {
+      "wall_s": 0.012042483023833483,
+      "ms": 0,
+      "found": false,
+      "minflt": 3095,
+      "utime_s": 0.003846000000000016,
+      "stime_s": 0.007736999999999994,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem1-evals1",
+      "repeat": 7
+    },
+    {
+      "wall_s": 0.017580721992999315,
+      "ms": 4,
+      "found": false,
+      "minflt": 5053,
+      "utime_s": 0.00567899999999999,
+      "stime_s": 0.011372000000000049,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem192-evals1",
+      "repeat": 7
+    },
+    {
+      "wall_s": 0.012666736962273717,
+      "ms": 0,
+      "found": false,
+      "minflt": 3190,
+      "utime_s": 0.005078000000000027,
+      "stime_s": 0.007089000000000012,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem1-evals1",
+      "repeat": 7
+    },
+    {
+      "wall_s": 0.0012485909974202514,
+      "ms": null,
+      "found": null,
+      "minflt": 171,
+      "utime_s": 0.0009759999999999769,
+      "stime_s": 0.0,
+      "returncode": 0,
+      "case": "zeroed-version",
+      "repeat": 7
+    },
+    {
+      "wall_s": 0.014552621985785663,
+      "ms": 2,
+      "found": false,
+      "minflt": 3718,
+      "utime_s": 0.0019859999999999878,
+      "stime_s": 0.012121999999999966,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem192-evals1",
+      "repeat": 7
+    },
+    {
+      "wall_s": 0.011737022956367582,
+      "ms": 0,
+      "found": false,
+      "minflt": 2824,
+      "utime_s": 0.0030130000000000434,
+      "stime_s": 0.008040999999999965,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem1-evals1",
+      "repeat": 7
+    },
+    {
+      "wall_s": 0.013386406993959099,
+      "ms": 2,
+      "found": false,
+      "minflt": 3191,
+      "utime_s": 0.0039619999999999655,
+      "stime_s": 0.008935000000000026,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem192-evals1",
+      "repeat": 7
+    },
+    {
+      "wall_s": 0.01176835602382198,
+      "ms": 0,
+      "found": false,
+      "minflt": 2830,
+      "utime_s": 0.0010320000000000329,
+      "stime_s": 0.01027800000000001,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem1-evals1",
+      "repeat": 7
+    },
+    {
+      "wall_s": 0.0013889659894630313,
+      "ms": null,
+      "found": null,
+      "minflt": 173,
+      "utime_s": 0.0011029999999999651,
+      "stime_s": 0.0,
+      "returncode": 0,
+      "case": "mapped-version",
+      "repeat": 7
+    },
+    {
+      "wall_s": 0.009480469045229256,
+      "ms": 0,
+      "found": false,
+      "minflt": 3157,
+      "utime_s": 0.005070000000000019,
+      "stime_s": 0.0040360000000000396,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem192-evals1",
+      "repeat": 7
+    },
+    {
+      "wall_s": 0.008423629973549396,
+      "ms": 0,
+      "found": false,
+      "minflt": 1962,
+      "utime_s": 0.0030140000000000167,
+      "stime_s": 0.004977999999999927,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem1-evals1",
+      "repeat": 7
+    },
+    {
+      "wall_s": 0.008537714020349085,
+      "ms": 0,
+      "found": false,
+      "minflt": 2590,
+      "utime_s": 0.004066999999999987,
+      "stime_s": 0.00406200000000001,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem192-evals1",
+      "repeat": 7
+    },
+    {
+      "wall_s": 0.009491552016697824,
+      "ms": 0,
+      "found": false,
+      "minflt": 2860,
+      "utime_s": 0.003039000000000014,
+      "stime_s": 0.006085000000000007,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem1-evals1",
+      "repeat": 7
+    },
+    {
+      "wall_s": 0.001101131027098745,
+      "ms": null,
+      "found": null,
+      "minflt": 171,
+      "utime_s": 0.0,
+      "stime_s": 0.0008759999999999879,
+      "returncode": 0,
+      "case": "base-version",
+      "repeat": 8
+    },
+    {
+      "wall_s": 0.015992962988093495,
+      "ms": 4,
+      "found": false,
+      "minflt": 3796,
+      "utime_s": 0.004830999999999974,
+      "stime_s": 0.010716000000000059,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem192-evals1",
+      "repeat": 8
+    },
+    {
+      "wall_s": 0.011664189980365336,
+      "ms": 0,
+      "found": false,
+      "minflt": 2046,
+      "utime_s": 0.005110999999999977,
+      "stime_s": 0.006151999999999935,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem1-evals1",
+      "repeat": 8
+    },
+    {
+      "wall_s": 0.01625492301536724,
+      "ms": 4,
+      "found": false,
+      "minflt": 4420,
+      "utime_s": 0.002939999999999998,
+      "stime_s": 0.012858000000000036,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem192-evals1",
+      "repeat": 8
+    },
+    {
+      "wall_s": 0.012062858964782208,
+      "ms": 0,
+      "found": false,
+      "minflt": 2557,
+      "utime_s": 0.004846000000000017,
+      "stime_s": 0.006739999999999968,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem1-evals1",
+      "repeat": 8
+    },
+    {
+      "wall_s": 0.0011630069930106401,
+      "ms": null,
+      "found": null,
+      "minflt": 172,
+      "utime_s": 0.0,
+      "stime_s": 0.0009120000000000239,
+      "returncode": 0,
+      "case": "zeroed-version",
+      "repeat": 8
+    },
+    {
+      "wall_s": 0.013494699029251933,
+      "ms": 2,
+      "found": false,
+      "minflt": 3163,
+      "utime_s": 0.004022999999999999,
+      "stime_s": 0.009153999999999995,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem192-evals1",
+      "repeat": 8
+    },
+    {
+      "wall_s": 0.01155523001216352,
+      "ms": 0,
+      "found": false,
+      "minflt": 2594,
+      "utime_s": 0.0027880000000000127,
+      "stime_s": 0.008340000000000014,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem1-evals1",
+      "repeat": 8
+    },
+    {
+      "wall_s": 0.014609331032261252,
+      "ms": 2,
+      "found": false,
+      "minflt": 3634,
+      "utime_s": 0.006068999999999991,
+      "stime_s": 0.008081000000000005,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem192-evals1",
+      "repeat": 8
+    },
+    {
+      "wall_s": 0.011712065024767071,
+      "ms": 0,
+      "found": false,
+      "minflt": 2064,
+      "utime_s": 0.0030709999999999904,
+      "stime_s": 0.008220000000000005,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem1-evals1",
+      "repeat": 8
+    },
+    {
+      "wall_s": 0.0011422150419093668,
+      "ms": null,
+      "found": null,
+      "minflt": 172,
+      "utime_s": 0.0,
+      "stime_s": 0.0009029999999999871,
+      "returncode": 0,
+      "case": "mapped-version",
+      "repeat": 8
+    },
+    {
+      "wall_s": 0.008249171019997448,
+      "ms": 0,
+      "found": false,
+      "minflt": 2145,
+      "utime_s": 0.002978000000000036,
+      "stime_s": 0.004963000000000051,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem192-evals1",
+      "repeat": 8
+    },
+    {
+      "wall_s": 0.00834962900262326,
+      "ms": 0,
+      "found": false,
+      "minflt": 2657,
+      "utime_s": 0.0010029999999999761,
+      "stime_s": 0.006973000000000007,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem1-evals1",
+      "repeat": 8
+    },
+    {
+      "wall_s": 0.009703012008685619,
+      "ms": 0,
+      "found": false,
+      "minflt": 3108,
+      "utime_s": 0.0028000000000000247,
+      "stime_s": 0.006529000000000007,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem192-evals1",
+      "repeat": 8
+    },
+    {
+      "wall_s": 0.009047883038874716,
+      "ms": 0,
+      "found": false,
+      "minflt": 2948,
+      "utime_s": 0.004819999999999991,
+      "stime_s": 0.003878999999999966,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem1-evals1",
+      "repeat": 8
+    },
+    {
+      "wall_s": 0.0012728410074487329,
+      "ms": null,
+      "found": null,
+      "minflt": 171,
+      "utime_s": 0.0009419999999999984,
+      "stime_s": 0.0,
+      "returncode": 0,
+      "case": "base-version",
+      "repeat": 9
+    },
+    {
+      "wall_s": 0.016376132029108703,
+      "ms": 4,
+      "found": false,
+      "minflt": 3955,
+      "utime_s": 0.0037229999999999763,
+      "stime_s": 0.012175999999999965,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem192-evals1",
+      "repeat": 9
+    },
+    {
+      "wall_s": 0.013450449041556567,
+      "ms": 0,
+      "found": false,
+      "minflt": 2658,
+      "utime_s": 0.0040180000000000216,
+      "stime_s": 0.008983999999999992,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem1-evals1",
+      "repeat": 9
+    },
+    {
+      "wall_s": 0.016541007964406163,
+      "ms": 4,
+      "found": false,
+      "minflt": 3938,
+      "utime_s": 0.008040999999999965,
+      "stime_s": 0.008027000000000006,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem192-evals1",
+      "repeat": 9
+    },
+    {
+      "wall_s": 0.01148210500832647,
+      "ms": 0,
+      "found": false,
+      "minflt": 2611,
+      "utime_s": 0.0010000000000000009,
+      "stime_s": 0.010016000000000025,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem1-evals1",
+      "repeat": 9
+    },
+    {
+      "wall_s": 0.0013887160457670689,
+      "ms": null,
+      "found": null,
+      "minflt": 172,
+      "utime_s": 0.0011050000000000226,
+      "stime_s": 0.0,
+      "returncode": 0,
+      "case": "zeroed-version",
+      "repeat": 9
+    },
+    {
+      "wall_s": 0.013882201979868114,
+      "ms": 2,
+      "found": false,
+      "minflt": 3143,
+      "utime_s": 0.0038699999999999846,
+      "stime_s": 0.009661999999999948,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem192-evals1",
+      "repeat": 9
+    },
+    {
+      "wall_s": 0.011080519005190581,
+      "ms": 0,
+      "found": false,
+      "minflt": 2117,
+      "utime_s": 0.004850999999999994,
+      "stime_s": 0.005815000000000015,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem1-evals1",
+      "repeat": 9
+    },
+    {
+      "wall_s": 0.0134591159876436,
+      "ms": 2,
+      "found": false,
+      "minflt": 3205,
+      "utime_s": 0.003263000000000016,
+      "stime_s": 0.009766000000000052,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem192-evals1",
+      "repeat": 9
+    },
+    {
+      "wall_s": 0.011775314982514828,
+      "ms": 0,
+      "found": false,
+      "minflt": 2830,
+      "utime_s": 0.004163000000000028,
+      "stime_s": 0.007241999999999971,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem1-evals1",
+      "repeat": 9
+    },
+    {
+      "wall_s": 0.00118783995276317,
+      "ms": null,
+      "found": null,
+      "minflt": 174,
+      "utime_s": 0.0,
+      "stime_s": 0.0009209999999999496,
+      "returncode": 0,
+      "case": "mapped-version",
+      "repeat": 9
+    },
+    {
+      "wall_s": 0.00897329900180921,
+      "ms": 0,
+      "found": false,
+      "minflt": 3085,
+      "utime_s": 0.0032609999999999584,
+      "stime_s": 0.005406000000000022,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem192-evals1",
+      "repeat": 9
+    },
+    {
+      "wall_s": 0.007896711002103984,
+      "ms": 0,
+      "found": false,
+      "minflt": 1965,
+      "utime_s": 0.0032190000000000274,
+      "stime_s": 0.004311000000000065,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem1-evals1",
+      "repeat": 9
+    },
+    {
+      "wall_s": 0.009029882960021496,
+      "ms": 0,
+      "found": false,
+      "minflt": 3062,
+      "utime_s": 0.0043460000000000165,
+      "stime_s": 0.004284999999999983,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem192-evals1",
+      "repeat": 9
+    },
+    {
+      "wall_s": 0.008653338998556137,
+      "ms": 0,
+      "found": false,
+      "minflt": 2826,
+      "utime_s": 0.003112999999999977,
+      "stime_s": 0.005193000000000003,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem1-evals1",
+      "repeat": 9
+    },
+    {
+      "wall_s": 0.0013165079872123897,
+      "ms": null,
+      "found": null,
+      "minflt": 172,
+      "utime_s": 0.0,
+      "stime_s": 0.0010649999999999826,
+      "returncode": 0,
+      "case": "base-version",
+      "repeat": 10
+    },
+    {
+      "wall_s": 0.016621050017420202,
+      "ms": 4,
+      "found": false,
+      "minflt": 4962,
+      "utime_s": 0.007091000000000014,
+      "stime_s": 0.00913799999999998,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem192-evals1",
+      "repeat": 10
+    },
+    {
+      "wall_s": 0.010908477008342743,
+      "ms": 0,
+      "found": false,
+      "minflt": 2561,
+      "utime_s": 0.002882999999999969,
+      "stime_s": 0.007642000000000038,
+      "returncode": 0,
+      "case": "base-4445f150cfad-mem1-evals1",
+      "repeat": 10
+    },
+    {
+      "wall_s": 0.016381673980504274,
+      "ms": 5,
+      "found": false,
+      "minflt": 3940,
+      "utime_s": 0.0009950000000000236,
+      "stime_s": 0.014897999999999967,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem192-evals1",
+      "repeat": 10
+    },
+    {
+      "wall_s": 0.011906941013876349,
+      "ms": 0,
+      "found": false,
+      "minflt": 2623,
+      "utime_s": 0.003116999999999981,
+      "stime_s": 0.00835600000000003,
+      "returncode": 0,
+      "case": "base-e026f93c8241-mem1-evals1",
+      "repeat": 10
+    },
+    {
+      "wall_s": 0.001052172970958054,
+      "ms": null,
+      "found": null,
+      "minflt": 172,
+      "utime_s": 0.0,
+      "stime_s": 0.0008139999999999814,
+      "returncode": 0,
+      "case": "zeroed-version",
+      "repeat": 10
+    },
+    {
+      "wall_s": 0.01378024200676009,
+      "ms": 2,
+      "found": false,
+      "minflt": 3729,
+      "utime_s": 0.0041280000000000205,
+      "stime_s": 0.009318000000000048,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem192-evals1",
+      "repeat": 10
+    },
+    {
+      "wall_s": 0.010379598999861628,
+      "ms": 0,
+      "found": false,
+      "minflt": 2065,
+      "utime_s": 0.004000999999999977,
+      "stime_s": 0.006019999999999914,
+      "returncode": 0,
+      "case": "zeroed-4445f150cfad-mem1-evals1",
+      "repeat": 10
+    },
+    {
+      "wall_s": 0.013248823001049459,
+      "ms": 2,
+      "found": false,
+      "minflt": 3531,
+      "utime_s": 0.0009930000000000216,
+      "stime_s": 0.011843000000000048,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem192-evals1",
+      "repeat": 10
+    },
+    {
+      "wall_s": 0.011525814014021307,
+      "ms": 0,
+      "found": false,
+      "minflt": 2874,
+      "utime_s": 0.005566000000000015,
+      "stime_s": 0.005547999999999997,
+      "returncode": 0,
+      "case": "zeroed-e026f93c8241-mem1-evals1",
+      "repeat": 10
+    },
+    {
+      "wall_s": 0.0010936729959212244,
+      "ms": null,
+      "found": null,
+      "minflt": 172,
+      "utime_s": 0.0,
+      "stime_s": 0.0008660000000000334,
+      "returncode": 0,
+      "case": "mapped-version",
+      "repeat": 10
+    },
+    {
+      "wall_s": 0.008469421998597682,
+      "ms": 0,
+      "found": false,
+      "minflt": 2589,
+      "utime_s": 0.003080999999999945,
+      "stime_s": 0.005140999999999951,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem192-evals1",
+      "repeat": 10
+    },
+    {
+      "wall_s": 0.009774220001418144,
+      "ms": 0,
+      "found": false,
+      "minflt": 2804,
+      "utime_s": 0.0009600000000000164,
+      "stime_s": 0.007804000000000033,
+      "returncode": 0,
+      "case": "mapped-4445f150cfad-mem1-evals1",
+      "repeat": 10
+    },
+    {
+      "wall_s": 0.00890392402652651,
+      "ms": 0,
+      "found": false,
+      "minflt": 3106,
+      "utime_s": 0.003805000000000003,
+      "stime_s": 0.004726999999999926,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem192-evals1",
+      "repeat": 10
+    },
+    {
+      "wall_s": 0.00871042296057567,
+      "ms": 0,
+      "found": false,
+      "minflt": 2819,
+      "utime_s": 0.0018630000000000035,
+      "stime_s": 0.006520000000000081,
+      "returncode": 0,
+      "case": "mapped-e026f93c8241-mem1-evals1",
+      "repeat": 10
+    }
+  ],
+  "summary": {
+    "mapped-e026f93c8241-mem1-evals1": {
+      "wall_median": 0.008831090468447655,
+      "wall_spread": 0.21191822571157312,
+      "stime_median": 0.005811000000000004,
+      "minflt_median": 2858.0
+    },
+    "zeroed-e026f93c8241-mem192-evals1": {
+      "wall_median": 0.013453948980895802,
+      "wall_spread": 0.12088532734298346,
+      "stime_median": 0.009052000000000004,
+      "minflt_median": 3231.5
+    },
+    "base-e026f93c8241-mem192-evals1": {
+      "wall_median": 0.016318298497935757,
+      "wall_spread": 0.10608808125827736,
+      "stime_median": 0.011656500000000014,
+      "minflt_median": 4184.5
+    },
+    "zeroed-4445f150cfad-mem192-evals1": {
+      "wall_median": 0.013823325978592038,
+      "wall_spread": 0.13488143223699126,
+      "stime_median": 0.010153999999999969,
+      "minflt_median": 3165.5
+    },
+    "mapped-4445f150cfad-mem192-evals1": {
+      "wall_median": 0.008490296982927248,
+      "wall_spread": 1.5635926462821588,
+      "stime_median": 0.0052734999999999865,
+      "minflt_median": 2588.0
+    },
+    "base-4445f150cfad-mem192-evals1": {
+      "wall_median": 0.0161845475086011,
+      "wall_spread": 0.2203168190039886,
+      "stime_median": 0.011411999999999978,
+      "minflt_median": 3961.5
+    },
+    "mapped-4445f150cfad-mem1-evals1": {
+      "wall_median": 0.008495359506923705,
+      "wall_spread": 0.22100406672419126,
+      "stime_median": 0.005259000000000007,
+      "minflt_median": 2563.5
+    },
+    "zeroed-4445f150cfad-mem1-evals1": {
+      "wall_median": 0.011146873992402107,
+      "wall_spread": 0.143288333051343,
+      "stime_median": 0.007584999999999991,
+      "minflt_median": 2594.0
+    },
+    "zeroed-e026f93c8241-mem1-evals1": {
+      "wall_median": 0.011587043525651097,
+      "wall_spread": 0.22054926967870195,
+      "stime_median": 0.0073944999999999705,
+      "minflt_median": 2830.0
+    },
+    "base-e026f93c8241-mem1-evals1": {
+      "wall_median": 0.011719190020812675,
+      "wall_spread": 0.18523856346348672,
+      "stime_median": 0.008437000000000014,
+      "minflt_median": 2600.0
+    },
+    "base-version": {
+      "wall_median": 0.001218881516251713,
+      "wall_spread": 0.28321868556808727,
+      "stime_median": 0.000925000000000023,
+      "minflt_median": 172.0
+    },
+    "mapped-e026f93c8241-mem192-evals1": {
+      "wall_median": 0.008966903493274003,
+      "wall_spread": 0.12995545108861864,
+      "stime_median": 0.005610500000000018,
+      "minflt_median": 3058.0
+    },
+    "base-4445f150cfad-mem1-evals1": {
+      "wall_median": 0.011354666959960014,
+      "wall_spread": 0.24608965176715825,
+      "stime_median": 0.007536000000000043,
+      "minflt_median": 2640.0
+    },
+    "mapped-version": {
+      "wall_median": 0.0011179440189152956,
+      "wall_spread": 0.30375850795985365,
+      "stime_median": 0.0008465,
+      "minflt_median": 172.5
+    },
+    "zeroed-version": {
+      "wall_median": 0.0011400484945625067,
+      "wall_spread": 0.3361707339837201,
+      "stime_median": 0.0004069999999999907,
+      "minflt_median": 172.0
+    }
+  },
+  "allocation_cost": {
+    "base": {
+      "4445f150cfad": {
+        "mem192_evals1_wall_s": 0.0161845475086011,
+        "mem1_evals1_wall_s": 0.011354666959960014,
+        "allocation_cost_s": 0.004829880548641086,
+        "minflt_difference": 1321.5
+      },
+      "e026f93c8241": {
+        "mem192_evals1_wall_s": 0.016318298497935757,
+        "mem1_evals1_wall_s": 0.011719190020812675,
+        "allocation_cost_s": 0.004599108477123082,
+        "minflt_difference": 1584.5
+      }
+    },
+    "zeroed": {
+      "4445f150cfad": {
+        "mem192_evals1_wall_s": 0.013823325978592038,
+        "mem1_evals1_wall_s": 0.011146873992402107,
+        "allocation_cost_s": 0.0026764519861899316,
+        "minflt_difference": 571.5
+      },
+      "e026f93c8241": {
+        "mem192_evals1_wall_s": 0.013453948980895802,
+        "mem1_evals1_wall_s": 0.011587043525651097,
+        "allocation_cost_s": 0.001866905455244705,
+        "minflt_difference": 401.5
+      }
+    },
+    "mapped": {
+      "4445f150cfad": {
+        "mem192_evals1_wall_s": 0.008490296982927248,
+        "mem1_evals1_wall_s": 0.008495359506923705,
+        "allocation_cost_s": -5.0625239964574575e-06,
+        "minflt_difference": 24.5
+      },
+      "e026f93c8241": {
+        "mem192_evals1_wall_s": 0.008966903493274003,
+        "mem1_evals1_wall_s": 0.008831090468447655,
+        "allocation_cost_s": 0.00013581302482634783,
+        "minflt_difference": 200.0
+      }
+    }
+  }
+}

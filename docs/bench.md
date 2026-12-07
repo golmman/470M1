@@ -61,7 +61,7 @@ ledger row updates its line and the [dashboard](plans/README.md); each
 value must match its row. The dashboard headline is the single-thread line
 (the next milestone); the multi-thread line is the goal. Each line names
 its host: the single-thread line was re-read on aarch64 Linux by guided
-plans 14 and 15 and re-baselined on the macOS VM by plan 19 (plan 11's
+plans 14 and 15 and re-baselined on the macOS VM by plans 19 and 20 (plan 11's
 x86_64 1.0664 row stays in the ledger), and the multi-thread line was read
 on the M1 aarch64 platform by plans 4, 8 and 9; a plan on another host
 re-reads the lines it compares against first
@@ -70,10 +70,10 @@ re-reads the lines it compares against first
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |
 | **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults, 1 thread | `<= 0.5` | 1.519 | 19/24 vs 23/24 | guided plan9 (aarch64) |
-| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (learned guide) | `< 1.0` | 1.1056 | 20/20 vs 20/20 | guided plan19 (macOS VM) |
-| `guided` step | model, 1 thread (`matched-v1`) | defaults (model) | `< 1.0` | 1.1077 | 20/20 vs 20/20 | guided plan19 (macOS VM) |
-| held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 1.0171 | 5/5 | guided plan19 (macOS VM) |
-| guard | hand, 1 thread | `--guide hand` | `<= 1.05` | 0.9326 | 3/3 vs 3/3 | guided plan19 (macOS VM) |
+| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (learned guide) | `< 1.0` | 1.0477 | 20/20 vs 20/20 | guided plan20 (macOS VM) |
+| `guided` step | model, 1 thread (`matched-v1`) | defaults (model) | `< 1.0` | 1.0675 | 20/20 vs 20/20 | guided plan20 (macOS VM) |
+| held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 0.9881 | 5/5 | guided plan20 (macOS VM) |
+| guard | hand, 1 thread | `--guide hand` | `<= 1.05` | 0.9228 | 3/3 vs 3/3 | guided plan20 (macOS VM) |
 
 ### Provari ladder (`G12`)
 
@@ -469,6 +469,9 @@ belong in its footnote or in the plan's `measurements/planN/README.md`.
 | guided plan19 | 2026-12-07 | `matched-v1` | `strong-matched-v1` (20) | 1 | none | 10 s | 20/20 | **1.1077** |
 | guided plan19 | 2026-12-07 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 20/20 | **1.1056** |
 | guided plan19 | 2026-12-07 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **0.9326** |
+| guided plan20 | 2026-12-07 | `matched-v1` | `strong-matched-v1` (20) | 1 | none | 10 s | 20/20 | **1.0675** |
+| guided plan20 | 2026-12-07 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 20/20 | **1.0477** |
+| guided plan20 | 2026-12-07 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **0.9228** |
 
 Foundation plan1 footnote. **Row A (`matched-v1`)**: reference `--guide model`,
 one thread, no tablebases; candidate `--guide hand`, same cap and memory;
@@ -844,6 +847,44 @@ candidate binary sha256 `23645d63…bd0ff7`, the platform string and the
 `core` reading. See `plans/guided/report19.md` and
 `plans/guided/measurements/plan19/`.
 
+Guided plan20 footnote. **Mapped-pages row (`G8`), macOS VM, a product
+change.** Same host, container, kernel and page size as plan 19 (`PD19`); the
+source adds `Pages<T>`: one anonymous `mmap` per large table with
+`MAP_NORESERVE`, huge-page advice before the first write and `munmap` on
+drop, plus a sealed `Zeroed` marker for `Cluster`, `Entry` and `u64`. The
+eager `Vec` path remains on other hosts and on a failed mapping, so the
+error path is unchanged. Option A (`alloc_zeroed` + `Vec::from_raw_parts`)
+failed gate 6: Rust only uses the lazy `calloc` path up to alignment 16, and
+`Cluster` is `align(64)`, so it zeroed 128 MB itself (2.68/1.87 ms,
+571/401 minor faults over `--memory 1`). The mapped binary reads
+**−0.005/0.136 ms** and **24.5/200 faults** on `4445`/`e026`, against base's
+4.83/4.60 ms and 1,321/1,584 faults. **Tree:** model `core`/`18985` and hand
+`core` repeat identically with logging and proofs on and off, and all **48**
+searches plan 19 completed equal its `gate4.json` `nodes`, `child_evals` and
+`mate`; guard `.pvr` bytes equal base. **Host resolution:** two A/A passes,
+**1.0042** (18/20, 2 unstable) and **0.9998** (19/20, 1 unstable); the first
+is 0.0002 over the 0.004 bar, the second inside. **Wall A/B:** base against
+mapped, `goal-v1` strong, 5 interleaved repeats, **0.9381**, 20/20 claimed,
+no unstable. **`goal-v1` strong:** coverage **20/20**; geomean **1.0477**
+over 20 cells in cell-id order 1.1138 / 1.1068 / 0.9654 / 0.9792 / 0.8112 /
+0.9037 / 0.9677 / 1.2382 / 0.8904 / 1.2392 / 0.7045 / 0.9898 / 1.0407 /
+1.3059 / 1.2116 / 0.9587 / 1.1131 / 1.3098 / 1.4524 / 0.9646; lengths vs
+same-session reference mates 37/32, 28/23, 37/37, 23/23, 18/18, 13/15, 17/17,
+29/25, 17/21, 31/24, 27/35, 11/11, 7/7, 31/31, 37/36, 13/13, 20/19, 24/24,
+34/32, 7/7; `child_evals` 61,951,078 / 15,660,342 / 31,416,081 / 102,854 /
+1,843,794 / 386,576 / 870,476 / 11,586,871 / 3,753,655 / 22,864,604 /
+30,110,809 / 77,439 / 15,543 / 31,933,575 / 47,478,091 / 778,764 /
+8,025,821 / 19,762,478 / 28,082,237 / 2,947. Every claim (20/20) accepted by
+both checkers; every reference proof by `provari check` with tablebases.
+**Held-out, after strong:** goal 5/5, **0.9681**, delta −0.0796; matched 5/5,
+**0.9881**, delta −0.0794. **`matched-v1` strong:** **1.0675**, 20/20, same
+lengths and counters, claims 20/20. **Guard:** `--guide hand` 3/3, geomean
+**0.9228** (`1eb` 0.9807, `core` 0.9882, `db6a` 0.8109), lengths 18/14/20
+against mates 15/17/22, counters and `.pvr` bytes equal base, claims 3/3.
+The memo keeps its eager 1 MB path. Host identity is the candidate binary
+sha256 `0a0969a7…d2318d`, the platform string and the `core` reading. See
+`plans/guided/report20.md` and `plans/guided/measurements/plan20/`.
+
 ## Pins
 
 | Pin | HEAD | Rows |
@@ -870,6 +911,7 @@ candidate binary sha256 `23645d63…bd0ff7`, the platform string and the
 | `470MI@<sha>` | _owner commits the guided plan15 tree (NEON/dotprod kernels and tests) | guided plan15 |
 | `470MI@<sha>` | _owner commits the guided plan16 tree (1 MB auto memo and tests) | guided plan16 |
 | `470MI@<sha>` | _owner commits the guided plan19 tree (no product change; plan16's source) | guided plan19 |
+| `470MI@<sha>` | _owner commits the guided plan20 tree (mapped table and proof pages) | guided plan20 |
 
 The product rename is decided (`MD4`, 2026-11-19): rows measured before the
 rename keep `470m1`; the first adapter row and later rows use `470MI`.

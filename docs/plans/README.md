@@ -15,34 +15,33 @@ checkers ([`product.md`](../product.md)).
 
 ## Where we are
 
-As of the 2026-12-07 re-baseline (`guided` plan 19). This is a different
-machine from plans 15–17 (an Apple VM with 4 KB pages), so the headline is
-re-read here, not compared with the M1: **1.07x -> 1.11x because the machine
-changed**.
+As of the 2026-12-07 re-read (`guided` plan 20). This is the same Apple VM
+with 4 KB pages as plan 19, so the headline compares with plan 19's 1.11x.
 
 | Score | Now | Before | Target |
 | --- | --- | --- | --- |
-| **Headline: one thread, defaults** (macOS VM) | **1.11x** provari's time, 20/20 proved | 1.07x (M1, plan 16); 1.39x (pre-NEON baseline) | below 1.0x |
+| **Headline: one thread, defaults** (macOS VM) | **1.0477x** provari's time, 20/20 proved | 1.1056x (plan 19) | below 1.0x |
 | Goal: provari at its best (M1) | 1.52x, 19/24 proved | 2.28x, 15/24 (`guided` plan 8) | 0.5x or less |
 
-In plain words: with default settings `470MI` now takes about 1.11 times as
-long as provari on one thread and proves all 20 positions provari proves.
-The 1.07x before it was measured on a different machine, so this is a
-re-baseline, not a slowdown. On this machine the short-search stall with the
-larger table does not happen, and the machine is quiet enough to tell a 1%
-change from noise. The largest single cost found is not the search: about
-5 ms per run goes on writing the 128 MB table before the search starts, and
-on the shortest positions that is a third of the time. Where our search does
-more work, it is mostly because it settles on longer mates, not because it
-looks at more positions. Every claimed win passed both checkers.
+In plain words: with default settings `470MI` now takes about 1.05 times as
+long as provari on one thread and proves all 20 positions provari proves. The
+table and proof pages are no longer written before the search starts, which
+took about 5 ms off every run; the shortest positions gained about a third of
+their time, the long ones barely moved. The search itself is unchanged: the
+same positions, the same proof lengths, the same trees. Where our search does
+more work, it is still mostly because it settles on longer mates, not because
+it looks at more positions. Every claimed win passed both checkers.
 
 ## Waiting for you
 
-- **Direction** ([report19](guided/report19.md)): which lever next — the
-  lazy table and proof allocation, which saves the fixed ~5 ms and reads
-  about 1.03 (recommended), or the longer-mate search work, which reads about
-  1.065 if its extra nodes go? **If you say nothing:** the allocation fix,
-  with its own row.
+- **Direction** ([report20](guided/report20.md)): which lever next — the
+  longer-mate search work, which reads about 1.065 if its extra nodes go
+  (recommended), or the 144 MB table, now that its fixed cost is gone and it
+  is worth about 1% on long searches? **If you say nothing:** the
+  longer-mate work, with its own row.
+
+- Answered 2026-12-07 (Direction): silence on plan 19's question meant the
+  lazy allocation. It ran as plan 20 and was adopted: 1.1056 -> 1.0477.
 
 - Answered 2026-12-07 (Direction): spend the plan's time on diagnosis, the
   stall test and the node census rather than a direct lever. It ran as
@@ -66,7 +65,7 @@ looks at more positions. Every claimed win passed both checkers.
 | [`parity`](parity/initiative.md) | founding goal | closed 2026-11-17: as fast as provari's hand guide, 0.945 ([report5](parity/report5.md)) |
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
-| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.11x (macOS VM); next lever named in [report19](guided/report19.md) |
+| [`guided`](guided/initiative.md) | `beat-provari` | open: 1.0477x (macOS VM); next lever named in [report20](guided/report20.md) |
 
 ## Milestone map
 
