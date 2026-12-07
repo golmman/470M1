@@ -19,15 +19,15 @@ product.md goal ── milestones ── initiatives ── plans ── reports
 | code rules | [`guidelines.md`](guidelines.md) |
 | correctness traps | [`gotchas.md`](gotchas.md) |
 | measurement rules and results | [`bench.md`](bench.md) |
-| the owner's dashboard: headline number, open owner questions, initiative status (one line each), milestone map | [`plans/README.md`](plans/README.md) |
+| the owner's dashboard: headline number, owner questions, initiative status, milestone map | [`plans/README.md`](plans/README.md) |
 | decision levels, owner summary, readback, kickoff prompts | [Owner interface](#owner-interface) |
 | plain-word meaning of every owner-facing term | [`bench.md` glossary](bench.md#glossary) |
 | an initiative's goal, items, decisions, status | `plans/<initiative>/initiative.md` (+ `decisions.md`) |
 | what a plan intended / what happened | `planN.md` / `reportN.md` |
 | owner's unfiltered notes | `notes/` (not normative) |
 
-Other documents link to the home instead of repeating it. `README.md` and
-`AGENTS.md` carry no figures.
+Other documents link to the home. `README.md` and `AGENTS.md` carry no
+figures.
 
 ## Initiatives
 
@@ -51,9 +51,8 @@ Other documents link to the home instead of repeating it. `README.md` and
 
 **Numbering.** Plans and reports are paired: plan `N`'s execution writes
 `reportN.md` and its evidence goes in `measurements/planN/`. A session with
-no plan of its own takes a letter on the plan it follows — report17a, not
-report18 — so the pairing never drifts and `planN`'s report is always
-`reportN`.
+no plan of its own takes a letter on the plan it follows (report17a, not
+report18).
 
 **A plan states:** item and goal; the expected outcome (a gain with an
 estimate, or "likely negative"), so a result surprises nobody; scope and
@@ -85,9 +84,8 @@ one.
 | Direction | what comes next: initiatives, levers, priorities, process | owner, on an AI recommendation |
 | Detail | how: code, names, tools, file layout, plan steps | AI; recorded, the owner may veto |
 
-At most three owner questions per session, Goal first. Each is answerable
-by yes/no or a choice, carries a recommendation, and says what happens if
-the owner says nothing.
+At most three owner questions per session, Goal first; each is a yes/no or
+a choice with a recommendation and what happens if the owner says nothing.
 
 **Owner summary.** Every report and every session close opens with five
 numbered lines, in plain words, without item ids or hashes:
@@ -105,16 +103,16 @@ threads rule) is a Goal decision, never a side effect (a new host is
 pre-authorised, `PD19`); the next summary
 says "re-baselined: X -> Y because Z".
 
-**Goal readback.** A plan session opens with one sentence to the owner: the
-goal, the headline number, how this plan should move it. The owner confirms
-or corrects before the plan is written.
+**Goal readback.** A plan session opens with one sentence: the goal, the
+headline number, how this plan should move it; the owner confirms or
+corrects.
 
 **Goal changes** wait for an initiative boundary. Mid-initiative the AI
 pushes back; the owner may override explicitly.
 
 **Kickoff prompts** carry intent only: session type, initiative, item, a
-one-sentence goal. The details are in the docs; a prompt carries no digests,
-figures or file lists, so AI detail does not return as owner intent.
+one-sentence goal; no digests, figures or file lists, so AI detail does not
+return as owner intent.
 
 ## Audits
 
@@ -146,6 +144,11 @@ ratios. Commit drivers, parsed results, `env.json` and READMEs under
 `plans/<initiative>/measurements/planN/`; never raw transcripts, oracle
 artifacts or `__pycache__`.
 
+**Tools (`PD22`).** Check `bench/` and `scripts/` before writing a
+measuring script; extend a tool rather than copy a plan's script. A second
+copy becomes a tool with a test and a README row; a one-off says why no tool
+fits. Tools never book a row or claim a win.
+
 ## Upstream `atomic-movegen`
 
 We own it. A needed rules-layer change is a numbered `wishlistN.md` request;
@@ -164,8 +167,8 @@ dependency.
 | owner summary | five lines |
 | status entries | one line, at most ~120 characters |
 
-A budget is a ceiling, not a target: write the shortest text that does the
-job. If docs outgrow the code, cut docs, not tests.
+A budget is a ceiling, not a target. If docs outgrow the code, cut docs,
+not tests.
 
 ## Closing a session
 

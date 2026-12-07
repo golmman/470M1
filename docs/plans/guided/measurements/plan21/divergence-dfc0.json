@@ -1,0 +1,105 @@
+{
+  "cell": "dfc0cc9f9cf8",
+  "binary_sha256": "0a0969a765e9876ea616ec5237fe2451d5a252fdd788bc475b4ea0d968d2318d",
+  "ours": {
+    "path": "docs/plans/guided/measurements/plan20/goal-strong/proofs/candidate/dfc0cc9f9cf8.pvr",
+    "sha256": "479f68a67cea14d99f0c7195b2682b77025360672baab10cd688796e32d551e3"
+  },
+  "theirs": {
+    "path": "docs/plans/guided/measurements/plan20/goal-strong/proofs/reference/dfc0cc9f9cf8.pvr",
+    "sha256": "c3a5c32460a2249a468b81bb6c675d65f60909585e1e458bbee1031ecf8102bb"
+  },
+  "row_mates": {
+    "id": "dfc0cc9f9cf8",
+    "cand_mate": 34,
+    "ref_mate": 32
+  },
+  "root": {
+    "fen": "rnbqkb1r/pp2p2p/2p2pp1/3P1n2/4P1P1/2N5/PPP2P1P/R1BQKB1R w KQkq - 0 1",
+    "ours_moves": 34,
+    "theirs_moves": 32,
+    "excess": 2
+  },
+  "steps": 5,
+  "path": [
+    {
+      "fen": "rnbqkb1r/pp2p2p/2p2pp1/3P1n2/4P1P1/2N5/PPP2P1P/R1BQKB1R w KQkq - 0 1",
+      "ours_move": "d6",
+      "theirs_move": "d6",
+      "ours_moves": 34,
+      "theirs_moves": 32,
+      "excess": 2,
+      "ours_only_defences": [],
+      "theirs_only_defences": [],
+      "defence": {
+        "san": "e6",
+        "ours": 33,
+        "theirs": 31
+      }
+    },
+    {
+      "fen": "rnbqkb1r/pp5p/2pPppp1/5n2/4P1P1/2N5/PPP2P1P/R1BQKB1R w KQkq - 0 2",
+      "ours_move": "d7+",
+      "theirs_move": "d7+",
+      "ours_moves": 33,
+      "theirs_moves": 31,
+      "excess": 2,
+      "ours_only_defences": [],
+      "theirs_only_defences": [],
+      "defence": {
+        "san": "Kf7",
+        "ours": 32,
+        "theirs": 30
+      }
+    },
+    {
+      "fen": "rnbq1b1r/pp1P1k1p/2p1ppp1/5n2/4P1P1/2N5/PPP2P1P/R1BQKB1R w KQ - 1 3",
+      "ours_move": "Bh6",
+      "theirs_move": "Bh6",
+      "ours_moves": 32,
+      "theirs_moves": 30,
+      "excess": 2,
+      "ours_only_defences": [],
+      "theirs_only_defences": [],
+      "defence": {
+        "san": "Nxh6",
+        "ours": 31,
+        "theirs": 29
+      }
+    },
+    {
+      "fen": "rnbq1b1r/pp1P1k1p/2p1ppp1/8/4P1P1/2N5/PPP2P1P/R2QKB1R w KQ - 0 4",
+      "ours_move": "Qd4",
+      "theirs_move": "Qd4",
+      "ours_moves": 31,
+      "theirs_moves": 29,
+      "excess": 2,
+      "ours_only_defences": [],
+      "theirs_only_defences": [],
+      "defence": {
+        "san": "Kg8",
+        "ours": 30,
+        "theirs": 28
+      }
+    },
+    {
+      "fen": "rnbq1bkr/pp1P3p/2p1ppp1/8/3QP1P1/2N5/PPP2P1P/R3KB1R w KQ - 2 5",
+      "ours_move": "dxc8=Q",
+      "theirs_move": "dxc8=B",
+      "ours_moves": 30,
+      "theirs_moves": 28,
+      "excess": 2
+    }
+  ],
+  "divergence": {
+    "fen": "rnbq1bkr/pp1P3p/2p1ppp1/8/3QP1P1/2N5/PPP2P1P/R3KB1R w KQ - 2 5",
+    "ours": {
+      "move": "dxc8=Q",
+      "moves": 30
+    },
+    "theirs": {
+      "move": "dxc8=B",
+      "moves": 28
+    }
+  }
+}

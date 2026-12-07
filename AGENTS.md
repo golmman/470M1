@@ -92,6 +92,8 @@ Rules and template: [`workflow.md`](docs/workflow.md#owner-interface).
 - `make oracle` — build the pinned provari oracle under `/tmp/470M1-oracle`.
 - `make veto` — our checker plus `provari check` on the proof fixtures.
 - `make bench` — run the bench driver.
+- Measuring: reuse or extend the tools in `bench/` and `scripts/` before
+  writing a script ([`bench/README.md`](bench/README.md), `PD22`).
 
 ## Layout
 

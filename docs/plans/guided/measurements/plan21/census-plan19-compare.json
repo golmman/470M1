@@ -1,0 +1,6 @@
+{
+  "compared_to": "docs/plans/guided/measurements/plan19/census.json",
+  "max_abs_numeric_diff": 0.0,
+  "non_equal_fields": [],
+  "equal_within_1e-9": true
+}

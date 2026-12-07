@@ -80,6 +80,7 @@ draw/loss proofs.
 | G10 | **Scoreboard** | `PD16`/`PD17`, the two scores and the scoreboard in [`bench.md`](../../bench.md); documentation only, plan 7 |
 | G11 | **Default switch** | switch the default to `--guide model` in one plan; choose how the default finds its data (the `bundled-data` build, or a typed error naming `data/fetch.sh`); move the default-counter fixtures; keep `--guide hand` as the guard; re-read the single-thread score |
 | G12 | **Best provari** | plan 8: reference-side, owner-triggered, outside the done definition |
+| G13 | **Tools** | plan 21: tested measurement tools in `bench/` and `scripts/` (build, A/B, tree identity, census, divergence), each reproducing a reading on file; the reuse rule ([`PD22`](../../decisions.md#pd22--measurement-tools)); no product change, no row |
 | C3 | **Crate name** | rename `atomic470mi` to `atomic-470m1`/`-check`/`-app`, the repo string verbatim ([`PD15`](../../decisions.md#pd15--crate-naming)); a `C1`/`C2` carry-over, no row; plan 2 |
 
 ## Direction and open work (2026-12-07)
@@ -94,7 +95,7 @@ ladder:
 | L1 — memoise the position-pure network term | done: the 1 MB auto memo (plans 14, 16) |
 | L2 — network grading (plain moves, defender replies) | measured and rejected (plans 3, 6) |
 | L3 — inference cost | done: AVX2 and NEON kernels (plans 11, 15); the model step is still above provari's (report 12) |
-| L4 — node count | open, measured (plan19): longer proofs carry 0.742 of the log node excess, wider trees 0.412; removing the longer excess reads 1.0654 |
+| L4 — node count | open; on plan20's row (plan21 census): longer proofs carry 0.742 of the log node excess, wider trees 0.434; removing the longer excess reads 1.0095, both 0.9879 (plan19's row: 1.0654); the four longer cells' proofs part from provari's after 2-5 shared attacker moves |
 | L5 — table size, 144 MB | about 1% on the wall; no stall on the 4 KB-page macOS VM (plan19), so the M1 stall is host-specific; the leading cause is the 2 MB huge-page advice on a 32 MB-page kernel |
 | L6 — allocation fixed cost | done: plan20 maps the table, filter and proof shares; fixed cost 4.8/4.6 ms -> −0.005/0.136 ms, strong A/B 0.9381, row **1.0477** (20/20) |
 
@@ -107,7 +108,7 @@ re-read at 1.0675 on the macOS VM, still above 1.0), 4 (1.0477, above 1.0,
 but coverage is 20/20: `1051` is proved) and 9 (closure).
 
 **Open work.** The next lever is L4 (why the search settles on longer mates,
-1.0654 with that excess removed in plan 19), then L5 (the 144 MB table, now
+1.0095 with that excess removed on plan 20's row, plan 21), then L5 (the 144 MB table, now
 without a fixed allocation cost); `1051` is proved; the CPU families never
 measured for the kernels and memo (x86, non-`dotprod` aarch64); the goal
 score, last read in plan 9. Plan 20 adopted the lazy pages and re-read the
@@ -152,3 +153,4 @@ single-thread, matched, held-out and guard lines.
 | 2026-12-06 | plan18 | `G8`: the 16 MB split re-tried; strong wall A/B **0.9901** over 5 repeats misses the pre-registered 0.99 by 0.0001, so not adopted and no row; coverage 20/20 vs 19/20, claims 14/14, held-out 0.9981, guard 1.0178; plan17a's 0.9776 was the binary's internal `ms`, not wall; the short-search stall is reproducible and bimodal on `4445` ([report18](report18.md)) |
 | 2026-12-07 | plan19 | `G8`: macOS-VM re-baseline; A/A **0.9996** (host gates 1%); row **1.1056** (20/20), matched 1.1077 (20/20), held-out 1.0235, guard 0.9326; no stall (`4445` 1.0145); allocation fixed cost 4.5–5.4 ms (L6, ~1.03); census longer 0.742 vs wider 0.412 (1.0654) ([report19](report19.md)) |
 | 2026-12-07 | plan20 | `G8`: L6 adopted; table/filter/proof shares mapped lazily (`Pages<T>`), tree and `.pvr` identical (48/48), fixed cost **−0.005/0.136 ms**, strong A/B **0.9381**; row **1.0477** (20/20), matched 1.0675 (20/20), held-out 0.9881, guard 0.9228 ([report20](report20.md)) |
+| 2026-12-07 | plan21 | `G13`: five tested tools (`build_bin.sh`, `ab.py`, `identity.py` + `tree-v1.json`, `census.py`, `divergence.py`) reproduce their readings: 48/48 trees, census exact, allocation 0.36/0.49 ms; HEAD builds to plan20's binary; plan20 census longer 0.742 (removed 1.0095); reuse rule `PD22`; no row ([report21](report21.md)) |

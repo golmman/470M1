@@ -1,0 +1,39 @@
+{
+  "a": {
+    "name": "head",
+    "date": "2026-12-07T16:14:07+00:00",
+    "source": {
+      "rev": "HEAD",
+      "commit": "cb262ad5139bfb7161ef16d92564ab0429d7c705"
+    },
+    "patches": [],
+    "features": [
+      "bundled-data"
+    ],
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "binary_sha256": "0a0969a765e9876ea616ec5237fe2451d5a252fdd788bc475b4ea0d968d2318d",
+    "binary_bytes": 73648120,
+    "build_seconds": 9
+  },
+  "b": {
+    "name": "head",
+    "date": "2026-12-07T16:14:30+00:00",
+    "source": {
+      "rev": "HEAD",
+      "commit": "cb262ad5139bfb7161ef16d92564ab0429d7c705"
+    },
+    "patches": [],
+    "features": [
+      "bundled-data"
+    ],
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "binary_sha256": "0a0969a765e9876ea616ec5237fe2451d5a252fdd788bc475b4ea0d968d2318d",
+    "binary_bytes": 73648120,
+    "build_seconds": 21
+  },
+  "identical": true,
+  "equals_plan20_mapped": true,
+  "plan20_mapped_sha256": "0a0969a765e9876ea616ec5237fe2451d5a252fdd788bc475b4ea0d968d2318d"
+}

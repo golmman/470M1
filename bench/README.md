@@ -13,6 +13,14 @@ pinned `high200` file, the pre-registered sets and the driver.
 | `sets/matched-v1.json` | selection result for the matched column (reference `model`, one thread, no tablebases) |
 | `sets/guard.json` | the three historical hand-guide cells (`core`, `easy-win`, `deep-win`) |
 | `run_bench.py` | the driver: calibration, selection, rows and claims |
+| `runs.py` | shared helpers: one `prove` run with rusage, `line`, cell spec resolution |
+| `ab.py` | diagnostic A/B of binaries over cells (keep-rule A/Bs stay `run_bench.py --baseline-bin`) |
+| `identity.py` | same-tree checks: `--expect` a golden, `--repeat` a cell |
+| `golden/` | recorded trees (`tree-v1.json` = plan20 gate4 `got`, 48 searches) |
+| `census.py` | node census of a booked row (longer/wider class excess) |
+| `divergence.py` | where two proofs of a cell first disagree |
+| `test_tools.py` | stub-binary unit tests for the tools (no oracle, data or network) |
+| `../scripts/build_bin.sh` | `git archive`/worktree build into `$BINS/NAME` with `build.json` |
 
 ## The three columns
 

@@ -1,0 +1,120 @@
+{
+  "cell": "889610a7f3d7",
+  "binary_sha256": "0a0969a765e9876ea616ec5237fe2451d5a252fdd788bc475b4ea0d968d2318d",
+  "ours": {
+    "path": "docs/plans/guided/measurements/plan20/goal-strong/proofs/candidate/889610a7f3d7.pvr",
+    "sha256": "2a8643ad7bc358c5ef150838968fba0810ed355cdae20a19b491f41beb2ea786"
+  },
+  "theirs": {
+    "path": "docs/plans/guided/measurements/plan20/goal-strong/proofs/reference/889610a7f3d7.pvr",
+    "sha256": "9067ceaec1d76f23b2baa870750fda384a33e5bab9c239536bb7f3cb39ebbb3d"
+  },
+  "row_mates": {
+    "id": "889610a7f3d7",
+    "cand_mate": 31,
+    "ref_mate": 24
+  },
+  "root": {
+    "fen": "rnbqkbnr/pppp3p/6p1/3P1pN1/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+    "ours_moves": 31,
+    "theirs_moves": 24,
+    "excess": 7
+  },
+  "steps": 6,
+  "path": [
+    {
+      "fen": "rnbqkbnr/pppp3p/6p1/3P1pN1/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+      "ours_move": "d6",
+      "theirs_move": "d6",
+      "ours_moves": 31,
+      "theirs_moves": 24,
+      "excess": 7,
+      "ours_only_defences": [],
+      "theirs_only_defences": [],
+      "defence": {
+        "san": "c6",
+        "ours": 30,
+        "theirs": 23
+      }
+    },
+    {
+      "fen": "rnbqkbnr/pp1p3p/2pP2p1/5pN1/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 2",
+      "ours_move": "Ne6",
+      "theirs_move": "Ne6",
+      "ours_moves": 30,
+      "theirs_moves": 23,
+      "excess": 7,
+      "ours_only_defences": [],
+      "theirs_only_defences": [],
+      "defence": {
+        "san": "dxe6",
+        "ours": 29,
+        "theirs": 22
+      }
+    },
+    {
+      "fen": "rnbqkbnr/pp5p/2pP2p1/5p2/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 3",
+      "ours_move": "d7+",
+      "theirs_move": "d7+",
+      "ours_moves": 29,
+      "theirs_moves": 22,
+      "excess": 7,
+      "ours_only_defences": [],
+      "theirs_only_defences": [],
+      "defence": {
+        "san": "Kf7",
+        "ours": 28,
+        "theirs": 21
+      }
+    },
+    {
+      "fen": "rnbq1bnr/pp1P1k1p/2p3p1/5p2/4p3/8/PPP1PPPP/RNBQKB1R w KQ - 1 4",
+      "ours_move": "Bg5",
+      "theirs_move": "Bg5",
+      "ours_moves": 28,
+      "theirs_moves": 21,
+      "excess": 7,
+      "ours_only_defences": [],
+      "theirs_only_defences": [],
+      "defence": {
+        "san": "Bg7",
+        "ours": 27,
+        "theirs": 20
+      }
+    },
+    {
+      "fen": "rnbq2nr/pp1P1kbp/2p3p1/5pB1/4p3/8/PPP1PPPP/RN1QKB1R w KQ - 3 5",
+      "ours_move": "Bf6",
+      "theirs_move": "Bf6",
+      "ours_moves": 27,
+      "theirs_moves": 20,
+      "excess": 7,
+      "ours_only_defences": [],
+      "theirs_only_defences": [],
+      "defence": {
+        "san": "Bf8",
+        "ours": 26,
+        "theirs": 19
+      }
+    },
+    {
+      "fen": "rnbq1bnr/pp1P1k1p/2p2Bp1/5p2/4p3/8/PPP1PPPP/RN1QKB1R w KQ - 5 6",
+      "ours_move": "e3",
+      "theirs_move": "c3",
+      "ours_moves": 26,
+      "theirs_moves": 19,
+      "excess": 7
+    }
+  ],
+  "divergence": {
+    "fen": "rnbq1bnr/pp1P1k1p/2p2Bp1/5p2/4p3/8/PPP1PPPP/RN1QKB1R w KQ - 5 6",
+    "ours": {
+      "move": "e3",
+      "moves": 26
+    },
+    "theirs": {
+      "move": "c3",
+      "moves": 19
+    }
+  }
+}

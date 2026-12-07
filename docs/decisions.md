@@ -27,6 +27,7 @@ binds only that initiative.
 | PD19 | Goal | No fixed bench host | each session probes its machine; scores hold per host; a host change re-baselines without asking; no build-time CPU assumption |
 | PD20 | Detail | Memo default | the learned guide's automatic memo is 1 MB when the proof share has a surplus, else 0; `--memo` overrides |
 | PD21 | Goal | Table size and the hand guard | a table-size change is a tree change: its hand guard is wall plus claims, not tree identity; the 144 MB auto split was tried and not adopted (plan17: 1.0049 strong, 1.0654 guard; plan17a: 0.9776 internal `ms` / 1.0105; plan18: 0.9901 wall / 1.0178 guard, over its 0.99 gate) |
+| PD22 | Direction | Measurement tools | check and extend the tested tools in `bench/` and `scripts/` before writing a measuring script; a second copy becomes a tool |
 
 ## PD1 — Reference and goal metric
 
@@ -298,6 +299,27 @@ wall; on the wall the lever is ~1%. The short-search stall is reproducible:
 `4445` (0.09 s) pays 40-55 ms on 2 of 5 runs with identical counters, and the
 other 13 claimed cells read 0.9716. The product table stays 128 MB; the next
 table plan must remove that stall first.
+
+## PD22 — Measurement tools
+
+**Resolution (2026-12-07).** Owner answer (Direction) at the plan 21
+kickoff: build the measurement tools first as their own plan, then the
+longer-mate work as plan 22, and bind later sessions with a reuse rule.
+Before writing a measuring script, a session checks `bench/` and `scripts/`
+([`bench/README.md`](../bench/README.md)) and extends a tool rather than
+copying a plan's script; a second copy is promoted to a tool with a test and
+a README row; a one-off says why no tool fits. Tools never book a row or
+claim a win: `run_bench.py` alone books rows, and keep-rule A/Bs stay
+`run_bench.py --baseline-bin`.
+**Why.** Guided plans 10-20 each rewrote the same build, same-tree,
+short-A/B and census scripts ([plan21](plans/guided/plan21.md)). Plan 21's
+tools reproduced every reading they replace
+([report21](plans/guided/report21.md)).
+**Consequences.** The rule lives in [`workflow.md`](workflow.md#measurements)
+and `AGENTS.md`. The tree golden is versioned: a plan that deliberately
+changes the tree writes the next `bench/golden/tree-vN.json` from its own
+run. Each tool lists its blind spots in its docstring, so a later plan can
+question the method instead of inheriting it.
 
 ## Carried forward from closed initiatives
 
