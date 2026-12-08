@@ -40,12 +40,13 @@ sections below.
 | tablebases | precomputed results for endgames with up to five pieces |
 | claimed, accepted | a win counts only when both proof checkers accept its proof file |
 | veto | either checker rejecting a proof; one rejection kills the claim |
+| stall | a threaded run that finds no win within the cap on a position it usually proves; counted beside the medians, never hidden in them |
 | censored | not proved within the cap; gives a lower bound, never a score |
 | unstable | provari's own times on a position vary by 20% or more; that position gets no score |
 | strong, held-out | the positions are split once: we improve on `strong`; `held-out` is only measured, to check a gain is general |
 | `goal-v1`, `matched-v1`, `best-v1` | frozen lists of test positions, one per ruler |
 | guard | the oldest ruler (provari with its hand guide), kept to catch slowdowns |
-| `m1t`, `m1`, `h1`, `m2t`, `m4t` | provari setups: `m` model guide, `h` hand guide, the digit is threads, `t` with tablebases |
+| `m1t`, `m1`, `h1`, `m2t`, `m4t`, `m8t` | provari setups: `m` model guide, `h` hand guide, the digit is threads, `t` with tablebases |
 | nodes, `child_evals` | work counters: how much the search examined; identical on every one-thread run |
 | row, ledger | a row is one dated measurement; the ledger lists them and is never rewritten |
 | time per node | a side's time divided by its nodes; a score is time per node times the node ratio |
@@ -66,17 +67,19 @@ plans 14 and 15, re-baselined on the macOS VM by plans 19 and 20 (plan 11's
 x86_64 1.0664 row stays in the ledger) and on the 4-core VM by `parallel`
 plan 1 and re-read with `--threads 1` by plan 2, and the multi-thread line
 was read on the M1 aarch64 platform by plans 4, 8 and 9, re-read by
-`parallel` plan 1 and read with the all-core default by plan 2; a plan on another host
+`parallel` plan 1 and read with the all-core default by plan 2; both, and
+the guard, were re-baselined on the 8-core VM by `parallel` plan 3, while the
+`guided` step keeps the 4-core VM; a plan on another host
 re-reads the lines it compares against first
 ([`PD19`](decisions.md#pd19--no-fixed-bench-host)).
 
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |
-| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults: all cores (4 here) | `<= 0.5` | 0.3867 | 24/24 vs 23/24 | parallel plan2 (4-core VM) |
-| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults, `--threads 1` | `< 1.0` | 1.0340 | 20/20 vs 20/20 | parallel plan2 (4-core VM) |
+| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults: all cores (8 here) | `<= 0.5` | 0.2447 | 24/24 vs 24/24 | parallel plan3 (8-core VM) |
+| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults, `--threads 1` | `< 1.0` | 1.0828 | 20/20 vs 20/20 | parallel plan3 (8-core VM) |
 | `guided` step | model, 1 thread (`matched-v1`) | defaults, `--threads 1` | `< 1.0` | 1.0374 | 20/20 vs 20/20 | parallel plan2 (4-core VM) |
 | held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 0.9881 | 5/5 | guided plan20 (macOS VM) |
-| guard | hand, 1 thread | `--guide hand --threads 1` | `<= 1.05` | 0.9414 | 3/3 vs 3/3 | parallel plan2 (4-core VM) |
+| guard | hand, 1 thread | `--guide hand --threads 1` | `<= 1.05` | 0.9427 | 3/3 vs 3/3 | parallel plan3 (8-core VM) |
 
 ### Provari ladder (`G12`)
 
@@ -481,6 +484,9 @@ belong in its footnote or in the plan's `measurements/planN/README.md`.
 | parallel plan2 | 2026-12-08 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 20/20 | **1.0340** |
 | parallel plan2 | 2026-12-08 | `matched-v1` | `strong-matched-v1` (20) | 1 | none | 10 s | 20/20 | **1.0374** |
 | parallel plan2 | 2026-12-08 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **0.9414** |
+| parallel plan3 | 2026-12-08 | `best-v1` | `strong-best-v1` (24) | 1 (ours 8) | 3-4-5 | 10 s | 23/24 | **0.2447** |
+| parallel plan3 | 2026-12-08 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 20/20 | **1.0828** |
+| parallel plan3 | 2026-12-08 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **0.9427** |
 
 Foundation plan1 footnote. **Row A (`matched-v1`)**: reference `--guide model`,
 one thread, no tablebases; candidate `--guide hand`, same cap and memory;
@@ -935,6 +941,33 @@ rejected). Held-out **0.4112**, 5/5. **One-thread rows, `taskset -c 1`,
 0.8128). Claims accepted by both checkers in every row. See
 `plans/parallel/report2.md` and `plans/parallel/measurements/plan2/`.
 
+Parallel plan3 footnote. **8-core VM re-baseline (`PD19`), closure.**
+aarch64 Apple VM, 8 CPUs, quota 8, `available_parallelism` 8; candidate
+`final` built from `c344687`, sha256 `64012768…7c5189`, the same digest as
+plan 2's; `--threads 1` tree equal to plan 2's (`tree-v1` 48/48, guard
+`.pvr` bytes equal). **`best-v1` strong, 5 repeats, unpinned, candidate
+with no `--threads` (effective 8 in every run; table 72 MB, memo 0):**
+**0.2447** over 23 cells; factors in cell-id order 0.1841 / 0.1836 /
+0.1826 / 0.5517 / 0.2041 / 0.2165 / 0.345 / 0.2784 / 0.2053 / 0.1831 /
+0.1995 / 0.1676 / 0.1732 / 0.2741 / 0.8699 / 0.1791 / 0.3033 / 0.1768 /
+0.1894 / 0.2192 / 0.227 / 0.2531 / — / 0.5054; `e026` unstable on the
+reference (spread 24%); both sides 24/24 in 5 of 5 runs; lengths vs mates
+`1051` 34/32, `1afa` 34/37, `1eb8` 14/23, `3004` 27/25, `4445` 14/15,
+`4610` 15/17, `62e7` 21/19, `69b3` 17/21, `8ac9` 30/35, `b9a7` 26/31,
+`ca6a` 31/29, `core` 12/15, `d5fc` 34/37, `dd3f` 26/24, `dfc0` 34/32,
+`faee` 13/11, the rest equal. Claims 23/23 by both checkers. Held-out
+**0.2981**, 5/5. **One-thread rows, `taskset -c 1`, `--candidate-threads
+1`:** `goal-v1` strong **1.0828** (factors 1.1398 / 1.1344 / 0.9814 /
+1.0115 / 0.8079 / 0.933 / 1.0015 / 1.2501 / 0.9149 / 1.2707 / 0.7212 /
+1.0995 / 1.1654 / 1.3283 / 1.2259 / 0.9851 / 1.1389 / 1.2945 / 1.502 /
+1.0619; lengths, nodes and `child_evals` equal plan 2's on both sides; the
+12 cells of 0.5 s or more 1.1396, plan 2 1.1442; the 7 under 0.2 s 1.0344,
+plan 2 0.8984: a per-run fixed cost, not the search), held-out 0.9912
+(5/5); guard **0.9427** (`core` 1.0142, `easy-win` 1.0, `deep-win`
+0.8261). `matched-v1` not re-read. Claims accepted by both checkers in
+every row. See `plans/parallel/report3.md` and
+`plans/parallel/measurements/plan3/`.
+
 ## Pins
 
 | Pin | HEAD | Rows |
@@ -964,11 +997,21 @@ rejected). Held-out **0.4112**, 5/5. **One-thread rows, `taskset -c 1`,
 | `470MI@<sha>` | _owner commits the guided plan20 tree (mapped table and proof pages) | guided plan20 |
 | `470MI@<sha>` | _owner commits the parallel plan1 tree (opt-in `--threads`); the rows ran `86c003a` | parallel plan1 |
 | `470MI@<sha>` | _owner commits the parallel plan2 tree (all cores by default); the rows ran its worktree build `64012768…` | parallel plan2 |
+| `470MI@<sha>` | _owner commits the parallel plan3 tree (docs only); the rows ran `c344687`, the same binary digest `64012768…` | parallel plan3 |
 
 The product rename is decided (`MD4`, 2026-11-19): rows measured before the
 rename keep `470m1`; the first adapter row and later rows use `470MI`.
 
 ## History
+
+- **2026-12-08** — 8-core VM re-baseline and `parallel` closure (`parallel`
+  plan3, `PD19`): the plan 2 binary, unchanged, re-reads the multi-thread
+  line **0.3867 -> 0.2447** (defaults now 8 threads; both sides 24/24,
+  `e026` unstable on the reference) and the single-thread line **1.0340 ->
+  1.0828** (20/20; same counters on both sides; the 7 cells under 0.2 s
+  moved 0.898 -> 1.034, the 12 of 0.5 s or more held at 1.14); guard
+  0.9427. Equal threads, not scores: 0.9737 against `m4t`, 0.8667 against
+  `m8t`. No set, digest, cap or memory change.
 
 - **2026-12-08** — 4-core VM re-baseline (`parallel` plan1, `PD19`): the
   pre-plan binary (`86c003a`, the same digest as guided plan 20's) re-reads

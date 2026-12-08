@@ -99,7 +99,7 @@ prover at `crates/atomic-470m1/src/`, checker at `crates/atomic-470m1-check/src/
 | `moves/` | 9 files, ≤ 6.4 KB each | rules | conforming (plan 6): `mod` (`Mover`, construction, `check_squares`), `rules`, `check`, `exposure`, `threat`, `explosion`, `material`, `map`, `tests` |
 | `format/` | 9 files, ≤ 9.6 KB each | proof | conforming (plan 6): `mod` (public surface, `Header`, `Strategy`), `error`, `source`, `order`, `walk`, `encode`, `decode`, `jsonl`, `tests`; `save` moved to `app::write` |
 | `atomic-470m1-check` | 11 files, ≤ 7.2 KB each | checker | conforming (plan 7): `lib` (docs, `VERSION`, `FIELDS`), `error`, `limits`, `run`, `compact`, `jsonl`, `rules`, `checker`, `walk/mod`, `walk/prove`, `tests`; surface is `CheckOptions`, `check_paths`, `check_proof`, `Error`, `Rejection` |
-| `app/` | — | app | conforming: `cli` (clap), `values`, `config`, `log`, `error`, `write`, `commands/{prove,check,line,bench}` |
+| `app/` | — | app | conforming: `cli` (clap), `values`, `config`, `log`, `error`, `write`, `data`, `digest`, `commands/{prove,check,line,bench}` |
 | `table/` | 3 files + tests, ≤ 9.8 KB | search | conforming (parallel plan 1): `mod`, `filter`, `pages` |
 | `proofs/` | 3 files + tests, ≤ 9.0 KB | search | conforming (parallel plan 1): `mod`, `entry`, `shared` (stretch locks) |
 | `lines.rs`, `board.rs` | 17–18 KB | — | — |
@@ -114,6 +114,6 @@ stderr. Three seams are built (plan 5): `Guide` (a trait, monomorphised;
 limits, move limit, stop flag) and `ProofSource` (a trait over a closure or a
 table; `walk`/`encode` keep their closure signature through `Closure`). The
 table and the proof table are shared under `--threads N` (parallel plan 1).
-Eleven panic-like sites remain outside tests, all
-`expect("invariant: ...")`: `board` 3, `moves` 6, `check` 1,
-`app/commands/bench` 1.
+Eighteen panic-like sites remain outside tests, all
+`expect("invariant: ...")`: `board` 3, `moves` 6, `dfpn/model_guide` 4,
+`guide` 3, `check` 1, `app/commands/bench` 1 (audit 6).

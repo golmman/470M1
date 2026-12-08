@@ -2,7 +2,7 @@
 
 **Serves:** the goal (multi-thread score `<= 0.5`) and `nf3-d6`'s long runs
 ([`PD23`](../../decisions.md#pd23--park-guided-parallel-next)).
-**Opened:** 2026-12-07. **Status:** open.
+**Opened:** 2026-12-07. **Status:** closed 2026-12-08 ([report3](report3.md)).
 
 ## Goal
 
@@ -126,3 +126,4 @@ From comparing `atomic_solver`'s failed parallel initiative with ours
 | 2026-12-08 | plan2 drafted | question 1 answered yes (`PD24`); probe: `18985`'s tail is the search's (one thread 3/10 seeds fail, provari 2/10); [plan2](plan2.md) switches the default (P9) |
 | 2026-12-08 | plan2 execution | P9 done, all gates pass: default = available cores; `--threads 1` byte-identical; `best-v1` with defaults **0.3867** (goal met on this host), held-out 0.4112; single-thread 1.0340; `18985` stalls 2 of 60; 356/356 stress proofs accepted ([report2](report2.md)) |
 | 2026-12-08 | plan3 drafted | new 8-core host: default is 8 threads, table 72 MB; [plan3](plan3.md) re-measures both scores, then closes if the goal holds |
+| 2026-12-08 | plan3 execution, closure | P8 on 8 cores: defaults **0.2447** (goal holds), single-thread 1.0828 (short-cell start-up), `18985` 2 of 60; audits 5–7; `PD25`; closed ([report3](report3.md)) |

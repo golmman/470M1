@@ -15,33 +15,41 @@ checkers ([`product.md`](../product.md)).
 
 ## Where we are
 
-As of `parallel` plan 2 (2026-12-08, the 4-core VM): `470MI` now uses all
-cores by default, so the goal score is read with threads.
+As of `parallel` plan 3 (2026-12-08, the 8-core VM; re-baselined from the
+4-core VM): `parallel` is closed and the goal holds here.
 
 | Score | Now | Before | Target |
 | --- | --- | --- | --- |
-| **Headline: one thread** (`--threads 1`, 4-core VM) | **1.034x** provari's time, 20/20 proved | 1.0407x (plan 1, same program) | below 1.0x |
-| Goal: provari at its best, `470MI` defaults (all cores) | **0.387x**, 24/24 proved (provari 23/24) | 1.0124x (plan 1, default one thread) | 0.5x or less: **met here** |
+| **Headline: one thread** (`--threads 1`, 8-core VM) | **1.083x** provari's time, 20/20 proved | 1.034x (plan 2, 4-core VM, same program) | below 1.0x |
+| Goal: provari at its best, `470MI` defaults (all cores) | **0.245x**, 24/24 proved (provari 24/24) | 0.387x (plan 2, 4 cores) | 0.5x or less: **met here** |
 
-In plain words: with its default of all cores (4 here), `470MI` takes 0.39
-times provari's time on the goal positions, below the goal of 0.5, and 0.89
-times provari's own 4-thread time. Every claimed win passed both checkers,
-and one-thread runs are unchanged to the byte. The position that sometimes
-stalls with threads did so in 2 of 60 runs; provari on 4 threads missed it
-in 2 of 5. The one-thread score is unchanged: the move from 1.0407 is
-machine noise.
+In plain words: with its default of all cores (8 here), `470MI` takes a
+quarter of provari's time on the goal positions, and 0.87 times provari's
+own 8-thread time. Every claimed win passed both checkers, and one-thread
+runs are unchanged to the byte. The one-thread score rose because provari
+starts up faster on this machine: the seven positions under 0.2 s moved,
+the twelve longer ones did not (1.14 on both machines).
 
 ## Waiting for you
 
-- **Goal (question 2): keep measuring the goal against provari on one
-  thread?** provari runs about 2.2 times faster on 4 threads, but its
-  4-thread times vary too much to count (plan 8; 10 of 24 positions in plan
-  2), so the goal compares against its one-thread time. We now read 0.387
-  on that ruler and 0.89 against provari's 4 threads. Recommendation: keep
-  the goal as it is and always show the 4-thread comparison beside it; the
-  alternative, provari on 4 threads as the reference, would put us at about
-  0.89 against a target of 0.5. If you say nothing: keep, and show both. The
-  next goal is proposed at the closing plan.
+- **Goal (question 3): what is the next goal?** Recommendation: keep the
+  goal and return to the one-thread milestone through `guided`'s planned
+  re-entry, a length-capped first pass that must read 0.95 or less; the
+  gap is on the long positions. Alternatives: tighten the multi-thread
+  goal (but it now moves with the core count), or start the proof
+  database towards `nf3-d6`. If you say nothing: the `guided` re-entry
+  ([report3](parallel/report3.md#next-goal-proposal-goal-question-3-not-applied)).
+
+- **Direction (question 4): show every one-thread score split into short
+  and long positions?** The headline mixes start-up cost with search speed;
+  this host moved it 4.7% without any search change. Recommendation: yes,
+  two band numbers beside the score, the ruler unchanged. If you say
+  nothing: yes, from the next plan ([audit7](../audits/audit7.md)).
+
+- Recorded 2026-12-08 (Goal, question 2): no answer, so its default holds:
+  the goal stays measured against provari on one thread, with the
+  equal-threads comparison beside it
+  ([`PD25`](../decisions.md#pd25--the-goal-ruler-stays-m1t)).
 
 - Answered 2026-12-08 (Goal, question 1): yes, all cores by default, in
   plan 2 ([`PD24`](../decisions.md#pd24--all-cores-by-default)). The
@@ -85,7 +93,7 @@ machine noise.
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
 | [`guided`](guided/initiative.md) | `beat-provari` | parked 2026-12-07 at 1.0477x (macOS VM); re-entry: a length-capped first pass (`PD23`) |
-| [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | open: plan2 done, all cores by default, goal score 0.387x ([report2](parallel/report2.md)); next: [plan3](parallel/plan3.md), 8-core re-measure, then closure |
+| [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | closed 2026-12-08: all cores by default, goal score 0.245x on 8 cores ([report3](parallel/report3.md)) |
 
 ## Milestone map
 
@@ -93,7 +101,7 @@ machine noise.
 | --- | --- |
 | `beat-provari` | `foundation` -> `guided` (learned guide, then default `G11`), at `N = 1`; best provari via `G12` (`PD16`), no re-pin (`PD17`); `guided` parked (`PD23`) |
 | `proof-db` | `proof-db` |
-| `nf3-d6` | `parallel` (shared-table threads; next, `PD23`, and also the goal score), then an openings initiative on `parallel` + `proof-db` |
+| `nf3-d6` | `parallel` (shared-table threads, closed 2026-12-08; also the goal score), then an openings initiative on `parallel` + `proof-db` |
 | `start` | continues `nf3-d6` |
 
 Initiatives after `foundation` are candidates, not commitments; their

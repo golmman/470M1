@@ -30,6 +30,7 @@ binds only that initiative.
 | PD22 | Direction | Measurement tools | check and extend the tested tools in `bench/` and `scripts/` before writing a measuring script; a second copy becomes a tool |
 | PD23 | Direction | Park `guided`, `parallel` next | `guided` parked at 1.0477, not closed; plan 23 dropped; one re-entry plan (length-capped first pass, bar `<= 0.95`); amends `PD4` |
 | PD24 | Goal | All cores by default | `prove` defaults to the machine's available cores; `--threads 1` stays exact and names every one-thread instrument and row; the `18985` detour is the search's, outside `parallel` |
+| PD25 | Goal | The goal ruler stays `m1t` | question 2's default: the multi-thread score keeps provari's one-thread best as its reference; the equal-threads lines are shown beside it, never as the score |
 
 ## PD1 — Reference and goal metric
 
@@ -368,6 +369,23 @@ not a threading change.
 own initiative, not a `parallel` item. Plan 2 reverts the default to 1 if
 its correctness, score or stall gates miss. Question 2 keeps its default:
 `m1t` stays the ruler, with the equal-threads line beside it.
+
+## PD25 — The goal ruler stays `m1t`
+
+**Resolution (2026-12-08).** Question 2 (Goal, open since `parallel` plan 1)
+was not answered through plan 3, so its stated default is recorded, as was
+done for plan 19's question: the multi-thread score's reference stays
+provari's best configuration from the `G12` grid, `m1t`, frozen (`PD16`,
+`PD17`); every multi-thread reading states the equal-threads lines (provari
+`m4t`, and `m8t` where the host has 8 cores, against `470MI` at the same
+count) beside it, never as the score.
+**Why.** provari's threaded times vary too much to be a reference (plan 8's
+grid; 10 of 24 cells unstable at 4 threads in plan 2, 9 of 24 in plan 3).
+Readings so far: 0.8887 and 0.9737 against `m4t` (4-core and 8-core
+hosts), 0.8667 against `m8t`.
+**Consequences.** A later answer from the owner supersedes this entry
+with a new one. Whether the ruler should fix a core count is part of the
+next-goal question (report 3, option b).
 
 ## Carried forward from closed initiatives
 

@@ -22,7 +22,7 @@ as provari ([`PD1`](decisions.md#pd1--reference-and-goal-metric),
 | Fairness | the same host, session, memory, tablebases and cap; each side its best configuration within them; threads are part of the configuration and recorded |
 | Bench set | `strong` (cells the reference proves at the canonical cap) plus a `held-out` set that is never tuned on; defined in [`bench.md`](bench.md) |
 | Factor | candidate wall / reference wall, per cell; geomean over claimed cells; coverage stated beside it |
-| Scores | **single-thread** (`beat-provari`) and **multi-thread** (the goal), as in [`PD16`](decisions.md#pd16--best-against-best); a milestone counts only with default settings |
+| Scores | **single-thread** (`beat-provari`) and **multi-thread** (the goal), as in [`PD16`](decisions.md#pd16--best-against-best); a milestone counts only with default settings, plus `--threads 1` for the single-thread score ([`PD24`](decisions.md#pd24--all-cores-by-default)) |
 | Guard column | provari `--guide hand`, 1 thread, the historical ledger column; a regression there is a finding |
 
 Correctness is an invariant, not a goal: a faster false win is a failure.
@@ -34,7 +34,7 @@ Milestones are the stops on the way to the goal. Initiatives complete them
 
 | Milestone | Done when |
 | --- | --- |
-| `beat-provari` | single-thread score `< 1.0` with `470MI`'s default settings ([`PD16`](decisions.md#pd16--best-against-best)), coverage `>=` the reference's, `held-out` not worse, every claim accepted |
+| `beat-provari` | single-thread score `< 1.0` with `470MI`'s default settings and `--threads 1` ([`PD16`](decisions.md#pd16--best-against-best), [`PD24`](decisions.md#pd24--all-cores-by-default)), coverage `>=` the reference's, `held-out` not worse, every claim accepted |
 | `proof-db` | a durable proof database à la `atomic_solver`: runs add to it, it survives restarts and crashes, it exports checkable `.pvr`; warm and cold runs are reported apart |
 | `nf3-d6` | a `.pvr` for the position after `1. Nf3 d6` (g1f3 d7d6), White to move, accepted by both checkers |
 | `start` | a `.pvr` for the starting position, White to move, accepted by both checkers |
@@ -79,3 +79,4 @@ The goal factor is tightened only by a goal-change row, typically after
 | 2026-11-24 | fastest prover; goal `<= 0.5` vs full-feature provari at equal threads; milestones `beat-provari`, `proof-db`, `nf3-d6`, `start` | owner PRD, `PD1` |
 | 2026-11-30 | `beat-provari` is measured at `N = 1` on both sides; reference stays provari `v0.5.0` until a re-pin plan | owner, `PD12`, `PD13` |
 | 2026-12-01 | best against best; two scores; defaults only; `v0.5.0` frozen | owner, `PD16`, `PD17` |
+| 2026-12-08 | wording only, no goal change: the single-thread score's "default settings" are the defaults with `--threads 1`, since the default became all cores | owner, `PD24`; audit6 D2 |

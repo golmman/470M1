@@ -1,7 +1,7 @@
 # Plan 3 — P8 on the 8-core host, then P10: closure
 
 **Item:** P8 (readings on a new host), then P10 ([initiative](initiative.md)).
-**Session:** plan 2026-12-08 -> execution. **Status:** drafted.
+**Session:** plan 2026-12-08 -> execution. **Status:** executed ([report3](report3.md)).
 **Report:** `report3.md`.
 
 ## Goal
