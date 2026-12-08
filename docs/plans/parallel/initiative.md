@@ -96,9 +96,26 @@ return after P3, in its own plan); a re-pin, a set edit or a cap change.
 | A pause deadlocks or a helper panics | provari's `Part` guard; the no-hang gate |
 | The 69 MB network copied per thread | loaded once, shared by `Arc` |
 
+## Plan 2 inputs
+
+From comparing `atomic_solver`'s failed parallel initiative with ours
+(2026-12-08, consultation). Hypotheses, not measurements.
+
+- **Which part earns 0.379, and does it cause the `18985` stall?** Two arms
+  at 4 threads on `goal-v1` strong plus `18985`: (A) `SPREAD` and the
+  `REFRESH_AFTER` re-read off; (B) only the root thread may settle the root,
+  `atomic_solver`'s coordinator-only shape. An arm that moves 0.379 towards
+  0.6–1.0 is the lever.
+- **Table pressure.** `atomic_solver` suspected four threads filling one
+  fixed table drove its bad runs (its `reexamination.md` §2; its later data
+  weakened it there). Cheap here: `18985` at 4 threads, `--memory` 192
+  against a larger label.
+- **Count stalls, not medians** ([`gotchas.md`](../../gotchas.md#product-growth-prd-2026-11-24)).
+
 ## History
 
 | Date | Session | Result |
 | --- | --- | --- |
 | 2026-12-07 | opening | initiative and [plan1](plan1.md) drafted; two Goal questions open (dashboard) |
 | 2026-12-08 | plan1 execution | P1–P8 done, all gates pass: one thread byte-identical (A/B 1.0007), 4 threads 0.379 of one, opt-in `best-v1` 0.3859, `m4t` line 0.921; `18985` stalls in 4 of 28 4-thread runs ([report1](report1.md)) |
+| 2026-12-08 | consultation | why threads work here and failed in `atomic_solver`; three plan 2 inputs recorded above |

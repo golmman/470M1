@@ -93,6 +93,10 @@ or measurement code. Moved from `plans/parity/` (product-wide, `PD11`).
 
 - **Counters are a 1-thread instrument.** At `--threads N > 1` counters may
   vary run to run; never use them as a regression fixture there (`PD2`).
+- **Five repeats can hide a threaded tail.** `atomic_solver`'s parallel
+  plan5b passed on 5-repeat medians; at 8 repeats 3 runs fell into a
+  5.7–6.3× tail and it failed (its plan6). Read threaded cells as a stall
+  count over many runs beside the median, never a 5-repeat median alone.
 - **The 1-thread path stays identical.** Shared tables, stop flags and
   workers must leave `--threads 1` counters and `.pvr` bytes unchanged.
 - **Observers are trajectory-neutral.** Progress logging may read state at

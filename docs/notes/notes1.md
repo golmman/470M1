@@ -311,3 +311,8 @@ Should we add a `tools` initiative which adds e.g. `examples/` that can be used 
 ---
 
 I am worried we are in a micro-optimisation loop in `guided`. Should we leave it as is for now and come back later?
+
+---
+
+We spent a lot of work on trying to get parallelisation into `atomic_solver`, all attempts failed.
+Why does it work in `470MI` and not in `atomic_solver`?
