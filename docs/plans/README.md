@@ -15,44 +15,39 @@ checkers ([`product.md`](../product.md)).
 
 ## Where we are
 
-As of the 2026-12-08 re-read (`parallel` plan 1), re-baselined because this
-is a 4-core container: the same binary that read 1.0477 on the 1-core one
-reads 1.0407 here, and the goal score, last read six plans ago on another
-host, reads 1.0124.
+As of `parallel` plan 2 (2026-12-08, the 4-core VM): `470MI` now uses all
+cores by default, so the goal score is read with threads.
 
 | Score | Now | Before | Target |
 | --- | --- | --- | --- |
-| **Headline: one thread, defaults** (4-core VM) | **1.0407x** provari's time, 20/20 proved | 1.0477x (plan 20, 1-core VM) | below 1.0x |
-| Goal: provari at its best (M1) | 1.0124x, 21/24 proved | 1.52x, 19/24 (`guided` plan 9) | 0.5x or less |
-| Not a default yet: `470MI --threads 4` | 0.386x provari's best, 21/24 | — | — |
+| **Headline: one thread** (`--threads 1`, 4-core VM) | **1.034x** provari's time, 20/20 proved | 1.0407x (plan 1, same program) | below 1.0x |
+| Goal: provari at its best, `470MI` defaults (all cores) | **0.387x**, 24/24 proved (provari 23/24) | 1.0124x (plan 1, default one thread) | 0.5x or less: **met here** |
 
-In plain words: `470MI` can now search one position with several threads
-that share what they learn, as provari does. With `--threads 4` it takes
-0.39 times provari's time on the goal positions, below the goal of 0.5, and
-0.92 times provari's own 4-thread time. Every claimed win passed both
-checkers, and one-thread runs are unchanged to the byte. Threads are still
-off by default, so the scores above do not count yet. One position sometimes
-stalls with 4 threads (no win in 10 s in 4 of 28 runs); a default must not.
+In plain words: with its default of all cores (4 here), `470MI` takes 0.39
+times provari's time on the goal positions, below the goal of 0.5, and 0.89
+times provari's own 4-thread time. Every claimed win passed both checkers,
+and one-thread runs are unchanged to the byte. The position that sometimes
+stalls with threads did so in 2 of 60 runs; provari on 4 threads missed it
+in 2 of 5. The one-thread score is unchanged: the move from 1.0407 is
+machine noise.
 
 ## Waiting for you
 
-- **Goal (question 1): should `470MI` use all of the machine's cores by
-  default once threads work?** Threads work now (`--threads 4`: 0.386x).
-  Recommendation: yes, after one short plan that fixes the position that
-  stalls at 4 threads. Runs with defaults would then vary a little from run
-  to run, and every win would still pass both checkers; one-thread runs stay
-  exactly repeatable, and the single-thread score would run `470MI` set to
-  one thread. If you say nothing, threads stay off by default, plan 2
-  studies the stall, and the switch waits for your yes.
 - **Goal (question 2): keep measuring the goal against provari on one
-  thread?** provari itself runs about 2.2 times faster on 4 threads, but its
-  4-thread times varied too much to count (plan 8), so the goal compares
-  against its one-thread time. If our threads give the same speed-up, we
-  reach 0.5 while being about as fast as provari on 4 threads.
-  Recommendation: keep the goal as it is and always show our 4 threads
-  against provari's 4 threads beside it; the alternative, provari on 4
-  threads as the reference, would mean reaching about 0.22 on today's ruler,
-  which threads alone cannot reach. If you say nothing: keep, and show both.
+  thread?** provari runs about 2.2 times faster on 4 threads, but its
+  4-thread times vary too much to count (plan 8; 10 of 24 positions in plan
+  2), so the goal compares against its one-thread time. We now read 0.387
+  on that ruler and 0.89 against provari's 4 threads. Recommendation: keep
+  the goal as it is and always show the 4-thread comparison beside it; the
+  alternative, provari on 4 threads as the reference, would put us at about
+  0.89 against a target of 0.5. If you say nothing: keep, and show both. The
+  next goal is proposed at the closing plan.
+
+- Answered 2026-12-08 (Goal, question 1): yes, all cores by default, in
+  plan 2 ([`PD24`](../decisions.md#pd24--all-cores-by-default)). The
+  `18985` stall turned out to be the search's own (one thread fails on 3 of
+  10 seeds, provari on 2 of 10), so it is not a thread fix and waits outside
+  `parallel`.
 
 - Answered 2026-12-07 (Direction): `guided` is parked at 1.0477 and
   `parallel` opens next; the 144 MB retry is dropped; `guided` resumes only
@@ -90,7 +85,7 @@ stalls with 4 threads (no win in 10 s in 4 of 28 runs); a default must not.
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
 | [`guided`](guided/initiative.md) | `beat-provari` | parked 2026-12-07 at 1.0477x (macOS VM); re-entry: a length-capped first pass (`PD23`) |
-| [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | open: plan1 done, `--threads 4` 0.386x opt-in ([report1](parallel/report1.md)); question 1 open |
+| [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | open: plan2 done, all cores by default, goal score 0.387x ([report2](parallel/report2.md)); next: closure |
 
 ## Milestone map
 

@@ -80,26 +80,29 @@ bench-calibrate:
 bench:
 	cargo build --release
 	python3 bench/run_bench.py --mode row --set bench/sets/matched-v1.json \
-		--guide model --threads 1 --claim --out $(M1)/matched
+		--guide model --threads 1 --candidate-threads 1 --claim \
+		--out $(M1)/matched
 
 # The goal column: reference plus N threads and the 3-4-5 tablebases.
 bench-goal:
 	cargo build --release
 	python3 bench/run_bench.py --mode row --set bench/sets/goal-v1.json \
-		--guide model --threads $(N) --tablebases $(TABLEBASES) --claim \
-		--out $(M1)/goal
+		--guide model --threads $(N) --tablebases $(TABLEBASES) \
+		--candidate-threads 1 --claim --out $(M1)/goal
 
 # The hand guard column: three historical cells, both sides hand, one thread.
 bench-guard:
 	cargo build --release
 	python3 bench/run_bench.py --mode row --set bench/sets/guard.json \
-		--guide hand --threads 1 --claim --out $(M1)/guard
+		--guide hand --threads 1 --candidate-threads 1 --claim \
+		--out $(M1)/guard
 
 # The guided initiative's guard row, in its own measurement directory.
 bench-guard-guided:
 	cargo build --release
 	python3 bench/run_bench.py --mode row --set bench/sets/guard.json \
-		--guide hand --threads 1 --claim --out $(G1)/guard
+		--guide hand --threads 1 --candidate-threads 1 --claim \
+		--out $(G1)/guard
 
 # Product rows: the default model guide, embedded data, no candidate flag.
 # The reference is the G12 choice (model, one thread, 3-4-5).
@@ -118,19 +121,19 @@ bench-best-default-held-out: release
 bench-goal-default: release
 	python3 bench/run_bench.py --mode row --set bench/sets/goal-v1.json \
 		--guide model --threads 1 --tablebases $(TABLEBASES) --repeats 3 \
-		--bin $(BUNDLED_BIN) --candidate-defaults --candidate-bundled --claim \
-		--out $(G9)/goal-strong
+		--bin $(BUNDLED_BIN) --candidate-defaults --candidate-bundled \
+		--candidate-threads 1 --claim --out $(G9)/goal-strong
 
 bench-goal-default-held-out: release
 	python3 bench/run_bench.py --mode row --set bench/sets/goal-v1.json \
 		--split held-out --guide model --threads 1 --tablebases $(TABLEBASES) \
 		--repeats 3 --bin $(BUNDLED_BIN) --candidate-defaults --candidate-bundled \
-		--claim --out $(G9)/goal-held-out
+		--candidate-threads 1 --claim --out $(G9)/goal-held-out
 
 bench-guard-default: release
 	python3 bench/run_bench.py --mode row --set bench/sets/guard.json \
 		--guide hand --threads 1 --candidate-guide hand --candidate-bundled \
-		--bin $(BUNDLED_BIN) --claim --out $(G9)/guard
+		--candidate-threads 1 --bin $(BUNDLED_BIN) --claim --out $(G9)/guard
 
 # The matched column with the learned guide on both sides. SPLIT=held-out
 # runs the fixed held-out cells; SPLIT=strong (the default) books the row.
@@ -139,4 +142,4 @@ bench-model:
 	python3 bench/run_bench.py --mode row --set bench/sets/matched-v1.json \
 		--split $(SPLIT) --guide model --threads 1 --candidate-guide model \
 		--candidate-model data/model.json --candidate-network data/network.nnue \
-		--claim --out $(G1)/matched-model-$(SPLIT)
+		--candidate-threads 1 --claim --out $(G1)/matched-model-$(SPLIT)

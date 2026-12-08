@@ -110,6 +110,11 @@ fn prove_with<G: dfpn::Guide + Send>(
         None => started + UNBOUNDED,
     };
     let mut logger = Logger::new(config.log, "prove");
+    if let Some(note) = &config.threads_note {
+        logger.debug(&format!(
+            "threads: 1, the available cores are unknown: {note}"
+        ));
+    }
     logger.debug(&format!("searching {}", args.fen));
     let mut search = dfpn::Dfpn::try_with_threads(
         &root,

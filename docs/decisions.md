@@ -29,6 +29,7 @@ binds only that initiative.
 | PD21 | Goal | Table size and the hand guard | a table-size change is a tree change: its hand guard is wall plus claims, not tree identity; the 144 MB auto split was tried and not adopted (plan17: 1.0049 strong, 1.0654 guard; plan17a: 0.9776 internal `ms` / 1.0105; plan18: 0.9901 wall / 1.0178 guard, over its 0.99 gate) |
 | PD22 | Direction | Measurement tools | check and extend the tested tools in `bench/` and `scripts/` before writing a measuring script; a second copy becomes a tool |
 | PD23 | Direction | Park `guided`, `parallel` next | `guided` parked at 1.0477, not closed; plan 23 dropped; one re-entry plan (length-capped first pass, bar `<= 0.95`); amends `PD4` |
+| PD24 | Goal | All cores by default | `prove` defaults to the machine's available cores; `--threads 1` stays exact and names every one-thread instrument and row; the `18985` detour is the search's, outside `parallel` |
 
 ## PD1 — Reference and goal metric
 
@@ -347,6 +348,26 @@ Whether the default thread count changes, and how that meets the
 `--threads 1` determinism rule, is a Goal question for `parallel`'s opening
 plan. Its candidate first experiment: a shared table and proofs at
 `--threads 2`, stopped if `deep-win` is not below 0.75x of its one-thread wall.
+
+## PD24 — All cores by default
+
+**Resolution (2026-12-08).** Owner answer (Goal) to question 1: `parallel`
+plan 2 makes `prove` use the machine's available cores by default
+(`available_parallelism`, at most 64). `--threads 1` stays the exact
+one-thread search; every one-thread instrument, test and row names it. The
+single-thread score runs `470MI` defaults with `--threads 1`; the
+multi-thread score runs plain defaults. Narrows `PD2`'s consequence:
+threaded runs are the product default, and they are claimed by both
+checkers and read by stall counts beside medians.
+**Why.** `--threads 4` read 0.386 against the goal's 0.5 (report 1). The
+`18985` stall that held the switch back is the search's own: at one thread,
+3 of 10 seeds find no win in 10 s, and provari fails 2 of 10
+([probe](plans/parallel/measurements/plan2/probe/README.md)). Fixing it is
+not a threading change.
+**Consequences.** The detour is a candidate for `guided`'s re-entry or its
+own initiative, not a `parallel` item. Plan 2 reverts the default to 1 if
+its correctness, score or stall gates miss. Question 2 keeps its default:
+`m1t` stays the ruler, with the equal-threads line beside it.
 
 ## Carried forward from closed initiatives
 

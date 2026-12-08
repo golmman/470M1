@@ -22,6 +22,7 @@ import census  # noqa: E402
 import divergence  # noqa: E402
 import identity  # noqa: E402
 import runs  # noqa: E402
+import stress  # noqa: E402
 
 PLAN19 = HERE.parent / "docs/plans/guided/measurements/plan19"
 PLAN20 = HERE.parent / "docs/plans/guided/measurements/plan20"
@@ -32,9 +33,17 @@ log = os.environ.get("STUB_LOG")
 if log:
     with open(log, "a") as fh:
         fh.write(json.dumps(sys.argv[1:]) + "\\n")
+if sys.argv[1] == "check":
+    valid = not os.environ.get("STUB_INVALID")
+    print(json.dumps({"valid": valid}))
+    sys.exit(0 if valid else 1)
 fen = sys.argv[2]
+threads = 4
+if "--threads" in sys.argv:
+    threads = int(sys.argv[sys.argv.index("--threads") + 1])
 row = {"found": True, "mate": 3, "nodes": 10, "child_evals": 20,
-       "expansions": 5, "seed": 0, "memo_mb": 1, "ms": 7}
+       "expansions": 5, "seed": 0, "memo_mb": 1, "ms": 7,
+       "config": {"threads": threads}}
 if os.environ.get("STUB_NOT_FOUND"):
     row["found"] = False
 if "--proofs" in sys.argv:
@@ -129,10 +138,35 @@ class AbTests(unittest.TestCase):
             cell = data["cells"]["x"]
             self.assertFalse(any(r["found"] for r in data["runs"]))
             self.assertIsNotNone(cell["sides"]["two"]["ratio_to_first"])
-            self.assertEqual(data["sides"]["two"]["args"][-2:],
-                             ["--memory", "1"])
+            args = data["sides"]["two"]["args"]
+            self.assertEqual(args[-2:], ["--threads", "1"])
+            self.assertEqual(args[args.index("--memory") + 1], "1")
+            for call in calls:
+                self.assertEqual(
+                    call[call.index("--threads") + 1], "1", call)
             self.assertEqual(cell["sides"]["one"]["failed"], 0)
             self.assertEqual(cell["sides"]["two"]["failed"], 0)
+
+    def test_a_side_naming_threads_keeps_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "log.jsonl"
+            binary = stub(PROVE_STUB, tmp)
+            old = os.environ.copy()
+            os.environ["STUB_LOG"] = str(log)
+            try:
+                ab.main(["--side", "one", binary, "--side", "two", binary,
+                         "--side-args", "two", "--threads 2",
+                         "--cells", "x=FEN", "--repeats", "1",
+                         "--out", str(Path(tmp) / "ab.json")])
+            finally:
+                os.environ.clear()
+                os.environ.update(old)
+            calls = [json.loads(line) for line in log.read_text().splitlines()]
+            self.assertEqual(calls[0][calls[0].index("--threads") + 1], "1")
+            self.assertEqual(calls[1][calls[1].index("--threads") + 1], "2")
+            data = json.loads((Path(tmp) / "ab.json").read_text())
+            self.assertEqual(data["sides"]["two"]["args"][-2:],
+                             ["--threads", "2"])
 
     def test_failed_runs_are_counted(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -159,18 +193,32 @@ class IdentityTests(unittest.TestCase):
 
     def test_expect_match_and_write(self):
         with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "log.jsonl"
             binary = stub(PROVE_STUB, tmp)
             golden = self._golden(tmp, [{
                 "column": "c", "id": "i", "fen": "F", "guide": None,
                 "mate": 3, "nodes": 10, "child_evals": 20}])
             out = Path(tmp) / "out.json"
             new = Path(tmp) / "v2.json"
-            rc = identity.main(["--bin", binary, "--expect", str(golden),
-                                "--write", str(new), "--out", str(out)])
+            old = os.environ.copy()
+            os.environ["STUB_LOG"] = str(log)
+            try:
+                rc = identity.main(["--bin", binary, "--expect", str(golden),
+                                    "--write", str(new), "--out", str(out)])
+            finally:
+                os.environ.clear()
+                os.environ.update(old)
             self.assertEqual(rc, 0)
             data = json.loads(out.read_text())["expect"]
             self.assertEqual(data["matched"], 1)
-            self.assertEqual(json.loads(new.read_text())["version"], 2)
+            written = json.loads(new.read_text())
+            self.assertEqual(written["version"], 2)
+            self.assertIn("--threads", written["args"])
+            calls = [json.loads(line)
+                     for line in log.read_text().splitlines()]
+            for call in calls:
+                self.assertEqual(
+                    call[call.index("--threads") + 1], "1", call)
 
     def test_expect_mismatch_and_censored(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -372,7 +420,10 @@ class DivergenceTests(unittest.TestCase):
             self.assertIsNone(out["divergence"])
 
     def test_prove_flag_runs_one_search(self):
-        both = ("#!{py}\nimport json, sys\n"
+        both = ("#!{py}\nimport json, os, sys\n"
+                "log = os.environ.get('STUB_LOG')\n"
+                "if log:\n"
+                "    open(log, 'a').write(json.dumps(sys.argv[1:]) + '\\n')\n"
                 "if sys.argv[1] == 'line':\n"
                 "    m = json.load(open(sys.argv[2]))\n"
                 "    print(json.dumps(m[' '.join(sys.argv[3:])]))\n"
@@ -380,6 +431,7 @@ class DivergenceTests(unittest.TestCase):
                 "    print(json.dumps({'found': True, 'mate': 2,"
                 " 'nodes': 5}))\n")
         with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "log.jsonl"
             ours = Path(tmp) / "o.pvr"
             theirs = Path(tmp) / "t.pvr"
             ours.write_text(json.dumps({"": {
@@ -388,12 +440,22 @@ class DivergenceTests(unittest.TestCase):
                 "fen": "fen r", "move": "b", "moves": 3, "defences": []}}))
             binary = stub(both, tmp)
             out = Path(tmp) / "d.json"
-            divergence.main(["--bin", binary, "--ours", str(ours),
-                             "--theirs", str(theirs), "--prove", "1",
-                             "--out", str(out)])
+            old = os.environ.copy()
+            os.environ["STUB_LOG"] = str(log)
+            try:
+                divergence.main(["--bin", binary, "--ours", str(ours),
+                                 "--theirs", str(theirs), "--prove", "1",
+                                 "--out", str(out)])
+            finally:
+                os.environ.clear()
+                os.environ.update(old)
             data = json.loads(out.read_text())
             self.assertEqual(data["divergence"]["ours"]["move"], "a")
             self.assertEqual(data["prove"]["mate"], 2)
+            calls = [json.loads(line)
+                     for line in log.read_text().splitlines()]
+            prove = next(c for c in calls if c[0] == "prove")
+            self.assertEqual(prove[prove.index("--threads") + 1], "1")
 
     def test_row_prefix_lookup(self):
         row = PLAN20 / "goal-strong"
@@ -440,3 +502,72 @@ class CpuPinTests(unittest.TestCase):
             unpinned = runs.prove(binary, "FEN", ["--evals", "1", "--json"],
                                   cpu=None)
             self.assertIsNone(unpinned["cpu"])
+
+
+class StressTests(unittest.TestCase):
+    def _run(self, tmp, extra, env=None):
+        log = Path(tmp) / "log.jsonl"
+        binary = stub(PROVE_STUB, tmp, name="cand")
+        provari = stub(PROVE_STUB, tmp, name="provari")
+        out = Path(tmp) / "stress.json"
+        proofs = Path(tmp) / "proofs"
+        old = os.environ.copy()
+        os.environ["STUB_LOG"] = str(log)
+        if env:
+            os.environ.update(env)
+        try:
+            rc = stress.main(["--bin", binary, "--provari", provari,
+                              "--cells", "x=FEN", "--repeats", "2",
+                              "--proofs", str(proofs), "--out", str(out),
+                              *extra])
+        finally:
+            os.environ.clear()
+            os.environ.update(old)
+        calls = [json.loads(line) for line in log.read_text().splitlines()]
+        data = json.loads(out.read_text())
+        return rc, calls, data
+
+    def test_found_valid_and_threads_passthrough(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, calls, data = self._run(tmp, [])
+            self.assertEqual(rc, 0)
+            proves = [c for c in calls if c[0] == "prove"]
+            self.assertEqual(len(proves), 2)
+            for call in proves:
+                self.assertNotIn("--threads", call)
+            self.assertEqual(data["summary"]["threads_seen"], [4])
+            self.assertEqual(data["summary"]["accepted_both"], 2)
+            self.assertEqual(data["summary"]["vetoes"], 0)
+            self.assertTrue(all(r["threads"] == 4 for r in data["rows"]))
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, calls, data = self._run(tmp, ["--threads", "2"])
+            self.assertEqual(rc, 0)
+            proves = [c for c in calls if c[0] == "prove"]
+            for call in proves:
+                self.assertEqual(
+                    call[call.index("--threads") + 1], "2", call)
+            self.assertEqual(data["summary"]["threads_seen"], [2])
+
+    def test_stalls_do_not_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, calls, data = self._run(tmp, [], env={"STUB_NOT_FOUND": "1"})
+            self.assertEqual(rc, 0)
+            self.assertEqual(data["summary"]["stalls"], 2)
+            self.assertEqual(data["summary"]["found"], 0)
+            self.assertEqual(data["cells"]["x"]["stalls"], 2)
+
+    def test_a_checker_rejection_is_a_veto(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, calls, data = self._run(tmp, [], env={"STUB_INVALID": "1"})
+            self.assertEqual(rc, 1)
+            self.assertEqual(data["summary"]["vetoes"], 2)
+
+    def test_tally_counts_tails_and_overruns(self):
+        rows = [{"cell": "x", "wall_s": w, "found": True, "stall": False,
+                 "veto": False, "panic": False, "returncode": 0,
+                 "threads": 4}
+                for w in (1.0, 1.0, 1.0, 1.0, 5.0)]
+        out = stress.tally(rows, cap=3.0)
+        self.assertEqual(out["cells"]["x"]["tails"], 1)
+        self.assertEqual(out["totals"]["overruns"], 1)
+        self.assertEqual(out["totals"]["threads_seen"], [4])

@@ -187,7 +187,7 @@ fn logging_never_moves_the_search() {
     for (fen, budget) in cases {
         let mut runs = Vec::new();
         for level in levels {
-            let mut args = vec!["prove", fen, "--guide", "hand", "--json"];
+            let mut args = vec!["prove", fen, "--guide", "hand", "--threads", "1", "--json"];
             args.extend(budget.iter().copied());
             args.extend(level.iter().copied());
             let output = run(&args);

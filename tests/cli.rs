@@ -475,6 +475,47 @@ fn threads_prove_and_the_proofs_check() {
     }
 }
 
+/// With no `--threads` the effective count is the machine's available
+/// parallelism clamped to the lock limit, and a one-CPU pin resolves to 1.
+#[test]
+fn absent_threads_is_the_available_cores_and_pins_follow() {
+    let want = std::thread::available_parallelism()
+        .map(|count| count.get())
+        .unwrap_or(1)
+        .min(64);
+    let config = config_of(&[
+        "prove", CORE, "--guide", "hand", "--evals", "1000", "--json",
+    ]);
+    assert_eq!(config["threads"], serde_json::json!(want));
+
+    let output = Command::new("taskset")
+        .args([
+            "-c",
+            "0",
+            env!("CARGO_BIN_EXE_470MI"),
+            "prove",
+            CORE,
+            "--guide",
+            "hand",
+            "--evals",
+            "1000",
+            "--json",
+        ])
+        .output();
+    // A host without `taskset` skips the pin case.
+    let Ok(output) = output else { return };
+    assert_eq!(
+        output.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert_eq!(
+        json_line(&output)["config"]["threads"],
+        serde_json::json!(1)
+    );
+}
+
 /// With threads, `memo_mb` reports the plan's share (1 MB at the defaults),
 /// not one thread's floored memo.
 #[test]

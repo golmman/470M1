@@ -43,7 +43,15 @@ fn model_runs_are_deterministic_at_one_thread() {
     let mut runs = Vec::new();
     for _ in 0..3 {
         let output = run(&[
-            "prove", CORE, "--guide", "model", "--evals", "20000", "--json",
+            "prove",
+            CORE,
+            "--guide",
+            "model",
+            "--threads",
+            "1",
+            "--evals",
+            "20000",
+            "--json",
         ]);
         assert_eq!(
             output.status.code(),
@@ -76,7 +84,15 @@ fn data_digests_are_opt_in_and_move_nothing() {
         return;
     }
     let plain = json_line(&run(&[
-        "prove", CORE, "--guide", "model", "--evals", "20000", "--json",
+        "prove",
+        CORE,
+        "--guide",
+        "model",
+        "--threads",
+        "1",
+        "--evals",
+        "20000",
+        "--json",
     ]));
     assert!(plain.get("model_sha256").is_none());
     assert!(plain.get("network_sha256").is_none());
@@ -86,6 +102,8 @@ fn data_digests_are_opt_in_and_move_nothing() {
         CORE,
         "--guide",
         "model",
+        "--threads",
+        "1",
         "--evals",
         "20000",
         "--json",
@@ -122,7 +140,16 @@ fn grade_turns_the_model_grading_on_in_json() {
         return;
     }
     let output = run(&[
-        "prove", CORE, "--guide", "model", "--grade", "--evals", "20000", "--json",
+        "prove",
+        CORE,
+        "--guide",
+        "model",
+        "--grade",
+        "--threads",
+        "1",
+        "--evals",
+        "20000",
+        "--json",
     ]);
     assert_eq!(
         output.status.code(),
@@ -194,7 +221,15 @@ fn default_guide_is_the_model_and_matches_it() {
     for (name, guide) in [("default", None), ("explicit", Some("model"))] {
         let proof = tmp(&format!("model-guide-{name}.pvr"));
         let mut args = vec![
-            "prove", MATE1, "--evals", "20000", "--json", "--proofs", &proof,
+            "prove",
+            MATE1,
+            "--threads",
+            "1",
+            "--evals",
+            "20000",
+            "--json",
+            "--proofs",
+            &proof,
         ];
         if let Some(guide) = guide {
             args.extend(["--guide", guide]);
@@ -238,6 +273,8 @@ fn bundled_data_needs_no_files_and_moves_nothing() {
             CORE,
             "--guide",
             "model",
+            "--threads",
+            "1",
             "--evals",
             "20000",
             "--json",
@@ -260,6 +297,8 @@ fn bundled_data_needs_no_files_and_moves_nothing() {
         CORE,
         "--guide",
         "model",
+        "--threads",
+        "1",
         "--evals",
         "20000",
         "--json",

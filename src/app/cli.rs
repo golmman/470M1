@@ -102,7 +102,7 @@ pub(crate) struct ProveArgs {
     /// stop after N child evaluations
     #[arg(long, value_name = "N", allow_hyphen_values = true)]
     pub(crate) evals: Option<Evals>,
-    /// search threads sharing one table; 1 repeats exactly
+    /// search threads sharing one table (default: the available cores); 1 repeats exactly
     #[arg(long, value_name = "N", allow_hyphen_values = true)]
     pub(crate) threads: Option<Threads>,
 }

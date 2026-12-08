@@ -141,10 +141,14 @@ pub(crate) struct ProveConfig {
     pub(crate) seed: u64,
     pub(crate) evals: Option<Evals>,
     pub(crate) threads: Threads,
+    /// `Some(reason)` only when the thread default fell back on a failed probe.
+    #[serde(skip)]
+    pub(crate) threads_note: Option<String>,
 }
 
 impl Default for ProveConfig {
     fn default() -> Self {
+        let (threads, threads_note) = Threads::available(std::thread::available_parallelism());
         ProveConfig {
             seconds: None,
             log: Level::Info,
@@ -160,8 +164,9 @@ impl Default for ProveConfig {
             json: false,
             data_digest: false,
             seed: 0,
-            threads: Threads(1),
             evals: None,
+            threads,
+            threads_note,
         }
     }
 }
@@ -221,6 +226,7 @@ impl Default for BenchConfig {
 pub(crate) fn prove(file: &ConfigFile, args: &ProveArgs, log: Level) -> ProveConfig {
     let table = file.prove.as_ref();
     let default = ProveConfig::default();
+    let threads = args.threads.or(table.and_then(|t| t.threads));
     let model = args.model.clone().or(table.and_then(|t| t.model.clone()));
     let network = args
         .network
@@ -254,10 +260,10 @@ pub(crate) fn prove(file: &ConfigFile, args: &ProveArgs, log: Level) -> ProveCon
             .or(table.and_then(|t| t.seed))
             .unwrap_or(default.seed),
         evals: args.evals.or(table.and_then(|t| t.evals)),
-        threads: args
-            .threads
-            .or(table.and_then(|t| t.threads))
-            .unwrap_or(default.threads),
+        // A flag or a key answers for itself; only an absent one inherits the
+        // resolved default and, on a failed probe, its note.
+        threads: threads.unwrap_or(default.threads),
+        threads_note: threads.map_or(default.threads_note, |_| None),
     }
 }
 
@@ -374,5 +380,35 @@ mod tests {
         let file: ConfigFile = toml::from_str("[prove]\ngrade = false\n").unwrap();
         let resolved = prove(&file, &args(true, Some(Guide::Model)), Level::Info);
         assert!(resolved.grade, "the flag overrides the file");
+    }
+
+    #[test]
+    fn threads_resolves_flag_file_then_machine() {
+        let empty = ConfigFile::empty();
+        let resolved = prove(&empty, &args(false, None), Level::Info);
+        let (want, _) = Threads::available(std::thread::available_parallelism());
+        assert_eq!(
+            resolved.threads, want,
+            "no flag and no key resolves to the machine's count"
+        );
+        assert_eq!(
+            resolved.threads_note, None,
+            "the probe succeeds on this host"
+        );
+
+        let file: ConfigFile = toml::from_str("[prove]\nthreads = 3\n").unwrap();
+        let resolved = prove(&file, &args(false, None), Level::Info);
+        assert_eq!(resolved.threads, Threads(3), "the key beats the machine");
+        assert_eq!(resolved.threads_note, None);
+
+        let mut flagged = args(false, None);
+        flagged.threads = Some(Threads(2));
+        let resolved = prove(&file, &flagged, Level::Info);
+        assert_eq!(resolved.threads, Threads(2), "the flag beats the key");
+        assert_eq!(resolved.threads_note, None);
+
+        let file: ConfigFile = toml::from_str("[prove]\nthreads = 1\n").unwrap();
+        let resolved = prove(&file, &flagged, Level::Info);
+        assert_eq!(resolved.threads, Threads(2), "the flag beats threads = 1");
     }
 }

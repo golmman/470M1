@@ -93,6 +93,10 @@ or measurement code. Moved from `plans/parity/` (product-wide, `PD11`).
 
 - **Counters are a 1-thread instrument.** At `--threads N > 1` counters may
   vary run to run; never use them as a regression fixture there (`PD2`).
+- **A pin sets the thread default.** `470MI`'s default is the available
+  cores, and those honour the CPU affinity: under `taskset -c 1` a default
+  run is one thread. Multi-thread rows run under `taskset -c 0-(P-1)`; the
+  driver checks every run's `config.threads` (`PD24`).
 - **Five repeats can hide a threaded tail.** `atomic_solver`'s parallel
   plan5b passed on 5-repeat medians; at 8 repeats 3 runs fell into a
   5.7–6.3× tail and it failed (its plan6). Read threaded cells as a stall

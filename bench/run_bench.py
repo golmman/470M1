@@ -217,9 +217,31 @@ class Runner:
             "child_evals": payload.get("child_evals"),
             "expansions": payload.get("expansions"),
             "ms": payload.get("ms"),
+            "config_threads": (payload.get("config") or {}).get("threads"),
             "error": payload.get("error"),
             "command": command,
         }
+
+
+def effective_threads(rows: list[dict], expected: int | None) -> list[int]:
+    """The thread counts the cand/base runs actually used (sorted, unique).
+
+    Fails when a run printed no `config.threads`, when the runs disagree, or
+    when the count differs from an `expected` `--candidate-threads`. Returns
+    [] when there are no cand/base rows.
+    """
+    seen = {row.get("config_threads") for row in rows
+            if row.get("side") in ("cand", "base")}
+    if not seen:
+        return []
+    if None in seen:
+        fail("a cand/base run printed no config.threads")
+    values = sorted(seen)
+    if len(values) > 1:
+        fail(f"cand/base runs disagree on effective threads: {values}")
+    if expected is not None and values[0] != expected:
+        fail(f"effective threads {values[0]} != --candidate-threads {expected}")
+    return values
 
 
 def factor_rows(rows: list[dict], repeats: int, cap_s: float,
@@ -580,12 +602,20 @@ def mode_row(o: argparse.Namespace, runner: Runner, cells: dict[str, str],
                         left="base" if baseline else "ref"), o.seconds)
     else:
         summary = summarize_single(rows, side, o.seconds, cells)
+    seen = {row.get("config_threads") for row in rows
+            if row.get("side") in ("cand", "base")}
+    summary["candidate_threads"] = (
+        sorted(v for v in seen if v is not None)
+        + ([None] if None in seen else []))
     env = env_record(o, digests)
     env["cell_count"] = len(selected)
     env["split"] = o.split
     env["set_sha256"] = sha256(Path(o.set))
     env["set"] = str(Path(o.set).resolve())
     write_outputs(out, o, rows, summary, env, data)
+    # Evidence is on disk; a threads disagreement fails the row before any
+    # claim is booked.
+    effective_threads(rows, o.candidate_threads)
     claims = claim_cells(o, runner, summary, out) if o.claim else None
     if claims is not None:
         (out / "claims.json").write_text(json.dumps(claims, indent=2) + "\n")
@@ -651,6 +681,8 @@ def write_outputs(out: Path, o: argparse.Namespace, rows: list[dict],
         f"repeats {o.repeats}",
         f"- Reference: `{env['provari_version']}` sha256 `{env['provari_sha256']}`",
         f"- Candidate: sha256 `{env['candidate_sha256']}`",
+        "- Candidate threads (effective, from --json): "
+        f"`{summary.get('candidate_threads')}`",
         f"- Guide: reference `{o.guide}`, candidate `{o.candidate_guide}`",
         f"- Coverage: `{summary.get('coverage')}`; "
         f"geomean: `{summary.get('geomean')}`",

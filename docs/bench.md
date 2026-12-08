@@ -64,18 +64,19 @@ value must match its row. The dashboard headline is the single-thread line
 its host: the single-thread line was re-read on aarch64 Linux by guided
 plans 14 and 15, re-baselined on the macOS VM by plans 19 and 20 (plan 11's
 x86_64 1.0664 row stays in the ledger) and on the 4-core VM by `parallel`
-plan 1, and the multi-thread line was read on the M1 aarch64 platform by
-plans 4, 8 and 9 and re-read by `parallel` plan 1; a plan on another host
+plan 1 and re-read with `--threads 1` by plan 2, and the multi-thread line
+was read on the M1 aarch64 platform by plans 4, 8 and 9, re-read by
+`parallel` plan 1 and read with the all-core default by plan 2; a plan on another host
 re-reads the lines it compares against first
 ([`PD19`](decisions.md#pd19--no-fixed-bench-host)).
 
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |
-| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults, 1 thread | `<= 0.5` | 1.0124 | 21/24 vs 24/24 | parallel plan1 (4-core VM) |
-| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (learned guide) | `< 1.0` | 1.0407 | 20/20 vs 20/20 | parallel plan1 (4-core VM) |
-| `guided` step | model, 1 thread (`matched-v1`) | defaults (model) | `< 1.0` | 1.0675 | 20/20 vs 20/20 | guided plan20 (macOS VM) |
+| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults: all cores (4 here) | `<= 0.5` | 0.3867 | 24/24 vs 23/24 | parallel plan2 (4-core VM) |
+| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults, `--threads 1` | `< 1.0` | 1.0340 | 20/20 vs 20/20 | parallel plan2 (4-core VM) |
+| `guided` step | model, 1 thread (`matched-v1`) | defaults, `--threads 1` | `< 1.0` | 1.0374 | 20/20 vs 20/20 | parallel plan2 (4-core VM) |
 | held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 0.9881 | 5/5 | guided plan20 (macOS VM) |
-| guard | hand, 1 thread | `--guide hand` | `<= 1.05` | 0.9228 | 3/3 vs 3/3 | guided plan20 (macOS VM) |
+| guard | hand, 1 thread | `--guide hand --threads 1` | `<= 1.05` | 0.9414 | 3/3 vs 3/3 | parallel plan2 (4-core VM) |
 
 ### Provari ladder (`G12`)
 
@@ -98,9 +99,9 @@ cap and `N`.
 
 | Column | Reference | Candidate | Books a factor? |
 | --- | --- | --- | --- |
-| `guard` | provari `--guide hand --threads 1` | `470MI --guide hand` | yes; the historical 1.000 side |
-| `matched-v1` | provari `--guide model`, one thread, no tablebases | `470MI` defaults (model) | yes; the rows before `G11` used `--guide hand` as the candidate |
-| `goal-v1` | `matched-v1` plus `--threads N --tablebases 3-4-5`; the single-thread score's reference ([`PD16`](decisions.md#pd16--best-against-best)) | `470MI` defaults | yes at the row's `N`; a candidate without tablebases writes no tablebase verdict, so both checkers check it (`PD14`) |
+| `guard` | provari `--guide hand --threads 1` | `470MI --guide hand --threads 1` | yes; the historical 1.000 side |
+| `matched-v1` | provari `--guide model`, one thread, no tablebases | `470MI` defaults (model), `--threads 1` | yes; the rows before `G11` used `--guide hand` as the candidate |
+| `goal-v1` | `matched-v1` plus `--threads N --tablebases 3-4-5`; the single-thread score's reference ([`PD16`](decisions.md#pd16--best-against-best)) | `470MI` defaults, `--threads 1` | yes at the row's `N`; a candidate without tablebases writes no tablebase verdict, so both checkers check it (`PD14`) |
 | `best-v1` | best provari at its chosen `N`; selected by the `G12` grid as `model`, `N = 1`, 3-4-5 on this host | `470MI` defaults | yes; the multi-thread score ([`PD16`](decisions.md#pd16--best-against-best)) |
 
 The guard column is the historical ledger; every row before `foundation`
@@ -159,7 +160,7 @@ factor(cell) = median candidate wall [s] / median reference wall [s]
 | Reference side, `matched-v1` | `provari prove "<FEN>" --guide model --threads 1 --seed 0 --seconds 10 --memory 192 --json` |
 | Reference side, `goal-v1` | `matched-v1` plus `--threads N --tablebases DIR` |
 | Reference side, `best-v1` | the `G12` grid's choice: `--guide model --threads 1 --tablebases DIR` on this host |
-| Candidate side | `470MI prove "<FEN>" --seconds 10 --memory 192 --json`; product rows use a `bundled-data` binary and name no guide (the learned guide is the default). The guard row adds `--guide hand`. It has no threads or tablebase flags yet |
+| Candidate side | `470MI prove "<FEN>" --seconds 10 --memory 192 --json`; product rows use a `bundled-data` binary and name no guide (the learned guide is the default). The guard row adds `--guide hand`. Single-thread rows (`guard`, `matched-v1`, `goal-v1`) add `--threads 1` (`--candidate-threads 1`) under `taskset -c 1`; the multi-thread row (`best-v1`) names no threads and runs under `taskset -c 0-(P-1)`, never a one-CPU pin (`PD24`). The driver records each run's effective `config.threads` and fails a row whose runs disagree. No tablebase flag yet |
 | Canonical cap | **10 s** per search, **192 MB** per search (`N` threads share it); a 60 s row is a later column version |
 | Repeats | 3 per cell per side, interleaved `ref,cand`; medians and spread `(max-min)/median`; one process at a time |
 | Session | a row's reference and candidate runs are measured back to back on one host |
@@ -476,6 +477,10 @@ belong in its footnote or in the plan's `measurements/planN/README.md`.
 | guided plan20 | 2026-12-07 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **0.9228** |
 | parallel plan1 | 2026-12-08 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 20/20 | **1.0407** |
 | parallel plan1 | 2026-12-08 | `best-v1` | `strong-best-v1` (24) | 1 | 3-4-5 | 10 s | 21/24 | **1.0124** |
+| parallel plan2 | 2026-12-08 | `best-v1` | `strong-best-v1` (24) | 1 (ours 4) | 3-4-5 | 10 s | 23/24 | **0.3867** |
+| parallel plan2 | 2026-12-08 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 20/20 | **1.0340** |
+| parallel plan2 | 2026-12-08 | `matched-v1` | `strong-matched-v1` (20) | 1 | none | 10 s | 20/20 | **1.0374** |
+| parallel plan2 | 2026-12-08 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **0.9414** |
 
 Foundation plan1 footnote. **Row A (`matched-v1`)**: reference `--guide model`,
 one thread, no tablebases; candidate `--guide hand`, same cap and memory;
@@ -905,6 +910,31 @@ checkers; reference proofs by `provari check` with tablebases. The opt-in
 `--threads 4` readings (no row, rule 4) are in `plans/parallel/report1.md`
 and `plans/parallel/measurements/plan1/`.
 
+Parallel plan2 footnote. **All cores by default, 4-core VM.** Same host
+class as plan 1; candidate `final` (this plan's worktree, sha256
+`64012768…7c5189`), `bundled-data`, defaults; `--threads 1` tree equal to
+plan 1's (`tree-v1` 48/48, guard `.pvr` bytes equal). **`best-v1` strong,
+5 repeats, driver and both sides under `taskset -c 0-3`, candidate with no
+`--threads` (effective 4 in every run):** **0.3867** over 23 cells; factors
+in cell-id order 0.3278 / 0.3016 / 0.3098 / 0.6061 / 0.3826 / 0.3274 /
+0.4271 / 0.3817 / 0.3274 / 0.3079 / 0.3482 / 0.3134 / — / 0.3627 / 0.7965 /
+0.2945 / 0.4296 / 0.3134 / 0.3209 / 0.3181 / 0.3515 / 0.4034 / 0.7975 /
+0.5865; `9c65` censored on the reference side (4 of 5), ours 5/5; lengths
+vs mates `1051` 34/32, `1898` 22/23, `1afa` 34/37, `1eb8` 14/23, `3f93`
+17/18, `4445` 13/15, `4610` 15/17, `62e7` 28/19, `8896` 21/24, `8ac9` 40/35,
+`acb4` 31/28, `b9a7` 25/31, `ca6a` 33/29, `core` 12/15, `d5fc` 35/37, `dd3f`
+26/24, `dfc0` 30/32, `faee` 13/11, the rest equal. Claims 23/23 by both
+checkers; the reference's `3004` claim run hit the cap (no proof, none
+rejected). Held-out **0.4112**, 5/5. **One-thread rows, `taskset -c 1`,
+`--candidate-threads 1` (effective 1 in every run):** `goal-v1` strong
+**1.0340** (factors 1.1469 / 1.1437 / 0.9949 / 0.8954 / 0.8215 / 0.8812 /
+0.9595 / 1.2783 / 0.9158 / 1.2568 / 0.7272 / 0.8782 / 0.8511 / 1.3148 /
+1.2241 / 0.9531 / 1.1454 / 1.3288 / 1.4721 / 0.8757; lengths and
+`child_evals` equal plan 1's), held-out 0.9392 (5/5); `matched-v1` strong
+**1.0374**; guard **0.9414** (`core` 1.0142, `easy-win` 1.0121, `deep-win`
+0.8128). Claims accepted by both checkers in every row. See
+`plans/parallel/report2.md` and `plans/parallel/measurements/plan2/`.
+
 ## Pins
 
 | Pin | HEAD | Rows |
@@ -933,6 +963,7 @@ and `plans/parallel/measurements/plan1/`.
 | `470MI@<sha>` | _owner commits the guided plan19 tree (no product change; plan16's source) | guided plan19 |
 | `470MI@<sha>` | _owner commits the guided plan20 tree (mapped table and proof pages) | guided plan20 |
 | `470MI@<sha>` | _owner commits the parallel plan1 tree (opt-in `--threads`); the rows ran `86c003a` | parallel plan1 |
+| `470MI@<sha>` | _owner commits the parallel plan2 tree (all cores by default); the rows ran its worktree build `64012768…` | parallel plan2 |
 
 The product rename is decided (`MD4`, 2026-11-19): rows measured before the
 rename keep `470m1`; the first adapter row and later rows use `470MI`.

@@ -14,11 +14,12 @@ pinned `high200` file, the pre-registered sets and the driver.
 | `sets/guard.json` | the three historical hand-guide cells (`core`, `easy-win`, `deep-win`) |
 | `run_bench.py` | the driver: calibration, selection, rows and claims |
 | `runs.py` | shared helpers: one `prove` run with rusage, `line`, cell spec resolution |
-| `ab.py` | diagnostic A/B of binaries over cells (keep-rule A/Bs stay `run_bench.py --baseline-bin`); `--cpu` is a taskset list (default `1`) |
-| `identity.py` | same-tree checks: `--expect` a golden, `--repeat` a cell; `--cpu` is a taskset list (default `1`) |
+| `ab.py` | diagnostic A/B of binaries over cells (keep-rule A/Bs stay `run_bench.py --baseline-bin`); a side naming no `--threads` runs `--threads 1`; `--cpu` is a taskset list (default `1`) |
+| `identity.py` | same-tree checks at `--threads 1`: `--expect` a golden, `--repeat` a cell; `--cpu` is a taskset list (default `1`) |
 | `golden/` | recorded trees (`tree-v1.json` = plan20 gate4 `got`, 48 searches) |
 | `census.py` | node census of a booked row (longer/wider class excess) |
-| `divergence.py` | where two proofs of a cell first disagree |
+| `divergence.py` | where two proofs of a cell first disagree; `--prove` reruns at `--threads 1` |
+| `stress.py` | threaded stress claims: every repeat's `.pvr` through both checkers; `--threads` absent measures the defaults |
 | `test_tools.py` | stub-binary unit tests for the tools (no oracle, data or network) |
 | `../scripts/build_bin.sh` | `git archive`/worktree build into `$BINS/NAME` with `build.json` |
 
@@ -33,7 +34,8 @@ pinned `high200` file, the pre-registered sets and the driver.
 
 All four use the canonical cap 10 s and 192 MB per search, three interleaved
 repeats per cell per side, one process at a time, same session, same host.
-The candidate takes `--candidate-threads N` (default absent: no flag); it has
+The candidate takes `--candidate-threads N` (absent: no flag, so `470MI`
+uses the available cores; single-thread targets pass 1); it has
 no tablebase flag, so `matched-v1` is its row; `goal-v1` sizes the distance in
 a footnote. `G11` made the learned
 guide the default, so a product row names no guide flag and uses a
@@ -54,7 +56,7 @@ make bench-guard                    # three-cell hand guard
 make bench-model SPLIT=strong       # matched guide on both sides
 make bench-model SPLIT=held-out     # the fixed held-out cells
 make release                        # bundled binary for product rows
-make bench-best-default             # best-v1 strong, defaults, 5 repeats
+taskset -c 0-3 make bench-best-default  # best-v1 strong, defaults, 5 repeats
 make bench-best-default-held-out    # its held-out cells after strong
 make bench-goal-default             # goal-v1 strong, defaults, 3 repeats
 make bench-goal-default-held-out    # its held-out cells after strong
