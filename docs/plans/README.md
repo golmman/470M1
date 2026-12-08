@@ -85,7 +85,7 @@ machine noise.
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
 | [`guided`](guided/initiative.md) | `beat-provari` | parked 2026-12-07 at 1.0477x (macOS VM); re-entry: a length-capped first pass (`PD23`) |
-| [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | open: plan2 done, all cores by default, goal score 0.387x ([report2](parallel/report2.md)); next: closure |
+| [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | open: plan2 done, all cores by default, goal score 0.387x ([report2](parallel/report2.md)); next: [plan3](parallel/plan3.md), 8-core re-measure, then closure |
 
 ## Milestone map
 
