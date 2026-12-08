@@ -35,13 +35,21 @@ and the learned guide carry most of the gap ([solo report1](solo/report1.md)).
 
 ## Waiting for you
 
+- **Direction (question 8): if reading the guide's data in place speeds
+  up start-up but slows the long positions by more than 2%, keep it?** The
+  later milestones are long searches; on this machine the smaller memory
+  pages it reads from cost about 1.7% more time per node on one long position. Recommendation: no;
+  a mixed version is sized for a later plan instead. If you say nothing:
+  no ([solo plan 2](solo/plan2.md)).
+
 - **Direction (question 7): should the next plan take the start-up data
   read or our longer proofs first?** Our program spends about 2.9 ms of
   each run reading the learned guide's data (worth about 0.045 on the
   score); the longer proofs are worth up to 0.049, but two earlier plans
   missed them. Recommendation: the start-up data read: measured, cheap, and
   the search stays the same. If you say nothing: that
-  ([solo report1](solo/report1.md)).
+  ([solo report1](solo/report1.md)). Applied by its default in `solo`
+  plan 2.
 
 - **Direction (question 6): may a cut in the fixed cost of each run count
   toward the one-thread milestone?** Both programs spend about 11 ms per run
@@ -111,7 +119,7 @@ and the learned guide carry most of the gap ([solo report1](solo/report1.md)).
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
 | [`guided`](guided/initiative.md) | `beat-provari` | closed 2026-12-08: learned guide by default; the one-thread gap moves to `solo` ([report22a](guided/report22a.md)) |
 | [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | closed 2026-12-08: all cores by default, goal score 0.245x on 8 cores ([report3](parallel/report3.md)) |
-| [`solo`](solo/initiative.md) | `beat-provari` | open: cost table done, levers combine to 0.94 on paper; plan 2 next ([report1](solo/report1.md)) |
+| [`solo`](solo/initiative.md) | `beat-provari` | open: cost table done, levers combine to 0.94 on paper; plan 2 planned: guide data read in place ([plan2](solo/plan2.md)) |
 
 ## Milestone map
 
