@@ -1,0 +1,10 @@
+{"threads": 1, "found": true, "mate": 23, "nodes": 1232246, "ms": 1851, "seed": 0}
+{"threads": 1, "found": true, "mate": 27, "nodes": 1146643, "ms": 1774, "seed": 1}
+{"threads": 1, "found": true, "mate": 24, "nodes": 1178250, "ms": 1788, "seed": 2}
+{"threads": 1, "found": true, "mate": 27, "nodes": 1168398, "ms": 1768, "seed": 3}
+{"threads": 1, "found": true, "mate": 24, "nodes": 7459519, "ms": 9794, "seed": 4}
+{"threads": 1, "found": false, "mate": null, "nodes": 7570432, "ms": 10001, "seed": 5}
+{"threads": 1, "found": true, "mate": 24, "nodes": 1111024, "ms": 1617, "seed": 6}
+{"threads": 1, "found": true, "mate": 23, "nodes": 6357048, "ms": 8362, "seed": 7}
+{"threads": 1, "found": true, "mate": 24, "nodes": 7413000, "ms": 10049, "seed": 8}
+{"threads": 1, "found": false, "mate": null, "nodes": 7570432, "ms": 10000, "seed": 9}

@@ -1,0 +1,18 @@
+{
+  "name": "final",
+  "date": "2026-12-08T14:47:33+00:00",
+  "source": {
+    "rev": "worktree",
+    "commit": "e74eb33b091828e7064f2f211600331da2697004",
+    "dirty": 26
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "64012768fe2cf9727ba0bd4168bcb8fe33be896dd613138df5825699727c5189",
+  "binary_bytes": 73796504,
+  "build_seconds": 23
+}

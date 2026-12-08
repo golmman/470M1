@@ -17,7 +17,7 @@ json = false
 data_digest = false
 seed = 0
 # evals: absent — no evaluation limit
-threads = 1
+# threads: absent — the machine's available cores, a count the file cannot spell
 
 [check]
 workers = 1

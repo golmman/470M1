@@ -8,8 +8,8 @@ deliberate tree change. `--repeat CELL...` runs each cell three times with
 `-v --proofs`, once plain, and compares every counter and the proof bytes.
 Exit 1 on any mismatch.
 
-Blind spots: one thread at defaults only; the golden pins counters, not
-wall; a censored search hides a real change behind the cap.
+Blind spots: one thread (`--threads 1`) at defaults only; the golden pins
+counters, not wall; a censored search hides a real change behind the cap.
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ EXPECT_KEYS = ("mate", "nodes", "child_evals")
 
 
 def base_args(guide):
-    args = ["--seconds", "10", "--memory", "192", "--json"]
+    args = ["--seconds", "10", "--memory", "192", "--threads", "1", "--json"]
     if guide:
         args += ["--guide", guide]
     return args
@@ -88,7 +88,8 @@ def expect(binary, golden_path: Path, cpu, write: Path | None):
             "version": golden.get("version", 0) + 1,
             "source": f"identity.py --write on {sha256(Path(binary))[:12]}",
             "binary_sha256": sha256(Path(binary)),
-            "args": ["--seconds", "10", "--memory", "192", "--json"],
+            "args": ["--seconds", "10", "--memory", "192", "--threads", "1",
+                     "--json"],
             "searches": searches,
         }
         Path(write).write_text(json.dumps(new_golden, indent=2) + "\n")

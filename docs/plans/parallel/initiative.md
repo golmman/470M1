@@ -98,6 +98,10 @@ return after P3, in its own plan); a re-pin, a set edit or a cap change.
 
 ## Plan 2 inputs
 
+Superseded 2026-12-08 by the plan 2 probe: the `18985` tail is the search's
+own, at one thread and in provari, so these arms are not run
+([plan2](plan2.md), [`PD24`](../../decisions.md#pd24--all-cores-by-default)).
+
 From comparing `atomic_solver`'s failed parallel initiative with ours
 (2026-12-08, consultation). Hypotheses, not measurements.
 
@@ -119,3 +123,5 @@ From comparing `atomic_solver`'s failed parallel initiative with ours
 | 2026-12-07 | opening | initiative and [plan1](plan1.md) drafted; two Goal questions open (dashboard) |
 | 2026-12-08 | plan1 execution | P1–P8 done, all gates pass: one thread byte-identical (A/B 1.0007), 4 threads 0.379 of one, opt-in `best-v1` 0.3859, `m4t` line 0.921; `18985` stalls in 4 of 28 4-thread runs ([report1](report1.md)) |
 | 2026-12-08 | consultation | why threads work here and failed in `atomic_solver`; three plan 2 inputs recorded above |
+| 2026-12-08 | plan2 drafted | question 1 answered yes (`PD24`); probe: `18985`'s tail is the search's (one thread 3/10 seeds fail, provari 2/10); [plan2](plan2.md) switches the default (P9) |
+| 2026-12-08 | plan2 execution | P9 done, all gates pass: default = available cores; `--threads 1` byte-identical; `best-v1` with defaults **0.3867** (goal met on this host), held-out 0.4112; single-thread 1.0340; `18985` stalls 2 of 60; 356/356 stress proofs accepted ([report2](report2.md)) |

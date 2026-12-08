@@ -10,6 +10,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import stat
 import sys
 import tempfile
 import unittest
@@ -230,6 +231,35 @@ class BenchTests(unittest.TestCase):
         # read paths the default must not name.
         with self.assertRaises(SystemExit):
             bench.check_gates(options(candidate_defaults=True))
+
+    def test_effective_threads(self) -> None:
+        rows = [{"side": "cand", "config_threads": 4},
+                {"side": "cand", "config_threads": 4}]
+        self.assertEqual(bench.effective_threads(rows, 4), [4])
+        rows[1]["config_threads"] = 2
+        with self.assertRaises(SystemExit):
+            bench.effective_threads(rows, None)
+        rows = [{"side": "cand", "config_threads": 4}]
+        with self.assertRaises(SystemExit):
+            bench.effective_threads(rows, 1)
+        rows = [{"side": "cand", "config_threads": None}]
+        with self.assertRaises(SystemExit):
+            bench.effective_threads(rows, None)
+        rows = [{"side": "ref", "config_threads": None}]
+        self.assertEqual(bench.effective_threads(rows, None), [])
+
+    def test_runner_run_reads_config_threads(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "stub"
+            path.write_text(
+                f"#!{sys.executable}\n"
+                "import json\n"
+                "print(json.dumps({'found': True, 'mate': 3,"
+                " 'config': {'threads': 4}}))\n")
+            path.chmod(path.stat().st_mode | stat.S_IXUSR)
+            row = bench.Runner(options()).run([str(path), "prove", "FEN"])
+            self.assertEqual(row["config_threads"], 4)
+            self.assertTrue(row["found"])
 
     def test_split_choice(self) -> None:
         data = {"members": ["a", "b"], "strong": ["a"], "held_out": ["b"]}

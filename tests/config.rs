@@ -37,6 +37,15 @@ fn data_ready() -> bool {
             && std::path::Path::new("data/network.nnue").is_file())
 }
 
+/// The `prove` thread default on this host: the available parallelism
+/// clamped to the search's 64-thread lock limit.
+fn available_threads() -> usize {
+    std::thread::available_parallelism()
+        .map(|count| count.get())
+        .unwrap_or(1)
+        .min(64)
+}
+
 fn last_json(output: &Output) -> Value {
     String::from_utf8_lossy(&output.stdout)
         .lines()
@@ -284,8 +293,11 @@ fn flag_beats_file_beats_default() {
     assert_eq!(config["threads"], json!(2));
     let config = effective("prove", Some(&file3), &[]);
     assert_eq!(config["threads"], json!(3));
+    let file1 = toml("prove-threads-1", "[prove]\nthreads = 1\n");
+    let config = effective("prove", Some(&file1), &["--threads", "2"]);
+    assert_eq!(config["threads"], json!(2));
     let config = effective("prove", None, &[]);
-    assert_eq!(config["threads"], json!(1));
+    assert_eq!(config["threads"], json!(available_threads()));
 
     let file64 = toml("check-64", "[check]\nseconds = 64\n");
     let config = effective("check", Some(&file64), &["--seconds", "128"]);
@@ -359,9 +371,12 @@ fn prove_defaults_with_no_flags_at_all() {
         return;
     }
     // A mate in 1 finishes at once in text mode; the `config:` line is the
-    // defaults table, spelled out.
+    // defaults table, spelled out. `threads` is the host's available count.
     const MATE1: &str = "6rk/8/8/8/8/8/8/6QK w - - 0 1";
-    const WANT: &str = "config: data_digest=false evals=none grade=false guide=model json=false log=info memo=none memory=192 model=data/model.json network=data/network.nnue proofs=none seconds=none seed=0 threads=1";
+    let want = format!(
+        "config: data_digest=false evals=none grade=false guide=model json=false log=info memo=none memory=192 model=data/model.json network=data/network.nnue proofs=none seconds=none seed=0 threads={}",
+        available_threads()
+    );
     for file in [None, Some(DEFAULTS)] {
         let mut args = vec!["prove", MATE1];
         if let Some(file) = file {
@@ -371,7 +386,7 @@ fn prove_defaults_with_no_flags_at_all() {
         assert_eq!(output.status.code(), Some(0), "{file:?}");
         let stdout = String::from_utf8_lossy(&output.stdout);
         let first = stdout.lines().next().unwrap_or("");
-        assert_eq!(first, WANT, "{file:?}");
+        assert_eq!(first, want, "{file:?}");
     }
 }
 
@@ -401,7 +416,7 @@ fn defaults_match_the_table() {
                 ("proofs", Value::Null),
                 ("data_digest", json!(false)),
                 ("seed", json!(0)),
-                ("threads", json!(1)),
+                ("threads", json!(available_threads())),
             ] {
                 assert_eq!(prove[key], want, "prove {key} {file:?}");
             }
@@ -475,7 +490,15 @@ fn config_never_moves_the_search() {
         vec!["--config", DEFAULTS, "--guide", "hand"],
         vec!["--memory", "192", "--guide", "hand", "--seed", "0"],
     ] {
-        let mut args = vec!["prove", CORE, "--evals", "200000", "--json"];
+        let mut args = vec![
+            "prove",
+            CORE,
+            "--evals",
+            "200000",
+            "--threads",
+            "1",
+            "--json",
+        ];
         args.extend(extra);
         let output = run(&args);
         assert_eq!(output.status.code(), Some(0));

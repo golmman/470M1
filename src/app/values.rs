@@ -239,6 +239,23 @@ bounded!(
     "needs a positive integer"
 );
 
+impl Threads {
+    /// The default thread count: the machine's available parallelism (it honours
+    /// the CPU affinity and the cgroup quota), clamped to 1..=MAX_THREADS; 1 and
+    /// the reason when it cannot be read.
+    pub(crate) fn available(
+        found: std::io::Result<std::num::NonZeroUsize>,
+    ) -> (Threads, Option<String>) {
+        match found {
+            Ok(count) => (
+                Threads(count.get().min(atomic_470m1::proofs::MAX_THREADS)),
+                None,
+            ),
+            Err(error) => (Threads(1), Some(error.to_string())),
+        }
+    }
+}
+
 /// Where `line --pgn` stops the tree, in attacker moves.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(crate) struct Until(pub u32);
@@ -337,6 +354,21 @@ mod tests {
         assert!("-1".parse::<MemoMegabytes>().is_err());
         assert!("1048577".parse::<MemoMegabytes>().is_err());
         assert!("x".parse::<MemoMegabytes>().is_err());
+    }
+
+    #[test]
+    fn machine_threads_clamps_to_the_lock_limit() {
+        for (given, want) in [(1, 1), (4, 4), (64, 64), (65, 64), (1000, 64)] {
+            let count = std::num::NonZeroUsize::new(given).unwrap();
+            assert_eq!(
+                Threads::available(Ok(count)),
+                (Threads(want), None),
+                "{given}"
+            );
+        }
+        let (threads, note) = Threads::available(Err(std::io::Error::other("no probe")));
+        assert_eq!(threads, Threads(1));
+        assert!(note.is_some(), "a failed probe explains itself");
     }
 
     #[test]

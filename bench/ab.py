@@ -7,6 +7,10 @@ and resource use. Per cell: median-wall ratio and deltas to the first side
 and whether every side's counters are identical. Top level: the geomean of
 the per-cell ratios per side. Ratios and deltas do not need `found`.
 
+A side whose full args (shared + `--side-args`) name no `--threads` gets
+`--threads 1` appended; provari accepts `--threads 1`, so the rule is
+uniform.
+
 Diagnostic only: keep-rule A/Bs stay `run_bench.py --baseline-bin`. Blind
 spots: medians over ~10 repeats on a shared host; the first side is the
 denominator; counters_identical says nothing about which side is right.
@@ -51,6 +55,14 @@ def parse(argv):
     return args, shared
 
 
+def full_args(shared, extra):
+    """A side's argv; a side naming no `--threads` runs one thread."""
+    args = shared + extra
+    if "--threads" not in args:
+        args = args + ["--threads", "1"]
+    return args
+
+
 def median_or_none(values):
     values = [v for v in values if v is not None]
     return statistics.median(values) if values else None
@@ -61,6 +73,8 @@ def main(argv=None):
     side_args = {name: shlex.split(extra) for name, extra in args.side_args}
     cells = [c for spec in args.cells for c in runs.cells(spec)]
     sides = [(name, binary) for name, binary in args.side]
+    full = {name: full_args(shared, side_args.get(name, []))
+            for name, _ in sides}
     order = "repeat, cell, side; side order reversed on odd repeats"
 
     rows = []
@@ -68,8 +82,7 @@ def main(argv=None):
         seq = list(reversed(sides)) if repeat % 2 else sides
         for cell in cells:
             for name, binary in seq:
-                full_args = shared + side_args.get(name, [])
-                row = runs.prove(binary, cell["fen"], full_args, cpu=args.cpu)
+                row = runs.prove(binary, cell["fen"], full[name], cpu=args.cpu)
                 row.update({"repeat": repeat, "cell": cell["id"],
                             "side": name})
                 rows.append(row)
@@ -120,7 +133,7 @@ def main(argv=None):
 
     out = {
         "sides": {name: {"bin": str(binary), "sha256": sha256(Path(binary)),
-                         "args": shared + side_args.get(name, [])}
+                         "args": full[name]}
                   for name, binary in sides},
         "shared_args": shared,
         "cpu": args.cpu,

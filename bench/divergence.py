@@ -119,7 +119,8 @@ def main(argv=None):
     if args.prove and result["divergence"]:
         out["prove"] = runs.prove(
             args.bin, result["divergence"]["fen"],
-            ["--seconds", str(args.prove), "--memory", "192", "--json"],
+            ["--seconds", str(args.prove), "--memory", "192",
+             "--threads", "1", "--json"],
             cpu=args.cpu)
     if args.out:
         Path(args.out).write_text(json.dumps(out, indent=2) + "\n")

@@ -52,6 +52,7 @@ def prove(binary, fen: str, args: list[str], cpu: str | int | None = None) -> di
     row = last_json(done.stdout)
     out = {k: row.get(k) for k in COUNTER_KEYS}
     out["ms"] = row.get("ms")
+    out["threads"] = (row.get("config") or {}).get("threads")
     out["wall_s"] = wall
     out["minflt"] = after[0] - before[0]
     out["utime_s"] = after[1] - before[1]
