@@ -1,0 +1,17 @@
+{
+  "name": "pre",
+  "date": "2026-12-08T08:35:45+00:00",
+  "source": {
+    "rev": "86c003a",
+    "commit": "86c003aa29bab8d97ce1994506159f47d9cd89b3"
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "0a0969a765e9876ea616ec5237fe2451d5a252fdd788bc475b4ea0d968d2318d",
+  "binary_bytes": 73648120,
+  "build_seconds": 23
+}

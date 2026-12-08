@@ -101,3 +101,4 @@ return after P3, in its own plan); a re-pin, a set edit or a cap change.
 | Date | Session | Result |
 | --- | --- | --- |
 | 2026-12-07 | opening | initiative and [plan1](plan1.md) drafted; two Goal questions open (dashboard) |
+| 2026-12-08 | plan1 execution | P1–P8 done, all gates pass: one thread byte-identical (A/B 1.0007), 4 threads 0.379 of one, opt-in `best-v1` 0.3859, `m4t` line 0.921; `18985` stalls in 4 of 28 4-thread runs ([report1](report1.md)) |

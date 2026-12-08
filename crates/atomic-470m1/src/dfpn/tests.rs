@@ -5,6 +5,7 @@
 //! Moved here from `dfpn.rs` by plan 5; the guide, budget and move-limit tests
 //! are new. Provenance: adapted from provari `v0.1.0` (`src/dfpn.rs`, tests);
 //! see `PROVENANCE.md`.
+use std::sync::atomic::Ordering::Relaxed;
 use std::time::{Duration, Instant};
 
 use super::{Child, Dfpn, Hand, INFINITY, NoGuide, Numbers, Value, combine, share, widen};
@@ -32,14 +33,14 @@ fn child(proof: u32, disproof: u32) -> Child {
 
 #[test]
 fn values_and_thresholds() {
-    let won = combine(&[child(0, INFINITY)], true, 0);
+    let won = combine(&[child(0, INFINITY)], true, 0, |_, d| d);
     assert_eq!((won.0.numbers.proof, won.0.numbers.disproof), (0, INFINITY));
-    let lost = combine(&[child(INFINITY, 0)], true, 0);
+    let lost = combine(&[child(INFINITY, 0)], true, 0, |_, d| d);
     assert_eq!(
         (lost.0.numbers.proof, lost.0.numbers.disproof),
         (INFINITY, 0)
     );
-    let open = combine(&[child(3, 5), child(7, 2)], true, 0);
+    let open = combine(&[child(3, 5), child(7, 2)], true, 0, |_, d| d);
     assert_eq!((open.0.numbers.proof, open.0.numbers.disproof), (3, 7));
     assert_eq!(widen(8), 10);
     assert_eq!(widen(INFINITY), INFINITY);
@@ -50,11 +51,16 @@ fn values_and_thresholds() {
 #[test]
 fn a_seed_breaks_only_exact_ties() {
     let children = [child_at(1, 3, 5), child_at(2, 3, 5)];
-    let (_, first, _) = combine(&children, true, 0);
+    let (_, first, _) = combine(&children, true, 0, |_, d| d);
     assert_eq!(first, 0, "seed 0 keeps the first child");
     let mut reordered = false;
     for seed in 1..=20u64 {
-        let (_, best, _) = combine(&children, true, seed.wrapping_mul(0xD1B5_4A32_D192_ED03));
+        let (_, best, _) = combine(
+            &children,
+            true,
+            seed.wrapping_mul(0xD1B5_4A32_D192_ED03),
+            |_, d| d,
+        );
         reordered |= best == 1;
     }
     assert!(
@@ -327,4 +333,185 @@ fn the_move_limit_still_bounds_a_win() {
     };
     assert_eq!(solve(1), Some(1));
     assert_eq!(solve(0), None);
+}
+
+// Threads searching together (Stage B).
+
+const MATE1: &str = "6rk/8/8/8/8/8/8/6QK w - - 0 1";
+
+fn core_thread_counters(
+    threads: usize,
+    limit: Option<u64>,
+) -> (Option<u32>, u64, u64, u64, Option<(u32, u32)>) {
+    let root = core_root();
+    let mut search = Dfpn::try_with_threads(
+        &root,
+        Hand,
+        Instant::now() + Duration::from_secs(10),
+        (16, 16),
+        Noop,
+        threads,
+    )
+    .expect("the test's memory");
+    if let Some(limit) = limit {
+        search.set_limit(limit);
+    }
+    let moves = search.solve(&root);
+    (
+        moves,
+        search.nodes,
+        search.evals,
+        search.expansions,
+        search.root_numbers,
+    )
+}
+
+#[test]
+fn one_thread_repeats_exactly() {
+    // The hard rule: `try_with_threads(1)` is `try_new`, counters and all.
+    assert_eq!(
+        core_thread_counters(1, Some(100_000)),
+        (None, 100_005, 1_181_957, 58_248, Some((371, 26_198)))
+    );
+}
+
+#[test]
+fn threads_prove_the_same_wins() {
+    for threads in [2, 4] {
+        // Threads share the store, not the tree: they may find a win of
+        // another length; what they must keep is finding one that checks.
+        for fen in [
+            MATE1,
+            "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+        ] {
+            let root = crate::position(fen).unwrap();
+            let mut search = Dfpn::try_with_threads(
+                &root,
+                Hand,
+                Instant::now() + Duration::from_secs(10),
+                (16, 16),
+                Noop,
+                threads,
+            )
+            .expect("the test's memory");
+            let moves = search.solve(&root);
+            assert!(moves.is_some(), "{threads} threads, {fen}");
+            let (_, bytes) = crate::format::encode(&root, root.turn(), |pos| {
+                let key = (pos.hash(), pos.halfmoves());
+                search.winning_move(pos, &key)
+            })
+            .unwrap();
+            let checked = atomic_470m1_check::check_proof("threaded", &bytes);
+            assert_eq!(checked["valid"], true, "{threads} threads: {checked}");
+            assert!(
+                search.store.busy.iter().all(|mark| mark.load(Relaxed) == 0),
+                "{threads} threads: a busy mark outlived the search"
+            );
+        }
+    }
+}
+
+#[test]
+fn threads_stop_together_at_an_eval_budget() {
+    let root = core_root();
+    let limit = 50_000;
+    let threads = 4;
+    let mut search = Dfpn::try_with_threads(
+        &root,
+        Hand,
+        Instant::now() + Duration::from_secs(10),
+        (16, 16),
+        Noop,
+        threads,
+    )
+    .expect("the test's memory");
+    search.set_eval_limit(limit);
+    assert_eq!(search.solve(&root), None);
+    assert!(search.stopped());
+    // A thread flushes at most every 1,024 of its nodes (plus a replay's),
+    // each evaluating at most a full move list of children.
+    let bound = limit + threads as u64 * (1024 + 16) * 128;
+    assert!(
+        search.evals >= limit && search.evals < bound,
+        "evals {} not in [{limit}, {bound})",
+        search.evals
+    );
+    assert!(
+        search.store.busy.iter().all(|mark| mark.load(Relaxed) == 0),
+        "a busy mark outlived the search"
+    );
+}
+
+#[test]
+fn full_proofs_stop_every_thread() {
+    // Tiny proofs fill at once: `drop_mates` cannot save them and the full
+    // store stops every thread rather than hanging.
+    let root = core_root();
+    let mut search = Dfpn::try_with_threads(
+        &root,
+        Hand,
+        Instant::now() + Duration::from_secs(10),
+        (16, 1),
+        Noop,
+        4,
+    )
+    .expect("the test's memory");
+    search.set_limit(2_000_000);
+    let before = Instant::now();
+    search.solve(&root);
+    assert!(
+        before.elapsed() < Duration::from_secs(30),
+        "the threads did not stop together"
+    );
+    assert!(search.store.busy.iter().all(|mark| mark.load(Relaxed) == 0));
+}
+
+#[test]
+fn a_dense_filter_is_dropped_together() {
+    let root = core_root();
+    let search = Dfpn::try_with_threads(
+        &root,
+        Hand,
+        Instant::now() + Duration::from_secs(10),
+        (16, 16),
+        Noop,
+        4,
+    )
+    .expect("the test's memory");
+    // Fill the shared filter past a quarter: `dense` then drops it alone.
+    assert!(search.table().filtering());
+    for hash in 0..(search.table().filter_bits() * 2) as u64 {
+        search
+            .table()
+            .note(hash.wrapping_mul(0x9E37_79B9_7F4A_7C15));
+    }
+    assert!(search.table().filter_is_dense());
+    search.change_filter_alone();
+    assert!(!search.table().filtering());
+}
+
+#[test]
+fn each_thread_has_its_own_seed() {
+    let root = core_root();
+    let mut search = Dfpn::try_with_threads(
+        &root,
+        Hand,
+        Instant::now() + Duration::from_secs(10),
+        (16, 16),
+        Noop,
+        4,
+    )
+    .expect("the test's memory");
+    search.set_seed(7);
+    let seeds: Vec<u64> = (1..4).map(|k| search.helper(k).seed).collect();
+    for (k, seed) in seeds.iter().enumerate() {
+        assert_eq!(
+            *seed,
+            search
+                .seed
+                .wrapping_add(0xD1B5_4A32_D192_ED03u64.wrapping_mul(k as u64 + 1))
+        );
+    }
+    assert!(seeds.iter().all(|&seed| seed != search.seed));
+    assert!(seeds.windows(2).all(|pair| pair[0] != pair[1]));
 }

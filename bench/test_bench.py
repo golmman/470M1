@@ -45,6 +45,7 @@ def options(**overrides):
         seed=0,
         candidate_seed=0,
         candidate_evals=None,
+        candidate_threads=None,
         candidate_grade=False,
         candidate_bundled=False,
         candidate_defaults=False,
@@ -153,6 +154,19 @@ class BenchTests(unittest.TestCase):
             "8/8/8/8/8/8/8/K6k w - - 0 1")
         self.assertNotIn("--threads", one)
         self.assertNotIn("--tablebases", one)
+
+    def test_candidate_threads_flag_and_record(self) -> None:
+        # --candidate-threads adds --threads to the candidate argv only, and
+        # is recorded like the other candidate options.
+        o = options(candidate_threads=4)
+        command = bench.Runner(o).candidate("8/8/8/8/8/8/8/K6k w - - 0 1")
+        self.assertEqual(command[command.index("--threads") + 1], "4")
+        self.assertEqual(bench.env_record(o, {})["candidate_threads"], 4)
+        # Absent: no flag, recorded as null.
+        o = options()
+        command = bench.Runner(o).candidate("8/8/8/8/8/8/8/K6k w - - 0 1")
+        self.assertNotIn("--threads", command)
+        self.assertIsNone(bench.env_record(o, {})["candidate_threads"])
 
     def test_set_digest_gate(self) -> None:
         # Every pre-registered set is pinned by digest; an edited copy is

@@ -62,16 +62,17 @@ ledger row updates its line and the [dashboard](plans/README.md); each
 value must match its row. The dashboard headline is the single-thread line
 (the next milestone); the multi-thread line is the goal. Each line names
 its host: the single-thread line was re-read on aarch64 Linux by guided
-plans 14 and 15 and re-baselined on the macOS VM by plans 19 and 20 (plan 11's
-x86_64 1.0664 row stays in the ledger), and the multi-thread line was read
-on the M1 aarch64 platform by plans 4, 8 and 9; a plan on another host
+plans 14 and 15, re-baselined on the macOS VM by plans 19 and 20 (plan 11's
+x86_64 1.0664 row stays in the ledger) and on the 4-core VM by `parallel`
+plan 1, and the multi-thread line was read on the M1 aarch64 platform by
+plans 4, 8 and 9 and re-read by `parallel` plan 1; a plan on another host
 re-reads the lines it compares against first
 ([`PD19`](decisions.md#pd19--no-fixed-bench-host)).
 
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |
-| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults, 1 thread | `<= 0.5` | 1.519 | 19/24 vs 23/24 | guided plan9 (aarch64) |
-| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (learned guide) | `< 1.0` | 1.0477 | 20/20 vs 20/20 | guided plan20 (macOS VM) |
+| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults, 1 thread | `<= 0.5` | 1.0124 | 21/24 vs 24/24 | parallel plan1 (4-core VM) |
+| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults (learned guide) | `< 1.0` | 1.0407 | 20/20 vs 20/20 | parallel plan1 (4-core VM) |
 | `guided` step | model, 1 thread (`matched-v1`) | defaults (model) | `< 1.0` | 1.0675 | 20/20 vs 20/20 | guided plan20 (macOS VM) |
 | held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 0.9881 | 5/5 | guided plan20 (macOS VM) |
 | guard | hand, 1 thread | `--guide hand` | `<= 1.05` | 0.9228 | 3/3 vs 3/3 | guided plan20 (macOS VM) |
@@ -473,6 +474,8 @@ belong in its footnote or in the plan's `measurements/planN/README.md`.
 | guided plan20 | 2026-12-07 | `matched-v1` | `strong-matched-v1` (20) | 1 | none | 10 s | 20/20 | **1.0675** |
 | guided plan20 | 2026-12-07 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 20/20 | **1.0477** |
 | guided plan20 | 2026-12-07 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **0.9228** |
+| parallel plan1 | 2026-12-08 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 20/20 | **1.0407** |
+| parallel plan1 | 2026-12-08 | `best-v1` | `strong-best-v1` (24) | 1 | 3-4-5 | 10 s | 21/24 | **1.0124** |
 
 Foundation plan1 footnote. **Row A (`matched-v1`)**: reference `--guide model`,
 one thread, no tablebases; candidate `--guide hand`, same cap and memory;
@@ -886,6 +889,22 @@ The memo keeps its eager 1 MB path. Host identity is the candidate binary
 sha256 `0a0969a7…d2318d`, the platform string and the `core` reading. See
 `plans/guided/report20.md` and `plans/guided/measurements/plan20/`.
 
+Parallel plan1 footnote. **Re-baseline before threads, 4-core VM.**
+Container `60c38d6404a7`, aarch64 Apple VM, 4 KB pages, cgroup quota 4, no
+PMU; driver and both sides under `taskset -c 1`; candidate `pre`
+(`86c003a`, sha256 `0a0969a7…d2318d`, the plan 20 binary), defaults,
+`bundled-data`. **`goal-v1` strong, 3 repeats:** **1.0407**, 20/20, factors
+in cell-id order 1.1365 / 1.1372 / 0.9799 / 0.9317 / 0.8515 / 0.8935 /
+0.9566 / 1.2359 / 0.9157 / 1.2606 / 0.7048 / 0.9400 / 0.8851 / 1.3320 /
+1.2475 / 0.9621 / 1.1346 / 1.3447 / 1.5043 / 0.8427; lengths and
+`child_evals` equal plan 20's. **`best-v1` strong, 5 repeats:** **1.0124**
+over 21 cells; ours censored on `3004`, `9c65`, `ca6a` (the reference proves
+all 24); lengths vs mates `62e7` 27/19, `acb4` 27/28, `core` 15/15, `d5fc`
+38/37, `faee` 13/11, the rest as `goal-v1`. Claims 20/20 and 21/21 by both
+checkers; reference proofs by `provari check` with tablebases. The opt-in
+`--threads 4` readings (no row, rule 4) are in `plans/parallel/report1.md`
+and `plans/parallel/measurements/plan1/`.
+
 ## Pins
 
 | Pin | HEAD | Rows |
@@ -913,11 +932,22 @@ sha256 `0a0969a7…d2318d`, the platform string and the `core` reading. See
 | `470MI@<sha>` | _owner commits the guided plan16 tree (1 MB auto memo and tests) | guided plan16 |
 | `470MI@<sha>` | _owner commits the guided plan19 tree (no product change; plan16's source) | guided plan19 |
 | `470MI@<sha>` | _owner commits the guided plan20 tree (mapped table and proof pages) | guided plan20 |
+| `470MI@<sha>` | _owner commits the parallel plan1 tree (opt-in `--threads`); the rows ran `86c003a` | parallel plan1 |
 
 The product rename is decided (`MD4`, 2026-11-19): rows measured before the
 rename keep `470m1`; the first adapter row and later rows use `470MI`.
 
 ## History
+
+- **2026-12-08** — 4-core VM re-baseline (`parallel` plan1, `PD19`): the
+  pre-plan binary (`86c003a`, the same digest as guided plan 20's) re-reads
+  the single-thread line **1.0477 -> 1.0407** (20/20, same lengths) and the
+  multi-thread line, last read on another host by guided plan 9, **1.519 ->
+  1.0124** (21/24 vs 24/24) in container `60c38d6404a7` (quota 4, `P = 4`).
+  The guided step, held-out and guard lines keep plan 20's host. Opt-in,
+  no row: `--threads 4` reads **0.3859** on `best-v1` strong (21 cells),
+  held-out 0.4323, and **0.921** of provari `m4t` on 18 stable cells. No
+  set, digest, cap or memory change.
 
 - **2026-12-07** — macOS-VM re-baseline (`G8`, guided plan19): the lines are
   re-read on an Apple Virtualization VM with 4 KB pages, container

@@ -34,8 +34,10 @@ def _rusage():
     return usage.ru_minflt, usage.ru_utime, usage.ru_stime
 
 
-def prove(binary, fen: str, args: list[str], cpu: int | None = None) -> dict:
-    """Run `binary prove FEN ARGS` once and return counters plus resources."""
+def prove(binary, fen: str, args: list[str], cpu: str | int | None = None) -> dict:
+    """Run `binary prove FEN ARGS` once and return counters plus resources.
+
+    `cpu` is a taskset CPU list ("1", "0-3", "0,2"); None runs unpinned."""
     binary = str(binary)
     argv = [binary, "prove", fen, *args]
     pinned = False

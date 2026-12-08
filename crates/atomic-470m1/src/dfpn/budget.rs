@@ -14,6 +14,7 @@ use crate::progress::Observer;
 use super::Dfpn;
 use super::guide::Guide;
 
+#[derive(Clone)]
 pub(super) struct Budget {
     /// When the search's time is up.
     deadline: Instant,
@@ -51,9 +52,22 @@ impl Budget {
         stop
     }
 
+    /// Whether the store's totals reached their limits, together: like
+    /// `spent`, but read, so that the shared totals may stop every thread.
+    pub(super) fn reached(&self, nodes: u64, evals: u64) -> bool {
+        nodes >= self.limit || evals >= self.eval_limit
+    }
+
     /// Whether the deadline has passed at `now`.
     pub(super) fn passed(&self, now: Instant) -> bool {
         now >= self.deadline
+    }
+
+    /// Clears a shared stop: after a search together, the store's stop flag
+    /// may have stopped this worker's budget even though a thread settled
+    /// the root, which is not a spent budget. Used only in that case.
+    pub(super) fn resume(&mut self) {
+        self.stopped = false;
     }
 
     /// Stops the search now.

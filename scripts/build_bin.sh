@@ -43,7 +43,11 @@ done
 
 cd "$REPO"
 if [ "$REV" = "worktree" ]; then
-    git ls-files -co --exclude-standard -z | tar --null -T - -cf - | tar -x -C "$DIR/src"
+    # The list still names files deleted in the worktree until the deletion is
+    # committed; tar cannot stat those, so keep only paths that exist.
+    git ls-files -co --exclude-standard -z |
+        while IFS= read -r -d '' f; do [ -f "$f" ] && printf '%s\0' "$f"; done |
+        tar --null -T - -cf - | tar -x -C "$DIR/src"
 else
     git archive "$REV" | tar -x -C "$DIR/src"
 fi

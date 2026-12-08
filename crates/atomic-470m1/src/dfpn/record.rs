@@ -7,6 +7,7 @@
 
 use super::mates::mated;
 use super::*;
+use std::sync::atomic::Ordering::Relaxed;
 
 impl<G: Guide, O: Observer> Dfpn<G, O> {
     /// Keeps an attacker position's proof, mated whether its move mates,
@@ -28,13 +29,13 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
     /// move rather than a node.
     pub(super) fn keep_attacker(&mut self, pos: &Position, proof: Proof, mated: bool) {
         let hash = pos.hash();
-        if self.mates_kept {
+        if self.mates_kept() {
             if !mated {
                 self.add_proof(hash, proof);
                 return;
             }
-            self.table.note(hash);
-            if self.proofs.add_mate(hash, proof) {
+            self.table().note(hash);
+            if self.proofs().add_mate(hash, proof) {
                 return;
             }
             // Dropped with the others.
@@ -47,10 +48,11 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
         };
         match mate {
             Some(m) => {
-                self.proofs.remove(hash);
+                self.proofs().remove(hash);
                 // With a limit, the table's keys count the moves left.
                 if self.budget.most().is_none() {
-                    self.table.put(hash, Known::Mate(m.proof_bits()), 1);
+                    self.table().put(hash, Known::Mate(m.proof_bits()), 1);
+                    self.puts += usize::from(self.together);
                     self.refresh_filter();
                 }
             }
@@ -149,25 +151,32 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
     /// Keeps a proof. When the proofs fill, the first time they drop their
     /// mates in one (`drop_mates`), and the second the search stops.
     pub(super) fn add_proof(&mut self, hash: u64, proof: Proof) {
-        self.table.note(hash);
-        if self.proofs.add(hash, proof) {
+        self.table().note(hash);
+        if self.proofs().add(hash, proof) {
             return;
         }
-        if self.mates_kept {
+        if self.mates_kept() {
             self.drop_mates();
-            if self.proofs.add(hash, proof) {
+            if self.proofs().add(hash, proof) {
                 return;
             }
         }
         self.full = true;
         self.budget.stop();
+        if self.together {
+            self.store.full.store(true, Relaxed);
+            self.store.stop.store(true, Relaxed);
+        }
     }
 
     /// Drops the mates in one from the proofs, so that the search goes on once
     /// they fill: from then on it keeps none (`keep_attacker`), and works each
     /// out again where it needs one (`recomputed`).
     fn drop_mates(&mut self) {
-        self.mates_kept = false;
-        self.proofs.drop_mates();
+        if self.together {
+            return self.drop_mates_alone();
+        }
+        self.store.mates_kept.store(false, Relaxed);
+        self.proofs().drop_mates();
     }
 }

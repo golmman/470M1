@@ -19,6 +19,8 @@ use crate::guide::{Accumulator, FEATURES, Model, Network, RefreshCache, Transfor
 use crate::moves::Mover;
 use crate::types::{BitboardExt, attacks};
 
+use std::sync::Arc;
+
 use super::Child;
 use super::Guide;
 use super::memo::{Memo, MemoStats};
@@ -33,8 +35,9 @@ mod grade;
 /// network it reads, with one first layer per search depth and the refresh
 /// cache.
 pub struct ModelGuide {
-    model: Model,
-    network: Network,
+    /// Shared between the threads' guides (Stage B): read-only after `new`.
+    model: Arc<Model>,
+    network: Arc<Network>,
     frames: Vec<Accumulator>,
     transformed: Box<Transformed>,
     refresh_cache: Option<RefreshCache>,
@@ -55,8 +58,8 @@ impl ModelGuide {
     pub fn new(model: Model, network: Network) -> ModelGuide {
         let grade = model.grades();
         ModelGuide {
-            model,
-            network,
+            model: Arc::new(model),
+            network: Arc::new(network),
             frames: Vec::new(),
             transformed: Box::new(Transformed::default()),
             refresh_cache: None,
@@ -78,8 +81,13 @@ impl ModelGuide {
     /// Keeps the network's value and the model arm's first-layer dot by
     /// position, in at most `megabytes`; zero leaves the guide unmemoised.
     /// A refused allocation also leaves it unmemoised: the tree is the same.
-    pub fn with_memo(mut self, megabytes: usize) -> ModelGuide {
-        self.memo = Memo::new(megabytes);
+    pub fn with_memo(self, megabytes: usize) -> ModelGuide {
+        self.with_memo_bytes(megabytes << 20)
+    }
+
+    /// `with_memo` in bytes, so a helper may ask for exactly its share.
+    pub fn with_memo_bytes(mut self, bytes: usize) -> ModelGuide {
+        self.memo = Memo::new(bytes);
         self
     }
 
@@ -220,6 +228,21 @@ impl ModelGuide {
 }
 
 impl Guide for ModelGuide {
+    fn helper(&self) -> Self {
+        ModelGuide {
+            model: Arc::clone(&self.model),
+            network: Arc::clone(&self.network),
+            frames: Vec::new(),
+            transformed: Box::new(Transformed::default()),
+            refresh_cache: None,
+            scratch_frame: Accumulator::default(),
+            scratch_transformed: Box::new(Transformed::default()),
+            grade: self.grade,
+            seed: self.seed,
+            memo: self.memo.as_ref().and_then(|memo| Memo::new(memo.bytes())),
+        }
+    }
+
     fn step(
         &mut self,
         pos: &Position,

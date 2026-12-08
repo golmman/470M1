@@ -5,7 +5,7 @@
 
 use super::*;
 
-impl<G: Guide, O: Observer> Dfpn<G, O> {
+impl<G: Guide + Send, O: Observer> Dfpn<G, O> {
     /// How many attacker moves the proven win takes, if one is found in time.
     pub fn solve(&mut self, root: &Position) -> Option<u32> {
         // A new pass must not show the previous pass's root numbers.
@@ -27,7 +27,11 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
         }
         self.root_attacking = root.turn() == self.attacker;
         let root = root.clone();
-        let numbers = self.mid(&root, INFINITY, INFINITY).numbers;
+        let numbers = if self.together {
+            self.search_together(&root)
+        } else {
+            self.mid(&root, INFINITY, INFINITY).numbers
+        };
         self.root_numbers = Some((numbers.proof, numbers.disproof));
         // Once the proofs are full, a win may rest on a proof never kept.
         if numbers.proof != 0 || self.full {

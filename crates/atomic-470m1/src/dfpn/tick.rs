@@ -17,6 +17,9 @@ const PROGRESS_TABLE_CLUSTERS: usize = 4096;
 impl<G: Guide, O: Observer> Dfpn<G, O> {
     pub(super) fn tick(&mut self) {
         self.nodes += 1;
+        if self.together {
+            return self.tick_together();
+        }
         let stop = self.budget.spent(self.nodes, self.evals);
         if !stop && self.nodes.is_multiple_of(1024) {
             let now = Instant::now();
@@ -25,23 +28,30 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
             } else if now >= self.next_progress {
                 self.next_progress = now + PROGRESS_EVERY;
                 if self.observer.active() {
-                    let progress = self.progress(now);
+                    let progress = self.progress(now, self.nodes, self.evals, self.expansions);
                     self.observer.progress(&progress);
                 }
             }
         }
     }
 
-    /// The snapshot a wall tick hands the observer.
-    fn progress(&self, now: Instant) -> Progress {
+    /// The snapshot a wall tick hands the observer: the store's totals when
+    /// the threads search together, this worker's own when alone.
+    pub(super) fn progress(
+        &self,
+        now: Instant,
+        nodes: u64,
+        evals: u64,
+        expansions: u64,
+    ) -> Progress {
         Progress {
             elapsed: now.duration_since(self.started),
-            nodes: self.nodes,
-            evals: self.evals,
-            expansions: self.expansions,
+            nodes,
+            evals,
+            expansions,
             root: self.live_root,
-            table_fill: self.table.fill_sample(PROGRESS_TABLE_CLUSTERS),
-            proofs_fill: self.proofs.fill(),
+            table_fill: self.table().fill_sample(PROGRESS_TABLE_CLUSTERS),
+            proofs_fill: self.proofs().fill(),
             proofs_full: self.full,
             iteration: self.iteration,
         }

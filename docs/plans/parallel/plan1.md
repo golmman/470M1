@@ -1,7 +1,7 @@
 # Plan 1 — P1–P8: provari's shared-table threads behind `--threads N`
 
 **Item:** P1–P8 ([initiative](initiative.md)). **Session:** plan 2026-12-07 →
-execution. **Status:** drafted. **Report:** `report1.md`.
+execution. **Status:** executed 2026-12-08. **Report:** [`report1.md`](report1.md).
 
 ## Goal
 

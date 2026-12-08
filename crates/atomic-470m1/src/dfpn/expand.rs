@@ -35,7 +35,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
         // not wait on one another, so their latencies overlap.
         let mut legal = std::mem::take(&mut self.scratch);
         legal.clear();
-        let filtering = self.table.filtering();
+        let filtering = self.table().filtering();
         for &m in candidates.as_slice() {
             if group && mover.plain(m) {
                 plain += u32::from(mover.legal(m));
@@ -96,7 +96,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
     fn last_children(&mut self, pos: &Position, mover: &Mover, children: &mut Vec<Child>) {
         let mut legal = std::mem::take(&mut self.scratch);
         legal.clear();
-        let filtering = self.table.filtering();
+        let filtering = self.table().filtering();
         for &m in pos.pseudo_legal().as_slice() {
             if mover.plain(m) || !mover.legal(m) {
                 continue;
@@ -131,7 +131,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
         // The moves first, their filter words' loads started, as in `children`.
         let mut plain = std::mem::take(&mut self.scratch);
         plain.clear();
-        let filtering = self.table.filtering();
+        let filtering = self.table().filtering();
         for &m in pos.pseudo_legal().as_slice() {
             if mover.plain(m) && mover.legal(m) {
                 let effect = mover.effect(m);

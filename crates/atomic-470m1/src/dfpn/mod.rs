@@ -7,7 +7,8 @@
 //! `record` keeps them; `memory` is the tables, `memo` the learned guide's
 //! position-pure cache and `numbers` their arithmetic; `tick` is the clock;
 //! `guide`, `budget` and, in `format`, `ProofSource` are the seams; `tests`
-//! holds the contract tests. `Dfpn`'s fields stay private
+//! holds the contract tests. `store`, `together`, `spread` and `pause` are
+//! the threaded-search machinery used only when `--threads` exceeds 1. `Dfpn`'s fields stay private
 //! to this module, so every child module reaches them; a method or constant
 //! stays private unless a sibling uses it, and then `pub(super)` stops at
 //! `dfpn` and never widens the crate's surface.
@@ -67,6 +68,8 @@ use std::cmp::Reverse;
 use std::collections::TryReserveError;
 
 use crate::clock::Instant;
+use std::sync::Arc;
+use std::sync::atomic::Ordering::Relaxed;
 
 use crate::board::{Effect, Move, Position};
 use crate::moves::{self, Mover};
@@ -87,11 +90,15 @@ mod memory;
 mod mid;
 mod model_guide;
 mod numbers;
+mod pause;
 mod record;
 mod replay;
 mod simulate;
 mod solve;
+mod spread;
+mod store;
 mod tick;
+mod together;
 
 use budget::Budget;
 pub use guide::{Guide, Hand, NoGuide};
@@ -100,11 +107,12 @@ pub use memory::{AUTO_MEMO_MB, MemoryPlan, plan, proofs_needed, split};
 pub use model_guide::ModelGuide;
 pub use numbers::Child;
 pub use solve::Shortening;
+use store::Store;
 use tick::PROGRESS_EVERY;
 
 use numbers::{
     ANY_LINE, EVASIONS, HANGING, INFINITY, LOST, Numbers, QUIET, THREAT, UNLIKELY, Value,
-    WEAK_THREAT, combine, scale, share, widen,
+    WEAK_THREAT, busy_slot, combine, crowd, scale, share, widen,
 };
 
 /// The highest 50-move counter at which the game goes on.
@@ -113,15 +121,16 @@ const LAST: u32 = 99;
 pub struct Dfpn<G: Guide = Hand, O: Observer = Noop> {
     attacker: Color,
     guide: G,
-    table: Table,
-    /// The proven positions, in a fixed amount of memory. A proof that comes
-    /// out the same whenever it is worked out again (`recomputed`) is not
-    /// kept: the attacker exploding the king at once, the defender mated, or
-    /// a defence after which every move lets the king be exploded. The search
-    /// spots those whenever it scores the move leading there, and proofs
-    /// leave out the explosions for the checkers to find. Once the proofs
-    /// first fill, a mate in one is not kept either (`drop_mates`).
-    proofs: Proofs,
+    /// What the threads share: the table, the proofs and the shared flags.
+    /// The proofs keep the proven positions, in a fixed amount of memory. A
+    /// proof that comes out the same whenever it is worked out again
+    /// (`recomputed`) is not kept: the attacker exploding the king at once,
+    /// the defender mated, or a defence after which every move lets the king
+    /// be exploded. The search spots those whenever it scores the move
+    /// leading there, and proofs leave out the explosions for the checkers
+    /// to find. Once the proofs first fill, a mate in one is not kept either
+    /// (`drop_mates`).
+    store: Arc<Store>,
     path: Vec<u64>,
     /// How often each attacker move, by piece and destination, proved a
     /// position, and how often each defence refuted one.
@@ -144,9 +153,6 @@ pub struct Dfpn<G: Guide = Hand, O: Observer = Noop> {
     budget: Budget,
     /// The proofs filled their memory, which stopped the search.
     full: bool,
-    /// Whether the proofs keep mates in one: until they first fill, when they
-    /// drop them so that the search goes on (`drop_mates`).
-    mates_kept: bool,
     /// The tie-break seed, spread over all bits; 0 for none.
     seed: u64,
     /// When the search started, for progress's elapsed time.
@@ -168,6 +174,14 @@ pub struct Dfpn<G: Guide = Hand, O: Observer = Noop> {
     pub expansions: u64,
     /// The root's proof and disproof numbers when the search last stopped.
     pub root_numbers: Option<(u32, u32)>,
+    /// Whether other threads share the store.
+    together: bool,
+    /// This worker's counters at its last `flush` into the store's.
+    flushed_nodes: u64,
+    flushed_evals: u64,
+    flushed_expansions: u64,
+    /// Table entries written since the last `count`, together.
+    puts: usize,
 }
 
 /// A move's place in the history tables: its piece and destination.
@@ -185,12 +199,24 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
         (table_mb, proofs_mb): (usize, usize),
         observer: O,
     ) -> Result<Dfpn<G, O>, TryReserveError> {
+        Self::try_with_threads(root, guide, deadline, (table_mb, proofs_mb), observer, 1)
+    }
+
+    /// `try_new` with `threads` threads sharing the store: more than one
+    /// searches together, one keeps a search alone's every counter.
+    pub fn try_with_threads(
+        root: &Position,
+        guide: G,
+        deadline: Instant,
+        (table_mb, proofs_mb): (usize, usize),
+        observer: O,
+        threads: usize,
+    ) -> Result<Dfpn<G, O>, TryReserveError> {
         let started = Instant::now();
         Ok(Dfpn {
             attacker: root.turn(),
             guide,
-            table: Table::new(table_mb)?,
-            proofs: Proofs::new(proofs_mb)?,
+            store: Arc::new(Store::new((table_mb, proofs_mb), threads)?),
             path: Vec::new(),
             attack_history: vec![0; 7 * 64],
             defense_history: vec![0; 7 * 64],
@@ -201,7 +227,6 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
             repetitions: [0; 16],
             budget: Budget::new(deadline),
             full: false,
-            mates_kept: true,
             seed: 0,
             started,
             next_progress: started + PROGRESS_EVERY,
@@ -213,14 +238,34 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
             evals: 0,
             expansions: 0,
             root_numbers: None,
+            together: threads > 1,
+            flushed_nodes: 0,
+            flushed_evals: 0,
+            flushed_expansions: 0,
+            puts: 0,
         })
+    }
+
+    /// The shared table.
+    fn table(&self) -> &Table {
+        &self.store.table
+    }
+
+    /// The shared proofs.
+    fn proofs(&self) -> &Proofs {
+        &self.store.proofs
+    }
+
+    /// Whether the proofs still keep mates in one (`drop_mates`).
+    fn mates_kept(&self) -> bool {
+        self.store.mates_kept.load(Relaxed)
     }
 
     /// Perturbs the search's tie-breaks: among children with equal deciding
     /// numbers and equal history, the seed picks one by a hash of its
     /// position. 0 leaves every tie as it was.
     pub fn set_seed(&mut self, seed: u64) {
-        self.seed = seed.wrapping_mul(0xD1B5_4A32_D192_ED03);
+        self.seed = seed.wrapping_mul(together::SEED_SPREAD);
         self.guide.set_seed(self.seed);
     }
 

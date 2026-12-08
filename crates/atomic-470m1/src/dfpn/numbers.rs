@@ -190,8 +190,15 @@ fn tie(hash: u64, seed: u64) -> u64 {
 }
 
 /// Combines the children: the position's value, the child to search, and the
-/// second-best child's deciding number.
-pub(super) fn combine(children: &[Child], attacking: bool, seed: u64) -> (Value, usize, u32) {
+/// second-best child's deciding number, each child's deciding number as
+/// `seen` sees it from its own (`crowded`); the other numbers are summed as
+/// they are.
+pub(super) fn combine(
+    children: &[Child],
+    attacking: bool,
+    seed: u64,
+    mut seen: impl FnMut(&Child, u32) -> u32,
+) -> (Value, usize, u32) {
     let mut best_score = 0;
     let mut best_tie = 0;
     let mut best = 0;
@@ -213,6 +220,13 @@ pub(super) fn combine(children: &[Child], attacking: bool, seed: u64) -> (Value,
             (numbers.disproof, numbers.proof)
         };
         sum = sum.saturating_add(summed);
+        // A child seen no cheaper than it is, already dearer than the second
+        // best, can be neither: it needs no look.
+        let deciding = if deciding > second {
+            deciding
+        } else {
+            seen(child, deciding)
+        };
         // Ties go to the move with more history, then to the seed's pick.
         let child_tie = tie(child.hash, seed);
         if deciding < first
@@ -308,4 +322,24 @@ pub(super) fn widen(second: u32) -> u32 {
     } else {
         capped(second + 1 + second / 8)
     }
+}
+
+/// A deciding number grown by `SPREAD` percent for
+/// each of `busy` threads searching below its position, as Kaneko's virtual
+/// numbers count them (2010), and kept below infinity, which would read as
+/// settled. A settled position's stays as it is.
+pub(super) fn crowd(deciding: u32, busy: u16) -> u32 {
+    if busy == 0 || deciding == 0 || deciding >= INFINITY {
+        return deciding;
+    }
+    let each = (u64::from(deciding) * super::together::SPREAD)
+        .div_ceil(100)
+        .max(1);
+    let crowded = u64::from(deciding) + each * u64::from(busy);
+    crowded.min(u64::from(INFINITY - 1)) as u32
+}
+
+/// A position's slot among the threads' marks (`Store::busy`).
+pub(super) fn busy_slot(hash: u64) -> usize {
+    (hash >> (64 - super::together::BUSY_BITS)) as usize
 }

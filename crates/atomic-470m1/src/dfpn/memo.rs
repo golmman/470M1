@@ -46,10 +46,10 @@ pub struct Memo {
 }
 
 impl Memo {
-    /// A memo of at most `megabytes`, rounded down to a power of two of
+    /// A memo of at most `bytes`, rounded down to a power of two of
     /// entries; `None` for zero or when the memory cannot be had.
-    pub fn new(megabytes: usize) -> Option<Memo> {
-        let bytes = megabytes.checked_mul(1 << 20)? / size_of::<Entry>();
+    pub fn new(bytes: usize) -> Option<Memo> {
+        let bytes = bytes / size_of::<Entry>();
         if bytes == 0 {
             return None;
         }
@@ -65,9 +65,14 @@ impl Memo {
         })
     }
 
+    /// The memo's actual size in bytes.
+    pub fn bytes(&self) -> usize {
+        self.entries.len() * size_of::<Entry>()
+    }
+
     /// The memo's actual size in whole megabytes.
     pub fn mb(&self) -> usize {
-        (self.entries.len() * size_of::<Entry>()) >> 20
+        self.bytes() >> 20
     }
 
     /// A position's cached value and dot, counting the lookup.
@@ -122,7 +127,7 @@ mod tests {
 
     #[test]
     fn an_exact_hash_hits_and_a_collision_does_not() {
-        let mut memo = Memo::new(1).expect("1 MB");
+        let mut memo = Memo::new(1 << 20).expect("1 MB");
         assert_eq!(memo.mb(), 1);
         memo.insert(0x1234, 7, 1.5);
         assert_eq!(memo.get(0x1234), Some((7, 1.5)));
@@ -134,7 +139,7 @@ mod tests {
 
     #[test]
     fn zero_is_the_empty_sentinel() {
-        let mut memo = Memo::new(1).expect("1 MB");
+        let mut memo = Memo::new(1 << 20).expect("1 MB");
         memo.insert(0, 9, 9.0);
         assert_eq!(memo.get(0), None);
         assert_eq!(memo.stats().hits, 0);

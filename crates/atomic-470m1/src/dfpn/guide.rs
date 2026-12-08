@@ -62,6 +62,10 @@ pub trait Guide {
     fn memo(&self) -> Option<MemoStats> {
         None
     }
+
+    /// A helper thread's guide: the same read-only data shared, a fresh copy
+    /// of everything mutable, including a memo of the same size.
+    fn helper(&self) -> Self;
 }
 
 /// The hand-crafted evaluation, cheap.
@@ -69,6 +73,10 @@ pub trait Guide {
 pub struct Hand;
 
 impl Guide for Hand {
+    fn helper(&self) -> Self {
+        *self
+    }
+
     fn step(
         &mut self,
         pos: &Position,
@@ -101,6 +109,10 @@ impl Guide for Hand {
 pub struct NoGuide;
 
 impl Guide for NoGuide {
+    fn helper(&self) -> Self {
+        *self
+    }
+
     fn step(
         &mut self,
         _pos: &Position,

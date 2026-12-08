@@ -230,6 +230,15 @@ bounded!(
     "needs a positive integer"
 );
 
+/// The search threads sharing one table; 1 repeats the one-thread search.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) struct Threads(pub usize);
+bounded!(
+    Threads(usize),
+    Ranged(atomic_470m1::proofs::MAX_THREADS, ""),
+    "needs a positive integer"
+);
+
 /// Where `line --pgn` stops the tree, in attacker moves.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(crate) struct Until(pub u32);

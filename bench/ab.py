@@ -43,7 +43,7 @@ def parse(argv):
                         metavar=("NAME", "ARGS"), default=[])
     parser.add_argument("--cells", nargs="+", required=True)
     parser.add_argument("--repeats", type=int, default=10)
-    parser.add_argument("--cpu", type=int, default=1)
+    parser.add_argument("--cpu", default="1", help="taskset CPU list, e.g. 1, 0-3, 0,2")
     parser.add_argument("--out")
     args = parser.parse_args(argv)
     if len(args.side) < 2:

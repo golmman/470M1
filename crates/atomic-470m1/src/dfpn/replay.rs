@@ -31,7 +31,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
             // The moves first, their table reads started, as `children` does.
             let mut moves = std::mem::take(&mut self.scratch);
             moves.clear();
-            let filtering = self.table.filtering();
+            let filtering = self.table().filtering();
             for &m in passed.pseudo_legal().as_slice() {
                 if mover.plain(m) || !mover.legal(m) {
                     continue;

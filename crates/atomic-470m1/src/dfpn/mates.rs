@@ -74,7 +74,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
 
     /// A mate in one, once the proofs have dropped them and keep none.
     pub(super) fn dropped_mate(&self, pos: &Position) -> Option<Move> {
-        if self.mates_kept {
+        if self.mates_kept() {
             None
         } else {
             self.mate_in_one(pos)

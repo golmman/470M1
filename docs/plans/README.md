@@ -15,37 +15,35 @@ checkers ([`product.md`](../product.md)).
 
 ## Where we are
 
-As of the 2026-12-07 re-read (`guided` plan 20). This is the same Apple VM
-with 4 KB pages as plan 19, so the headline compares with plan 19's 1.11x.
+As of the 2026-12-08 re-read (`parallel` plan 1), re-baselined because this
+is a 4-core container: the same binary that read 1.0477 on the 1-core one
+reads 1.0407 here, and the goal score, last read six plans ago on another
+host, reads 1.0124.
 
 | Score | Now | Before | Target |
 | --- | --- | --- | --- |
-| **Headline: one thread, defaults** (macOS VM) | **1.0477x** provari's time, 20/20 proved | 1.1056x (plan 19) | below 1.0x |
-| Goal: provari at its best (M1) | 1.52x, 19/24 proved | 2.28x, 15/24 (`guided` plan 8) | 0.5x or less |
+| **Headline: one thread, defaults** (4-core VM) | **1.0407x** provari's time, 20/20 proved | 1.0477x (plan 20, 1-core VM) | below 1.0x |
+| Goal: provari at its best (M1) | 1.0124x, 21/24 proved | 1.52x, 19/24 (`guided` plan 9) | 0.5x or less |
+| Not a default yet: `470MI --threads 4` | 0.386x provari's best, 21/24 | — | — |
 
-In plain words: with default settings `470MI` now takes about 1.05 times as
-long as provari on one thread and proves all 20 positions provari proves. The
-table and proof pages are no longer written before the search starts, which
-took about 5 ms off every run; the shortest positions gained about a third of
-their time, the long ones barely moved. The search itself is unchanged: the
-same positions, the same proof lengths, the same trees. Where our search does
-more work, it is still mostly because it settles on longer mates, not because
-it looks at more positions. Every claimed win passed both checkers. Plan 21
-changed no product code: it turned the measuring scripts into tested tools.
-Read with them, removing the longer-mate extra work alone would bring the
-number to about 1.01, not below 1.0. Plan 22 explained the longer mates: the
-search matches the reference's policy and numbers and first differs only where
-two moves are exactly tied, which the move generator's order settles; a
-model-path order alignment made the search slower (1.0907) and was reverted.
+In plain words: `470MI` can now search one position with several threads
+that share what they learn, as provari does. With `--threads 4` it takes
+0.39 times provari's time on the goal positions, below the goal of 0.5, and
+0.92 times provari's own 4-thread time. Every claimed win passed both
+checkers, and one-thread runs are unchanged to the byte. Threads are still
+off by default, so the scores above do not count yet. One position sometimes
+stalls with 4 threads (no win in 10 s in 4 of 28 runs); a default must not.
 
 ## Waiting for you
 
 - **Goal (question 1): should `470MI` use all of the machine's cores by
-  default once threads work?** Recommendation: yes. Runs with defaults would
-  then vary a little from run to run, and every win would still pass both
-  checkers; one-thread runs stay exactly repeatable, and the single-thread
-  score would run `470MI` set to one thread. If you say nothing, threads
-  stay off by default and the switch waits for your yes.
+  default once threads work?** Threads work now (`--threads 4`: 0.386x).
+  Recommendation: yes, after one short plan that fixes the position that
+  stalls at 4 threads. Runs with defaults would then vary a little from run
+  to run, and every win would still pass both checkers; one-thread runs stay
+  exactly repeatable, and the single-thread score would run `470MI` set to
+  one thread. If you say nothing, threads stay off by default, plan 2
+  studies the stall, and the switch waits for your yes.
 - **Goal (question 2): keep measuring the goal against provari on one
   thread?** provari itself runs about 2.2 times faster on 4 threads, but its
   4-thread times varied too much to count (plan 8), so the goal compares
@@ -92,7 +90,7 @@ model-path order alignment made the search slower (1.0907) and was reverted.
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
 | [`guided`](guided/initiative.md) | `beat-provari` | parked 2026-12-07 at 1.0477x (macOS VM); re-entry: a length-capped first pass (`PD23`) |
-| [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | open 2026-12-07: [plan1](parallel/plan1.md) drafted, threads opt-in; two Goal questions |
+| [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | open: plan1 done, `--threads 4` 0.386x opt-in ([report1](parallel/report1.md)); question 1 open |
 
 ## Milestone map
 

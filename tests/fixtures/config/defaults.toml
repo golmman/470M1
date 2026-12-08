@@ -17,6 +17,7 @@ json = false
 data_digest = false
 seed = 0
 # evals: absent — no evaluation limit
+threads = 1
 
 [check]
 workers = 1

@@ -53,7 +53,7 @@ never `dyn`.
 | `Budget` | when to stop: deadline, evaluation limit, external stop | value checked at the existing clock ticks; shared stop flag for threads |
 | `Observer` | progress events for logs | called only at clock ticks with a `Progress` snapshot; search never formats text |
 | `ProofSource` | winning move per position for encoding | trait over the proof table, the store or a file (`format::encode` already takes a closure) |
-| `ProofTable` | proven entries `(key, limit) -> (move, length, limit)` | single-threaded today; shared variant for `parallel`; persistent backing for `proof-db` |
+| `ProofTable` | proven entries `(key, limit) -> (move, length, limit)` | shared by threads when `--threads > 1` (parallel plan 1, stretch versions); persistent backing for `proof-db` |
 | `Config` | typed, validated settings per command | built by app (`PD9`), passed by value; no globals |
 | errors | typed failure per layer | enum per layer; app maps to exit codes (`PD10`) |
 
@@ -94,29 +94,26 @@ prover at `crates/atomic-470m1/src/`, checker at `crates/atomic-470m1-check/src/
 
 | Module | Size | Layer | Conformance |
 | --- | ---: | --- | --- |
-| `dfpn/` | 18 files, ≤ 9.6 KB each | search | conforming (plan 14): `solve`, `mid`, `expand`, `evaluate`, `simulate`, `replay`, `mates`, `record`, `memory`, `memo`, `numbers`, `tick`, and the seams `guide`, `model_guide` (with its `grade`), `budget`, `tests`; `ModelGuide` moved out of `guide` to keep the files small |
+| `dfpn/` | 22 files, ≤ 10 KB of code each | search | conforming (plan 14; threads: parallel plan 1): `solve`, `mid`, `expand`, `evaluate`, `simulate`, `replay`, `mates`, `record`, `memory`, `memo`, `numbers`, `tick`, `store`, `together`, `spread`, `pause`; seams `guide`, `model_guide` (+ `grade`), `budget`; `tests` |
 | `guide/` | 17 files, ≤ 8.9 KB each | search | conforming (guided plans 1, 11): `model`, `nnue/{mod,format,shared,board,inputs,threats,accumulator,rows,update,transform,stacks,kernel_tests}`, `nnue/avx2/{mod,layer,dense}` |
 | `moves/` | 9 files, ≤ 6.4 KB each | rules | conforming (plan 6): `mod` (`Mover`, construction, `check_squares`), `rules`, `check`, `exposure`, `threat`, `explosion`, `material`, `map`, `tests` |
 | `format/` | 9 files, ≤ 9.6 KB each | proof | conforming (plan 6): `mod` (public surface, `Header`, `Strategy`), `error`, `source`, `order`, `walk`, `encode`, `decode`, `jsonl`, `tests`; `save` moved to `app::write` |
 | `atomic-470m1-check` | 11 files, ≤ 7.2 KB each | checker | conforming (plan 7): `lib` (docs, `VERSION`, `FIELDS`), `error`, `limits`, `run`, `compact`, `jsonl`, `rules`, `checker`, `walk/mod`, `walk/prove`, `tests`; surface is `CheckOptions`, `check_paths`, `check_proof`, `Error`, `Rejection` |
 | `app/` | — | app | conforming: `cli` (clap), `values`, `config`, `log`, `error`, `write`, `commands/{prove,check,line,bench}` |
-| `table.rs`, `proofs.rs`, `lines.rs`, `board.rs` | 17–18 KB | — | — |
+| `table/` | 3 files + tests, ≤ 9.8 KB | search | conforming (parallel plan 1): `mod`, `filter`, `pages` |
+| `proofs/` | 3 files + tests, ≤ 9.0 KB | search | conforming (parallel plan 1): `mod`, `entry`, `shared` (stretch locks) |
+| `lines.rs`, `board.rs` | 17–18 KB | — | — |
 | `main.rs` | ≤ 10 KB | app | entry only: parse, dispatch, print the error, exit |
 | `progress.rs`, `eval.rs`, `search.rs`, `types.rs`, `lib.rs`, `walk.rs`, `clock.rs` | ≤ 10 KB | — | conforming; `search.rs` is a reference baseline, unused by the CLI |
 
-Cross-cutting gaps: library `String` errors are retired — every layer has
-its own error enum with `Display` and `std::error::Error` (plan 3).
+Every layer has its own error enum (plan 3).
 Progress logging exists (plan 4): `Dfpn<G: Guide = Hand, O: Observer = Noop>`
 samples a `Progress` at its 1 s wall tick, and `app::log` alone formats it for
 stderr. Three seams are built (plan 5): `Guide` (a trait, monomorphised;
 `Hand` and `NoGuide`), `Budget` (a value: deadline, node and evaluation
 limits, move limit, stop flag) and `ProofSource` (a trait over a closure or a
 table; `walk`/`encode` keep their closure signature through `Closure`). The
-proof table itself is still single-threaded.
+table and the proof table are shared under `--threads N` (parallel plan 1).
 Eleven panic-like sites remain outside tests, all
 `expect("invariant: ...")`: `board` 3, `moves` 6, `check` 1,
-`app/commands/bench` 1. The twelfth was the panicking `Dfpn::new`, which
-plan 3 removed; the old "~90" counted test code.
-
-The `foundation` splits are complete: `main` is `app`, the prover trees are
-`dfpn`/`moves`/`format`, and the checker is its own crate with the cut above.
+`app/commands/bench` 1.

@@ -7,7 +7,7 @@ use clap::{Args, Parser, Subcommand};
 
 use crate::app::log::Level;
 use crate::app::values::{
-    Evals, Guide, Megabytes, MemoMegabytes, Repeats, Seconds, Until, Workers,
+    Evals, Guide, Megabytes, MemoMegabytes, Repeats, Seconds, Threads, Until, Workers,
 };
 
 const AFTER_HELP: &str = "\
@@ -102,6 +102,9 @@ pub(crate) struct ProveArgs {
     /// stop after N child evaluations
     #[arg(long, value_name = "N", allow_hyphen_values = true)]
     pub(crate) evals: Option<Evals>,
+    /// search threads sharing one table; 1 repeats exactly
+    #[arg(long, value_name = "N", allow_hyphen_values = true)]
+    pub(crate) threads: Option<Threads>,
 }
 
 #[derive(Args)]

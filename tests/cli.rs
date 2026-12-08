@@ -109,6 +109,8 @@ fn prove_flags_land_in_config() {
         (&["--json"], "json", serde_json::json!(true)),
         (&["--seed", "7"], "seed", serde_json::json!(7)),
         (&["--evals", "1000"], "evals", serde_json::json!(1000)),
+        (&["--threads", "2"], "threads", serde_json::json!(2)),
+        (&["--threads", "1"], "threads", serde_json::json!(1)),
     ];
     for (flags, key, want) in cases {
         let mut args = vec!["prove", CORE];
@@ -199,6 +201,11 @@ fn bad_flag_values_are_usage_errors() {
         (&["prove", CORE, "--memo", "1048577"], "--memo"),
         (&["prove", CORE, "--seed", "x"], "--seed"),
         (&["prove", CORE, "--evals", "0"], "--evals"),
+        (&["prove", CORE, "--threads", "0"], "--threads"),
+        (&["prove", CORE, "--threads", "65"], "--threads"),
+        (&["prove", CORE, "--threads", "x"], "--threads"),
+        (&["prove", CORE, "--threads", "-1"], "--threads"),
+        (&["prove", CORE, "--threads", "1.5"], "--threads"),
         (&["check", M2, "--workers", "0"], "--workers"),
         (&["check", M2, "--workers", "1025"], "--workers"),
         (&["check", M2, "--seconds", "NaN"], "--seconds"),
@@ -433,4 +440,53 @@ fn garbage_never_panics() {
         assert!((1..=3).contains(&code), "{args:?}: {code} {stderr}");
         assert!(!stderr.contains("panicked"), "{args:?}: {stderr}");
     }
+}
+
+/// A threaded search's proof is accepted by our checker.
+#[test]
+fn threads_prove_and_the_proofs_check() {
+    let quick: &[&str] = &[
+        "6rk/8/8/8/8/8/8/6QK w - - 0 1",
+        "rnbq1b1r/pp1p1kpp/2p1pp1n/8/3PP1P1/2N2N2/PPP2P1P/R1BQKB1R w KQ - 0 1",
+    ];
+    for fen in quick {
+        let path = format!("{}/threads-{}.pvr", env!("CARGO_TARGET_TMPDIR"), fen.len());
+        let output = run(&[
+            "prove",
+            fen,
+            "--guide",
+            "hand",
+            "--threads",
+            "4",
+            "--seconds",
+            "10",
+            "--proofs",
+            &path,
+            "--json",
+        ]);
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        assert_eq!(output.status.code(), Some(0), "{fen}: {stderr}");
+        let json = json_line(&output);
+        assert_eq!(json["found"], serde_json::json!(true), "{fen}: {json}");
+        assert_eq!(json["config"]["threads"], serde_json::json!(4));
+        let checked = run(&["check", &path]);
+        assert_eq!(checked.status.code(), Some(0), "{fen}: {checked:?}");
+        assert!(String::from_utf8_lossy(&checked.stdout).contains("\"valid\":true"));
+    }
+}
+
+/// With threads, `memo_mb` reports the plan's share (1 MB at the defaults),
+/// not one thread's floored memo.
+#[test]
+fn memo_mb_reports_the_plan_share_with_threads() {
+    if !std::path::Path::new("data/model.json").is_file()
+        || !std::path::Path::new("data/network.nnue").is_file()
+    {
+        return;
+    }
+    let output = run(&["prove", CORE, "--threads", "4", "--seconds", "10", "--json"]);
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert_eq!(output.status.code(), Some(0), "{stderr}");
+    let json = json_line(&output);
+    assert_eq!(json["memo_mb"], serde_json::json!(1), "{json}");
 }

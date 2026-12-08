@@ -11,7 +11,7 @@ use crate::app::cli::{BenchArgs, CheckArgs, LineArgs, ProveArgs};
 use crate::app::error::Error;
 use crate::app::log::Level;
 use crate::app::values::{
-    Evals, Guide, Megabytes, MemoMegabytes, Repeats, Seconds, Until, Workers,
+    Evals, Guide, Megabytes, MemoMegabytes, Repeats, Seconds, Threads, Until, Workers,
 };
 
 /// A `--config` file: one optional table per command, keys as the flags
@@ -86,6 +86,7 @@ struct ProveTable {
     data_digest: Option<bool>,
     seed: Option<u64>,
     evals: Option<Evals>,
+    threads: Option<Threads>,
 }
 
 #[derive(Deserialize)]
@@ -139,6 +140,7 @@ pub(crate) struct ProveConfig {
     pub(crate) data_digest: bool,
     pub(crate) seed: u64,
     pub(crate) evals: Option<Evals>,
+    pub(crate) threads: Threads,
 }
 
 impl Default for ProveConfig {
@@ -158,6 +160,7 @@ impl Default for ProveConfig {
             json: false,
             data_digest: false,
             seed: 0,
+            threads: Threads(1),
             evals: None,
         }
     }
@@ -251,6 +254,10 @@ pub(crate) fn prove(file: &ConfigFile, args: &ProveArgs, log: Level) -> ProveCon
             .or(table.and_then(|t| t.seed))
             .unwrap_or(default.seed),
         evals: args.evals.or(table.and_then(|t| t.evals)),
+        threads: args
+            .threads
+            .or(table.and_then(|t| t.threads))
+            .unwrap_or(default.threads),
     }
 }
 
@@ -335,6 +342,7 @@ mod tests {
             data_digest: false,
             seed: None,
             evals: None,
+            threads: None,
         }
     }
 

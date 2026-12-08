@@ -406,3 +406,37 @@ class DivergenceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CpuPinTests(unittest.TestCase):
+    """`--cpu` is a taskset list string passed through to `prove`."""
+
+    def test_cpu_list_string_reaches_taskset(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "log.jsonl"
+            env = dict(os.environ, STUB_LOG=str(log))
+            binary = stub(PROVE_STUB, tmp)
+            old = os.environ.copy()
+            os.environ.update(env)
+            try:
+                ab.main(["--side", "one", binary, "--side", "two", binary,
+                         "--cells", "x=FEN", "--repeats", "1", "--cpu", "0-3",
+                         "--out", str(Path(tmp) / "ab.json"), "--",
+                         "--evals", "1", "--json"])
+            finally:
+                os.environ.clear()
+                os.environ.update(old)
+            data = json.loads((Path(tmp) / "ab.json").read_text())
+            for row in data["runs"]:
+                self.assertEqual(row["cpu"], "0-3")
+                self.assertTrue(row["pinned"] or not shutil.which("taskset"))
+
+    def test_prove_records_the_cpu_list(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = stub(PROVE_STUB, tmp)
+            row = runs.prove(binary, "FEN", ["--evals", "1", "--json"],
+                             cpu="0,2")
+            self.assertEqual(row["cpu"], "0,2")
+            unpinned = runs.prove(binary, "FEN", ["--evals", "1", "--json"],
+                                  cpu=None)
+            self.assertIsNone(unpinned["cpu"])

@@ -46,8 +46,8 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
 
     /// Whether the proofs or the table may hold a child: its hash for the
     /// proofs, its key for the table.
-    fn seen(&self, hash: u64, key: u64) -> bool {
-        self.table.may_hold(hash) || (key != hash && self.table.may_hold(key))
+    pub(super) fn seen(&self, hash: u64, key: u64) -> bool {
+        self.table().may_hold(hash) || (key != hash && self.table().may_hold(key))
     }
 
     /// Starts loading what a child's scoring reads: its filter words while the
@@ -56,8 +56,8 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
         if filtering {
             self.prefetch_seen(hash, remaining);
         } else {
-            self.table.prefetch(self.key(hash, remaining));
-            self.proofs.prefetch(hash);
+            self.table().prefetch(self.key(hash, remaining));
+            self.proofs().prefetch(hash);
         }
     }
 
@@ -68,8 +68,8 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
             let key = self.key(effect.hash, remaining);
             *seen = self.seen(effect.hash, key);
             if *seen {
-                self.table.prefetch(key);
-                self.proofs.prefetch(effect.hash);
+                self.table().prefetch(key);
+                self.proofs().prefetch(effect.hash);
             }
         }
     }
@@ -77,10 +77,10 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
     /// Starts loading the filter's words for a child: for its hash, and for
     /// its key under a limit on moves.
     fn prefetch_seen(&self, hash: u64, remaining: u32) {
-        self.table.prefetch_filter(hash);
+        self.table().prefetch_filter(hash);
         let key = self.key(hash, remaining);
         if key != hash {
-            self.table.prefetch_filter(key);
+            self.table().prefetch_filter(key);
         }
     }
 
@@ -99,7 +99,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
         counter: u32,
         mates: impl FnOnce(Move) -> bool,
     ) -> Option<Value> {
-        match self.table.get(hash)? {
+        match self.table().get(hash)? {
             Known::Mate(bits) => mates(Move::from_proof_bits(bits)).then_some(Value::WON),
             Known::Open { proof, disproof } => Some(Value::open(Numbers { proof, disproof })),
             Known::Refuted { cycle, from } => {
@@ -140,25 +140,28 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
                 from: if value.fifty { counter } else { 0 },
             }
         };
-        self.table.put(hash, known, work);
+        self.table().put(hash, known, work);
+        self.puts += usize::from(self.together);
         self.refresh_filter();
     }
 
-    /// Rebuilds the table's filter once it is stale.
+    /// Rebuilds the table's filter once it is stale; together, the threads
+    /// count their entries now and then, and `tick_together` rebuilds it or
+    /// drops it.
     #[inline(always)]
     pub(super) fn refresh_filter(&mut self) {
-        if self.table.filter_is_stale() {
-            self.table
-                .rebuild_filter(self.proofs.keys(), self.proofs.taken());
+        if !self.together && self.table().filter_is_stale() {
+            self.table()
+                .rebuild_filter(self.proofs().keys(), self.proofs().taken());
         }
     }
 
     /// The shortest proof of a position that holds at this counter.
     pub(super) fn proof_at(&self, hash: u64, counter: u32) -> Option<Proof> {
-        if !self.table.may_hold(hash) {
+        if !self.table().may_hold(hash) {
             return None;
         }
-        self.proofs.get(hash, counter)
+        self.proofs().get(hash, counter)
     }
 }
 
@@ -308,6 +311,24 @@ mod tests {
         // The auto path leaves the proof guarantee intact; the explicit one
         // is a gate and may trade it for a larger memo.
         assert!(plan(192, 90, None).proofs_mb >= 90);
+    }
+
+    #[test]
+    fn threads_count_proofs_per_thread_and_keep_the_split() {
+        // At most four threads at 10 s need no more than the proofs' own
+        // share of 192 MB: the split and the 1 MB memo stay as one thread's.
+        for threads in 1..=4 {
+            let needed = proofs_needed(Some(10.0), None) * threads;
+            assert_eq!(split(192, needed), (128, 64), "{threads}");
+            assert_eq!(plan(192, needed, None), plan_of(128, 63, 1), "{threads}");
+        }
+        // The per-thread memo is the plan's share divided: 1 MB over four
+        // threads is 256 KB each.
+        for (threads, bytes) in [(1, 1 << 20), (2, 1 << 19), (4, 1 << 18)] {
+            let mb = plan(192, proofs_needed(Some(10.0), None) * threads, None).memo_mb;
+            assert_eq!(mb, 1);
+            assert_eq!((mb << 20) / threads, bytes);
+        }
     }
 
     #[test]

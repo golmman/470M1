@@ -176,6 +176,8 @@ class Runner:
                         "--seed", str(self.o.candidate_seed)]
         if self.o.candidate_evals:
             command += ["--evals", str(self.o.candidate_evals)]
+        if self.o.candidate_threads is not None:
+            command += ["--threads", str(self.o.candidate_threads)]
         if proofs:
             command += ["--proofs", proofs]
         if self.o.candidate_bundled:
@@ -372,6 +374,7 @@ def env_record(o: argparse.Namespace, digests: dict) -> dict:
         "candidate_bundled": o.candidate_bundled,
         "candidate_defaults": o.candidate_defaults,
         "candidate_grade": o.candidate_grade,
+        "candidate_threads": o.candidate_threads,
         "digests": digests,
         "cwd": os.getcwd(),
     }
@@ -885,6 +888,7 @@ def args() -> argparse.Namespace:
                         help="run the candidate with no --guide/--seed/"
                              "--model/--network (needs --candidate-bundled)")
     parser.add_argument("--candidate-evals", type=int, default=None)
+    parser.add_argument("--candidate-threads", type=int, default=None)
     parser.add_argument("--expect-set-sha256", default=None)
     parser.add_argument("--expect-provari-sha256", default=None)
     parser.add_argument("--expect-candidate-sha256", default=None)

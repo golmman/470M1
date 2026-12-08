@@ -30,7 +30,9 @@ pub(crate) fn run(file: &ConfigFile, args: &ProveArgs, log: Level) -> Result<Sta
             "--data-digest needs --json: the digests are JSON fields".into(),
         ));
     }
-    let needed = dfpn::proofs_needed(config.seconds.map(|s| s.0), None);
+    let threads = config.threads.0;
+    // The proofs are counted per thread, as each keeps its own candidates.
+    let needed = dfpn::proofs_needed(config.seconds.map(|s| s.0), None) * threads;
     // The guide is a type parameter of the search, not a value it branches on:
     // each arm monomorphises the same body. Only the learned guide takes a
     // memo from the proof share; the hand guide and the control keep the
@@ -38,11 +40,11 @@ pub(crate) fn run(file: &ConfigFile, args: &ProveArgs, log: Level) -> Result<Sta
     match config.guide {
         Guide::Hand => {
             let memory = dfpn::split(config.memory.0, needed);
-            prove_with(dfpn::Hand, &config, args, None, memory)
+            prove_with(dfpn::Hand, &config, args, None, memory, 0)
         }
         Guide::None => {
             let memory = dfpn::split(config.memory.0, needed);
-            prove_with(dfpn::NoGuide, &config, args, None, memory)
+            prove_with(dfpn::NoGuide, &config, args, None, memory, 0)
         }
         Guide::Model => {
             let (model, network) = data::load(&config)?;
@@ -56,27 +58,40 @@ pub(crate) fn run(file: &ConfigFile, args: &ProveArgs, log: Level) -> Result<Sta
                 None
             };
             let memory = dfpn::plan(config.memory.0, needed, config.memo.map(|memo| memo.0));
+            // Each thread's helper memo gets its share of the plan's memo.
+            let memo_bytes = prev_power_of_two((memory.memo_mb << 20) / threads);
             let guide = dfpn::ModelGuide::new(model, network)
                 .with_grade(config.grade)
-                .with_memo(memory.memo_mb);
+                .with_memo_bytes(memo_bytes);
             prove_with(
                 guide,
                 &config,
                 args,
                 digests,
                 (memory.table_mb, memory.proofs_mb),
+                memory.memo_mb,
             )
         }
     }
 }
 
+/// The largest power of two not above `bytes`, or 0.
+fn prev_power_of_two(bytes: usize) -> usize {
+    if bytes == 0 {
+        0
+    } else {
+        1 << (usize::BITS - 1 - bytes.leading_zeros())
+    }
+}
+
 /// `run`'s body, for one guide: the search and the proof it writes.
-fn prove_with<G: dfpn::Guide>(
+fn prove_with<G: dfpn::Guide + Send>(
     guide: G,
     config: &config::ProveConfig,
     args: &ProveArgs,
     digests: Option<(String, String)>,
     (table, proof_mb): (usize, usize),
+    plan_memo_mb: usize,
 ) -> Result<Status, Error> {
     let shown = config_value(config)?;
     let grade = guide.grades();
@@ -96,8 +111,15 @@ fn prove_with<G: dfpn::Guide>(
     };
     let mut logger = Logger::new(config.log, "prove");
     logger.debug(&format!("searching {}", args.fen));
-    let mut search = dfpn::Dfpn::try_new(&root, guide, deadline, (table, proof_mb), &mut logger)
-        .map_err(Error::Memory)?;
+    let mut search = dfpn::Dfpn::try_with_threads(
+        &root,
+        guide,
+        deadline,
+        (table, proof_mb),
+        &mut logger,
+        config.threads.0,
+    )
+    .map_err(Error::Memory)?;
     search.set_seed(config.seed);
     if let Some(evals) = config.evals {
         search.set_eval_limit(evals.0);
@@ -152,9 +174,10 @@ fn prove_with<G: dfpn::Guide>(
     let (nodes, evals, root_numbers) = (search.nodes, search.evals, search.root_numbers);
     let memo = search.memo_stats();
     drop(search);
-    let (memo_mb, memo_hits, memo_lookups) =
-        memo.map_or((0, 0, 0), |stats| (stats.mb, stats.hits, stats.lookups));
-    result["memo_mb"] = json!(memo_mb);
+    // `memo_mb` reports the plan's share regardless of threads; the
+    // counters stay thread 0's own.
+    let (memo_hits, memo_lookups) = memo.map_or((0, 0), |stats| (stats.hits, stats.lookups));
+    result["memo_mb"] = json!(plan_memo_mb);
     result["memo_hits"] = json!(memo_hits);
     result["memo_lookups"] = json!(memo_lookups);
     logger.info(&log::summary_message(mate, nodes, evals));

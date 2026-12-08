@@ -141,7 +141,7 @@ def main(argv=None):
     parser.add_argument("--write")
     parser.add_argument("--repeat", nargs="+")
     parser.add_argument("--guide")
-    parser.add_argument("--cpu", type=int, default=1)
+    parser.add_argument("--cpu", default="1", help="taskset CPU list, e.g. 1, 0-3, 0,2")
     parser.add_argument("--out")
     args = parser.parse_args(argv)
     if not args.expect and not args.repeat:

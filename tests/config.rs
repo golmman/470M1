@@ -142,6 +142,7 @@ fn every_toml_key_lands_in_config() {
         ("prove", "data_digest", "data_digest = true", json!(true)),
         ("prove", "seed", "seed = 7", json!(7)),
         ("prove", "evals", "evals = 500", json!(500)),
+        ("prove", "threads", "threads = 3", json!(3)),
         ("check", "workers", "workers = 2", json!(2)),
         ("check", "seconds", "seconds = 5.0", json!(5.0)),
         ("check", "compact_only", "compact_only = true", json!(true)),
@@ -231,6 +232,11 @@ fn bad_toml_values_are_usage_errors() {
         ("prove", "json", "json = \"yes\""),
         ("prove", "seed", "seed = -1"),
         ("prove", "evals", "evals = 0"),
+        ("prove", "threads", "threads = 0"),
+        ("prove", "threads", "threads = 65"),
+        ("prove", "threads", "threads = -1"),
+        ("prove", "threads", "threads = 1.5"),
+        ("prove", "threads", "threads = \"x\""),
         ("check", "workers", "workers = 0"),
         ("check", "seconds", "seconds = 0"),
         ("check", "compact_only", "compact_only = \"yes\""),
@@ -272,6 +278,14 @@ fn flag_beats_file_beats_default() {
     assert_eq!(config["memory"], json!(64));
     let config = effective("prove", None, &[]);
     assert_eq!(config["memory"], json!(192));
+
+    let file3 = toml("prove-threads-3", "[prove]\nthreads = 3\n");
+    let config = effective("prove", Some(&file3), &["--threads", "2"]);
+    assert_eq!(config["threads"], json!(2));
+    let config = effective("prove", Some(&file3), &[]);
+    assert_eq!(config["threads"], json!(3));
+    let config = effective("prove", None, &[]);
+    assert_eq!(config["threads"], json!(1));
 
     let file64 = toml("check-64", "[check]\nseconds = 64\n");
     let config = effective("check", Some(&file64), &["--seconds", "128"]);
@@ -347,7 +361,7 @@ fn prove_defaults_with_no_flags_at_all() {
     // A mate in 1 finishes at once in text mode; the `config:` line is the
     // defaults table, spelled out.
     const MATE1: &str = "6rk/8/8/8/8/8/8/6QK w - - 0 1";
-    const WANT: &str = "config: data_digest=false evals=none grade=false guide=model json=false log=info memo=none memory=192 model=data/model.json network=data/network.nnue proofs=none seconds=none seed=0";
+    const WANT: &str = "config: data_digest=false evals=none grade=false guide=model json=false log=info memo=none memory=192 model=data/model.json network=data/network.nnue proofs=none seconds=none seed=0 threads=1";
     for file in [None, Some(DEFAULTS)] {
         let mut args = vec!["prove", MATE1];
         if let Some(file) = file {
@@ -387,6 +401,7 @@ fn defaults_match_the_table() {
                 ("proofs", Value::Null),
                 ("data_digest", json!(false)),
                 ("seed", json!(0)),
+                ("threads", json!(1)),
             ] {
                 assert_eq!(prove[key], want, "prove {key} {file:?}");
             }

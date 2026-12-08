@@ -6,6 +6,7 @@
 
 use super::memory::GROUP;
 use super::simulate::SIMULATION;
+use super::together::REFRESH_AFTER;
 use super::*;
 
 impl<G: Guide, O: Observer> Dfpn<G, O> {
@@ -62,8 +63,16 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
         }
         self.path.push(hash);
         let mut opened = None;
+        // Together: this thread's nodes when it last read the children.
+        let mut read = self.nodes;
         let (value, best) = loop {
-            let (value, best, second) = combine(&children, attacking, self.seed);
+            let (value, best, second) = if self.together {
+                combine(&children, attacking, self.seed, |child, d| {
+                    self.crowded(child, d)
+                })
+            } else {
+                combine(&children, attacking, self.seed, |_, d| d)
+            };
             if depth == 0 {
                 self.live_root = Some((value.numbers.proof, value.numbers.disproof));
             }
@@ -98,7 +107,16 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
             };
             let next = pos.play(children[best].m);
             debug_assert_eq!(next.hash(), children[best].hash);
+            // Together, the other threads see this one below the child while
+            // it searches there.
+            let busy = self.together.then(|| busy_slot(children[best].hash));
+            if let Some(slot) = busy {
+                self.store.busy[slot].fetch_add(1, Relaxed);
+            }
             let value = self.mid(&next, child_proof, child_disproof);
+            if let Some(slot) = busy {
+                self.store.busy[slot].fetch_sub(1, Relaxed);
+            }
             children[best].value = value;
             // A defence just proven may prove its siblings too: replay its
             // proof on each defence still open.
@@ -124,6 +142,10 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
                         sibling.value = Value::WON;
                     }
                 }
+            }
+            if self.together && !self.budget.stopped() && self.nodes - read >= REFRESH_AFTER {
+                read = self.nodes;
+                self.refresh(pos, &mut children);
             }
         };
         self.path.pop();

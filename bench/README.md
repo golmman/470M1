@@ -14,8 +14,8 @@ pinned `high200` file, the pre-registered sets and the driver.
 | `sets/guard.json` | the three historical hand-guide cells (`core`, `easy-win`, `deep-win`) |
 | `run_bench.py` | the driver: calibration, selection, rows and claims |
 | `runs.py` | shared helpers: one `prove` run with rusage, `line`, cell spec resolution |
-| `ab.py` | diagnostic A/B of binaries over cells (keep-rule A/Bs stay `run_bench.py --baseline-bin`) |
-| `identity.py` | same-tree checks: `--expect` a golden, `--repeat` a cell |
+| `ab.py` | diagnostic A/B of binaries over cells (keep-rule A/Bs stay `run_bench.py --baseline-bin`); `--cpu` is a taskset list (default `1`) |
+| `identity.py` | same-tree checks: `--expect` a golden, `--repeat` a cell; `--cpu` is a taskset list (default `1`) |
 | `golden/` | recorded trees (`tree-v1.json` = plan20 gate4 `got`, 48 searches) |
 | `census.py` | node census of a booked row (longer/wider class excess) |
 | `divergence.py` | where two proofs of a cell first disagree |
@@ -33,8 +33,9 @@ pinned `high200` file, the pre-registered sets and the driver.
 
 All four use the canonical cap 10 s and 192 MB per search, three interleaved
 repeats per cell per side, one process at a time, same session, same host.
-The candidate has no threads or tablebase flags yet, so `matched-v1` is its
-row; `goal-v1` sizes the distance in a footnote. `G11` made the learned
+The candidate takes `--candidate-threads N` (default absent: no flag); it has
+no tablebase flag, so `matched-v1` is its row; `goal-v1` sizes the distance in
+a footnote. `G11` made the learned
 guide the default, so a product row names no guide flag and uses a
 `bundled-data` binary.
 
