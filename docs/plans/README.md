@@ -35,21 +35,25 @@ and the learned guide carry most of the gap ([solo report1](solo/report1.md)).
 
 ## Waiting for you
 
+- **Direction (question 9): next, a mixed version that reads the guide's
+  data in place at start-up and copies it onto large memory pages once a
+  search runs long?** Reading in place cut our start-up from 12.7 to
+  5.1 ms but made long positions 1.9% slower; it was not adopted because
+  two runs of the same program differed by more than the limit set in
+  advance. Recommendation: yes, with a same-program check sized for the
+  short positions. If you say nothing: yes ([solo report2](solo/report2.md)).
+
 - **Direction (question 8): if reading the guide's data in place speeds
   up start-up but slows the long positions by more than 2%, keep it?** The
   later milestones are long searches; on this machine the smaller memory
   pages it reads from cost about 1.7% more time per node on one long position. Recommendation: no;
   a mixed version is sized for a later plan instead. If you say nothing:
-  no ([solo plan 2](solo/plan2.md)).
+  no ([solo plan 2](solo/plan2.md)). Plan 2 never reached this choice;
+  it matters only if the mixed version fails.
 
-- **Direction (question 7): should the next plan take the start-up data
-  read or our longer proofs first?** Our program spends about 2.9 ms of
-  each run reading the learned guide's data (worth about 0.045 on the
-  score); the longer proofs are worth up to 0.049, but two earlier plans
-  missed them. Recommendation: the start-up data read: measured, cheap, and
-  the search stays the same. If you say nothing: that
-  ([solo report1](solo/report1.md)). Applied by its default in `solo`
-  plan 2.
+- Recorded 2026-12-08 (Direction, question 7): no answer, so its default
+  held: the start-up data read before the longer proofs; it ran as
+  `solo` plan 2 ([solo report1](solo/report1.md)).
 
 - **Direction (question 6): may a cut in the fixed cost of each run count
   toward the one-thread milestone?** Both programs spend about 11 ms per run
@@ -57,13 +61,10 @@ and the learned guide carry most of the gap ([solo report1](solo/report1.md)).
   short positions. Recommendation: yes, with the long positions' score
   beside it. If you say nothing: yes ([solo plan 1](solo/plan1.md)).
 
-- **Direction (question 5): show every one-thread score split into short
-  and long positions, with the long positions' node ratio and time per node
-  beside it?** The headline mixes a fixed cost per run with search speed;
-  this host moved it 4.7% without any search change. Recommendation: yes,
-  the ruler unchanged. If you say nothing: yes, from `solo` plan 1
-  ([audit7](../audits/audit7.md), [audit8](../audits/audit8.md)). Applied
-  by its default in `solo` plan 1: the bench driver prints the split.
+- Recorded 2026-12-08 (Direction, question 5): no answer, so its default
+  held: every one-thread score is shown split into short and long
+  positions; the bench driver prints the split from `solo` plan 1
+  ([audit7](../audits/audit7.md), [audit8](../audits/audit8.md)).
 
 - Answered 2026-12-08 (Goal, question 3; Direction, question 4): keep the
   goal and work on the one-thread score next; `guided` is closed and `solo`
@@ -119,7 +120,7 @@ and the learned guide carry most of the gap ([solo report1](solo/report1.md)).
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
 | [`guided`](guided/initiative.md) | `beat-provari` | closed 2026-12-08: learned guide by default; the one-thread gap moves to `solo` ([report22a](guided/report22a.md)) |
 | [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | closed 2026-12-08: all cores by default, goal score 0.245x on 8 cores ([report3](parallel/report3.md)) |
-| [`solo`](solo/initiative.md) | `beat-provari` | open: cost table done, levers combine to 0.94 on paper; plan 2 planned: guide data read in place ([plan2](solo/plan2.md)) |
+| [`solo`](solo/initiative.md) | `beat-provari` | open: plan 2 cut start-up 7.6 ms, not adopted (same-program check missed); mixed version next ([report2](solo/report2.md)) |
 
 ## Milestone map
 

@@ -1,0 +1,22 @@
+{
+  "name": "borrow-patch",
+  "date": "2026-12-08T21:13:14+00:00",
+  "source": {
+    "rev": "HEAD",
+    "commit": "f19657593ad5448676ecdbce4f8ed760e0325683"
+  },
+  "patches": [
+    {
+      "path": "/workspace/470M1/docs/plans/solo/measurements/plan2/borrow.patch",
+      "sha256": "c9ccc6b846344b4cd8112bdc19233674b5bf20e05d913d480086b91356b10018"
+    }
+  ],
+  "features": [
+    "bundled-data"
+  ],
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "cdede11d814a5dbf2c8a86df3c4d4476056c1658ee014b458b4d27dcffdfd6f1",
+  "binary_bytes": 73796696,
+  "build_seconds": 19
+}

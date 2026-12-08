@@ -1,7 +1,7 @@
 # Initiative: `solo` — the one-thread search, faster than provari's
 
 **Serves:** `beat-provari` ([`PD26`](../../decisions.md#pd26--close-guided-open-solo)).
-**Opened:** 2026-12-08. **Status:** open; plan 1 executed, the stop rule says continue ([report1](report1.md)); plan 2 planned ([plan2](plan2.md)).
+**Opened:** 2026-12-08. **Status:** open; plan 1 executed, the stop rule says continue ([report1](report1.md)); plan 2 executed: start-up −7.6 ms, not adopted (its same-program check missed) ([report2](report2.md)).
 
 ## Goal
 
@@ -91,3 +91,4 @@ reference, set or cap change; new or retrained guide weights; checker,
 | 2026-12-08 | plan 1 | drafted: the cost table with the band split (S2); start-up cost sized as a lever; question 6 ([plan1](plan1.md)) |
 | 2026-12-08 | report 1 | S1, S2 done: per-node gap +7.3%, rules +0.061 and guide +0.048 us/node; four levers combine to 0.9385 (half 1.0111), so `solo` continues; callgrind kept as a diagnostic after its tree gate failed; question 7 ([report1](report1.md)) |
 | 2026-12-08 | plan 2 | drafted on question 7's default: the guide's weight tables read in place, tree unchanged; probe: copied tables sit on huge pages, 4 KB pages cost +1.7% per node; question 8 ([plan2](plan2.md)) |
+| 2026-12-08 | report 2 | weight tables read in place: start-up 12.70 → 5.09 ms, tree and `.pvr` bytes equal, claims 40/40; A/A 0.9942 missed gate 5 (0.004), so not adopted; diagnostic A/B 0.9081, long 1.0188; question 9: the mixed version next ([report2](report2.md)) |

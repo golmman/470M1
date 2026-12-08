@@ -53,6 +53,7 @@ sections below.
 | short, long positions | positions provari proves in under 0.2 s, or in 0.5 s or more; the short ones are mostly a fixed cost per run |
 | threads | how many processor cores one search uses at once; `--threads 1` is one core, and only one-thread runs repeat exactly |
 | host, bench host | the machine a score is measured on; scores compare only within one host. No host is fixed: each plan uses the machine it runs on (`PD19`) |
+| memory pages, large pages | the units the operating system hands memory out in: 4 KB normally, 2 MB when large; reading data spread over many small pages costs more time per node |
 | dense layers, kernels | the learned guide's last scoring step; kernels are its hand-vectorised versions for one CPU family |
 
 ## Scoreboard

@@ -1,7 +1,7 @@
 # Plan 2 — S3: read the learned guide's data in place
 
 **Item:** S3 (levers), lever 2 of [report1](report1.md) ([initiative](initiative.md)).
-**Session:** plan 2026-12-08, HEAD `7b7d186`. **Status:** planned.
+**Session:** plan 2026-12-08, HEAD `7b7d186`; executed 2026-12-08. **Status:** executed, not adopted ([report2](report2.md)).
 **Report:** `report2.md`; evidence in `measurements/plan2/`.
 
 ## Goal
