@@ -1,6 +1,6 @@
 """Tests for the reusable measurement tools (runs, ab, identity, census,
-divergence). Stub binaries are small Python scripts; no oracle, data,
-network or real 470MI build is needed.
+decompose, divergence). Stub binaries are small Python scripts; no
+oracle, data, network or real 470MI build is needed.
 
 Run by `make test`: `python3 -m unittest discover -s bench -p 'test_*.py'`.
 """
@@ -19,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import ab  # noqa: E402
 import census  # noqa: E402
+import decompose  # noqa: E402
 import divergence  # noqa: E402
 import identity  # noqa: E402
 import runs  # noqa: E402
@@ -26,6 +27,7 @@ import stress  # noqa: E402
 
 PLAN19 = HERE.parent / "docs/plans/guided/measurements/plan19"
 PLAN20 = HERE.parent / "docs/plans/guided/measurements/plan20"
+PAR_PLAN3 = HERE.parent / "docs/plans/parallel/measurements/plan3"
 
 PROVE_STUB = """#!{py}
 import json, os, sys
@@ -357,6 +359,92 @@ class CensusTests(unittest.TestCase):
             self.assertIsNone(cell["ref_first_move"])
             self.assertIsNone(cell["other_line"])
             self.assertEqual(cell["class"], "longer")
+
+
+class DecomposeTests(unittest.TestCase):
+    def test_parallel_plan3_row_bands(self):
+        out = decompose.decompose(PAR_PLAN3 / "goal-strong")
+        bands = out["bands"]
+        self.assertEqual(bands["all"]["count"], 20)
+        self.assertAlmostEqual(bands["all"]["W"], 1.0828, places=4)
+        self.assertAlmostEqual(bands["all"]["N"], 1.0156, places=4)
+        self.assertEqual(bands["short"]["count"], 7)
+        self.assertAlmostEqual(bands["short"]["W"], 1.0344, places=4)
+        self.assertEqual(bands["long"]["count"], 12)
+        self.assertAlmostEqual(bands["long"]["W"], 1.1396, places=4)
+        self.assertAlmostEqual(bands["long"]["N"], 1.0628, places=4)
+        self.assertAlmostEqual(bands["long"]["P"], 1.0727, places=4)
+
+    def _row(self, tmp, cells, rows):
+        row = Path(tmp)
+        (row / "summary.json").write_text(json.dumps({"cells": cells}))
+        (row / "results.json").write_text(json.dumps({"rows": rows}))
+        return decompose.decompose(row)
+
+    def test_ms_resolution_nulls_and_band_edges(self):
+        def cell(cid, status="claimed"):
+            return {"id": cid, "status": status,
+                    "ref": {"mate": 3}, "cand": {"mate": 4}}
+
+        def run(cid, side, wall_s, ms, nodes, found=True):
+            return {"id": cid, "side": side, "found": found,
+                    "wall_s": wall_s, "ms": ms, "nodes": nodes}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = self._row(tmp, [cell("edge-mid"), cell("edge-long"),
+                                  cell("short"), cell("skipped", "stalled")],
+                            [run("edge-mid", "ref", 0.2, 50, 100),
+                             run("edge-mid", "cand", 0.2, 60, 120),
+                             run("edge-long", "ref", 0.5, 10, 50),
+                             run("edge-long", "cand", 1.0, 30, 60),
+                             run("short", "ref", 0.19, 40, 70),
+                             run("short", "cand", 0.38, 80, 77),
+                             run("skipped", "ref", 9.0, 9000, 9)])
+            by_id = {c["id"]: c for c in out["cells"]}
+            self.assertEqual(set(by_id), {"edge-mid", "edge-long", "short"})
+            mid = by_id["edge-mid"]
+            self.assertEqual(mid["band"], "mid")  # 0.2 is not < 0.2
+            self.assertAlmostEqual(mid["W"], 1.0)
+            self.assertAlmostEqual(mid["N"], 1.2)
+            self.assertAlmostEqual(mid["S"], 1.2)
+            self.assertAlmostEqual(mid["P"], 1.0)
+            self.assertAlmostEqual(mid["ref_outside_ms"], 150.0)
+            self.assertAlmostEqual(mid["cand_outside_ms"], 140.0)
+            self.assertEqual(mid["ref_mate"], 3)
+            self.assertEqual(mid["cand_mate"], 4)
+            long = by_id["edge-long"]
+            self.assertEqual(long["band"], "long")  # 0.5 is >= 0.5
+            self.assertIsNone(long["S"])  # ref median ms 10 < 20
+            self.assertIsNone(long["P"])
+            self.assertAlmostEqual(long["W"], 2.0)
+            self.assertAlmostEqual(long["N"], 1.2)
+            short = by_id["short"]
+            self.assertEqual(short["band"], "short")
+            self.assertAlmostEqual(short["W"], 2.0)
+            bands = out["bands"]
+            self.assertEqual(bands["short"]["count"], 1)
+            self.assertEqual(bands["mid"]["count"], 1)
+            self.assertEqual(bands["long"]["count"], 1)
+            self.assertEqual(bands["all"]["count"], 3)
+            self.assertEqual(bands["all"]["timed_count"], 2)
+
+    def test_unfound_runs_do_not_feed_medians(self):
+        def cell(cid):
+            return {"id": cid, "status": "claimed",
+                    "ref": {"mate": 3}, "cand": {"mate": 4}}
+
+        def run(cid, side, wall_s, ms, nodes, found=True):
+            return {"id": cid, "side": side, "found": found,
+                    "wall_s": wall_s, "ms": ms, "nodes": nodes}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = self._row(tmp, [cell("x")],
+                            [run("x", "ref", 0.3, 40, 100),
+                             run("x", "ref", 9.9, 9000, 999, found=False),
+                             run("x", "cand", 0.6, 80, 200)])
+            c = out["cells"][0]
+            self.assertAlmostEqual(c["ref_wall_s"], 0.3)
+            self.assertAlmostEqual(c["W"], 2.0)
 
 
 class DivergenceTests(unittest.TestCase):

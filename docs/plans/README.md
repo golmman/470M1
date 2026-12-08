@@ -28,23 +28,24 @@ quarter of provari's time on the goal positions, and 0.87 times provari's
 own 8-thread time. Every claimed win passed both checkers, and one-thread
 runs are unchanged to the byte. The one-thread score rose because provari
 starts up faster on this machine: the seven positions under 0.2 s moved,
-the twelve longer ones did not (1.14 on both machines).
+the twelve longer ones did not (1.14 on both machines). On those, about
+half the gap is a larger search and half is more time per node
+([report22a](guided/report22a.md)).
 
 ## Waiting for you
 
-- **Goal (question 3): what is the next goal?** Recommendation: keep the
-  goal and return to the one-thread milestone through `guided`'s planned
-  re-entry, a length-capped first pass that must read 0.95 or less; the
-  gap is on the long positions. Alternatives: tighten the multi-thread
-  goal (but it now moves with the core count), or start the proof
-  database towards `nf3-d6`. If you say nothing: the `guided` re-entry
-  ([report3](parallel/report3.md#next-goal-proposal-goal-question-3-not-applied)).
-
-- **Direction (question 4): show every one-thread score split into short
-  and long positions?** The headline mixes start-up cost with search speed;
+- **Direction (question 5): show every one-thread score split into short
+  and long positions, with the long positions' node ratio and time per node
+  beside it?** The headline mixes a fixed cost per run with search speed;
   this host moved it 4.7% without any search change. Recommendation: yes,
-  two band numbers beside the score, the ruler unchanged. If you say
-  nothing: yes, from the next plan ([audit7](../audits/audit7.md)).
+  the ruler unchanged. If you say nothing: yes, from `solo` plan 1
+  ([audit7](../audits/audit7.md), [audit8](../audits/audit8.md)).
+
+- Answered 2026-12-08 (Goal, question 3; Direction, question 4): keep the
+  goal and work on the one-thread score next; `guided` is closed and `solo`
+  opens for it, starting with a cost table of both programs, and parks if
+  its levers cannot reach 1.0
+  ([`PD26`](../decisions.md#pd26--close-guided-open-solo)).
 
 - Recorded 2026-12-08 (Goal, question 2): no answer, so its default holds:
   the goal stays measured against provari on one thread, with the
@@ -92,14 +93,15 @@ the twelve longer ones did not (1.14 on both machines).
 | [`parity`](parity/initiative.md) | founding goal | closed 2026-11-17: as fast as provari's hand guide, 0.945 ([report5](parity/report5.md)) |
 | [`movegen`](movegen/initiative.md) | founding goal | closed 2026-11-20: own move generator, no slowdown, 1.001 ([report13](movegen/report13.md)) |
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
-| [`guided`](guided/initiative.md) | `beat-provari` | parked 2026-12-07 at 1.0477x (macOS VM); re-entry: a length-capped first pass (`PD23`) |
+| [`guided`](guided/initiative.md) | `beat-provari` | closed 2026-12-08: learned guide by default; the one-thread gap moves to `solo` ([report22a](guided/report22a.md)) |
 | [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | closed 2026-12-08: all cores by default, goal score 0.245x on 8 cores ([report3](parallel/report3.md)) |
+| [`solo`](solo/initiative.md) | `beat-provari` | open 2026-12-08: plan 1, the cost table, not yet drafted |
 
 ## Milestone map
 
 | Milestone | Planned initiatives (`PD4`) |
 | --- | --- |
-| `beat-provari` | `foundation` -> `guided` (learned guide, then default `G11`), at `N = 1`; best provari via `G12` (`PD16`), no re-pin (`PD17`); `guided` parked (`PD23`) |
+| `beat-provari` | `foundation` -> `guided` (learned guide, default `G11`; closed) -> `solo` (`PD26`), at `N = 1`; best provari via `G12` (`PD16`), no re-pin (`PD17`) |
 | `proof-db` | `proof-db` |
 | `nf3-d6` | `parallel` (shared-table threads, closed 2026-12-08; also the goal score), then an openings initiative on `parallel` + `proof-db` |
 | `start` | continues `nf3-d6` |

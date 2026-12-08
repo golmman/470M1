@@ -31,6 +31,7 @@ binds only that initiative.
 | PD23 | Direction | Park `guided`, `parallel` next | `guided` parked at 1.0477, not closed; plan 23 dropped; one re-entry plan (length-capped first pass, bar `<= 0.95`); amends `PD4` |
 | PD24 | Goal | All cores by default | `prove` defaults to the machine's available cores; `--threads 1` stays exact and names every one-thread instrument and row; the `18985` detour is the search's, outside `parallel` |
 | PD25 | Goal | The goal ruler stays `m1t` | question 2's default: the multi-thread score keeps provari's one-thread best as its reference; the equal-threads lines are shown beside it, never as the score |
+| PD26 | Goal, Direction | Close `guided`, open `solo` | the goal stays (question 3); `guided` closed, its milestone gates moved to `solo`, which measures where the one-thread run loses before any lever and parks if its levers cannot reach 1.0; supersedes `PD23`'s re-entry, amends `PD4` |
 
 ## PD1 — Reference and goal metric
 
@@ -386,6 +387,29 @@ hosts), 0.8667 against `m8t`.
 **Consequences.** A later answer from the owner supersedes this entry
 with a new one. Whether the ruler should fix a core count is part of the
 next-goal question (report 3, option b).
+
+## PD26 — Close `guided`, open `solo`
+
+**Resolution (2026-12-08).** Owner answers after `parallel`'s closure:
+question 3 (Goal), keep the goal and work on the one-thread milestone next;
+question 4 (Direction), close `guided` and open `solo` for it. `guided`
+closes with its goal partly met: the port and the default are done, and its
+gates 3 and 4 (the milestone) move to `solo` unchanged. The closure cites
+audits 5 and 6, run on the same tree that day, and runs only the workflow
+audit (audit 8): a one-time exception to the closure rule in
+[`workflow.md`](workflow.md#initiatives). `solo`'s first plan changes no
+product code and builds a cost table of both programs on one host; if its
+levers cannot together reach below 1.0, `solo` parks and `proof-db` is
+recommended.
+**Why.** Split from the booked rows, the 12 long positions read 1.14 on
+three hosts: a node ratio of 1.06–1.08 times a time per node of 1.06–1.08
+([report22a](plans/guided/report22a.md)). The re-entry lever touches only
+the first, and `PD23`'s 0.95 bar no longer crosses 1.0 from 1.0828. The
+second sits across the rules layer, the guide, the numbers and the table,
+not in the guide alone.
+**Consequences.** `PD23`'s single re-entry plan is not run; L4 and L5 are
+candidate levers in `solo`. Amends `PD4`: `solo` before `proof-db`. The
+goal, the milestones and the rulers are unchanged; no goal-change row.
 
 ## Carried forward from closed initiatives
 

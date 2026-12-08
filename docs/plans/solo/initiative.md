@@ -1,0 +1,90 @@
+# Initiative: `solo` — the one-thread search, faster than provari's
+
+**Serves:** `beat-provari` ([`PD26`](../../decisions.md#pd26--close-guided-open-solo)).
+**Opened:** 2026-12-08. **Status:** open; plan 1 not yet drafted.
+
+## Goal
+
+Bring the single-thread score below 1.0 with `470MI` defaults and
+`--threads 1`, by first measuring where our one-thread run spends more than
+provari's on one host, then removing the largest measured costs, whatever
+part of the program they sit in.
+
+## Evidence at opening
+
+From the booked rows, no new run
+([`guided/measurements/plan22a/`](../guided/measurements/plan22a/README.md),
+[report22a](../guided/report22a.md)):
+
+- The 12 long positions read 1.14 on three hosts (1.1396, 1.1442, 1.1420):
+  a node ratio of 1.06–1.08 times a time per node of 1.06–1.08. On the
+  8-core VM time per node is above 1.02 on 11 of the 12.
+- The node ratio is the exact-tie ordering artifact of guided report 22.
+  The time per node was last split on x86 (guided report 12: the model step
+  and the number handling above provari's, legality and allocation below).
+- The 7 short positions are mostly a fixed cost outside the search, about
+  11 ms per run on both sides on the 8-core VM.
+
+Estimate: time per node at parity takes the long positions to about 1.06 and
+the score to about 1.0–1.02; below 1.0 needs both terms. An estimate, not a
+measurement.
+
+## Done definition
+
+All rows: cap 10 s, 192 MB, 3 interleaved repeats (5 where a plan says so),
+one host and session, `--threads 1` on both sides for the single-thread
+lines; every reading also states the long positions' node ratio and time
+per node (`bench/decompose.py`).
+
+1. **Single-thread score.** `goal-v1` strong against `m1t`, defaults with
+   `--threads 1`: geomean **`< 1.0`**, coverage `>=` the reference's, every
+   claim accepted by `470MI check` and `provari check`.
+2. **Held-out.** The `goal-v1` held-out 5, after strong, never tuned on:
+   coverage `>=` the reference's, geomean no more than 0.15 above strong.
+3. **Guard.** `--guide hand --threads 1`, 3 cells, geomean `<= 1.05`.
+4. **Determinism.** At `--threads 1` repeats give identical counters; a
+   tree-changing lever re-records `tree-v1` in its own plan, and its guard is
+   wall plus claims ([`PD21`](../../decisions.md#pd21--table-size-and-the-hand-guard)).
+5. **Goal kept.** The multi-thread score re-read at closure, still `<= 0.5`
+   with coverage `>=` the reference's.
+6. **Closure.** A closing report, the three audits, the status line, the
+   ledger rows.
+
+**Stop rule.** Plan 1 changes no product code. If its cost table does not
+name levers whose estimates together reach below 1.0 on the 8-core VM (or
+the plan's host), `solo` parks with that table and the recommendation goes
+to `proof-db`.
+
+## Non-goals
+
+Threads and the multi-thread search beyond keeping its score; a ruler,
+reference, set or cap change; new or retrained guide weights; checker,
+`.pvr` or JSONL changes; `proof-db`; a fork or path dependency of
+`atomic-movegen` (asks go in a `wishlistN.md`, `M7`).
+
+## Items
+
+| # | Item | Content |
+| --- | --- | --- |
+| S1 | **Cost table** | plan 1: both binaries on the long positions, one host, `--threads 1`; time per node by area (rules, guide, numbers, table, proofs, other) from sampled profiles; the extra nodes by cause (`census.py`, `divergence.py`); a trivial-budget start-up wall of both binaries, which also tests whether the two `ms` timers compare; a ranked lever list with estimates |
+| S2 | **Band reading** | `run_bench.py`'s summary prints the short and long geomeans and the long node ratio and time per node beside the score, with a test (question 5; audit 7 W1, audit 8 W1) |
+| S3 | **Levers** | one plan each, in S1's order; each pre-registers its estimate and keep bar and runs an A/A before its A/B. Candidates carried in: the length-capped first pass (`PD23`'s L4), the table size (L5) |
+| S4 | **Upstream asks** | `wishlistN.md` requests where S1 puts a cost in `atomic-movegen` |
+| S5 | **Closure** | audits, docs, status, ledger |
+
+## Risks
+
+| Risk | Mitigation |
+| --- | --- |
+| Levers of ~1% under the VM's noise, no PMU | an A/A before every keep A/B; 5 repeats; the owner may offer a host with counters |
+| Sampled profiles skew without hardware counters | read areas, not lines; cross-check one area's share with an A/B that removes it |
+| provari has no symbols | a separate symbol build at the pinned commit outside the repository; the oracle stays untouched |
+| Tuning on strong | held-out after strong, never used to choose a lever |
+| A faster tree proves a false win | both checkers on every claim; a veto stops the plan |
+| Another loop of near-noise levers (audit 8 W2) | the stop rule after plan 1; each lever's estimate pre-registered |
+
+## History
+
+| Date | Session | Result |
+| --- | --- | --- |
+| 2026-12-08 | opening | opened on question 4 (`PD26`) from `guided`'s closure ([report22a](../guided/report22a.md)); plan 1 next |

@@ -18,6 +18,7 @@ pinned `high200` file, the pre-registered sets and the driver.
 | `identity.py` | same-tree checks at `--threads 1`: `--expect` a golden, `--repeat` a cell; `--cpu` is a taskset list (default `1`) |
 | `golden/` | recorded trees (`tree-v1.json` = plan20 gate4 `got`, 48 searches) |
 | `census.py` | node census of a booked row (longer/wider class excess) |
+| `decompose.py` | splits a booked row's wall factor into tree size and per-node time, by position band |
 | `divergence.py` | where two proofs of a cell first disagree; `--prove` reruns at `--threads 1` |
 | `stress.py` | threaded stress claims: every repeat's `.pvr` through both checkers; `--threads` absent measures the defaults |
 | `test_tools.py` | stub-binary unit tests for the tools (no oracle, data or network) |

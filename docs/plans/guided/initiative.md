@@ -1,7 +1,7 @@
 # Initiative: `guided` — the learned guide, and the lever that beats it
 
 **Serves:** `beat-provari`, at `N = 1` on both sides ([`PD13`](../../decisions.md#pd13--threads-for-beat-provari)).
-**Opened:** 2026-11-30. **Status:** parked 2026-12-07 ([`PD23`](../../decisions.md#pd23--park-guided-parallel-next)).
+**Opened:** 2026-11-30. **Status:** closed 2026-12-08, goal partly met: port and default done, gates 3–4 moved to [`solo`](../solo/initiative.md) ([report22a](report22a.md), [`PD26`](../../decisions.md#pd26--close-guided-open-solo)).
 
 ## Goal
 
@@ -85,6 +85,9 @@ draw/loss proofs.
 
 ## Direction and open work (2026-12-07)
 
+**Closed (2026-12-08, `PD26`).** The re-entry below is not run; L4 and L5
+are candidate levers in `solo`.
+
 **Parked (2026-12-07, `PD23`).** No `guided` plan runs until `parallel` has
 opened. Plan 23 (L5, the 144 MB retry) is dropped; table-size work waits for
 the shared table. The one re-entry is a cold first pass with a proof-length
@@ -163,3 +166,4 @@ single-thread, matched, held-out and guard lines.
 | 2026-12-07 | plan21 | `G13`: five tested tools (`build_bin.sh`, `ab.py`, `identity.py` + `tree-v1.json`, `census.py`, `divergence.py`) reproduce their readings: 48/48 trees, census exact, allocation 0.36/0.49 ms; HEAD builds to plan20's binary; plan20 census longer 0.742 (removed 1.0095); reuse rule `PD22`; no row ([report21](report21.md)) |
 | 2026-12-07 | plan22 | `G8`: L4 explained; the policy is the pin's, the searches are identical to an exact tie resolved by the rules layer's move order, then a Kawano simulation; a model-path order hook A/B **1.0907** and is reverted, no row; `shorten` finds 14-24 against first proofs 29-37 ([report22](report22.md)) |
 | 2026-12-07 | decision | parked at 1.0477 (20/20): the remaining levers are ~1%, near this host's noise; `parallel` next, one L4 re-entry plan (`PD23`) |
+| 2026-12-08 | closure | `G9`: closed on question 4; long positions 1.14 = node ratio 1.06 x time per node 1.07 on three hosts; `solo` opens ([report22a](report22a.md), [audit8](../../audits/audit8.md)) |
