@@ -1,7 +1,7 @@
 # Initiative: `solo` — the one-thread search, faster than provari's
 
 **Serves:** `beat-provari` ([`PD26`](../../decisions.md#pd26--close-guided-open-solo)).
-**Opened:** 2026-12-08. **Status:** open; plan 1 not yet drafted.
+**Opened:** 2026-12-08. **Status:** open; [plan 1](plan1.md) drafted, execution next.
 
 ## Goal
 
@@ -88,3 +88,4 @@ reference, set or cap change; new or retrained guide weights; checker,
 | Date | Session | Result |
 | --- | --- | --- |
 | 2026-12-08 | opening | opened on question 4 (`PD26`) from `guided`'s closure ([report22a](../guided/report22a.md)); plan 1 next |
+| 2026-12-08 | plan 1 | drafted: the cost table with the band split (S2); start-up cost sized as a lever; question 6 ([plan1](plan1.md)) |

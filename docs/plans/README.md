@@ -34,6 +34,12 @@ half the gap is a larger search and half is more time per node
 
 ## Waiting for you
 
+- **Direction (question 6): may a cut in the fixed cost of each run count
+  toward the one-thread milestone?** Both programs spend about 11 ms per run
+  outside the search; cutting ours moves the score mostly through the 7
+  short positions. Recommendation: yes, with the long positions' score
+  beside it. If you say nothing: yes ([solo plan 1](solo/plan1.md)).
+
 - **Direction (question 5): show every one-thread score split into short
   and long positions, with the long positions' node ratio and time per node
   beside it?** The headline mixes a fixed cost per run with search speed;
@@ -95,7 +101,7 @@ half the gap is a larger search and half is more time per node
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
 | [`guided`](guided/initiative.md) | `beat-provari` | closed 2026-12-08: learned guide by default; the one-thread gap moves to `solo` ([report22a](guided/report22a.md)) |
 | [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | closed 2026-12-08: all cores by default, goal score 0.245x on 8 cores ([report3](parallel/report3.md)) |
-| [`solo`](solo/initiative.md) | `beat-provari` | open 2026-12-08: plan 1, the cost table, not yet drafted |
+| [`solo`](solo/initiative.md) | `beat-provari` | open 2026-12-08: [plan 1](solo/plan1.md), the cost table, drafted; execution next |
 
 ## Milestone map
 
