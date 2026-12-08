@@ -1,7 +1,7 @@
 # Plan 1 — S1: the cost table, with S2
 
 **Item:** S1 (cost table), with S2 (band reading) ([initiative](initiative.md)).
-**Session:** plan 2026-12-08; execution next. **Status:** drafted.
+**Session:** plan 2026-12-08; executed 2026-12-08. **Status:** executed ([report1](report1.md)).
 **Report:** `report1.md`; evidence in `measurements/plan1/`.
 
 ## Goal

@@ -18,6 +18,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import decompose  # noqa: E402
 import run_bench as bench  # noqa: E402
 
 
@@ -268,6 +269,56 @@ class BenchTests(unittest.TestCase):
                          [{"id": "a", "fen": "fen-a"}])
         self.assertEqual(bench.cells_for(data, cells, "held-out"),
                          [{"id": "b", "fen": "fen-b"}])
+
+
+class BandsTests(unittest.TestCase):
+    """write_outputs books decompose.split's bands into a two-sided row."""
+
+    def _write(self, tmp, rows, summary):
+        out = Path(tmp) / "row"
+        out.mkdir()
+        o = options(out=str(out))
+        env = {"provari_version": "ref", "provari_sha256": "r" * 64,
+               "candidate_sha256": "c" * 64}
+        with contextlib.redirect_stdout(io.StringIO()) as printed:
+            bench.write_outputs(out, o, rows, summary, env, {})
+        return out, printed.getvalue()
+
+    def test_write_outputs_records_bands(self):
+        rows = [
+            {"id": "x", "side": "ref", "repeat": 1, "found": True,
+             "wall_s": 0.6, "ms": 500, "nodes": 100,
+             "mate": 3, "child_evals": None, "expansions": 1},
+            {"id": "x", "side": "cand", "repeat": 1, "found": True,
+             "wall_s": 1.2, "ms": 1000, "nodes": 200,
+             "mate": 3, "child_evals": 1, "expansions": 1},
+        ]
+        summary = bench.summarize(
+            bench.factor_rows(rows, 1, 10.0, {"x": "fen"}), 10.0)
+        expected = decompose._round(
+            decompose.split(summary, {"rows": rows})["bands"])
+        with tempfile.TemporaryDirectory() as tmp:
+            out, printed = self._write(tmp, rows, summary)
+            written = json.loads((out / "summary.json").read_text())
+            self.assertEqual(written["bands"], expected)
+            readme = (out / "README.md").read_text()
+            self.assertIn(
+                f"long W `{expected['long']['W']}` "
+                f"({expected['long']['count']} cells)", readme)
+            self.assertIn("Bands (bench/decompose.py)", readme)
+            self.assertIn('"bands"', printed)
+
+    def test_single_side_row_has_no_bands(self):
+        rows = [
+            {"id": "x", "side": "cand", "repeat": 1, "found": True,
+             "wall_s": 0.6, "ms": 500, "nodes": 100, "mate": 3},
+        ]
+        summary = bench.summarize_single(rows, "cand", 10.0, {"x": "fen"})
+        with tempfile.TemporaryDirectory() as tmp:
+            out, printed = self._write(tmp, rows, summary)
+            written = json.loads((out / "summary.json").read_text())
+            self.assertNotIn("bands", written)
+            self.assertNotIn("Bands", (out / "README.md").read_text())
 
 
 if __name__ == "__main__":

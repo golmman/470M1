@@ -13,6 +13,7 @@ import stat
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -22,6 +23,7 @@ import census  # noqa: E402
 import decompose  # noqa: E402
 import divergence  # noqa: E402
 import identity  # noqa: E402
+import profile  # noqa: E402
 import runs  # noqa: E402
 import stress  # noqa: E402
 
@@ -445,6 +447,449 @@ class DecomposeTests(unittest.TestCase):
             c = out["cells"][0]
             self.assertAlmostEqual(c["ref_wall_s"], 0.3)
             self.assertAlmostEqual(c["W"], 2.0)
+
+    def test_baseline_side_and_missing_ms(self):
+        # A `--baseline-bin` row keys the left side `base` (cell key and
+        # row side); the output keys stay `ref_*`. A found run without
+        # `ms` nulls that side's ms and outside_ms, and the cell's S and P.
+        def cell(cid):
+            return {"id": cid, "status": "claimed",
+                    "base": {"mate": 2}, "cand": {"mate": 4}}
+
+        def run(cid, side, wall_s, nodes, ms="absent"):
+            row = {"id": cid, "side": side, "found": True,
+                   "wall_s": wall_s, "nodes": nodes}
+            if ms != "absent":
+                row["ms"] = ms
+            return row
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = self._row(tmp, [cell("x"), cell("y")],
+                            [run("x", "base", 0.6, 100, ms=500),
+                             run("x", "cand", 1.2, 200, ms=1000),
+                             run("y", "base", 0.6, 100),
+                             run("y", "cand", 1.2, 200, ms=1000)])
+            by_id = {c["id"]: c for c in out["cells"]}
+            x = by_id["x"]
+            self.assertEqual(x["band"], "long")
+            self.assertAlmostEqual(x["W"], 2.0)
+            self.assertAlmostEqual(x["N"], 2.0)
+            self.assertAlmostEqual(x["S"], 2.0)
+            self.assertAlmostEqual(x["P"], 1.0)
+            self.assertEqual(x["ref_mate"], 2)
+            y = by_id["y"]
+            self.assertIsNone(y["ref_ms"])
+            self.assertIsNone(y["ref_outside_ms"])
+            self.assertAlmostEqual(y["cand_ms"], 1000)
+            self.assertIsNone(y["S"])
+            self.assertIsNone(y["P"])
+            self.assertAlmostEqual(y["W"], 2.0)
+            bands = out["bands"]
+            self.assertEqual(bands["long"]["count"], 2)
+            self.assertEqual(bands["long"]["timed_count"], 1)
+
+
+PERF_STUB = """#!{py}
+import os, sys
+if len(sys.argv) > 1 and sys.argv[1] == "script":
+    print(os.environ["STUB_PERF_OUT_TEXT"])
+"""
+
+READELF_STUB = """#!{py}
+print("  LOAD  0x000000 0x0000000000001000 0x0000000000001000 "
+      "0x000500 0x000500 R E 0x1000")
+"""
+
+NM_STUB = """#!{py}
+print("0000000000001000 T A")
+"""
+
+ADDR2LINE_STUB = """#!{py}
+import json, sys
+for line in sys.stdin:
+    if line.strip():
+        print(json.dumps({"Symbol": [{
+            "FileName": "/x/crates/atomic-470m1/src/dfpn/mid.rs",
+            "FunctionName": "mid"}]}))
+"""
+
+
+class ProfileTests(unittest.TestCase):
+    def test_area_of_file_maps(self):
+        ours = {
+            "/x/src/crates/atomic-470m1/src/dfpn/mid.rs": "search",
+            "/x/atomic-movegen-2.11.0/src/types.rs": "rules",
+            "crates/atomic-470m1/src/moves/check.rs": "rules",
+            "crates/atomic-470m1/src/board.rs": "rules",
+            "crates/atomic-470m1/src/types.rs": "rules",
+            "crates/atomic-470m1/src/guide/nnue/x.rs": "guide",
+            "crates/atomic-470m1/src/table/mod.rs": "table",
+            "crates/atomic-470m1/src/proofs/x.rs": "proofs",
+            "crates/atomic-470m1/src/format/x.rs": "proofs",
+            "crates/atomic-470m1/src/walk.rs": "proofs",
+            "crates/atomic-470m1/src/lines.rs": "proofs",
+            "/x/src/src/app/write.rs": "proofs",
+            "crates/atomic-470m1-check/src/lib.rs": None,
+        }
+        for path, area in ours.items():
+            self.assertEqual(profile.area_of_file("ours", path), area, path)
+        provari = {
+            "/v/provari/src/dfpn/atomic.rs": "search",
+            "provari/src/dfpn.rs": "search",
+            "provari/src/clock.rs": "search",
+            "provari/src/pause.rs": "search",
+            "/r/shakmaty-syzygy-0.28.1/src/a.rs": "tablebases",
+            "/r/shakmaty-0.30.2/src/bitboard.rs": "rules",
+            "provari/src/board.rs": "rules",
+            "provari/src/moves.rs": "rules",
+            "provari/src/nnue/sfnnv20.rs": "guide",
+            "provari/src/model.rs": "guide",
+            "provari/src/table.rs": "table",
+            "provari/src/format.rs": "proofs",
+        }
+        for path, area in provari.items():
+            self.assertEqual(
+                profile.area_of_file("provari", path), area, path)
+
+    def test_classify_picks_innermost_non_library_frame(self):
+        chain = [
+            {"FileName": "/rustc/abc/library/core/src/range.rs",
+             "FunctionName": "core_f"},
+            {"FileName": "/x/crates/atomic-470m1/src/dfpn/mid.rs",
+             "FunctionName": "mid"},
+        ]
+        self.assertEqual(profile.classify("ours", chain),
+                         ("search", None, "mid"))
+
+    def test_classify_fallthroughs(self):
+        alloc = [{"FileName": "/rustc/h/library/alloc/src/vec/mod.rs",
+                  "FunctionName": "push"}]
+        self.assertEqual(profile.classify("ours", alloc),
+                         ("libc/alloc", None, "push"))
+        core = [{"FileName": "/rustc/h/library/core/src/bool.rs",
+                 "FunctionName": "cf"}]
+        self.assertEqual(profile.classify("ours", core),
+                         ("other", "std:core/src/bool.rs", "cf"))
+        noslash = [{"FileName": "?", "FunctionName": "some_sym"}]
+        self.assertEqual(profile.classify("ours", noslash),
+                         ("other", "sym:some_sym", "some_sym"))
+        unmapped = [{"FileName": "/o/registry/src/othercrate-1.0/src/x.rs",
+                     "FunctionName": "f"}]
+        self.assertEqual(profile.classify("ours", unmapped),
+                         ("other", "othercrate-1.0/src/x.rs", "f"))
+
+    def test_perf_costs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tools = Path(tmp) / "tools"
+            tools.mkdir()
+            stub(PERF_STUB, tools, "perf")
+            stub(READELF_STUB, tools, "readelf")
+            binary = Path(tmp) / "bin"
+            binary.write_text("x")
+            perf_out = f"""header line, not a sample
+ 1000 ffffffff81000001 ([unknown])
+ 2000 00007f00aabb (/lib/aarch64-linux-gnu/libc.so.6+0x2000)
+ 3000 00007fffcc00 ([vdso]+0x100)
+ 4000 000000001010 ({binary}+0x10)
+ 5000 000000001020 ({binary}+0x10)
+ 6000 00000000dead (/usr/lib/libfoo.so+0x33)
+"""
+            env = {"PATH": f"{tools}:{os.environ['PATH']}",
+                   "STUB_PERF_OUT_TEXT": perf_out}
+            with mock.patch.dict(os.environ, env):
+                costs, samples = profile.perf_costs(tmp + "/p.data", binary)
+            self.assertEqual(samples, 6)
+            self.assertEqual(costs[("kernel", None)], 1000)
+            self.assertEqual(costs[("system", None)], 5000)
+            # Load segment: file offset 0x10 -> vaddr 0x1010; summed.
+            self.assertEqual(costs[("binary", 0x1010)], 9000)
+            self.assertEqual(costs[("dso", "libfoo.so")], 6000)
+            self.assertEqual(len(costs), 4)
+
+    def test_callgrind_costs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tools = Path(tmp) / "tools"
+            tools.mkdir()
+            stub(NM_STUB, tools, "nm")
+            binary = Path(tmp) / "bin"
+            binary.write_text("x")
+            cg = Path(tmp) / "cg.out"
+            cg.write_text(f"""events: Ir
+ob={binary}
+fn=A
+0x2000 100
+0x2010 50
+calls=3 0x9000
+0x2030 999
+0x2040 70
+ob=/lib/aarch64-linux-gnu/libc.so.6
+fn=malloc
+0x1000 40
+ob=/usr/lib/libz.so.1
+fn=comp
+0x5000 5
+""")
+            with mock.patch.dict(
+                    os.environ, {"PATH": f"{tools}:{os.environ['PATH']}"}):
+                costs, evidence = profile.callgrind_costs(cg, binary)
+            # bias = first executed address 0x2000 - nm address 0x1000.
+            self.assertEqual(evidence["bias"], 0x1000)
+            self.assertEqual(evidence["matched_functions"], 1)
+            self.assertEqual(costs[("binary", 0x1000)], 100)
+            self.assertEqual(costs[("binary", 0x1010)], 50)
+            self.assertEqual(costs[("binary", 0x1040)], 70)
+            self.assertNotIn(("binary", 0x1030), costs)  # calls= cost line
+            self.assertEqual(costs[("system", None)], 40)
+            self.assertEqual(costs[("dso", "libz.so.1")], 5)
+
+    def test_tally(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            resolver = profile.Resolver(Path(tmp) / "bin", "ours")
+            resolver.cache = {
+                0x1010: ("search", None, "mid"),
+                0x2000: ("other", "std:core/src/bool.rs", "coref"),
+            }
+            resolver.files = {
+                0x1010: "/x/crates/atomic-470m1/src/dfpn/mid.rs",
+                0x2000: None,
+            }
+            costs = {("kernel", None): 10, ("system", None): 20,
+                     ("binary", 0x1010): 30, ("binary", 0x2000): 40,
+                     ("dso", "libz.so.1"): 5}
+            out = profile.tally(costs, resolver, 10)
+            self.assertEqual(out["total"], 105)
+            areas = out["areas"]
+            self.assertEqual(areas["kernel"], 10)
+            self.assertEqual(areas["libc/alloc"], 20)
+            self.assertEqual(areas["search"], 30)
+            self.assertEqual(areas["other"], 45)
+            self.assertEqual(areas["guide"], 0)
+            self.assertEqual(out["other"],
+                             {"std:core/src/bool.rs": 40, "dso:libz.so.1": 5})
+            self.assertEqual(out["functions"],
+                             {"other | coref": 40, "search | mid": 30})
+            self.assertEqual(out["files"],
+                             {"other | -": 40,
+                              "search | src/dfpn/mid.rs": 30})
+
+    def test_chosen_file(self):
+        frames = [
+            {"FileName": "/rustc/h/library/core/src/range.rs",
+             "FunctionName": "cf"},
+            {"FileName": "/x/crates/atomic-470m1/src/dfpn/mid.rs",
+             "FunctionName": "mid"},
+        ]
+        self.assertEqual(
+            profile.chosen_file(frames),
+            "/x/crates/atomic-470m1/src/dfpn/mid.rs")
+        self.assertIsNone(profile.chosen_file(frames[:1]))
+        self.assertIsNone(profile.chosen_file(
+            [{"FileName": "?", "FunctionName": "sym"}]))
+        self.assertIsNone(profile.chosen_file([]))
+
+    def test_resolver_uses_cached_and_stub_addr2line(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tools = Path(tmp) / "tools"
+            tools.mkdir()
+            stub(ADDR2LINE_STUB, tools, "llvm-addr2line")
+            resolver = profile.Resolver(Path(tmp) / "bin", "ours")
+            resolver.cache[0x1] = ("kernel", None, "cached")
+            with mock.patch.dict(
+                    os.environ, {"PATH": f"{tools}:{os.environ['PATH']}"}):
+                resolver.resolve([0x1, 0x1010, 0x2020])
+            self.assertEqual(resolver[0x1], ("kernel", None, "cached"))
+            self.assertEqual(resolver[0x1010], ("search", None, "mid"))
+            self.assertEqual(resolver[0x2020], ("search", None, "mid"))
+            self.assertEqual(
+                resolver.files[0x1010],
+                "/x/crates/atomic-470m1/src/dfpn/mid.rs")
+
+    def _plain_rows(self):
+        def row(cid, side, wall, ms, nodes, mate, ce, repeat):
+            return {"id": cid, "side": side, "repeat": repeat,
+                    "found": True, "wall_s": wall, "ms": ms,
+                    "nodes": nodes, "mate": mate, "child_evals": ce}
+        rows = [row("FIX", "ref", 0.01, 5, 161, 7, 0, 1),
+                row("FIX", "cand", 0.02, 5, 161, 7, 0, 1)]
+        for cid, ref, cand in (
+                # ref c1 has no child_evals (a provari side does not):
+                # _median_found skips None keys, median None.
+                ("c1", (1.01, 1000, 1000, 3, None),
+                 (2.02, 2000, 2000, 3, 800)),
+                ("c2", (0.51, 500, 500, 4, 200),
+                 (1.02, 1000, 800, 4, 640))):
+            for side, (wall, ms, nodes, mate, ce) in (
+                    ("ref", ref), ("cand", cand)):
+                for repeat in (1, 2):
+                    rows.append(row(cid, side, wall, ms, nodes, mate, ce,
+                                    repeat))
+        return rows
+
+    def _profile_runs(self):
+        def run(side, cell, ms, search_ns, kernel_ns, samples, nodes,
+                mate, ce):
+            areas = dict.fromkeys(profile.AREAS, 0)
+            areas["search"] = search_ns
+            areas["kernel"] = kernel_ns
+            return {"side": side, "cell": cell, "ms": ms,
+                    "areas": areas, "samples": samples,
+                    "total": search_ns + kernel_ns, "nodes": nodes,
+                    "mate": mate, "child_evals": ce}
+        # Search Ir chosen so scaled time minus the fixed mean is a round
+        # number of us/node; see the expectations in test_report.
+        return [
+            run("ref", "c1", 2000, 1_002_000_000, 100_000_000, 4000,
+                1000, 3, None),
+            run("ref", "c1", 4000, 2_008_000_000, 200_000_000, 4000,
+                1000, 3, None),
+            run("cand", "c1", 4000, 2_404_000_000, 0, 4000, 2000, 3, 800),
+            run("cand", "c1", 8000, 4_808_000_000, 0, 4000, 2000, 3, 800),
+            run("ref", "c2", 1000, 400_000_000, 0, 4000, 500, 4, 200),
+            run("ref", "c2", 2000, 800_000_000, 0, 4000, 500, 4, 200),
+            run("cand", "c2", 2000, 1_000_000_000, 0, 4000, 800, 4, 640),
+            run("cand", "c2", 2000, 1_000_000_000, 0, 4000, 801, 4, 640),
+        ]
+
+    def test_report(self):
+        def fix_run(side, search_ns):
+            areas = dict.fromkeys(profile.AREAS, 0)
+            areas["search"] = search_ns
+            return {"side": side, "cell": "FIX", "areas": areas,
+                    "samples": 100, "ms": 5, "nodes": 161}
+        fixed = {"runs": [fix_run("ref", 1_000_000),
+                          fix_run("cand", 2_000_000)]}
+        prof = {"runs": self._profile_runs()}
+        with tempfile.TemporaryDirectory() as tmp:
+            row = Path(tmp)
+            (row / "results.json").write_text(
+                json.dumps({"rows": self._plain_rows()}))
+            out = profile.report(prof, fixed, row, "FIX")
+        floor = out["floor"]
+        self.assertEqual(floor["ref"]["F_s"], 0.01)
+        self.assertEqual(floor["cand"]["F_s"], 0.02)
+        self.assertAlmostEqual(out["fixed_area_s"]["ref"]["search"], 0.001)
+        self.assertAlmostEqual(out["fixed_area_s"]["cand"]["search"], 0.002)
+
+        # c1 ref: scale ms 0.5 -> (1.002e9*0.5/1e9 - 0.001)/1000*1e6 = 500;
+        # second run 0.4e9-scale -> 501; mean 500.5, range 1. Kernel 50.
+        c1 = out["cells"]["c1"]
+        self.assertEqual(c1["ref"]["nodes"], 1000)
+        self.assertAlmostEqual(c1["ref"]["search_s"], 1.0)
+        self.assertAlmostEqual(c1["ref"]["P_wall_us"], 1000.0)
+        self.assertAlmostEqual(c1["ref"]["areas_us"]["search"], 500.5)
+        self.assertAlmostEqual(c1["ref"]["range_us"]["search"], 1.0)
+        self.assertAlmostEqual(c1["ref"]["areas_us"]["kernel"], 50.0)
+        self.assertAlmostEqual(c1["ref"]["unsampled_us"], 449.5)
+        self.assertEqual(c1["ref"]["repeats"], 2)
+        self.assertEqual(c1["ref"]["samples"], 8000)
+        # ref c1's child_evals are None on both sides: still equal.
+        self.assertTrue(c1["ref"]["counters_equal"])
+        self.assertEqual(c1["ref"]["profiled_ms_ratio"], [2.0, 4.0])
+        # c1 cand: (2.404e9*0.5 - 0.002e9)/2000 -> 600 both runs.
+        self.assertAlmostEqual(c1["cand"]["areas_us"]["search"], 600.0)
+        self.assertAlmostEqual(c1["cand"]["unsampled_us"], 400.0)
+        self.assertAlmostEqual(c1["delta_us"]["search"], 99.5)
+        self.assertAlmostEqual(c1["delta_us"]["unsampled"], -49.5)
+        self.assertAlmostEqual(c1["delta_P_wall_us"], 0.0)
+
+        c2 = out["cells"]["c2"]
+        self.assertAlmostEqual(c2["ref"]["areas_us"]["search"], 398.0)
+        self.assertAlmostEqual(c2["cand"]["areas_us"]["search"], 622.5)
+        self.assertAlmostEqual(c2["ref"]["unsampled_us"], 602.0)
+        self.assertAlmostEqual(c2["cand"]["unsampled_us"], 627.5)
+        self.assertAlmostEqual(c2["delta_us"]["search"], 224.5)
+        self.assertAlmostEqual(c2["delta_us"]["unsampled"], 25.5)
+        self.assertAlmostEqual(c2["delta_P_wall_us"], 250.0)
+        self.assertTrue(c2["ref"]["counters_equal"])
+        self.assertFalse(c2["cand"]["counters_equal"])  # nodes 801 vs 800
+
+        s = out["areas"]["search"]
+        self.assertAlmostEqual(s["mean_delta_us"], 162.0)
+        self.assertEqual(s["same_sign_cells"], 2)
+        self.assertEqual(s["cells"], 2)
+        self.assertAlmostEqual(s["noise_range_us"], 0.5)
+        self.assertAlmostEqual(s["mean_ref_us"], (500.5 + 398.0) / 2)
+        self.assertAlmostEqual(s["mean_cand_us"], (600.0 + 622.5) / 2)
+        uns = out["areas"]["unsampled"]
+        self.assertAlmostEqual(uns["mean_delta_us"], -12.0)
+        self.assertEqual(uns["same_sign_cells"], 1)
+        self.assertIsNone(uns["noise_range_us"])
+        ker = out["areas"]["kernel"]
+        self.assertAlmostEqual(ker["mean_delta_us"], -25.0)
+        self.assertEqual(ker["same_sign_cells"], 1)
+        zero = out["areas"]["guide"]
+        self.assertEqual(zero["same_sign_cells"], 0)
+        self.assertEqual(zero["mean_delta_us"], 0.0)
+
+    def test_collect_record_repeats_short_cells(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            b1 = stub(PROVE_STUB, tmp, "b1")
+            b2 = stub(PROVE_STUB, tmp, "b2")
+            args, shared = profile.parse([
+                "record", "--side", "ref", b1, "ours",
+                "--side", "cand", b2, "provari",
+                "--cells", "c1=fen1", "c2=fen2",
+                "--repeats", "1", "--min-samples", "100",
+                "--max-repeats", "3", "--raw", str(Path(tmp) / "raw")])
+            calls = []
+
+            def fake_record(side, cell, repeat, args, full, raw, resolvers):
+                calls.append((repeat, cell["id"], side[0]))
+                return {"side": side[0], "cell": cell["id"],
+                        "repeat": repeat,
+                        "samples": 40 if cell["id"] == "c1" else 200,
+                        "ms": 7, "found": True}
+
+            saved = profile.record_run
+            profile.record_run = fake_record
+            try:
+                out = profile.collect(args, shared)
+            finally:
+                profile.record_run = saved
+            # c1 totals 40 samples a side per round, under --min-samples
+            # 100 until max_repeats; c2 (200) stops after the mandatory
+            # round. Odd repeats swap sides.
+            self.assertEqual(calls, [
+                (0, "c1", "ref"), (0, "c1", "cand"),
+                (0, "c2", "ref"), (0, "c2", "cand"),
+                (1, "c1", "cand"), (1, "c1", "ref"),
+                (2, "c1", "ref"), (2, "c1", "cand")])
+            self.assertEqual(out["mode"], "record")
+            self.assertEqual(len(out["runs"]), 8)
+            self.assertEqual(out["min_samples"], 100)
+
+    def test_collect_repeats_above_max_repeats(self):
+        # The record loop runs max(--repeats, --max-repeats) rounds: a
+        # larger --repeats is honoured, --max-repeats never shortens it.
+        with tempfile.TemporaryDirectory() as tmp:
+            b1 = stub(PROVE_STUB, tmp, "b1")
+            b2 = stub(PROVE_STUB, tmp, "b2")
+            args, shared = profile.parse([
+                "record", "--side", "ref", b1, "ours",
+                "--side", "cand", b2, "provari",
+                "--cells", "c1=fen1", "c2=fen2",
+                "--repeats", "5", "--max-repeats", "3",
+                "--min-samples", "100", "--raw", str(Path(tmp) / "raw")])
+            calls = []
+
+            def fake_record(side, cell, repeat, args, full, raw, resolvers):
+                calls.append((repeat, cell["id"], side[0]))
+                return {"side": side[0], "cell": cell["id"],
+                        "repeat": repeat, "samples": 200,
+                        "ms": 7, "found": True}
+
+            saved = profile.record_run
+            profile.record_run = fake_record
+            try:
+                out = profile.collect(args, shared)
+            finally:
+                profile.record_run = saved
+            repeats = {r: [c for rr, c, s in calls if rr == r]
+                       for r in range(5)}
+            for r in range(5):
+                self.assertEqual(len(repeats[r]), 4)  # 2 cells x 2 sides
+            self.assertEqual(repeats[1], ["c1", "c1", "c2", "c2"])
+            self.assertEqual(len(out["runs"]), 20)
 
 
 class DivergenceTests(unittest.TestCase):

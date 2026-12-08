@@ -1,0 +1,17 @@
+{
+  "name": "solo1",
+  "date": "2026-12-08T19:51:06+00:00",
+  "source": {
+    "rev": "HEAD",
+    "commit": "fb5b1fa008ab21b2d290a83fec8b4e7c610ce091"
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "64012768fe2cf9727ba0bd4168bcb8fe33be896dd613138df5825699727c5189",
+  "binary_bytes": 73796504,
+  "build_seconds": 20
+}

@@ -37,6 +37,8 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+import decompose
+
 sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
@@ -662,6 +664,10 @@ def summarize_single(rows: list[dict], side: str, cap_s: float,
 
 def write_outputs(out: Path, o: argparse.Namespace, rows: list[dict],
                   summary: dict, env: dict, data: dict) -> None:
+    if any("cand" in cell and ("ref" in cell or "base" in cell)
+           for cell in summary.get("cells", [])):
+        summary["bands"] = decompose._round(
+            decompose.split(summary, {"rows": rows})["bands"])
     (out / "results.json").write_text(json.dumps({
         "column": data.get("column"),
         "set": str(Path(o.set).resolve()) if o.set else None,
@@ -686,6 +692,16 @@ def write_outputs(out: Path, o: argparse.Namespace, rows: list[dict],
         f"- Guide: reference `{o.guide}`, candidate `{o.candidate_guide}`",
         f"- Coverage: `{summary.get('coverage')}`; "
         f"geomean: `{summary.get('geomean')}`",
+    ]
+    bands = summary.get("bands")
+    if bands:
+        lines.append(
+            "- Bands (bench/decompose.py): "
+            f"short W `{bands['short']['W']}` ({bands['short']['count']} cells), "
+            f"long W `{bands['long']['W']}` ({bands['long']['count']} cells), "
+            f"long node ratio `{bands['long']['N']}`, "
+            f"long time per node `{bands['long']['P']}`")
+    lines += [
         "",
         "| Cell | Reference [s] | Candidate [s] | Factor | Status | Ref mate | Cand mate |",
         "| --- | ---: | ---: | ---: | --- | ---: | ---: |",
@@ -707,8 +723,9 @@ def write_outputs(out: Path, o: argparse.Namespace, rows: list[dict],
                 f"| `{cell['id']}` | {cell.get('median_wall_s', '-')} | - | - | "
                 f"found {cell.get('found')} | {cell.get('mate', '-')} | - |")
     (out / "README.md").write_text("\n".join(lines) + "\n")
-    print(json.dumps({k: summary.get(k) for k in ("coverage", "geomean", "bounds")},
-                     indent=2))
+    print(json.dumps(
+        {k: summary.get(k) for k in ("coverage", "geomean", "bounds", "bands")},
+        indent=2))
 
 
 def claim_cells(o: argparse.Namespace, runner: Runner, summary: dict,

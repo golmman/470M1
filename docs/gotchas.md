@@ -86,6 +86,10 @@ or measurement code. Moved from `plans/parity/` (product-wide, `PD11`).
   ([`plan5/reference-census`](plans/guided/measurements/plan5/reference-census/README.md)).
 - **A measurement states its blind spots.** No plan may treat the previous
   instrument's field of view as the list of levers.
+- **`--seconds` sizes memory.** Both programs size the proof share from
+  `--seconds`, so a longer cap (e.g. for callgrind) shrinks the table and
+  changes the tree; check nodes against the plain run before reading
+  per-node counts ([solo report1](plans/solo/report1.md)).
 - **Proof length is a companion column.** Record our length beside the
   same-session reference mate. A row that cannot state both is incomplete.
 

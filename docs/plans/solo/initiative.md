@@ -1,7 +1,7 @@
 # Initiative: `solo` — the one-thread search, faster than provari's
 
 **Serves:** `beat-provari` ([`PD26`](../../decisions.md#pd26--close-guided-open-solo)).
-**Opened:** 2026-12-08. **Status:** open; [plan 1](plan1.md) drafted, execution next.
+**Opened:** 2026-12-08. **Status:** open; plan 1 executed, the stop rule says continue ([report1](report1.md)); plan 2 next.
 
 ## Goal
 
@@ -89,3 +89,4 @@ reference, set or cap change; new or retrained guide weights; checker,
 | --- | --- | --- |
 | 2026-12-08 | opening | opened on question 4 (`PD26`) from `guided`'s closure ([report22a](../guided/report22a.md)); plan 1 next |
 | 2026-12-08 | plan 1 | drafted: the cost table with the band split (S2); start-up cost sized as a lever; question 6 ([plan1](plan1.md)) |
+| 2026-12-08 | report 1 | S1, S2 done: per-node gap +7.3%, rules +0.061 and guide +0.048 us/node; four levers combine to 0.9385 (half 1.0111), so `solo` continues; callgrind kept as a diagnostic after its tree gate failed; question 7 ([report1](report1.md)) |

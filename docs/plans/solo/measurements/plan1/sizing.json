@@ -1,0 +1,42 @@
+{
+  "F_s": {
+    "ref": 0.0118,
+    "cand": 0.0129
+  },
+  "guide_setup_s": {
+    "ours": 0.009713834000649513,
+    "provari": 0.005261253500066232
+  },
+  "guide_setup_delta_s": 0.004452580500583281,
+  "network_parse_s": 0.0028778299198287,
+  "area_fraction_off_long": {
+    "rules": 0.035640674149214575,
+    "guide": 0.028055311986163674
+  },
+  "levers": {
+    "session reading (model check)": 1.083751887988238,
+    "rules at parity": 1.0516280118020034,
+    "guide at parity": 1.0586528954492576,
+    "longer-class nodes at parity": 1.0348693291566433,
+    "network parse removed": 1.0383717536974872
+  },
+  "lever_gain": {
+    "session reading (model check)": 0.0,
+    "rules at parity": 0.03212387618623458,
+    "guide at parity": 0.025098992538980403,
+    "longer-class nodes at parity": 0.04888255883159465,
+    "network parse removed": 0.04538013429075072
+  },
+  "combined": 0.9384887859120561,
+  "combined_half": 1.011101538406406,
+  "combined_without_fixed": 0.9803983516324734,
+  "diagnostics": {
+    "P at parity on the 13 cells of 0.2 s or more": 1.0378229425776186,
+    "plus node parity both ways": 1.0194332717996193,
+    "F at provari's F": 1.067099668055443,
+    "guide set-up at provari's (arms)": 1.0105857291479472,
+    "guide set-up removed entirely (ceiling)": 0.8875959717325546,
+    "combined without the node lever": 0.9828639538656766,
+    "combined, long cells only": 0.9874189696174626
+  }
+}

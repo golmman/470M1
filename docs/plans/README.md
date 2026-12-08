@@ -30,9 +30,18 @@ runs are unchanged to the byte. The one-thread score rose because provari
 starts up faster on this machine: the seven positions under 0.2 s moved,
 the twelve longer ones did not (1.14 on both machines). On those, about
 half the gap is a larger search and half is more time per node
-([report22a](guided/report22a.md)).
+([report22a](guided/report22a.md)). Of the time per node, the move rules
+and the learned guide carry most of the gap ([solo report1](solo/report1.md)).
 
 ## Waiting for you
+
+- **Direction (question 7): should the next plan take the start-up data
+  read or our longer proofs first?** Our program spends about 2.9 ms of
+  each run reading the learned guide's data (worth about 0.045 on the
+  score); the longer proofs are worth up to 0.049, but two earlier plans
+  missed them. Recommendation: the start-up data read: measured, cheap, and
+  the search stays the same. If you say nothing: that
+  ([solo report1](solo/report1.md)).
 
 - **Direction (question 6): may a cut in the fixed cost of each run count
   toward the one-thread milestone?** Both programs spend about 11 ms per run
@@ -45,7 +54,8 @@ half the gap is a larger search and half is more time per node
   beside it?** The headline mixes a fixed cost per run with search speed;
   this host moved it 4.7% without any search change. Recommendation: yes,
   the ruler unchanged. If you say nothing: yes, from `solo` plan 1
-  ([audit7](../audits/audit7.md), [audit8](../audits/audit8.md)).
+  ([audit7](../audits/audit7.md), [audit8](../audits/audit8.md)). Applied
+  by its default in `solo` plan 1: the bench driver prints the split.
 
 - Answered 2026-12-08 (Goal, question 3; Direction, question 4): keep the
   goal and work on the one-thread score next; `guided` is closed and `solo`
@@ -101,7 +111,7 @@ half the gap is a larger search and half is more time per node
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
 | [`guided`](guided/initiative.md) | `beat-provari` | closed 2026-12-08: learned guide by default; the one-thread gap moves to `solo` ([report22a](guided/report22a.md)) |
 | [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | closed 2026-12-08: all cores by default, goal score 0.245x on 8 cores ([report3](parallel/report3.md)) |
-| [`solo`](solo/initiative.md) | `beat-provari` | open 2026-12-08: [plan 1](solo/plan1.md), the cost table, drafted; execution next |
+| [`solo`](solo/initiative.md) | `beat-provari` | open: cost table done, levers combine to 0.94 on paper; plan 2 next ([report1](solo/report1.md)) |
 
 ## Milestone map
 

@@ -7,7 +7,12 @@ median self-reported search ms and median nodes. Wall factor
 ref_nodes` and per-node ratio `P = S / N`, where the search factor
 `S = cand_ms / ref_ms`; S and P are null when either side's median ms is
 under 20 (1 ms timer resolution). `outside_ms` is the per-side median of
-`wall_s * 1000 - ms`. Band comes from the reference median wall:
+`wall_s * 1000 - ms`. `ref` means the left side of the comparison: the
+reference in a reference row, the baseline in a `--baseline-bin` row
+(cells key it `base`, rows side it `base`; output keys stay `ref_*`).
+A found run whose `ms` is null or missing nulls that side's median ms
+and outside_ms, and the cell's S and P, the same as the <20 ms rule.
+Band comes from the reference median wall:
 *short* < 0.2 s, *long* >= 0.5 s, else *mid*. Aggregates are geomeans per
 band plus *all*; S and P geomeans run over their non-null cells only.
 
@@ -46,9 +51,13 @@ def band_of(ref_wall_s: float) -> str:
     return "mid"
 
 
-def decompose(row: Path) -> dict:
-    summary = json.loads((row / "summary.json").read_text())
-    results = json.loads((row / "results.json").read_text())
+def split(summary: dict, results: dict) -> dict:
+    """The band split of an in-memory summary and results (`{"rows": ...}`).
+
+    See the module docstring: `ref` is the left side — `base` when the
+    cell has a `base` key — and a side with a null/missing run `ms` gets
+    null median ms, outside_ms, S and P.
+    """
     runs = {}
     for r in results["rows"]:
         if r["found"]:
@@ -61,24 +70,30 @@ def decompose(row: Path) -> dict:
         cid = cell["id"]
         rec = {"id": cid}
         med = {}
+        left = "base" if "base" in cell else "ref"
         for side in ("ref", "cand"):
-            found = runs[(cid, side)]
+            name = left if side == "ref" else "cand"
+            found = runs[(cid, name)]
+            mss = [r.get("ms") for r in found]
+            untimed = None in mss
             med[side] = {
                 "wall_s": statistics.median(r["wall_s"] for r in found),
-                "ms": statistics.median(r["ms"] for r in found),
+                "ms": None if untimed else statistics.median(mss),
                 "nodes": statistics.median(r["nodes"] for r in found),
-                "outside_ms": statistics.median(
+                "outside_ms": None if untimed else statistics.median(
                     r["wall_s"] * 1000 - r["ms"] for r in found),
             }
             rec[f"{side}_wall_s"] = med[side]["wall_s"]
             rec[f"{side}_ms"] = med[side]["ms"]
             rec[f"{side}_nodes"] = med[side]["nodes"]
             rec[f"{side}_outside_ms"] = med[side]["outside_ms"]
-            rec[f"{side}_mate"] = cell[side]["mate"]
+            rec[f"{side}_mate"] = cell[name]["mate"]
         rec["band"] = band_of(med["ref"]["wall_s"])
         rec["W"] = med["cand"]["wall_s"] / med["ref"]["wall_s"]
         rec["N"] = med["cand"]["nodes"] / med["ref"]["nodes"]
-        if med["ref"]["ms"] < MS_RESOLUTION or med["cand"]["ms"] < MS_RESOLUTION:
+        if (med["ref"]["ms"] is None or med["cand"]["ms"] is None
+                or med["ref"]["ms"] < MS_RESOLUTION
+                or med["cand"]["ms"] < MS_RESOLUTION):
             rec["S"] = rec["P"] = None
         else:
             rec["S"] = med["cand"]["ms"] / med["ref"]["ms"]
@@ -99,7 +114,15 @@ def decompose(row: Path) -> dict:
             "P": geomean([c["P"] for c in timed]) if timed else None,
         }
 
-    return {"row_dir": str(row), "cells": cells, "bands": bands}
+    return {"cells": cells, "bands": bands}
+
+
+def decompose(row: Path) -> dict:
+    summary = json.loads((row / "summary.json").read_text())
+    results = json.loads((row / "results.json").read_text())
+    out = split(summary, results)
+    out["row_dir"] = str(row)
+    return out
 
 
 def _round(value):
