@@ -1,0 +1,130 @@
+--- a/crates/atomic-470m1/src/dfpn/mod.rs	2026-12-09 17:04:49.417426688 +0000
++++ b/crates/atomic-470m1/src/dfpn/mod.rs	2026-12-09 17:05:05.095006568 +0000
+@@ -182,6 +182,19 @@
+     flushed_expansions: u64,
+     /// Table entries written since the last `count`, together.
+     puts: usize,
++    /// Census: the last expansion index of each expanded key.
++    census_last: std::collections::HashMap<u64, u64>,
++    /// Re-expansions: defending, attacking, total.
++    census_re: [u64; 3],
++    /// Reuse-distance histogram, floor(log2(distance)), 40 buckets.
++    census_hist: [u64; 40],
++    /// Child evals all `children` calls made, and those on re-expansions.
++    census_evals_children: u64,
++    census_evals_re: u64,
++    /// `open_group` calls, and repeat opens of a key already opened.
++    census_groups: u64,
++    census_group_repeat: u64,
++    census_opened: std::collections::HashSet<u64>,
+ }
+ 
+ /// A move's place in the history tables: its piece and destination.
+@@ -243,6 +256,14 @@
+             flushed_evals: 0,
+             flushed_expansions: 0,
+             puts: 0,
++            census_last: std::collections::HashMap::new(),
++            census_re: [0; 3],
++            census_hist: [0; 40],
++            census_evals_children: 0,
++            census_evals_re: 0,
++            census_groups: 0,
++            census_group_repeat: 0,
++            census_opened: std::collections::HashSet::new(),
+         })
+     }
+ 
+@@ -288,6 +309,23 @@
+     pub fn memo_stats(&self) -> Option<MemoStats> {
+         self.guide.memo()
+     }
++
++    /// Prints the re-expansion census as one `CENSUS ` JSON line on stderr.
++    pub fn census_dump(&self) {
++        eprintln!(
++            "CENSUS {{\"expansions\":{},\"reexpansions\":{},\"reexpansions_attacking\":{},\"reexpansions_defending\":{},\"distinct\":{},\"histogram\":{:?},\"evals_in_children\":{},\"evals_on_re\":{},\"open_group\":{},\"open_group_repeats\":{}}}",
++            self.expansions,
++            self.census_re[2],
++            self.census_re[1],
++            self.census_re[0],
++            self.census_last.len(),
++            self.census_hist,
++            self.census_evals_children,
++            self.census_evals_re,
++            self.census_groups,
++            self.census_group_repeat,
++        );
++    }
+ }
+ 
+ #[cfg(test)]
+--- a/crates/atomic-470m1/src/dfpn/mid.rs	2026-12-09 17:04:49.404426574 +0000
++++ b/crates/atomic-470m1/src/dfpn/mid.rs	2026-12-09 17:05:05.095056319 +0000
+@@ -40,6 +40,16 @@
+         self.tick();
+         self.expansions += 1;
+         let attacking = pos.turn() == self.attacker;
++        let ckey = hash ^ u64::from(counter).wrapping_mul(0x9E37_79B9_7F4A_7C15);
++        let previous = self.census_last.insert(ckey, self.expansions);
++        if let Some(previous) = previous {
++            self.census_re[usize::from(attacking)] += 1;
++            self.census_re[2] += 1;
++            let distance = self.expansions - previous;
++            let bucket = (u64::BITS - 1 - distance.leading_zeros()).min(39) as usize;
++            self.census_hist[bucket] += 1;
++        }
++        let evals_before = self.evals;
+         let level = self.path.len();
+         if self.buffers.len() <= level {
+             self.buffers.resize_with(level + 1, Vec::new);
+@@ -47,6 +57,11 @@
+         let mut children = std::mem::take(&mut self.buffers[level]);
+         let depth = level as u32;
+         let (step, in_check) = self.children(pos, attacking, remaining, &mut children, depth);
++        let child_evals = self.evals - evals_before;
++        self.census_evals_children += child_evals;
++        if previous.is_some() {
++            self.census_evals_re += child_evals;
++        }
+         if !attacking && known.is_none() && !children.is_empty() && !in_check {
+             self.replay_threat(pos, remaining, &mut children);
+         }
+@@ -89,6 +104,10 @@
+                 children.swap_remove(best);
+                 opened = Some(children.len());
+                 self.path.pop();
++                self.census_groups += 1;
++                if !self.census_opened.insert(ckey) {
++                    self.census_group_repeat += 1;
++                }
+                 self.open_group(pos, remaining, &mut children, step, depth);
+                 self.path.push(hash);
+                 continue;
+--- a/crates/atomic-470m1/src/dfpn/solve.rs	2026-12-09 17:04:49.422426732 +0000
++++ b/crates/atomic-470m1/src/dfpn/solve.rs	2026-12-09 17:05:05.095081319 +0000
+@@ -33,6 +33,7 @@
+             self.mid(&root, INFINITY, INFINITY).numbers
+         };
+         self.root_numbers = Some((numbers.proof, numbers.disproof));
++        self.census_dump();
+         // Once the proofs are full, a win may rest on a proof never kept.
+         if numbers.proof != 0 || self.full {
+             return None;
+--- a/crates/atomic-470m1/src/dfpn/together.rs	2026-12-09 17:28:51.931650385 +0000
++++ b/crates/atomic-470m1/src/dfpn/together.rs	2026-12-09 17:28:51.939026195 +0000
+@@ -115,6 +115,14 @@
+             flushed_evals: 0,
+             flushed_expansions: 0,
+             puts: 0,
++            census_last: std::collections::HashMap::new(),
++            census_re: [0; 3],
++            census_hist: [0; 40],
++            census_evals_children: 0,
++            census_evals_re: 0,
++            census_groups: 0,
++            census_group_repeat: 0,
++            census_opened: std::collections::HashSet::new(),
+         }
+     }
+ }

@@ -1,12 +1,12 @@
 # Plan 1 — T1: the sensitivity probe
 
 **Item:** T1 ([initiative](initiative.md)). **Session:** plan 2026-12-09.
-**Status:** drafted. **Report:** `report1.md`; evidence in `measurements/plan1/`.
+**Status:** drafted; amended 2026-12-09 (ε, `PD28`); runs after `speed` plan 1. **Report:** `report1.md`; evidence in `measurements/plan1/`.
 
 ## Goal
 
 Measure, counters only, whether any of the nine inherited starting-number
-constants moves the long positions' tree by 5% or more, and say GO, FLAT or
+constants or ε moves the long positions' tree by 5% or more, and say GO, FLAT or
 ROUGH by a pre-registered rule. No product code.
 
 **Readback.** Goal: the fastest win prover, twice as fast as provari at its
@@ -52,9 +52,11 @@ if time per node holds. Confidence low: the surface was never probed.
 | `EF_A` | 10 | 5 | 15 |
 | `EF_B` | 5 | 3 | 8 |
 | `MAGNITUDE` | 0.25 | 0.125 | 0.375 |
+| `EPSILON` (`widen`'s divisor) | 8 | 4 | 12 |
 
    A value applies everywhere its constant is read, the model's features
-   included (`QUIET`); `FITTED_QUIET` stays 16.
+   included (`QUIET`); `FITTED_QUIET` stays 16. `EPSILON` is the integer
+   divisor in `widen`'s `second / 8`.
 4. **Scratch build.** `measurements/plan1/tune.patch`: each constant read
    once per process from `TUNE_<NAME>`, absent = shipped; an unknown
    `TUNE_*` or a malformed value exits 2 before the search. Built with
@@ -62,6 +64,9 @@ if time per node holds. Confidence low: the surface was never probed.
 5. **Runs.** `--seconds 40 --memory 192 --json --threads 1 --seed S
    --evals B`, one process per CPU 1–7 under `taskset`. The base runs at
    B = 280M; an arm at B = min(3 × base child_evals at that seed, 280M).
+   The `speed` probe's 7-way batch was killed by the 8 GiB cgroup limit
+   and ran clean at 4: the preflight reads `memory.max` and sizes the
+   workers to it.
    A run unproved below its budget stopped on the wall: rerun alone; a
    second wall stop drops the (cell, seed) for every arm, listed. Walls are
    recorded, never read.
@@ -82,10 +87,12 @@ if time per node holds. Confidence low: the surface was never probed.
 
 0. **Preflight (15 min).** `env.json` (`PD19`); `make test`; `close`
    present at `a7844942…`, else rebuilt from `c6bb790` and gate 2 decides.
+   A profiled build from `speed` plan 1 has `close`'s counters, so `close`
+   stays the reference; the scratch build stays plain.
 1. **Cells (15 min).** Design 1, provenance row.
 2. **Tool (60 min).** Design 6.
 3. **Patch and build (30 min).** Design 4; gates 2–3.
-4. **Selection (45 min).** Base + 18 arms × seeds 1–3; gates 4–6.
+4. **Selection (50 min).** Base + 20 arms × seeds 1–3; gates 4–6.
 5. **Confirmation (15 min).** Base + the passing arms × seeds 4–6.
 6. **Verdict and report (40 min).** `decide.py`, `report1.md`,
    measurement README, history, dashboard.
@@ -109,7 +116,7 @@ if time per node holds. Confidence low: the surface was never probed.
    at most one lost cell. **GO** if an arm passes both; **FLAT** if none
    passes selection and every score lies in [0.95, 1.05]; else **ROUGH**.
    At spread 0.22 over 54 pairs (standard error ~0.03), a neutral arm
-   reaches GO about 1 in 14 times over 18 arms; a true 0.93 about 2 in 3.
+   reaches GO about 1 in 13 times over 20 arms; a true 0.93 about 2 in 3.
 
 **Effort** ~4 h. Overrun: cut the short U cells from confirmation; never
 gates 2–7.

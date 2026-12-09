@@ -2,12 +2,12 @@
 
 **Serves:** the one-thread margin, before `proof-db`
 ([`PD27`](../../decisions.md#pd27--tune-before-proof-db)).
-**Opened:** 2026-12-09. **Status:** open; plan 1 drafted.
+**Opened:** 2026-12-09. **Status:** open; plan 1 drafted, runs after `speed` plan 1 (`PD28`).
 
 ## Goal
 
 Find out whether the starting-number constants our search inherited from
-provari are a lever, and if one is, adopt a value that lowers the
+provari, and the 1+ε rule's ε, are a lever, and if one is, adopt a value that lowers the
 single-thread score with `470MI` defaults.
 
 ## Evidence at opening
@@ -16,7 +16,8 @@ single-thread score with `470MI` defaults.
   ([guided plan 22](../guided/measurements/plan22/README.md)): the nine
   constants in `dfpn/numbers.rs` (`THREAT`, `QUIET`, `HANGING`,
   `WEAK_THREAT`, `EVASIONS`, `UNLIKELY`, `EF_A`, `EF_B`, `MAGNITUDE`) are
-  provari's, never fitted to our tree. They are the one lever that can make
+  provari's, never fitted to our tree; so is ε, the divisor 8 in `widen`
+  (`PD28`). They are the one lever that can make
   our tree smaller than provari's by design instead of by tie luck.
 - Tie luck alone moves the long positions' node ratio from 0.66 to 1.31
   (solo plan 5's row); a gain must clear that.
@@ -60,7 +61,8 @@ seed 0 in selection.
 
 | Risk | Mitigation |
 | --- | --- |
-| A lucky arm passes (18 arms, tie noise) | selection and a confirmation on fresh seeds, both pre-registered; false GO about 1 in 14 |
+| A lucky arm passes (20 arms, tie noise) | selection and a confirmation on fresh seeds, both pre-registered; false GO about 1 in 13 |
+| ε's selection seeds already seen (`speed` probe: divisor 4 read 0.979 nodes, 16 read 1.039, 12 long strong cells, seeds 1–3) | its arms run like the others; seeds 4–6, unseen, decide |
 | Tuning on strong biases the headline | selection never runs seed 0, the product's; held-out first runs in T2 |
 | Few long positions outside the sets (5 of 164) | the unscored group must agree in direction; T2's held-out reading decides |
 | Heavy seed tails (one cell >14x at a seed) | a lost run counts at 3x and at most one lost cell per arm |
@@ -73,3 +75,4 @@ seed 0 in selection.
 | --- | --- | --- |
 | 2026-12-09 | opening | opened on question 15 (`PD27`) after a consultation on `atomic_solver`'s `tune` |
 | 2026-12-09 | plan 1 | drafted: 18 arms × 3 seeds on 20 strong + 58 unscored cells, confirmation on seeds 4–6; no question ([plan1](plan1.md)) |
+| 2026-12-09 | plan 1 amended | ε added as a tenth constant, 20 arms; runs after `speed` plan 1 (`PD28`) |

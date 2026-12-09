@@ -33,6 +33,7 @@ binds only that initiative.
 | PD25 | Goal | The goal ruler stays `m1t` | question 2's default: the multi-thread score keeps provari's one-thread best as its reference; the equal-threads lines are shown beside it, never as the score |
 | PD26 | Goal, Direction | Close `guided`, open `solo` | the goal stays (question 3); `guided` closed, its milestone gates moved to `solo`, which measures where the one-thread run loses before any lever and parks if its levers cannot reach 1.0; supersedes `PD23`'s re-entry, amends `PD4` |
 | PD27 | Goal, Direction | `tune` before `proof-db` | question 15: `proof-db` stays next, after one probe of the search's inherited constants (`tune`); a GO adds one adoption plan; amends `PD4` |
+| PD28 | Direction | `speed` first, ε into `tune` | a new initiative `speed` makes nodes cheaper with the search unchanged; its plan 1 (profile-guided build) runs before `tune` plan 1, which adds ε as a tenth constant; amends `PD4`, `PD27` |
 
 ## PD1 — Reference and goal metric
 
@@ -428,6 +429,24 @@ adopted or read on held-out cells.
 **Consequences.** Amends `PD4`: `tune` before `proof-db`. The goal,
 milestones and rulers are unchanged; no goal-change row. `ideas.md` §5b's
 surface, the hand evaluation, is superseded: it now drives only the guard.
+
+## PD28 — `speed` first, ε into `tune`
+
+**Resolution (2026-12-09).** Owner answer (Direction) to the performance
+review: open `speed`, whose levers keep counters and `.pvr` bytes at
+`--threads 1` and cut the time per node; its plan 1, a profile-guided
+build, runs before `tune` plan 1. `tune` T1 probes ε, the 1+ε rule's
+divisor (shipped 8), beside the nine starting-number constants. Weak
+proof numbers are closed (2.2x the nodes).
+**Why.** The probe read the profile-guided build at 0.904 on the long
+positions with an identical tree, more than `tune`'s GO estimate; ε at
+divisor 4 read 0.979 nodes on seeds 1–3, inside the seed spread
+([`speed` probe](plans/speed/measurements/probe/README.md)).
+**Consequences.** Amends `PD4` and `PD27`: `speed` plan 1, then `tune`
+plan 1, then `speed`'s later plans and `tune` T2 by their results, then
+`proof-db`. `tune` reads counters only, which `speed` never moves, so the
+two do not disturb each other. The goal, milestones and rulers are
+unchanged; no goal-change row.
 
 ## Carried forward from closed initiatives
 

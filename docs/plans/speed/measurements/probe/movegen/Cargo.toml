@@ -1,0 +1,11 @@
+[package]
+name = "mgbench"
+version = "0.0.0"
+edition = "2021"
+
+[dependencies]
+atomic-movegen = { version = "=2.11.0", features = ["unsafe-optimizations"] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1

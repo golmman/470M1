@@ -1,0 +1,159 @@
+--- a/crates/atomic-470m1/src/dfpn/mod.rs	2026-12-09 17:05:29.827801841 +0000
++++ b/crates/atomic-470m1/src/dfpn/mod.rs	2026-12-09 17:05:29.833286431 +0000
+@@ -112,7 +112,7 @@
+ 
+ use numbers::{
+     ANY_LINE, EVASIONS, HANGING, INFINITY, LOST, Numbers, QUIET, THREAT, UNLIKELY, Value,
+-    WEAK_THREAT, busy_slot, combine, crowd, scale, share, widen,
++    WEAK_THREAT, busy_slot, combine, crowd, scale, share, validate_arms, widen,
+ };
+ 
+ /// The highest 50-move counter at which the game goes on.
+@@ -213,6 +213,7 @@
+         threads: usize,
+     ) -> Result<Dfpn<G, O>, TryReserveError> {
+         let started = Instant::now();
++        validate_arms();
+         Ok(Dfpn {
+             attacker: root.turn(),
+             guide,
+--- a/crates/atomic-470m1/src/dfpn/numbers.rs	2026-12-09 17:05:29.826767207 +0000
++++ b/crates/atomic-470m1/src/dfpn/numbers.rs	2026-12-09 17:05:29.833216514 +0000
+@@ -6,8 +6,71 @@
+ //! ordering part); see `PROVENANCE.md`.
+ 
+ use crate::board::Move;
++use std::sync::OnceLock;
+ 
+ pub(super) const INFINITY: u32 = 1 << 30;
++
++/// Structural-arm switches (diagnostic), read once per process from the
++/// environment: absent means shipped behaviour, bit-identical. An unknown
++/// `ARM_*` name or a malformed value exits with code 2; `validate_arms`
++/// runs the check before the search starts.
++#[derive(Clone, Copy, PartialEq, Eq)]
++enum Wpns {
++    Off,
++    And,
++    Both,
++}
++
++#[derive(Clone, Copy)]
++struct Arms {
++    eps: u32,
++    wpns: Wpns,
++}
++
++fn arms() -> Arms {
++    static ARMS: OnceLock<Arms> = OnceLock::new();
++    *ARMS.get_or_init(|| {
++        let mut eps = 8;
++        let mut wpns = Wpns::Off;
++        for (name, value) in std::env::vars() {
++            let Some(arm) = name.strip_prefix("ARM_") else {
++                continue;
++            };
++            match arm {
++                "EPS" => {
++                    eps = value.parse::<u32>().unwrap_or_else(|_| {
++                        eprintln!("malformed ARM_EPS: {value:?}");
++                        std::process::exit(2);
++                    });
++                    if eps < 1 {
++                        eprintln!("malformed ARM_EPS: {value:?}");
++                        std::process::exit(2);
++                    }
++                }
++                "WPNS" => {
++                    wpns = match value.as_str() {
++                        "and" => Wpns::And,
++                        "both" => Wpns::Both,
++                        _ => {
++                            eprintln!("malformed ARM_WPNS: {value:?}");
++                            std::process::exit(2);
++                        }
++                    };
++                }
++                _ => {
++                    eprintln!("unknown env var: {name}");
++                    std::process::exit(2);
++                }
++            }
++        }
++        Arms { eps, wpns }
++    })
++}
++
++/// Runs the `ARM_*` environment check now, not on the first arm user.
++pub(super) fn validate_arms() {
++    arms();
++}
+ /// The starting proof numbers of attacker moves: a check or a threat to
+ /// explode the king two ways starts at 1, one threat at `THREAT`, and a quiet
+ /// move at `QUIET`.
+@@ -205,6 +268,8 @@
+     let mut first = u32::MAX;
+     let mut second = u32::MAX;
+     let mut sum = 0u32;
++    let mut open = 0u32;
++    let mut top = 0u32;
+     // With every child refuted, a refutation relies on what any of them does.
+     let mut cycle = ANY_LINE;
+     let mut fifty = false;
+@@ -220,6 +285,8 @@
+             (numbers.disproof, numbers.proof)
+         };
+         sum = sum.saturating_add(summed);
++        open += u32::from(summed != 0);
++        top = top.max(summed);
+         // A child seen no cheaper than it is, already dearer than the second
+         // best, can be neither: it needs no look.
+         let deciding = if deciding > second {
+@@ -254,15 +321,35 @@
+     let (first, second) = (first.min(INFINITY), second.min(INFINITY));
+     // Only a settled child makes a sum infinite: sums over many open ones
+     // grow fast, and one that reached infinity would read as settled.
+-    let sum = if sum >= INFINITY
+-        && !children.iter().any(|child| {
++    let any_infinite = |children: &[Child]| {
++        children.iter().any(|child| {
+             let numbers = child.value.numbers;
+             (if attacking {
+                 numbers.disproof
+             } else {
+                 numbers.proof
+             }) >= INFINITY
+-        }) {
++        })
++    };
++    // Weak proof numbers: `open` open children and the dearest `top` stand
++    // for the sum; an infinite child still makes the number infinite.
++    let sum = if match arms().wpns {
++        Wpns::Both => true,
++        Wpns::And => !attacking,
++        Wpns::Off => false,
++    } {
++        if top >= INFINITY {
++            if any_infinite(children) {
++                INFINITY
++            } else {
++                INFINITY - 1
++            }
++        } else if open == 0 {
++            0
++        } else {
++            top.saturating_add(open - 1).min(INFINITY - 1)
++        }
++    } else if sum >= INFINITY && !any_infinite(children) {
+         INFINITY - 1
+     } else {
+         sum.min(INFINITY)
+@@ -320,7 +407,7 @@
+     if second >= INFINITY {
+         INFINITY
+     } else {
+-        capped(second + 1 + second / 8)
++        capped(second + 1 + second / arms().eps)
+     }
+ }
+ 

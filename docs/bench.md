@@ -55,6 +55,8 @@ sections below.
 | host, bench host | the machine a score is measured on; scores compare only within one host. No host is fixed: each plan uses the machine it runs on (`PD19`) |
 | memory pages, large pages | the units the operating system hands memory out in: 4 KB normally, 2 MB when large; reading data spread over many small pages costs more time per node |
 | dense layers, kernels | the learned guide's last scoring step; kernels are its hand-vectorised versions for one CPU family |
+| profile-guided build | the program compiled a second time using a record of where its own runs spent their time; same search, same proofs, less time per node |
+| same search | a change that leaves every one-thread counter and proof file exactly as before; only the time can move |
 
 ## Scoreboard
 

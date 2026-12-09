@@ -1,0 +1,170 @@
+{
+ "probe-lt|1051b3d28a27": {
+  "nodes": 4239402,
+  "child_evals": 61951078,
+  "mate": 37,
+  "found": true,
+  "ms": 7106
+ },
+ "probe-lt|18985b7b1ff9": {
+  "nodes": 1295847,
+  "child_evals": 15660342,
+  "mate": 28,
+  "found": true,
+  "ms": 1972
+ },
+ "probe-lt|1afa6ba696a7": {
+  "nodes": 2395622,
+  "child_evals": 31416081,
+  "mate": 37,
+  "found": true,
+  "ms": 3742
+ },
+ "probe-lt|61e7a0c5244b": {
+  "nodes": 906649,
+  "child_evals": 11586871,
+  "mate": 29,
+  "found": true,
+  "ms": 1403
+ },
+ "probe-lt|69b38a99ef0a": {
+  "nodes": 265648,
+  "child_evals": 3753655,
+  "mate": 17,
+  "found": true,
+  "ms": 444
+ },
+ "probe-lt|889610a7f3d7": {
+  "nodes": 1929901,
+  "child_evals": 22864604,
+  "mate": 31,
+  "found": true,
+  "ms": 3063
+ },
+ "probe-lt|8ac94bdaadd9": {
+  "nodes": 2167389,
+  "child_evals": 30110809,
+  "mate": 27,
+  "found": true,
+  "ms": 3481
+ },
+ "probe-lt|b9a7ed7eb368": {
+  "nodes": 2680334,
+  "child_evals": 31933575,
+  "mate": 31,
+  "found": true,
+  "ms": 4108
+ },
+ "probe-lt|c2bf494a61e0": {
+  "nodes": 3467569,
+  "child_evals": 47478091,
+  "mate": 37,
+  "found": true,
+  "ms": 5537
+ },
+ "probe-lt|db6a741c723f": {
+  "nodes": 610730,
+  "child_evals": 8025821,
+  "mate": 20,
+  "found": true,
+  "ms": 978
+ },
+ "probe-lt|dd3f89766a40": {
+  "nodes": 1614170,
+  "child_evals": 19762478,
+  "mate": 24,
+  "found": true,
+  "ms": 2626
+ },
+ "probe-lt|dfc0cc9f9cf8": {
+  "nodes": 1840242,
+  "child_evals": 28082237,
+  "mate": 34,
+  "found": true,
+  "ms": 3092
+ },
+ "close|1051b3d28a27": {
+  "nodes": 4239402,
+  "child_evals": 61951078,
+  "mate": 37,
+  "found": true,
+  "ms": 7399
+ },
+ "close|18985b7b1ff9": {
+  "nodes": 1295847,
+  "child_evals": 15660342,
+  "mate": 28,
+  "found": true,
+  "ms": 2149
+ },
+ "close|1afa6ba696a7": {
+  "nodes": 2395622,
+  "child_evals": 31416081,
+  "mate": 37,
+  "found": true,
+  "ms": 4029
+ },
+ "close|61e7a0c5244b": {
+  "nodes": 906649,
+  "child_evals": 11586871,
+  "mate": 29,
+  "found": true,
+  "ms": 1486
+ },
+ "close|69b38a99ef0a": {
+  "nodes": 265648,
+  "child_evals": 3753655,
+  "mate": 17,
+  "found": true,
+  "ms": 463
+ },
+ "close|889610a7f3d7": {
+  "nodes": 1929901,
+  "child_evals": 22864604,
+  "mate": 31,
+  "found": true,
+  "ms": 3223
+ },
+ "close|8ac94bdaadd9": {
+  "nodes": 2167389,
+  "child_evals": 30110809,
+  "mate": 27,
+  "found": true,
+  "ms": 3634
+ },
+ "close|b9a7ed7eb368": {
+  "nodes": 2680334,
+  "child_evals": 31933575,
+  "mate": 31,
+  "found": true,
+  "ms": 4215
+ },
+ "close|c2bf494a61e0": {
+  "nodes": 3467569,
+  "child_evals": 47478091,
+  "mate": 37,
+  "found": true,
+  "ms": 5735
+ },
+ "close|db6a741c723f": {
+  "nodes": 610730,
+  "child_evals": 8025821,
+  "mate": 20,
+  "found": true,
+  "ms": 1031
+ },
+ "close|dd3f89766a40": {
+  "nodes": 1614170,
+  "child_evals": 19762478,
+  "mate": 24,
+  "found": true,
+  "ms": 2777
+ },
+ "close|dfc0cc9f9cf8": {
+  "nodes": 1840242,
+  "child_evals": 28082237,
+  "mate": 34,
+  "found": true,
+  "ms": 3290
+ }
+}

@@ -1,0 +1,82 @@
+# Initiative: `speed` — cheaper nodes, the same search
+
+**Serves:** the one-thread margin and the goal score, before `proof-db`
+([`PD28`](../../decisions.md#pd28--speed-first-ε-into-tune)).
+**Opened:** 2026-12-09. **Status:** open; plan 1 drafted.
+
+## Goal
+
+Lower the single-thread score with `470MI` defaults by making each node
+cheaper while the search stays exactly as it is: identical counters and
+`.pvr` bytes at `--threads 1`.
+
+## Evidence at opening
+
+From the opening probe ([`measurements/probe/`](measurements/probe/README.md)):
+
+- A profile-guided build read **0.904** of the plain build's time on the 12
+  long positions and 0.927 on 6 short ones, counters identical. Not yet
+  read on threads, the hand guide, held-out or x86.
+- `change_rows` costs 0.140 us/node against provari's 0.093; provari's NEON
+  kernel tiles 16 registers, ours 8.
+- `atomic-movegen`'s own calls are ~10–15% of the time; our move tests
+  in `moves/` are ~20%. `castling_rights_after` alone is 1.9%.
+- 23–32% of expansions revisit a position; they hold 20–28% of child
+  scoring, 63–90% within 2^14 expansions.
+- `combine` is 6.9% self (0.115 us/node, provari 0.092).
+
+Estimate: V1–V5 together 0.83–0.88 of today's time per node if they
+compose; the headline ~0.82–0.87 from 0.986. Only V1 is measured.
+
+## Done definition
+
+All rows: cap 10 s, 192 MB, one host and session, band split
+(`decompose.py`), A/A before every keep A/B (audit 11 W1).
+
+1. **Same search.** Every adopted lever keeps `tree-v1` 48/48 and `.pvr`
+   bytes; every claim accepted by `470MI check` and `provari check`.
+2. **Single-thread score.** `goal-v1` strong vs `m1t`, defaults with
+   `--threads 1`: below the same session's reading of the program before
+   the initiative, coverage `>=` the reference's.
+3. **Held-out** no more than 0.15 above strong; **guard** `<= 1.05`.
+4. **Goal kept.** The multi-thread score re-read `<= 0.5`, stalls counted.
+5. **Closure.** Report, the three audits, status, ledger rows.
+
+**Stop rule.** If V1 and V2 are both not adopted, `speed` closes after
+its report.
+
+## Non-goals
+
+Any change of nodes, `child_evals`, mate or proof bytes at one thread
+(those belong to `tune` or their own initiative); threads beyond keeping
+the goal score; guide weights; checker, `.pvr` or JSONL changes; a ruler,
+set or cap change; a fork or path dependency of `atomic-movegen` (asks go
+in a `wishlistN.md`, `M7`); x86-specific tuning.
+
+## Items
+
+| # | Item | Content |
+| --- | --- | --- |
+| V1 | **Profile-guided build** | plan 1: a training tool, a committed profile per CPU family, `make release` and `build_bin.sh` use it; keep rule on wall |
+| V2 | **Accumulator tiles** | `change_rows` NEON at 16 registers; `instructions` not available, so wall A/B on the long band |
+| V3 | **Upstream ask** | `wishlistN.md`: a castling-rights fast path in the child effect, and any other `atomic-movegen` cost V1's profile names; integrated only by an owner-triggered plan |
+| V4 | **Children layout** | `Child` smaller or split so `combine` reads less; tie order must not move |
+| V5 | **Child-list cache** | probe first: the position-pure part of `children` cached by full key, sized by the census; a miss must cost less than the memo's did (`PD20`) |
+| V6 | **Closure** | audits, docs, status, ledger |
+
+## Risks
+
+| Risk | Mitigation |
+| --- | --- |
+| A stale profile after code changes quietly loses the gain | `build.json` records the profile digest and mismatch warnings; a plan touching hot code re-trains |
+| A profile from one guide or thread count slows the others | training covers the model guide, the hand guide and default threads; guard and goal score are gates |
+| Profiles are per CPU family; owner hosts may be x86 | one profile per family; a family without one builds plain and says so |
+| Training on bench cells biases the headline | training cells come from outside every set |
+| ~1–3% levers (V2, V4) under the VM's noise | A/A first, band bars, 20 repeats on the long band |
+| A "neutral" change moves the tree | `tree-v1` and `.pvr` bytes gate every lever |
+
+## History
+
+| Date | Session | Result |
+| --- | --- | --- |
+| 2026-12-09 | opening | opened on the owner's yes to the performance review (`PD28`); probe evidence in [`measurements/probe/`](measurements/probe/README.md); plan 1 drafted ([plan1](plan1.md)) |
