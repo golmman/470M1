@@ -35,14 +35,6 @@ and the learned guide carry most of the gap ([solo report1](solo/report1.md)).
 
 ## Waiting for you
 
-- **Direction (question 9): next, a mixed version that reads the guide's
-  data in place at start-up and copies it onto large memory pages once a
-  search runs long?** Reading in place cut our start-up from 12.7 to
-  5.1 ms but made long positions 1.9% slower; it was not adopted because
-  two runs of the same program differed by more than the limit set in
-  advance. Recommendation: yes, with a same-program check sized for the
-  short positions. If you say nothing: yes ([solo report2](solo/report2.md)).
-
 - **Direction (question 8): if reading the guide's data in place speeds
   up start-up but slows the long positions by more than 2%, keep it?** The
   later milestones are long searches; on this machine the smaller memory
@@ -50,6 +42,11 @@ and the learned guide carry most of the gap ([solo report1](solo/report1.md)).
   a mixed version is sized for a later plan instead. If you say nothing:
   no ([solo plan 2](solo/plan2.md)). Plan 2 never reached this choice;
   it matters only if the mixed version fails.
+
+- Answered 2026-12-09 (Direction, question 9): yes, by the kickoff: the
+  mixed version reads the guide's data in place at start-up and copies it
+  onto large memory pages once a search runs past 0.1 s
+  ([solo plan 3](solo/plan3.md)).
 
 - Recorded 2026-12-08 (Direction, question 7): no answer, so its default
   held: the start-up data read before the longer proofs; it ran as
@@ -120,7 +117,7 @@ and the learned guide carry most of the gap ([solo report1](solo/report1.md)).
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
 | [`guided`](guided/initiative.md) | `beat-provari` | closed 2026-12-08: learned guide by default; the one-thread gap moves to `solo` ([report22a](guided/report22a.md)) |
 | [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | closed 2026-12-08: all cores by default, goal score 0.245x on 8 cores ([report3](parallel/report3.md)) |
-| [`solo`](solo/initiative.md) | `beat-provari` | open: plan 2 cut start-up 7.6 ms, not adopted (same-program check missed); mixed version next ([report2](solo/report2.md)) |
+| [`solo`](solo/initiative.md) | `beat-provari` | open: plan 2 cut start-up 7.6 ms, not adopted; plan 3 planned: the mixed version ([plan3](solo/plan3.md)) |
 
 ## Milestone map
 
