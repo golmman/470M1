@@ -79,10 +79,8 @@ or measurement code. Moved from `plans/parity/` (product-wide, `PD11`).
 - **Wall is the product metric; counters are the mechanism metric.** A
   counter cut that does not move the wall is a mechanism finding, not a speed
   win.
-- **A census share is not a lever.** Before planning to remove a share,
-  profile the reference on the same cell: `core`'s 44.8%
-  children+legality is 48.4% there, the search's shape, not our
-  duplicate work
+- **A census share is not a lever.** Profile the reference on the same
+  cell first: a share may be the search's shape, not our duplicate work
   ([`plan5/reference-census`](plans/guided/measurements/plan5/reference-census/README.md)).
 - **A measurement states its blind spots.** No plan may treat the previous
   instrument's field of view as the list of levers.
@@ -90,8 +88,8 @@ or measurement code. Moved from `plans/parity/` (product-wide, `PD11`).
   `--seconds`, so a longer cap (callgrind) changes the tree; check nodes
   against the plain run before reading per-node counts
   ([solo report1](plans/solo/report1.md)).
-- **Short cells set an A/A's floor.** On the 8-core VM an 11 ms cell
-  moved 9% between runs of one binary: size A/A bars per band. The
+- **Short cells set an A/A's floor.** An 11 ms cell moved 9% between
+  runs of one binary: size A/A bars per band. The
   unstable flag (reference spread `>= 0.20`) trips on one slow run: a
   13 ms cell at 5 repeats, a 0.45 s cell at 20
   ([solo report3](plans/solo/report3.md), [report4](plans/solo/report4.md)).
@@ -102,32 +100,34 @@ or measurement code. Moved from `plans/parity/` (product-wide, `PD11`).
 
 - **Counters are a 1-thread instrument.** At `--threads N > 1` counters may
   vary run to run; never use them as a regression fixture there (`PD2`).
-- **A pin sets the thread default.** `470MI`'s default is the available
-  cores, and those honour the CPU affinity: under `taskset -c 1` a default
-  run is one thread. Multi-thread rows run under `taskset -c 0-(P-1)`; the
+- **A pin sets the thread default.** The default is the available cores,
+  which honour the affinity: under `taskset -c 1` a default run is one
+  thread. Multi-thread rows run under `taskset -c 0-(P-1)`; the
   driver checks every run's `config.threads` (`PD24`).
-- **Five repeats can hide a threaded tail.** `atomic_solver`'s parallel
-  plan5b passed on 5-repeat medians and failed at 8, with 3 runs in a
-  5.7–6.3× tail (its plan6). Read threaded cells as a stall count over
-  many runs, never a 5-repeat median alone.
+- **Five repeats can hide a threaded tail.** `atomic_solver`'s plan5b
+  passed at 5 repeats and failed at 8 (a 6× tail). Read threaded cells as
+  a stall count over many runs, never a 5-repeat median alone.
 - **The 1-thread path stays identical.** Shared tables, stop flags and
   workers must leave `--threads 1` counters and `.pvr` bytes unchanged.
 - **The guide's tables are borrowed until 100 ms.** The network's two
   weight tables are read in place (4 KB pages) until the wall tick passes
   100 ms, then copied once onto huge pages. Same bytes: counters and `.pvr`
   bytes must not move; a short cell's time per node is the borrowed one.
-- **Observers are trajectory-neutral.** Progress logging may read state at
-  clock ticks only; it must not change node order, budgets or table contents.
-  A test pins counters with logging off and at `debug`.
+- **Observers are trajectory-neutral.** Logging reads state at clock ticks
+  only and never changes node order, budgets or tables; a test pins
+  counters with logging off and at `debug`.
 - **Defaults are part of the bench.** Moving a default into a config struct
   must keep its value; a changed default is a bench event, not a refactor.
 - **A store entry is not a claim.** Proof-database entries are claimed only
   through an exported `.pvr` that both checkers accept (`PD6`).
-- **Warm is not cold.** A run that reads a populated proof database is its
-  own row and is never compared with a cold reference run.
+- **Warm is not cold.** A run reading a populated proof database is its
+  own row, never compared with a cold run.
 - **A refactor can move inlining.** Splitting hot modules can change
   instruction counts with identical counters (movegen plan 6); measure
   `instructions:u` on every hot-path refactor.
+- **A profile goes stale.** A plan touching `dfpn/`, `moves/`,
+  `board.rs`, `guide/`, `table/` or `proofs/` runs `make pgo` before its
+  keep A/B and reads `build.json`'s `pgo_mismatch_warnings`.
 
 ## Licence and provenance
 
@@ -135,5 +135,5 @@ or measurement code. Moved from `plans/parity/` (product-wide, `PD11`).
 - **Every copy has a provenance row.** A copied file keeps its upstream
   copyright and licence notice. A re-copy is a deliberate change, never an
   implicit sync.
-- **provari is an external process for the veto and the bench reference.**
-  Its source, binaries and proofs are never committed.
+- **provari is an external process for the veto and the bench.** Its
+  source, binaries and proofs are never committed.

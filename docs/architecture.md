@@ -73,16 +73,18 @@ build, then `data/`; there is no hand fallback. A missing file is a typed
 `guide::Error` naming `data/fetch.sh`; `--guide hand`/`--guide none` still run
 without data. Product rows use the bundled binary.
 
+**Build (`speed` V1).** `make release` uses `-Cprofile-use` on
+`pgo/<family>.profdata` if the CPU family has one, else plain with a
+notice; `make pgo` re-trains it (rustup `llvm-tools`). Same search;
+`cargo build` and tests stay plain.
+
 ## Growth paths
 
-- **`guided`**: a model guide is a new `Guide` implementation plus inference
-  code in the search layer; `--guide hand` stays byte-identical.
-- **`parallel`**: shared `Table`/`ProofTable` and a shared stop flag, after
-  provari's shared-table design (GPL, provenance). The 1-thread path is the
-  same code with a single worker and keeps identical counters.
+- **`parallel`** (built): shared `Table`/`ProofTable` and stop flag, after
+  provari's (GPL, provenance); one worker keeps identical counters.
 - **`proof-db`**: `store` persists `ProofTable` entries (full keys, limits,
-  lengths), appends with atomic commits, compacts, serves `ProofSource`
-  queries, and exports `.pvr`. Warm runs are a separate measurement.
+  lengths), commits atomically, compacts, serves `ProofSource` and exports
+  `.pvr`. Warm runs are a separate measurement.
 - **Openings (`nf3-d6`, `start`)**: long runs combine `parallel` and
   `proof-db`: resumable search seeded from the store, periodic checkpoints,
   progress logs, and proofs exported per subtree and checked.

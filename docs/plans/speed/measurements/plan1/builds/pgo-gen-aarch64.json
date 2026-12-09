@@ -1,0 +1,25 @@
+{
+  "name": "pgo-gen-aarch64",
+  "date": "2026-12-09T18:54:01+00:00",
+  "source": {
+    "rev": "worktree",
+    "commit": "75711f0ca94f1662e49815154be004342b44ce13",
+    "dirty": 10
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": "-Cprofile-generate=/tmp/470M1-bins/pgo-gen-aarch64/gen",
+  "pgo": {
+    "mode": "generate",
+    "path": "/tmp/470M1-bins/pgo-gen-aarch64/gen",
+    "sha256": null
+  },
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "d6c90e22065082f114b12a1884d3863f14134bc5d4d1d2ff074968494120946c",
+  "binary_bytes": 77262552,
+  "build_seconds": 23
+}

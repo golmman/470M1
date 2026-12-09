@@ -1,0 +1,30 @@
+{
+  "name": "pgo-stale",
+  "date": "2026-12-09T19:01:10+00:00",
+  "source": {
+    "rev": "worktree",
+    "commit": "75711f0ca94f1662e49815154be004342b44ce13",
+    "dirty": 10
+  },
+  "patches": [
+    {
+      "path": "/workspace/470M1/docs/plans/speed/measurements/plan1/tool/stale.patch",
+      "sha256": "21919b39f852638fc2d1f1e3e644b569c46e60b416dd9de2a6d87bcb26afc30d"
+    }
+  ],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": "-Cprofile-use=/workspace/470M1/pgo/aarch64.profdata",
+  "pgo": {
+    "mode": "use",
+    "path": "/workspace/470M1/pgo/aarch64.profdata",
+    "sha256": "fe2816bd0c1acf0a2c06b5c1c98ff9c681d823a95dfa85cbf0925f6bc5c9d35f"
+  },
+  "pgo_mismatch_warnings": 6,
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "a3c7fc792d58998e7c4711376aafc9c556e093fe898250567a66f850a2e5c908",
+  "binary_bytes": 73763720,
+  "build_seconds": 10
+}

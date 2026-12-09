@@ -1,0 +1,277 @@
+{
+  "rows": {
+    "goal-strong": {
+      "geomean": 0.8866,
+      "claimed": 20,
+      "coverage": "20/20",
+      "unstable": [],
+      "censored": [],
+      "cand_found_cells": 20,
+      "ref_found_cells": 20,
+      "cells": 20,
+      "cand_threads_seen": [
+        1
+      ],
+      "cand_unfound_runs": 0,
+      "max_wall_s": 6.5338,
+      "claims": 40,
+      "claims_accepted": true,
+      "bands": {
+        "short": {
+          "count": 7,
+          "W": 0.7027,
+          "N": 0.9709,
+          "P": 0.9753
+        },
+        "mid": {
+          "count": 2,
+          "W": 0.8007,
+          "N": 0.8465,
+          "P": 0.9581
+        },
+        "long": {
+          "count": 11,
+          "W": 1.0472,
+          "N": 1.0804,
+          "P": 0.9722
+        },
+        "all": {
+          "count": 20,
+          "W": 0.8866,
+          "N": 1.0156,
+          "P": 0.971
+        }
+      },
+      "factors": {
+        "1051b3d28a27": 1.0313,
+        "18985b7b1ff9": 1.0259,
+        "1afa6ba696a7": 0.8794,
+        "1eb80b92f92c": 0.7239,
+        "3f93a07c874f": 0.7742,
+        "4445f150cfad": 0.7665,
+        "4610032faa96": 0.9362,
+        "61e7a0c5244b": 1.142,
+        "69b38a99ef0a": 0.8281,
+        "889610a7f3d7": 1.1498,
+        "8ac94bdaadd9": 0.6412,
+        "9a8566095b1f": 0.7269,
+        "ae8763570b09": 0.5797,
+        "b9a7ed7eb368": 1.2135,
+        "c2bf494a61e0": 1.097,
+        "c5809c3fdba1": 0.8465,
+        "db6a741c723f": 1.0192,
+        "dd3f89766a40": 1.1984,
+        "dfc0cc9f9cf8": 1.3037,
+        "e026f93c8241": 0.4567
+      }
+    },
+    "goal-held-out": {
+      "geomean": 0.84,
+      "claimed": 5,
+      "coverage": "5/5",
+      "unstable": [],
+      "censored": [],
+      "cand_found_cells": 5,
+      "ref_found_cells": 5,
+      "cells": 5,
+      "cand_threads_seen": [
+        1
+      ],
+      "cand_unfound_runs": 0,
+      "max_wall_s": 1.3558,
+      "claims": 10,
+      "claims_accepted": true,
+      "bands": {
+        "short": {
+          "count": 2,
+          "W": 0.7414,
+          "N": 0.9947,
+          "P": 0.8605
+        },
+        "mid": {
+          "count": 0,
+          "W": null,
+          "N": null,
+          "P": null
+        },
+        "long": {
+          "count": 3,
+          "W": 0.9129,
+          "N": 0.9736,
+          "P": 0.9448
+        },
+        "all": {
+          "count": 5,
+          "W": 0.84,
+          "N": 0.982,
+          "P": 0.923
+        }
+      },
+      "factors": {
+        "285455b84001": 0.7533,
+        "62e7209914b8": 0.894,
+        "acb4a127c8c8": 0.9589,
+        "core": 0.8874,
+        "faee216ab7f0": 0.7296
+      }
+    },
+    "guard": {
+      "geomean": 0.8024,
+      "claimed": 3,
+      "coverage": "3/3",
+      "unstable": [],
+      "censored": [],
+      "cand_found_cells": 3,
+      "ref_found_cells": 3,
+      "cells": 3,
+      "cand_threads_seen": [
+        1
+      ],
+      "cand_unfound_runs": 0,
+      "max_wall_s": 4.6158,
+      "claims": 6,
+      "claims_accepted": true,
+      "bands": {
+        "short": {
+          "count": 1,
+          "W": 0.8545,
+          "N": 0.9472,
+          "P": 0.9219
+        },
+        "mid": {
+          "count": 1,
+          "W": 0.8616,
+          "N": 1.0238,
+          "P": 0.8445
+        },
+        "long": {
+          "count": 1,
+          "W": 0.7018,
+          "N": 0.7766,
+          "P": 0.904
+        },
+        "all": {
+          "count": 3,
+          "W": 0.8024,
+          "N": 0.9098,
+          "P": 0.8895
+        }
+      },
+      "factors": {
+        "1eb80b92f92c": 0.8545,
+        "core": 0.8616,
+        "db6a741c723f": 0.7018
+      }
+    },
+    "best-strong": {
+      "geomean": 0.2065,
+      "claimed": 24,
+      "coverage": "24/24",
+      "unstable": [],
+      "censored": [],
+      "cand_found_cells": 24,
+      "ref_found_cells": 24,
+      "cells": 24,
+      "cand_threads_seen": [
+        8
+      ],
+      "cand_unfound_runs": 0,
+      "max_wall_s": 9.9451,
+      "claims": 48,
+      "claims_accepted": true,
+      "bands": {
+        "short": {
+          "count": 7,
+          "W": 0.2922,
+          "N": 2.0487,
+          "P": 0.1433
+        },
+        "mid": {
+          "count": 1,
+          "W": 0.1981,
+          "N": 1.3312,
+          "P": 0.144
+        },
+        "long": {
+          "count": 16,
+          "W": 0.1779,
+          "N": 1.2413,
+          "P": 0.142
+        },
+        "all": {
+          "count": 24,
+          "W": 0.2065,
+          "N": 1.4408,
+          "P": 0.1422
+        }
+      },
+      "factors": {
+        "1051b3d28a27": 0.1589,
+        "18985b7b1ff9": 0.1559,
+        "1afa6ba696a7": 0.1638,
+        "1eb80b92f92c": 0.3333,
+        "3004d09cef79": 0.1958,
+        "3f93a07c874f": 0.1981,
+        "4445f150cfad": 0.2422,
+        "4610032faa96": 0.2253,
+        "62e7209914b8": 0.1818,
+        "69b38a99ef0a": 0.1643,
+        "889610a7f3d7": 0.1921,
+        "8ac94bdaadd9": 0.166,
+        "9c659792e468": 0.1498,
+        "acb4a127c8c8": 0.2188,
+        "ae8763570b09": 0.3776,
+        "b9a7ed7eb368": 0.1727,
+        "c5809c3fdba1": 0.2318,
+        "ca6a718431cc": 0.1707,
+        "core": 0.175,
+        "d5fc1d4aa522": 0.1787,
+        "dd3f89766a40": 0.2031,
+        "dfc0cc9f9cf8": 0.2161,
+        "e026f93c8241": 0.3643,
+        "faee216ab7f0": 0.3134
+      }
+    }
+  },
+  "gate6": {
+    "headline": 0.8866,
+    "headline_found": "20 vs 20",
+    "long": {
+      "count": 11,
+      "W": 1.0472,
+      "N": 1.0804,
+      "P": 0.9722
+    },
+    "short": {
+      "count": 7,
+      "W": 0.7027,
+      "N": 0.9709,
+      "P": 0.9753
+    },
+    "held_out": 0.84,
+    "held_out_delta": -0.0466,
+    "guard": 0.8024,
+    "goal_score": 0.2065,
+    "goal_score_without_18985": 0.209,
+    "goal_18985_factor": 0.1559,
+    "goal_found": "24 vs 24",
+    "threads_seen": {
+      "goal-strong": [
+        1
+      ],
+      "goal-held-out": [
+        1
+      ],
+      "guard": [
+        1
+      ],
+      "best-strong": [
+        8
+      ]
+    },
+    "claims": 104,
+    "claims_accepted": true,
+    "max_wall_s": 9.9451,
+    "pass": true
+  }
+}

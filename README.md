@@ -17,6 +17,11 @@ Status: [`docs/plans/README.md`](docs/plans/README.md).
 `make release`) embeds them, so the default guide needs no data at run time.
 `--guide hand` needs no data either.
 
+`make release` is profile-guided when `pgo/<arch>.profdata` exists (shipped
+for aarch64) and builds plain otherwise, printing a notice. `make pgo`
+re-trains the profile for the current architecture; it needs the rustup
+`llvm-tools` component (`rustup component add llvm-tools`).
+
 ## Documents
 
 | Document | Purpose |

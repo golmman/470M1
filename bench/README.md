@@ -23,7 +23,10 @@ pinned `high200` file, the pre-registered sets and the driver.
 | `profile.py` | cost by source-file area: `record` (perf cpu-clock), `callgrind` (exact Ir), `report` (us/node per area, side and cell against a plain row); each run also tallies per chosen `files` |
 | `stress.py` | threaded stress claims: every repeat's `.pvr` through both checkers; `--threads` absent measures the defaults |
 | `test_tools.py` | stub-binary unit tests for the tools (no oracle, data or network) |
-| `../scripts/build_bin.sh` | `git archive`/worktree build into `$BINS/NAME` with `build.json` |
+| `../scripts/build_bin.sh` | `git archive`/worktree build into `$BINS/NAME` with `build.json` and `build.log`; `PGO_GENERATE=DIR`/`PGO_USE=FILE` set `-Cprofile-generate`/`-Cprofile-use` (mutually exclusive, refuse a caller `RUSTFLAGS`) |
+| `../scripts/pgo_train.sh` | `pgo_train.sh FAMILY REV`: instrumented build, `train.json` runs (one `.profraw` per process), rustup `llvm-profdata` merge into `../pgo/FAMILY.profdata` + `.json` |
+| `../pgo/train.json` | PGO training list (speed plan 1): six high200 cells outside every set and the calibration list, model/hand/all-core mix |
+| `../pgo/<family>.profdata`, `../pgo/<family>.json` | the committed merged profile for a CPU family and its provenance (train digest, toolchain, per-run records); `make release` reads it when present |
 
 ## The three columns
 
@@ -57,7 +60,8 @@ make bench-goal N=2                 # goal row / distance
 make bench-guard                    # three-cell hand guard
 make bench-model SPLIT=strong       # matched guide on both sides
 make bench-model SPLIT=held-out     # the fixed held-out cells
-make release                        # bundled binary for product rows
+make pgo                            # train pgo/$(uname -m).profdata (rustup llvm-tools)
+make release                        # bundled binary for product rows; uses the profile when present
 taskset -c 0-3 make bench-best-default  # best-v1 strong, defaults, 5 repeats
 make bench-best-default-held-out    # its held-out cells after strong
 make bench-goal-default             # goal-v1 strong, defaults, 3 repeats

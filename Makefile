@@ -1,4 +1,4 @@
-.PHONY: test test-full lint licence oracle veto unsafe-feature release \
+.PHONY: test test-full lint licence oracle veto unsafe-feature release pgo \
 	bench bench-goal bench-sets bench-calibrate bench-guard bench-model \
 	bench-guard-guided bench-best-default bench-best-default-held-out \
 	bench-goal-default bench-goal-default-held-out bench-guard-default \
@@ -15,6 +15,8 @@ SPLIT ?= strong
 N ?= 1
 # The self-contained product binary: the learned guide's data is embedded.
 BUNDLED_BIN ?= target/release/470MI
+# Profile for this CPU family, written by `make pgo`; read by `make release`.
+PGO_PROFILE ?= pgo/$(shell uname -m).profdata
 
 test: lint licence
 	cargo test --workspace
@@ -42,8 +44,19 @@ doc:
 	cargo doc --workspace --no-deps
 
 # The product build: the default learned guide needs no data/ at run time.
+# Builds with PGO_PROFILE when that file exists, else plain with a notice.
 release:
+ifneq ($(wildcard $(PGO_PROFILE)),)
+	RUSTFLAGS="-Cprofile-use=$(abspath $(PGO_PROFILE))" \
+		cargo build --release --features bundled-data
+else
+	@echo "make release: no $(PGO_PROFILE); building without a profile" >&2
 	cargo build --release --features bundled-data
+endif
+
+# Re-train PGO_PROFILE from pgo/train.json; needs rustup's llvm-tools.
+pgo:
+	scripts/pgo_train.sh $(shell uname -m) worktree
 
 unsafe-feature:
 	scripts/unsafe_feature_gate.sh

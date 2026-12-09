@@ -1,0 +1,25 @@
+{
+  "name": "pgo",
+  "date": "2026-12-09T19:14:03+00:00",
+  "source": {
+    "rev": "worktree",
+    "commit": "75711f0ca94f1662e49815154be004342b44ce13",
+    "dirty": 10
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": "-Cprofile-use=/workspace/470M1/pgo/aarch64.profdata",
+  "pgo": {
+    "mode": "use",
+    "path": "/workspace/470M1/pgo/aarch64.profdata",
+    "sha256": "fe2816bd0c1acf0a2c06b5c1c98ff9c681d823a95dfa85cbf0925f6bc5c9d35f"
+  },
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "657ec343b7a5eefcde2b152e0026b0448b98214cc8e8ea7d48005085027fa020",
+  "binary_bytes": 73764008,
+  "build_seconds": 18
+}

@@ -10,7 +10,14 @@
 # is `cargo build --release --features bundled-data` with CARGO_TARGET_DIR
 # kept across rebuilds under $BINS/NAME/target (BINS defaults to
 # /tmp/470M1-bins). The binary lands at $BINS/NAME/470MI with a build.json
-# (source, patch digests, rustc/cargo versions, binary digest, seconds).
+# (source, patch digests, rustc/cargo versions, effective RUSTFLAGS, PGO
+# mode/path/digest, profile-mismatch warning count, binary digest, seconds)
+# and a build.log of the cargo output.
+#
+# PGO: PGO_GENERATE=DIR builds with -Cprofile-generate=DIR (DIR is created),
+# PGO_USE=FILE with -Cprofile-use=FILE. Both set, a missing PGO_USE file or a
+# caller-set RUSTFLAGS is exit 2 before anything is copied or built. Neither
+# set builds exactly as without this feature.
 #
 # Blind spots: the digest covers this build, not equivalence of two builds;
 # `worktree` includes untracked files a clean clone would not have; build
@@ -30,6 +37,35 @@ NAME=$1
 REV=$2
 shift 2
 case "$NAME" in *[!A-Za-z0-9._-]*|"") usage ;; esac
+
+# PGO flags are validated and resolved to absolute paths before any export,
+# copy or build; PGO_GENERATE's directory is created here for the same
+# reason.
+PGO_MODE=""
+PGO_PATH=""
+if [ -n "${PGO_GENERATE:-}" ] && [ -n "${PGO_USE:-}" ]; then
+    echo "build_bin.sh: set PGO_GENERATE or PGO_USE, not both" >&2
+    exit 2
+fi
+if [ -n "${PGO_GENERATE:-}" ] || [ -n "${PGO_USE:-}" ]; then
+    if [ -n "${RUSTFLAGS:-}" ]; then
+        echo "build_bin.sh: RUSTFLAGS is already set; refusing to combine it with PGO" >&2
+        exit 2
+    fi
+    if [ -n "${PGO_GENERATE:-}" ]; then
+        mkdir -p "$PGO_GENERATE"
+        PGO_MODE=generate
+        PGO_PATH=$(cd "$PGO_GENERATE" && pwd -P)
+    else
+        if [ ! -f "$PGO_USE" ]; then
+            echo "build_bin.sh: PGO_USE file missing: $PGO_USE" >&2
+            exit 2
+        fi
+        PGO_MODE=use
+        PGO_PATH=$(cd "$(dirname "$PGO_USE")" && pwd -P)/$(basename "$PGO_USE")
+    fi
+    export RUSTFLAGS="-Cprofile-$PGO_MODE=$PGO_PATH"
+fi
 
 DIR="$BINS/$NAME"
 mkdir -p "$DIR"
@@ -62,13 +98,16 @@ cp "$REPO/data/network.nnue" "$REPO/data/model.json" "$DIR/src/data/"
 
 cd "$DIR/src"
 start=$(date +%s)
-CARGO_TARGET_DIR="$DIR/target" cargo build --release --features bundled-data
+CARGO_TARGET_DIR="$DIR/target" cargo build --release --features bundled-data 2>&1 | tee "$DIR/build.log"
 end=$(date +%s)
 cp "$DIR/target/release/470MI" "$DIR/470MI"
 
-python3 - "$REPO" "$DIR" "$NAME" "$REV" "$((end - start))" "${PATCHES[@]:-}" <<'PY'
+PGO_MODE="$PGO_MODE" PGO_PATH="$PGO_PATH" \
+    python3 - "$REPO" "$DIR" "$NAME" "$REV" "$((end - start))" "${PATCHES[@]:-}" <<'PY'
 import hashlib
 import json
+import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -90,13 +129,28 @@ if rev == "worktree":
 else:
     source["commit"] = run("git", "rev-parse", f"{rev}^{{commit}}")
 
+# Hypothesis for how rustc surfaces LLVM's PGO mismatch warnings in the
+# build log; adjust when a deliberately stale build proves the real text.
+MISMATCH_RE = re.compile(
+    r"^warning:.*(profdata|profile|hash mismatch)", re.IGNORECASE)
+
 binary = dir_ / "470MI"
+pgo = None
+if os.environ.get("PGO_MODE"):
+    pgo = {"mode": os.environ["PGO_MODE"], "path": os.environ["PGO_PATH"],
+           "sha256": (sha256(os.environ["PGO_PATH"])
+                      if os.environ["PGO_MODE"] == "use" else None)}
 out = {
     "name": name,
     "date": run("date", "-Iseconds"),
     "source": source,
     "patches": [{"path": p, "sha256": sha256(p)} for p in patches],
     "features": ["bundled-data"],
+    "rustflags": os.environ.get("RUSTFLAGS") or None,
+    "pgo": pgo,
+    "pgo_mismatch_warnings": sum(
+        1 for line in (dir_ / "build.log").read_text().splitlines()
+        if MISMATCH_RE.search(line)),
     "rustc": run("rustc", "--version"),
     "cargo": run("cargo", "--version"),
     "binary_sha256": sha256(binary),

@@ -1,7 +1,7 @@
 # Plan 1 — V1: the profile-guided build
 
 **Item:** V1 ([initiative](initiative.md)). **Session:** plan 2026-12-09.
-**Status:** drafted. **Report:** `report1.md`; evidence in `measurements/plan1/`.
+**Status:** executed; gates 1–6 passed, V1 adopted. **Report:** [`report1.md`](report1.md); evidence in `measurements/plan1/`.
 
 ## Goal
 

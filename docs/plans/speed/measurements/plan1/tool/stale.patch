@@ -1,0 +1,14 @@
+diff --git a/crates/atomic-470m1/src/dfpn/expand.rs b/crates/atomic-470m1/src/dfpn/expand.rs
+index 5441434..39774d6 100644
+--- a/crates/atomic-470m1/src/dfpn/expand.rs
++++ b/crates/atomic-470m1/src/dfpn/expand.rs
+@@ -24,6 +24,9 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
+         let mover = Mover::new(pos);
+         // The attacker's plain moves wait together.
+         let group = attacking;
++        if std::hint::black_box(false) {
++            return (None, false);
++        }
+         let mut plain = 0;
+         let left = remaining.saturating_sub(u32::from(attacking));
+         if attacking && left == 0 {

@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import os
 import stat
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -24,6 +25,7 @@ import decompose  # noqa: E402
 import divergence  # noqa: E402
 import identity  # noqa: E402
 import profile  # noqa: E402
+import run_bench  # noqa: E402
 import runs  # noqa: E402
 import stress  # noqa: E402
 
@@ -1104,3 +1106,191 @@ class StressTests(unittest.TestCase):
         self.assertEqual(out["cells"]["x"]["tails"], 1)
         self.assertEqual(out["totals"]["overruns"], 1)
         self.assertEqual(out["totals"]["threads_seen"], [4])
+
+
+SCRIPTS = HERE.parent / "scripts"
+TRAIN_JSON = HERE.parent / "pgo" / "train.json"
+
+PGO_PROVE_STUB = """#!{py}
+import json, os, sys
+prof = os.environ.get("LLVM_PROFILE_FILE")
+if prof and not os.environ.get("STUB_NO_PROFILE"):
+    path = prof.replace("%p", str(os.getpid()))
+    with open(path, "w") as fh:
+        fh.write("raw-" + str(os.getpid()))
+print(json.dumps({"found": True, "nodes": 5, "ms": 3}))
+"""
+
+# Prints a caller-chosen LLVM version; `merge -o OUT FILES...` concatenates.
+PGO_PROFDATA_STUB = """#!{py}
+import sys
+if "--version" in sys.argv:
+    print("LLVM (http://llvm.org/):")
+    print("  LLVM version {ver}")
+    sys.exit(0)
+args = sys.argv[1:]
+if args and args[0] == "merge":
+    out = args[args.index("-o") + 1]
+    files = args[args.index("-o") + 2:]
+    with open(out, "w") as fh:
+        for f in files:
+            fh.write(open(f).read())
+    sys.exit(0)
+sys.exit(1)
+"""
+
+
+def rustc_llvm_version():
+    out = subprocess.run(["rustc", "-vV"], capture_output=True, text=True,
+                         check=True).stdout
+    for line in out.splitlines():
+        if line.startswith("LLVM version:"):
+            return line.split(":", 1)[1].strip()
+    raise AssertionError("rustc -vV has no LLVM version line")
+
+
+class BuildBinPgoTests(unittest.TestCase):
+    def _run(self, tmp, env_extra):
+        env = dict(os.environ, BINS=tmp)
+        env.pop("PGO_GENERATE", None)
+        env.pop("PGO_USE", None)
+        env.pop("RUSTFLAGS", None)
+        env.update(env_extra)
+        return subprocess.run(
+            [str(SCRIPTS / "build_bin.sh"), "t", "worktree"],
+            env=env, capture_output=True, text=True)
+
+    def test_both_pgo_vars_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            use = Path(tmp) / "p.profdata"
+            use.write_text("x")
+            proc = self._run(tmp, {"PGO_GENERATE": str(Path(tmp) / "gen"),
+                                   "PGO_USE": str(use)})
+            self.assertEqual(proc.returncode, 2, proc.stderr)
+            self.assertEqual(os.listdir(tmp), ["p.profdata"])
+
+    def test_pgo_use_missing_file_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            proc = self._run(tmp, {"PGO_USE": str(Path(tmp) / "none")})
+            self.assertEqual(proc.returncode, 2, proc.stderr)
+            self.assertEqual(os.listdir(tmp), [])
+
+    def test_rustflags_plus_pgo_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            use = Path(tmp) / "p.profdata"
+            use.write_text("x")
+            proc = self._run(tmp, {"PGO_USE": str(use),
+                                   "RUSTFLAGS": "-Copt-level=2"})
+            self.assertEqual(proc.returncode, 2, proc.stderr)
+            self.assertEqual(os.listdir(tmp), ["p.profdata"])
+
+
+class PgoTrainTests(unittest.TestCase):
+    def _env(self, tmp, **extra):
+        env = dict(os.environ)
+        for k in ("LLVM_PROFDATA", "PGO_GEN_BIN", "PGO_TRAIN", "PGO_DIR",
+                  "STUB_NO_PROFILE"):
+            env.pop(k, None)
+        env["BINS"] = str(Path(tmp) / "bins")
+        env.update(extra)
+        return env
+
+    def _run(self, env, family="fam"):
+        return subprocess.run(
+            [str(SCRIPTS / "pgo_train.sh"), family, "worktree"],
+            env=env, capture_output=True, text=True)
+
+    def test_missing_llvm_profdata_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            proc = self._run(self._env(
+                tmp, LLVM_PROFDATA=str(Path(tmp) / "none")))
+            self.assertEqual(proc.returncode, 2, proc.stderr)
+
+    def test_llvm_version_mismatch_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            profdata = stub(PGO_PROFDATA_STUB.replace("{ver}", "1.2.3"), tmp,
+                            "llvm-profdata")
+            proc = self._run(self._env(tmp, LLVM_PROFDATA=profdata))
+            self.assertEqual(proc.returncode, 2, proc.stderr)
+
+    def test_happy_path_merges_and_records(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = stub(PGO_PROVE_STUB, tmp, "prove-stub")
+            profdata = stub(
+                PGO_PROFDATA_STUB.replace("{ver}", rustc_llvm_version()),
+                tmp, "llvm-profdata")
+            train = Path(tmp) / "train.json"
+            train.write_text(json.dumps({
+                "common": ["--json"],
+                "runs": [{"id": "a", "fen": "F1", "args": []},
+                         {"id": "b", "fen": "F2",
+                          "args": ["--threads", "1"]}]}))
+            pgo_dir = Path(tmp) / "pgo"
+            env = self._env(tmp, LLVM_PROFDATA=profdata,
+                            PGO_GEN_BIN=binary, PGO_TRAIN=str(train),
+                            PGO_DIR=str(pgo_dir))
+            proc = self._run(env)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            meta = json.loads((pgo_dir / "fam.json").read_text())
+            self.assertEqual(meta["profraw_files"], 2)
+            self.assertEqual(len(meta["runs"]), 2)
+            prof = pgo_dir / "fam.profdata"
+            self.assertEqual(meta["profdata_sha256"],
+                             hashlib.sha256(prof.read_bytes()).hexdigest())
+            self.assertEqual(meta["profdata_bytes"], prof.stat().st_size)
+            for r in meta["runs"]:
+                self.assertTrue(r["profraw_exists"], r)
+                self.assertEqual(r["exit"], 0)
+
+    def test_missing_profraw_fails_without_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = stub(PGO_PROVE_STUB, tmp, "prove-stub")
+            profdata = stub(
+                PGO_PROFDATA_STUB.replace("{ver}", rustc_llvm_version()),
+                tmp, "llvm-profdata")
+            train = Path(tmp) / "train.json"
+            train.write_text(json.dumps({
+                "common": [], "runs": [{"id": "a", "fen": "F", "args": []}]}))
+            pgo_dir = Path(tmp) / "pgo"
+            env = self._env(tmp, LLVM_PROFDATA=profdata,
+                            PGO_GEN_BIN=binary, PGO_TRAIN=str(train),
+                            PGO_DIR=str(pgo_dir), STUB_NO_PROFILE="1")
+            proc = self._run(env)
+            self.assertEqual(proc.returncode, 1, proc.stderr)
+            self.assertFalse((pgo_dir / "fam.json").exists())
+            self.assertFalse((pgo_dir / "fam.profdata").exists())
+
+
+class TrainJsonTests(unittest.TestCase):
+    def test_cells_outside_sets_and_calibration(self):
+        data = json.loads(TRAIN_JSON.read_text())
+        runs_list = data["runs"]
+        self.assertEqual(len(runs_list), 10)
+        ids = [r["id"] for r in runs_list]
+        self.assertEqual(ids, ["2a0443d446ee", "dd28b23a52e8",
+                               "ac6ebb9faf3c", "ebb49629fe77",
+                               "bcc5c3ebe435", "d5e2011583d9",
+                               "2a0443d446ee", "dd28b23a52e8",
+                               "ac6ebb9faf3c", "ebb49629fe77"])
+        for r in runs_list[:6]:
+            self.assertEqual(r["args"], ["--threads", "1"])
+        for r in runs_list[6:8]:
+            self.assertEqual(r["args"], ["--guide", "hand", "--threads", "1"])
+        for r in runs_list[8:]:
+            self.assertEqual(r["args"], [])
+        # Every id is a real high200 cell with the pinned FEN.
+        high200 = {}
+        lines = (HERE / "high200.jsonl").read_text().splitlines()
+        for i, line in enumerate(lines, 1):
+            cell = json.loads(line)
+            high200[cell["id"]] = (i, cell["fen"])
+        set_ids = set()
+        for path in (HERE / "sets").glob("*.json"):
+            for cell in json.loads(path.read_text())["cells"]:
+                set_ids.add(cell["id"])
+        for r in runs_list:
+            line_no, fen = high200[r["id"]]
+            self.assertEqual(r["fen"], fen)
+            self.assertNotIn(r["id"], set_ids)
+            self.assertNotIn(line_no, run_bench.CALIBRATION_LINES)

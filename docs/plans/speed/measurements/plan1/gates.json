@@ -1,0 +1,333 @@
+{
+  "pairs": {
+    "aa": {
+      "coverage": "16/20",
+      "geomean": 1.0002,
+      "claimed": 16,
+      "unstable": [
+        "1eb80b92f92c",
+        "9a8566095b1f",
+        "ae8763570b09",
+        "e026f93c8241"
+      ],
+      "censored": [],
+      "bands": {
+        "short": {
+          "count": 3,
+          "W": 1.0016
+        },
+        "mid": {
+          "count": 2,
+          "W": 0.9983
+        },
+        "long": {
+          "count": 11,
+          "W": 1.0001
+        },
+        "all": {
+          "count": 16,
+          "W": 1.0001
+        }
+      },
+      "all_medians_geomean": 1.0074,
+      "counters_identical": {
+        "1051b3d28a27": true,
+        "18985b7b1ff9": true,
+        "1afa6ba696a7": true,
+        "1eb80b92f92c": true,
+        "3f93a07c874f": true,
+        "4445f150cfad": true,
+        "4610032faa96": true,
+        "61e7a0c5244b": true,
+        "69b38a99ef0a": true,
+        "889610a7f3d7": true,
+        "8ac94bdaadd9": true,
+        "9a8566095b1f": true,
+        "ae8763570b09": true,
+        "b9a7ed7eb368": true,
+        "c2bf494a61e0": true,
+        "c5809c3fdba1": true,
+        "db6a741c723f": true,
+        "dd3f89766a40": true,
+        "dfc0cc9f9cf8": true,
+        "e026f93c8241": true
+      },
+      "mate_equal": true,
+      "unfound_runs": {
+        "base": 0,
+        "cand": 0
+      },
+      "threads_seen": {
+        "base": [
+          1
+        ],
+        "cand": [
+          1
+        ]
+      },
+      "max_wall_s": 7.3369,
+      "claims": 16,
+      "claims_accepted": true
+    },
+    "ab": {
+      "coverage": "17/20",
+      "geomean": 0.9112,
+      "claimed": 17,
+      "unstable": [
+        "9a8566095b1f",
+        "ae8763570b09",
+        "e026f93c8241"
+      ],
+      "censored": [],
+      "bands": {
+        "short": {
+          "count": 4,
+          "W": 0.925
+        },
+        "mid": {
+          "count": 2,
+          "W": 0.9094
+        },
+        "long": {
+          "count": 11,
+          "W": 0.9066
+        },
+        "all": {
+          "count": 17,
+          "W": 0.9112
+        }
+      },
+      "all_medians_geomean": 0.922,
+      "counters_identical": {
+        "1051b3d28a27": true,
+        "18985b7b1ff9": true,
+        "1afa6ba696a7": true,
+        "1eb80b92f92c": true,
+        "3f93a07c874f": true,
+        "4445f150cfad": true,
+        "4610032faa96": true,
+        "61e7a0c5244b": true,
+        "69b38a99ef0a": true,
+        "889610a7f3d7": true,
+        "8ac94bdaadd9": true,
+        "9a8566095b1f": true,
+        "ae8763570b09": true,
+        "b9a7ed7eb368": true,
+        "c2bf494a61e0": true,
+        "c5809c3fdba1": true,
+        "db6a741c723f": true,
+        "dd3f89766a40": true,
+        "dfc0cc9f9cf8": true,
+        "e026f93c8241": true
+      },
+      "mate_equal": true,
+      "unfound_runs": {
+        "base": 0,
+        "cand": 0
+      },
+      "threads_seen": {
+        "base": [
+          1
+        ],
+        "cand": [
+          1
+        ]
+      },
+      "max_wall_s": 7.3045,
+      "claims": 17,
+      "claims_accepted": true
+    },
+    "guard-pair": {
+      "coverage": "3/3",
+      "geomean": 0.8528,
+      "claimed": 3,
+      "unstable": [],
+      "censored": [],
+      "bands": {
+        "short": {
+          "count": 1,
+          "W": 0.8491
+        },
+        "mid": {
+          "count": 1,
+          "W": 0.8602
+        },
+        "long": {
+          "count": 1,
+          "W": 0.8492
+        },
+        "all": {
+          "count": 3,
+          "W": 0.8528
+        }
+      },
+      "all_medians_geomean": 0.8528,
+      "counters_identical": {
+        "1eb80b92f92c": true,
+        "core": true,
+        "db6a741c723f": true
+      },
+      "mate_equal": true,
+      "unfound_runs": {
+        "base": 0,
+        "cand": 0
+      },
+      "threads_seen": {
+        "base": [
+          1
+        ],
+        "cand": [
+          1
+        ]
+      },
+      "max_wall_s": 3.7555,
+      "claims": 3,
+      "claims_accepted": true
+    },
+    "threaded": {
+      "coverage": "15/24",
+      "geomean": 0.9652,
+      "claimed": 15,
+      "unstable": [
+        "1051b3d28a27",
+        "18985b7b1ff9",
+        "1eb80b92f92c",
+        "4445f150cfad",
+        "69b38a99ef0a",
+        "8ac94bdaadd9",
+        "acb4a127c8c8",
+        "ca6a718431cc",
+        "dfc0cc9f9cf8"
+      ],
+      "censored": [],
+      "bands": {
+        "short": {
+          "count": 7,
+          "W": 0.9761
+        },
+        "mid": {
+          "count": 2,
+          "W": 0.9484
+        },
+        "long": {
+          "count": 6,
+          "W": 0.9581
+        },
+        "all": {
+          "count": 15,
+          "W": 0.9652
+        }
+      },
+      "all_medians_geomean": 0.9472,
+      "counters_identical": {
+        "1051b3d28a27": false,
+        "18985b7b1ff9": false,
+        "1afa6ba696a7": false,
+        "1eb80b92f92c": false,
+        "3004d09cef79": false,
+        "3f93a07c874f": false,
+        "4445f150cfad": false,
+        "4610032faa96": false,
+        "62e7209914b8": false,
+        "69b38a99ef0a": false,
+        "889610a7f3d7": false,
+        "8ac94bdaadd9": false,
+        "9c659792e468": false,
+        "acb4a127c8c8": false,
+        "ae8763570b09": false,
+        "b9a7ed7eb368": false,
+        "c5809c3fdba1": false,
+        "ca6a718431cc": false,
+        "core": false,
+        "d5fc1d4aa522": false,
+        "dd3f89766a40": false,
+        "dfc0cc9f9cf8": false,
+        "e026f93c8241": false,
+        "faee216ab7f0": false
+      },
+      "mate_equal": false,
+      "unfound_runs": {
+        "base": 0,
+        "cand": 0
+      },
+      "threads_seen": {
+        "base": [
+          8
+        ],
+        "cand": [
+          8
+        ]
+      },
+      "max_wall_s": 2.396,
+      "claims": 15,
+      "claims_accepted": true
+    }
+  },
+  "gate1_claims": {
+    "claims": 59,
+    "claims_accepted": true,
+    "max_wall_s": 7.3369,
+    "pass": true
+  },
+  "gate2": {
+    "tree_v1": "48/48",
+    "pgo_sha256": "657ec343b7a5eefcde2b152e0026b0448b98214cc8e8ea7d48005085027fa020",
+    "ab_counters_identical": true,
+    "ab_mate_equal": true,
+    "guard_pair_counters_identical": true,
+    "pvr_claimed": "16/16",
+    "pvr_unclaimed_equal": true,
+    "pvr_cells_covered": 20,
+    "guard_bytes": {
+      "hand:core": true,
+      "hand:1eb80b92f92c": true,
+      "hand:db6a741c723f": true,
+      "default:core": true,
+      "default:1eb80b92f92c": true,
+      "default:db6a741c723f": true
+    },
+    "pass": true
+  },
+  "gate3": {
+    "wrong_tool_rc": 2,
+    "missing_tool_rc": 2,
+    "both_vars_rc": 2,
+    "training_runs": 10,
+    "profraw_files": 10,
+    "every_run_own_file": true,
+    "pgo_mismatch_warnings": 0,
+    "stale_mismatch_warnings": 6,
+    "pgo_profile_sha256": "fe2816bd0c1acf0a2c06b5c1c98ff9c681d823a95dfa85cbf0925f6bc5c9d35f",
+    "trained_profile_sha256": "fe2816bd0c1acf0a2c06b5c1c98ff9c681d823a95dfa85cbf0925f6bc5c9d35f",
+    "pass": true
+  },
+  "gate4": {
+    "long_W": 1.0001,
+    "short_W": 1.0016,
+    "unstable": 4,
+    "pass": true
+  },
+  "gate5": {
+    "strong": 0.9112,
+    "claimed": 17,
+    "long_W": 0.9066,
+    "short_W": 0.925,
+    "guard_pair": 0.8528,
+    "threaded": 0.9652,
+    "threaded_claimed": 15,
+    "threaded_unfound": {
+      "base": 0,
+      "cand": 0
+    },
+    "threaded_threads_seen": {
+      "base": [
+        8
+      ],
+      "cand": [
+        8
+      ]
+    },
+    "pass": true
+  },
+  "adopt": true
+}

@@ -2,7 +2,7 @@
 
 **Serves:** the one-thread margin and the goal score, before `proof-db`
 ([`PD28`](../../decisions.md#pd28--speed-first-ε-into-tune)).
-**Opened:** 2026-12-09. **Status:** open; plan 1 drafted.
+**Opened:** 2026-12-09. **Status:** open; V1 adopted (one thread 0.8866), plan 2 next after `tune` plan 1.
 
 ## Goal
 
@@ -80,3 +80,4 @@ in a `wishlistN.md`, `M7`); x86-specific tuning.
 | Date | Session | Result |
 | --- | --- | --- |
 | 2026-12-09 | opening | opened on the owner's yes to the performance review (`PD28`); probe evidence in [`measurements/probe/`](measurements/probe/README.md); plan 1 drafted ([plan1](plan1.md)) |
+| 2026-12-09 | report 1 | **V1 adopted**: profile-guided `make release`, same search; vs `close` 0.9112 (long 0.9066); one thread **0.8866** (20/20; long 1.0472 = nodes 1.0804 × per node 0.9722), held-out 0.8400, guard 0.8024, goal score 0.2065 (24/24); gate 4 passed after one resize ([report1](report1.md)) |

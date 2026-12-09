@@ -79,11 +79,11 @@ re-reads the lines it compares against first
 
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |
-| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults: all cores (8 here) | `<= 0.5` | 0.2448 | 24/24 vs 24/24 | solo plan5 (8-core VM) |
-| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults, `--threads 1` | `< 1.0` | 0.9860 | 20/20 vs 20/20 | solo plan5 (8-core VM) |
+| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults: all cores (8 here) | `<= 0.5` | 0.2065 | 24/24 vs 24/24 | speed plan1 (8-core VM) |
+| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults, `--threads 1` | `< 1.0` | 0.8866 | 20/20 vs 20/20 | speed plan1 (8-core VM) |
 | `guided` step | model, 1 thread (`matched-v1`) | defaults, `--threads 1` | `< 1.0` | 1.0374 | 20/20 vs 20/20 | parallel plan2 (4-core VM) |
 | held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 0.9881 | 5/5 | guided plan20 (macOS VM) |
-| guard | hand, 1 thread | `--guide hand --threads 1` | `<= 1.05` | 0.9439 | 3/3 vs 3/3 | solo plan5 (8-core VM) |
+| guard | hand, 1 thread | `--guide hand --threads 1` | `<= 1.05` | 0.8024 | 3/3 vs 3/3 | speed plan1 (8-core VM) |
 
 ### Provari ladder (`G12`)
 
@@ -167,7 +167,7 @@ factor(cell) = median candidate wall [s] / median reference wall [s]
 | Reference side, `matched-v1` | `provari prove "<FEN>" --guide model --threads 1 --seed 0 --seconds 10 --memory 192 --json` |
 | Reference side, `goal-v1` | `matched-v1` plus `--threads N --tablebases DIR` |
 | Reference side, `best-v1` | the `G12` grid's choice: `--guide model --threads 1 --tablebases DIR` on this host |
-| Candidate side | `470MI prove "<FEN>" --seconds 10 --memory 192 --json`; product rows use a `bundled-data` binary and name no guide (the learned guide is the default). The guard row adds `--guide hand`. Single-thread rows (`guard`, `matched-v1`, `goal-v1`) add `--threads 1` (`--candidate-threads 1`) under `taskset -c 1`; the multi-thread row (`best-v1`) names no threads and runs under `taskset -c 0-(P-1)`, never a one-CPU pin (`PD24`). The driver records each run's effective `config.threads` and fails a row whose runs disagree. No tablebase flag yet |
+| Candidate side | `470MI prove "<FEN>" --seconds 10 --memory 192 --json`; product rows use the `bundled-data` binary from `make release` (profile-guided where `pgo/<arch>.profdata` exists; `build.json` records the profile digest) and name no guide (the learned guide is the default). The guard row adds `--guide hand`. Single-thread rows (`guard`, `matched-v1`, `goal-v1`) add `--threads 1` (`--candidate-threads 1`) under `taskset -c 1`; the multi-thread row (`best-v1`) names no threads and runs under `taskset -c 0-(P-1)`, never a one-CPU pin (`PD24`). The driver records each run's effective `config.threads` and fails a row whose runs disagree. No tablebase flag yet |
 | Canonical cap | **10 s** per search, **192 MB** per search (`N` threads share it); a 60 s row is a later column version |
 | Repeats | 3 per cell per side, interleaved `ref,cand`; medians and spread `(max-min)/median`; one process at a time |
 | Session | a row's reference and candidate runs are measured back to back on one host |
@@ -496,6 +496,9 @@ belong in its footnote or in the plan's `measurements/planN/README.md`.
 | solo plan5 | 2026-12-09 | `best-v1` | `strong-best-v1` (24) | 1 (ours 8) | 3-4-5 | 10 s | 24/24 | **0.2448** |
 | solo plan5 | 2026-12-09 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 20/20 | **0.9860** |
 | solo plan5 | 2026-12-09 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **0.9439** |
+| speed plan1 | 2026-12-09 | `best-v1` | `strong-best-v1` (24) | 1 (ours 8) | 3-4-5 | 10 s | 24/24 | **0.2065** |
+| speed plan1 | 2026-12-09 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 20/20 | **0.8866** |
+| speed plan1 | 2026-12-09 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **0.8024** |
 
 Foundation plan1 footnote. **Row A (`matched-v1`)**: reference `--guide model`,
 one thread, no tablebases; candidate `--guide hand`, same cap and memory;
@@ -1015,6 +1018,27 @@ Held-out **0.2420**, 5/5. Claims accepted by both checkers in every row
 (57 ours, 57 provari's). See `plans/solo/report5.md` and
 `plans/solo/measurements/plan5/`.
 
+Speed plan1 footnote. **Profile-guided build, same search** (V1 adopted).
+Same 8-core VM shape in a new container (`930c8996c999`; provari's
+medians within 0.4% of solo plan 5's); candidate `pgo` = `make release`
+with `pgo/aarch64.profdata` (`fe2816bd…`), sha256 `657ec343…5085027fa020`;
+`tree-v1` 48/48, counters, mates and `.pvr` bytes equal `close`'s
+(`a7844942…`). **`goal-v1` strong, `taskset -c 1`, `--candidate-threads
+1`, 3 repeats:** **0.8866** (factors 1.0313 / 1.0259 / 0.8794 / 0.7239 /
+0.7742 / 0.7665 / 0.9362 / 1.142 / 0.8281 / 1.1498 / 0.6412 / 0.7269 /
+0.5797 / 1.2135 / 1.097 / 0.8465 / 1.0192 / 1.1984 / 1.3037 / 0.4567;
+short 0.7027 (7), long 1.0472 (11) = node ratio 1.0804 × time per node
+0.9722), held-out 0.8400 (5/5); guard **0.8024** (`core` 0.8616,
+`easy-win` 0.8545, `deep-win` 0.7018). **`best-v1` strong, 5 repeats,
+unpinned, effective 8 threads:** **0.2065** over 24 (factors 0.1589 /
+0.1559 / 0.1638 / 0.3333 / 0.1958 / 0.1981 / 0.2422 / 0.2253 / 0.1818 /
+0.1643 / 0.1921 / 0.166 / 0.1498 / 0.2188 / 0.3776 / 0.1727 / 0.2318 /
+0.1707 / 0.175 / 0.1787 / 0.2031 / 0.2161 / 0.3643 / 0.3134; no unstable
+cell); `18985` 0.1559 with no run in its threaded tail, 0.2090 over the
+other 23. Claims accepted by both checkers in every row (52 ours, 52
+provari's). See `plans/speed/report1.md` and
+`plans/speed/measurements/plan1/`.
+
 ## Pins
 
 | Pin | HEAD | Rows |
@@ -1052,6 +1076,12 @@ The product rename is decided (`MD4`, 2026-11-19): rows measured before the
 rename keep `470m1`; the first adapter row and later rows use `470MI`.
 
 ## History
+
+- **2026-12-09** — profile-guided build (`speed` plan1, 8-core VM, new
+  container): the single-thread line **0.9860 -> 0.8866** (20/20; same
+  tree; long 1.1588 -> 1.0472, time per node 1.0752 -> 0.9722), the
+  multi-thread line **0.2448 -> 0.2065** (24/24; 0.2282 -> 0.2090 without
+  `18985`), guard 0.9439 -> 0.8024. No set, digest, cap or memory change.
 
 - **2026-12-09** — `solo` closure re-read (`solo` plan5, same 8-core VM,
   plan 4's binary): the single-thread line **0.9791 -> 0.9860** (20/20;

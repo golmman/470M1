@@ -1,0 +1,56 @@
+{
+ "comment": "speed plan 1 training list; high200 cells outside every set and the calibration list; a test pins that",
+ "common": ["--seconds", "10", "--memory", "192", "--json"],
+ "runs": [
+  {
+   "id": "2a0443d446ee",
+   "fen": "rnbqkbnr/p2pp1pp/2p2p2/1p6/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 0 1",
+   "args": ["--threads", "1"]
+  },
+  {
+   "id": "dd28b23a52e8",
+   "fen": "rnbqkbr1/ppppp1pp/5p1n/8/6P1/2N2N2/PPPPPP1P/R1BQKB1R w KQq - 0 1",
+   "args": ["--threads", "1"]
+  },
+  {
+   "id": "ac6ebb9faf3c",
+   "fen": "rnbqkbnr/1p1p2pp/p1p1pp2/1N6/4P3/5N2/PPPP1PPP/R1BQKB1R w KQkq - 0 1",
+   "args": ["--threads", "1"]
+  },
+  {
+   "id": "ebb49629fe77",
+   "fen": "rnbqkb1r/pp1p2pp/2p1pp1n/1N6/4P3/5N2/PPPP1PPP/R1BQKB1R w KQkq - 0 1",
+   "args": ["--threads", "1"]
+  },
+  {
+   "id": "bcc5c3ebe435",
+   "fen": "rnbqkbnr/pp1p2pp/2p2p2/1N2p3/4P3/5N2/PPPP1PPP/R1BQKB1R w KQkq - 0 1",
+   "args": ["--threads", "1"]
+  },
+  {
+   "id": "d5e2011583d9",
+   "fen": "rnbqkbnr/p2p3p/1pp1ppp1/8/3PPB2/2N2N2/PPP2PPP/R2QKB1R w KQkq - 0 1",
+   "args": ["--threads", "1"]
+  },
+  {
+   "id": "2a0443d446ee",
+   "fen": "rnbqkbnr/p2pp1pp/2p2p2/1p6/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 0 1",
+   "args": ["--guide", "hand", "--threads", "1"]
+  },
+  {
+   "id": "dd28b23a52e8",
+   "fen": "rnbqkbr1/ppppp1pp/5p1n/8/6P1/2N2N2/PPPPPP1P/R1BQKB1R w KQq - 0 1",
+   "args": ["--guide", "hand", "--threads", "1"]
+  },
+  {
+   "id": "ac6ebb9faf3c",
+   "fen": "rnbqkbnr/1p1p2pp/p1p1pp2/1N6/4P3/5N2/PPPP1PPP/R1BQKB1R w KQkq - 0 1",
+   "args": []
+  },
+  {
+   "id": "ebb49629fe77",
+   "fen": "rnbqkb1r/pp1p2pp/2p1pp1n/1N6/4P3/5N2/PPPP1PPP/R1BQKB1R w KQkq - 0 1",
+   "args": []
+  }
+ ]
+}
