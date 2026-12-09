@@ -80,21 +80,21 @@ or measurement code. Moved from `plans/parity/` (product-wide, `PD11`).
   counter cut that does not move the wall is a mechanism finding, not a speed
   win.
 - **A census share is not a lever.** Before planning to remove a share,
-  profile the reference on the same cell: the `core` census's 44.8%
-  children+legality is 48.4% in the reference, so it is the search's shape,
-  not our duplicate work
+  profile the reference on the same cell: `core`'s 44.8%
+  children+legality is 48.4% there, the search's shape, not our
+  duplicate work
   ([`plan5/reference-census`](plans/guided/measurements/plan5/reference-census/README.md)).
 - **A measurement states its blind spots.** No plan may treat the previous
   instrument's field of view as the list of levers.
 - **`--seconds` sizes memory.** Both programs size the proof share from
-  `--seconds`, so a longer cap (e.g. for callgrind) shrinks the table and
-  changes the tree; check nodes against the plain run before reading
-  per-node counts ([solo report1](plans/solo/report1.md)).
+  `--seconds`, so a longer cap (callgrind) changes the tree; check nodes
+  against the plain run before reading per-node counts
+  ([solo report1](plans/solo/report1.md)).
 - **Short cells set an A/A's floor.** On the 8-core VM an 11 ms cell
-  moved 9% between runs of one binary: size A/A bars per band. More
-  repeats flag more of them unstable (reference spread `>= 0.20`): none
-  at 5, 1–2 at 10; size repeats per band too
-  ([solo report2](plans/solo/report2.md), [report3](plans/solo/report3.md)).
+  moved 9% between runs of one binary: size A/A bars per band. The
+  unstable flag (reference spread `>= 0.20`) trips on one slow run: a
+  13 ms cell at 5 repeats, a 0.45 s cell at 20
+  ([solo report3](plans/solo/report3.md), [report4](plans/solo/report4.md)).
 - **Proof length is a companion column.** Record our length beside the
   same-session reference mate. A row that cannot state both is incomplete.
 
@@ -107,11 +107,15 @@ or measurement code. Moved from `plans/parity/` (product-wide, `PD11`).
   run is one thread. Multi-thread rows run under `taskset -c 0-(P-1)`; the
   driver checks every run's `config.threads` (`PD24`).
 - **Five repeats can hide a threaded tail.** `atomic_solver`'s parallel
-  plan5b passed on 5-repeat medians; at 8 repeats 3 runs fell into a
-  5.7–6.3× tail and it failed (its plan6). Read threaded cells as a stall
-  count over many runs beside the median, never a 5-repeat median alone.
+  plan5b passed on 5-repeat medians and failed at 8, with 3 runs in a
+  5.7–6.3× tail (its plan6). Read threaded cells as a stall count over
+  many runs, never a 5-repeat median alone.
 - **The 1-thread path stays identical.** Shared tables, stop flags and
   workers must leave `--threads 1` counters and `.pvr` bytes unchanged.
+- **The guide's tables are borrowed until 100 ms.** The network's two
+  weight tables are read in place (4 KB pages) until the wall tick passes
+  100 ms, then copied once onto huge pages. Same bytes: counters and `.pvr`
+  bytes must not move; a short cell's time per node is the borrowed one.
 - **Observers are trajectory-neutral.** Progress logging may read state at
   clock ticks only; it must not change node order, budgets or table contents.
   A test pins counters with logging off and at `debug`.

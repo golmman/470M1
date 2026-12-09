@@ -28,7 +28,7 @@ impl Network {
         let (white, black) = board.pawns();
         threats::pairs(side, orient, white | black, white, black, &mut rows);
         change_rows(
-            &self.threats,
+            self.threats.get(),
             &[0; HALF],
             &mut accumulator.threats[side],
             &[],
@@ -66,7 +66,7 @@ impl Network {
             );
         }
         change_rows(
-            &self.piece_squares,
+            self.piece_squares.get(),
             from,
             &mut accumulator.piece_squares[side],
             removed.as_slice(),

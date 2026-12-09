@@ -15,25 +15,32 @@ checkers ([`product.md`](../product.md)).
 
 ## Where we are
 
-As of `parallel` plan 3 (2026-12-08, the 8-core VM; re-baselined from the
-4-core VM): `parallel` is closed and the goal holds here.
+As of `solo` plan 4 (2026-12-09, the 8-core VM): the one-thread score is
+below 1.0 for the first time; `solo` waits for its closing checks.
 
 | Score | Now | Before | Target |
 | --- | --- | --- | --- |
-| **Headline: one thread** (`--threads 1`, 8-core VM) | **1.083x** provari's time, 20/20 proved | 1.034x (plan 2, 4-core VM, same program) | below 1.0x |
-| Goal: provari at its best, `470MI` defaults (all cores) | **0.245x**, 24/24 proved (provari 24/24) | 0.387x (plan 2, 4 cores) | 0.5x or less: **met here** |
+| **Headline: one thread** (`--threads 1`, 8-core VM) | **0.979x** provari's time, 20/20 proved | 1.083x (`parallel` plan 3) | below 1.0x: **reached on the strong positions** |
+| Goal: provari at its best, `470MI` defaults (all cores) | **0.245x**, 24/24 proved (provari 24/24; the previous program) | 0.387x (plan 2, 4 cores) | 0.5x or less: **met here** |
 
-In plain words: with its default of all cores (8 here), `470MI` takes a
-quarter of provari's time on the goal positions, and 0.87 times provari's
-own 8-thread time. Every claimed win passed both checkers, and one-thread
-runs are unchanged to the byte. The one-thread score rose because provari
-starts up faster on this machine: the seven positions under 0.2 s moved,
-the twelve longer ones did not (1.14 on both machines). On those, about
-half the gap is a larger search and half is more time per node
-([report22a](guided/report22a.md)). Of the time per node, the move rules
-and the learned guide carry most of the gap ([solo report1](solo/report1.md)).
+In plain words: on one thread `470MI` now takes 0.98 times provari's time.
+The gain is start-up (the guide's data is read in place): the seven
+positions under 0.2 s went from 1.03 to 0.78, the twelve longer ones stayed
+at 1.14. On those, half the gap is a larger search and half time per node,
+mostly the move rules and the guide ([solo report1](solo/report1.md)). With
+all cores `470MI` takes a quarter of provari's time. Every claimed win
+passed both checkers; the search is unchanged to the byte.
 
 ## Waiting for you
+
+- **Direction (question 13): close `solo` now at 0.979x?** That is the
+  goal score re-read, the audits and a closing report; the long positions
+  (1.14) come after. Recommendation: yes. If you say nothing: yes
+  ([solo report4](solo/report4.md)).
+
+- Answered 2026-12-09 (Direction, question 12, in session): yes, the mixed
+  version is adopted despite two noise-flagged positions
+  ([solo report4](solo/report4.md)).
 
 - Answered 2026-12-09 (Direction, question 11, in session): yes. If the
   re-read misses only on the long positions and they read 1% slower or
@@ -49,7 +56,7 @@ and the learned guide carry most of the gap ([solo report1](solo/report1.md)).
 - **Direction (question 8): if reading the guide's data in place speeds
   up start-up but slows the long positions by more than 2%, keep it?**
   Recommendation: no. If you say nothing: no ([solo plan 2](solo/plan2.md)).
-  Still moot: the mixed version cost the long positions 0.57%.
+  Moot: the adopted mixed version costs the long positions 0.13%.
 
 - Answered 2026-12-09 (Direction, question 9): yes, by the kickoff: the
   mixed version reads the guide's data in place at start-up and copies it
@@ -125,7 +132,7 @@ and the learned guide carry most of the gap ([solo report1](solo/report1.md)).
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
 | [`guided`](guided/initiative.md) | `beat-provari` | closed 2026-12-08: learned guide by default; the one-thread gap moves to `solo` ([report22a](guided/report22a.md)) |
 | [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | closed 2026-12-08: all cores by default, goal score 0.245x on 8 cores ([report3](parallel/report3.md)) |
-| [`solo`](solo/initiative.md) | `beat-provari` | open: plan 3's mixed version reads 0.903 of today's, not adopted (long +0.57%); plan 4 drafted: the re-read ([plan4](solo/plan4.md)) |
+| [`solo`](solo/initiative.md) | `beat-provari` | open: plan 4 adopted the mixed version (question 12): one thread 0.979x; closure next ([report4](solo/report4.md)) |
 
 ## Milestone map
 

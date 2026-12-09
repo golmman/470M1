@@ -14,22 +14,29 @@
 //! model branch, feature extraction and `grade`); see `PROVENANCE.md`.
 
 use crate::board::{Color, Position};
-use crate::eval;
-use crate::guide::{Accumulator, FEATURES, Model, Network, RefreshCache, Transformed};
+use crate::guide::{Accumulator, Model, Network, RefreshCache, Transformed};
 use crate::moves::Mover;
-use crate::types::{BitboardExt, attacks};
 
 use std::sync::Arc;
+use std::time::Duration;
 
 use super::Child;
 use super::Guide;
 use super::memo::{Memo, MemoStats};
-use super::numbers::{DECISIVE, FITTED_QUIET, QUIET, perturb_model_step};
 
 /// When the plain moves' group opens, the network evaluates the position
 /// after each, and all but the best `GRADED` start at `UNGRADED` times their
 /// number.
 mod grade;
+
+/// The provability model's features and the step's perturbation.
+mod features;
+
+/// How long a search runs before the learned guide copies its two weight
+/// tables out of the binary's bytes: a short run reads them in place and
+/// never pays, a long one pays about this much of the small-page cost, then
+/// copies once onto the allocator's huge pages.
+pub const COPY_TABLES_AFTER: Duration = Duration::from_millis(100);
 
 /// The learned guide: provari's provability model and the pruned SFNNv20
 /// network it reads, with one first layer per search depth and the refresh
@@ -50,6 +57,10 @@ pub struct ModelGuide {
     seed: u64,
     /// The position-pure value and dot, when a memo was asked for.
     memo: Option<Memo>,
+    /// The elapsed time after which `wall_tick` copies the network's tables.
+    copy_after: Duration,
+    /// Whether that copy was already asked for.
+    copied: bool,
 }
 
 impl ModelGuide {
@@ -68,7 +79,16 @@ impl ModelGuide {
             grade,
             seed: 0,
             memo: None,
+            copy_after: COPY_TABLES_AFTER,
+            copied: false,
         }
+    }
+
+    /// The copy's delay, for tests.
+    #[cfg(test)]
+    fn with_copy_after(mut self, after: Duration) -> ModelGuide {
+        self.copy_after = after;
+        self
     }
 
     /// Turns the model's plain-move grading on; it stays on if the file had
@@ -138,93 +158,6 @@ impl ModelGuide {
         }
         (value, dot)
     }
-
-    /// A position's features for the provability model, from the attacker's
-    /// side, given its children's starting numbers before any scaling and
-    /// the network's evaluation for the side to move.
-    fn features(
-        &self,
-        pos: &Position,
-        mover: &Mover,
-        attacker: Color,
-        children: &[Child],
-        plain: u32,
-        value: i32,
-    ) -> [f32; FEATURES] {
-        let attacking = pos.turn() == attacker;
-        let for_attacker = |value: i32| if attacking { value } else { -value };
-        let clip = |value: f32| value.clamp(-3.0, 3.0);
-        let net = Some(for_attacker(value));
-        let material = eval::material(pos, attacker) - eval::material(pos, attacker.flip());
-        let kings_touch = match (pos.king(attacker), pos.king(attacker.flip())) {
-            (Some(ours), Some(theirs)) => attacks::king_attacks(ours).contains(theirs),
-            _ => false,
-        };
-        // One pass over the children: those open, the moves, and among the
-        // fresh moves the forcing, the strong, the cheapest and the good.
-        let (mut open, mut moves, mut losing) = (0, plain as usize, 0);
-        let (mut forcing, mut strong, mut good, mut cheapest) = (0, 0, 0, None::<u32>);
-        for child in children.iter() {
-            let numbers = child.value.numbers;
-            open += usize::from(numbers.proof != 0 && numbers.disproof != 0);
-            losing += usize::from(child.winning);
-            if child.group {
-                continue;
-            }
-            moves += 1;
-            if child.fresh {
-                forcing += usize::from(numbers.proof <= 8);
-                strong += usize::from(numbers.proof == 1);
-                good += usize::from(numbers.disproof == 1);
-                cheapest = Some(cheapest.map_or(numbers.proof, |known| known.min(numbers.proof)));
-            }
-        }
-        let (forcing, strong, cheapest, good, losing) = if attacking {
-            (forcing, strong, cheapest.unwrap_or(QUIET), 0, 0.0)
-        } else {
-            (
-                0,
-                0,
-                QUIET,
-                good,
-                losing as f32 / children.len().max(1) as f32,
-            )
-        };
-        let ln = |count: usize| (1.0 + count as f32).ln();
-        [
-            net.map_or(0.0, |net| clip(net as f32 / 2080.0)),
-            net.map_or(0.0, |net| f32::from(net >= DECISIVE)),
-            net.map_or(0.0, |net| f32::from(net <= -DECISIVE)),
-            clip(material as f32 / 3000.0),
-            pos.occupied().count() as f32 / 32.0,
-            f32::from(kings_touch),
-            f32::from(mover.in_check()),
-            ln(moves) / 4.0,
-            ln(forcing) / 3.0,
-            strong.min(4) as f32 / 4.0,
-            if cheapest >= QUIET {
-                1.0
-            } else {
-                cheapest as f32 / FITTED_QUIET
-            },
-            if attacking { 0.0 } else { ln(open) / 3.0 },
-            ln(good) / 3.0,
-            losing,
-            pos.halfmoves() as f32 / 100.0,
-        ]
-    }
-
-    /// A model's step moved through its odds by up to 1% either way when a
-    /// seed is set, by a hash of the position and the seed, so that every
-    /// expansion of a position agrees.
-    fn perturb(&self, pos: &Position, step: f32) -> f32 {
-        if self.seed == 0 {
-            return step;
-        }
-        let mixed = (pos.hash() ^ self.seed).wrapping_mul(0x9E37_79B9_7F4A_7C15);
-        let unit = (mixed >> 40) as f32 / (1 << 23) as f32 - 1.0;
-        perturb_model_step(step, unit)
-    }
 }
 
 impl Guide for ModelGuide {
@@ -240,6 +173,8 @@ impl Guide for ModelGuide {
             grade: self.grade,
             seed: self.seed,
             memo: self.memo.as_ref().and_then(|memo| Memo::new(memo.bytes())),
+            copy_after: self.copy_after,
+            copied: false,
         }
     }
 
@@ -279,6 +214,13 @@ impl Guide for ModelGuide {
         self.seed = seed;
     }
 
+    fn wall_tick(&mut self, elapsed: Duration) {
+        if !self.copied && elapsed >= self.copy_after {
+            self.copied = true;
+            self.network.copy_tables();
+        }
+    }
+
     fn memo(&self) -> Option<MemoStats> {
         self.memo.as_ref().map(Memo::stats)
     }
@@ -286,10 +228,15 @@ impl Guide for ModelGuide {
 
 #[cfg(test)]
 mod tests {
+    use std::time::Duration;
+
     use super::{Guide, ModelGuide};
     use crate::board::Color;
+    use crate::clock::Instant;
+    use crate::dfpn::Dfpn;
     use crate::guide::{FEATURES, Model, NAMES, Network};
     use crate::moves::Mover;
+    use crate::progress::Noop;
 
     fn step_for<G: Guide>(guide: &mut G, fen: &str, attacker: Color) -> Option<f32> {
         let pos = crate::position(fen).unwrap();
@@ -430,5 +377,96 @@ mod tests {
             );
             assert_eq!(Guide::memo(&guide).expect("a memo").hits, 1, "{fen}");
         }
+    }
+
+    /// The data network's file, read once and leaked to `'static`, for
+    /// `from_static` to borrow its tables from.
+    fn static_bytes() -> Option<&'static [u8]> {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/network.nnue");
+        std::fs::read(path)
+            .ok()
+            .map(|bytes| &*Box::leak(bytes.into_boxed_slice()))
+    }
+
+    /// The published model, from `data/model.json`.
+    fn data_model() -> Model {
+        let text = std::fs::read_to_string(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/model.json"),
+        )
+        .expect("the data model");
+        Model::from_text(&text).expect("the data model")
+    }
+
+    const CORE: &str = "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1";
+
+    /// Copying the tables at a wall tick changes none of the one-thread
+    /// counters: the copy holds the same bytes, so the tree is the same.
+    #[test]
+    fn the_table_copy_keeps_the_counters() {
+        let Some(bytes) = static_bytes() else { return };
+        let run = |after: Duration| {
+            let guide = ModelGuide::new(
+                data_model(),
+                Network::from_static(bytes).expect("the data network"),
+            )
+            .with_copy_after(after);
+            let root = crate::position(CORE).unwrap();
+            let mut search = Dfpn::try_new(
+                &root,
+                guide,
+                Instant::now() + Duration::from_secs(10),
+                (16, 16),
+                Noop,
+            )
+            .expect("the test's memory");
+            search.set_eval_limit(200_000);
+            let moves = search.solve(&root);
+            let counters = (
+                moves,
+                search.nodes,
+                search.evals,
+                search.expansions,
+                search.root_numbers,
+            );
+            (counters, search.guide.network.tables_copied())
+        };
+        let (copied, copied_flag) = run(Duration::ZERO);
+        let (in_place, in_place_flag) = run(Duration::MAX);
+        assert_eq!(copied, in_place, "the copy changed the counters");
+        assert!(copied_flag, "ZERO's search never copied the tables");
+        assert!(!in_place_flag, "MAX's search copied the tables");
+        assert!(copied.1 > 1024, "no wall tick had run yet");
+    }
+
+    /// Two threads still prove a checked win while one copies the tables at
+    /// its wall tick.
+    #[test]
+    fn threads_prove_a_win_while_the_tables_copy() {
+        let Some(bytes) = static_bytes() else { return };
+        let root = crate::position(CORE).unwrap();
+        let guide = ModelGuide::new(
+            data_model(),
+            Network::from_static(bytes).expect("the data network"),
+        )
+        .with_copy_after(Duration::ZERO);
+        let mut search = Dfpn::try_with_threads(
+            &root,
+            guide,
+            Instant::now() + Duration::from_secs(10),
+            (16, 16),
+            Noop,
+            2,
+        )
+        .expect("the test's memory");
+        let moves = search.solve(&root);
+        assert!(moves.is_some(), "two threads found no win");
+        let (_, bytes) = crate::format::encode(&root, root.turn(), |pos| {
+            let key = (pos.hash(), pos.halfmoves());
+            search.winning_move(pos, &key)
+        })
+        .unwrap();
+        let checked = atomic_470m1_check::check_proof("threaded", &bytes);
+        assert_eq!(checked["valid"], true, "{checked}");
+        assert!(search.guide.network.tables_copied());
     }
 }

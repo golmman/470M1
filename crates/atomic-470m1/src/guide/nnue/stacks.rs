@@ -6,10 +6,13 @@
 //! (`Network`, `Stack`, `first_layer`, `later_layers`, `dot`, `clipped`,
 //! `squared`; the AVX2 kernels are in `avx2/`); see `PROVENANCE.md`.
 
+use std::sync::atomic::AtomicBool;
+
 use crate::board::Color;
 
 use super::accumulator::Accumulator;
 use super::shared::{HALF, Transformed};
+use super::weights::Weights;
 
 /// The dense layers' outputs before the last.
 pub(super) const FC0: usize = 32;
@@ -24,9 +27,11 @@ pub(super) const WEIGHT_SCALE_BITS: u32 = 6;
 pub struct Network {
     pub(super) biases: Box<[i16; HALF]>,
     /// The threats' rows, then the pawn pairs', HALF weights each.
-    pub(super) threats: Vec<i8>,
+    pub(super) threats: Weights,
     /// The piece-square rows, block after block.
-    pub(super) piece_squares: Vec<i8>,
+    pub(super) piece_squares: Weights,
+    /// A `copy_tables` call is already copying, or has copied.
+    pub(super) copying: AtomicBool,
     pub(super) stacks: Vec<Stack>,
     /// Which of the stored stacks each of the 192 uses.
     pub(super) stored: [u16; STACKS],

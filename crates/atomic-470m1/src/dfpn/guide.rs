@@ -13,6 +13,8 @@
 //! model branch and feature extraction) and `v0.1.0` (`src/dfpn.rs`, the hand
 //! guide); see `PROVENANCE.md`.
 
+use std::time::Duration;
+
 use crate::board::{Color, Position};
 use crate::eval;
 use crate::moves::Mover;
@@ -56,6 +58,11 @@ pub trait Guide {
     /// A seed to perturb deterministic tie-breaks, or a model's step. The
     /// hand guide and the control have none.
     fn set_seed(&mut self, _seed: u64) {}
+
+    /// Called at the search's wall tick with the time since it started; the
+    /// learned guide copies its tables once a search runs long, the hand
+    /// guide and the control do nothing.
+    fn wall_tick(&mut self, _elapsed: Duration) {}
 
     /// The learned guide's memo counters, when it has a memo. The hand guide
     /// and the control allocate none.

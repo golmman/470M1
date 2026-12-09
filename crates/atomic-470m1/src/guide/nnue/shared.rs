@@ -65,6 +65,13 @@ impl<'a> Reader<'a> {
         self.take().map(i8::from_le_bytes)
     }
 
+    /// The next `count` bytes, borrowed rather than copied.
+    pub(super) fn bytes(&mut self, count: usize) -> Result<&'a [u8], Early> {
+        let (head, rest) = self.bytes.split_at_checked(count).ok_or(Early)?;
+        self.bytes = rest;
+        Ok(head)
+    }
+
     /// `count` values of `N` bytes each, read at once.
     pub(super) fn many<const N: usize, T>(
         &mut self,

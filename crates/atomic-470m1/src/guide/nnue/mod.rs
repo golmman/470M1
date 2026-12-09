@@ -23,6 +23,7 @@ mod stacks;
 mod threats;
 mod transform;
 mod update;
+mod weights;
 
 pub use accumulator::{Accumulator, RefreshCache};
 pub use shared::Transformed;

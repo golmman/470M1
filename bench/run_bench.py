@@ -248,7 +248,8 @@ def effective_threads(rows: list[dict], expected: int | None) -> list[int]:
 
 def factor_rows(rows: list[dict], repeats: int, cap_s: float,
                 cells: dict[str, str], left: str = "ref",
-                right: str = "cand") -> dict:
+                right: str = "cand",
+                cell_repeats: dict | None = None) -> dict:
     """Per-cell medians of the two sides and the factor right/left."""
     summary: dict = {}
     for row in rows:
@@ -299,14 +300,15 @@ def factor_rows(rows: list[dict], repeats: int, cap_s: float,
         cell["status"] = "censored"
         cell["factor"] = None
         cell["bound"] = None
-        if ref["found"] == repeats and ref["spread"] < SPREAD_UNSTABLE:
-            if cand["found"] == repeats:
+        want = (cell_repeats or {}).get(cell["id"], repeats)
+        if ref["found"] == want and ref["spread"] < SPREAD_UNSTABLE:
+            if cand["found"] == want:
                 cell["status"] = "claimed"
                 cell["factor"] = round(
                     cand["median_wall_s"] / ref["median_wall_s"], 4)
             else:
                 cell["bound"] = round(cap_s / ref["median_wall_s"], 4)
-        elif ref["found"] == repeats:
+        elif ref["found"] == want:
             cell["status"] = "unstable"
             cell["bound"] = round(cap_s / ref["median_wall_s"], 4)
     return summary
@@ -386,6 +388,7 @@ def env_record(o: argparse.Namespace, digests: dict) -> dict:
         "cap_s": o.seconds,
         "memory_mb": o.memory,
         "repeats": o.repeats,
+        **({"cell_repeats": o.cell_repeats} if o.cell_repeats else {}),
         "guide": o.guide,
         "candidate_guide": o.candidate_guide,
         "seed": o.seed,
@@ -567,6 +570,27 @@ def cells_for(data: dict, cells: dict[str, str], split: str) -> list[dict]:
     return [{"id": cell, "fen": cells[cell]} for cell in ids]
 
 
+def parse_cell_repeats(values: list[str] | None,
+                       ids: list[str]) -> dict[str, int] | None:
+    """`--cell-repeats ID=N`: one cell of a row gets its own repeat count."""
+    if not values:
+        return None
+    repeats: dict[str, int] = {}
+    for value in values:
+        cell, sep, count = value.partition("=")
+        if not sep or not cell or not count.isdigit():
+            fail(f"--cell-repeats wants ID=N, got {value!r}")
+        n = int(count)
+        if n < 1:
+            fail(f"--cell-repeats {value!r}: N must be >= 1")
+        if cell in repeats:
+            fail(f"--cell-repeats duplicates {cell!r}")
+        if cell not in ids:
+            fail(f"--cell-repeats names {cell!r}, not a cell of this row")
+        repeats[cell] = n
+    return repeats
+
+
 def mode_row(o: argparse.Namespace, runner: Runner, cells: dict[str, str],
              calibration: set[str], digests: dict) -> None:
     data = load_set(Path(o.set), cells, calibration, o)
@@ -575,13 +599,17 @@ def mode_row(o: argparse.Namespace, runner: Runner, cells: dict[str, str],
         if got != o.expect_set_sha256:
             fail(f"set sha256 mismatch: {got} != {o.expect_set_sha256}")
     selected = cells_for(data, cells, o.split)
+    o.cell_repeats = parse_cell_repeats(o.cell_repeats,
+                                        [c["id"] for c in selected])
     side = o.side
     out = Path(o.out)
     out.mkdir(parents=True, exist_ok=True)
     rows = []
     baseline = o.baseline_bin
     for cell in selected:
-        for repeat in range(1, o.repeats + 1):
+        n = o.cell_repeats.get(cell["id"], o.repeats) if o.cell_repeats \
+            else o.repeats
+        for repeat in range(1, n + 1):
             if baseline:
                 sides = ["base", "cand"]
             else:
@@ -596,12 +624,13 @@ def mode_row(o: argparse.Namespace, runner: Runner, cells: dict[str, str],
                     row = runner.run(runner.candidate(cell["fen"]))
                 row.update({"id": cell["id"], "side": which, "repeat": repeat})
                 rows.append(row)
-                print(f"{cell['id']} {which} {repeat}/{o.repeats} "
+                print(f"{cell['id']} {which} {repeat}/{n} "
                       f"{row['wall_s']:.3f}s found={row['found']}", flush=True)
     if side == "both" or baseline:
         summary = summarize(
             factor_rows(rows, o.repeats, o.seconds, cells,
-                        left="base" if baseline else "ref"), o.seconds)
+                        left="base" if baseline else "ref",
+                        cell_repeats=o.cell_repeats), o.seconds)
     else:
         summary = summarize_single(rows, side, o.seconds, cells)
     seen = {row.get("config_threads") for row in rows
@@ -674,6 +703,7 @@ def write_outputs(out: Path, o: argparse.Namespace, rows: list[dict],
         "cap_s": o.seconds,
         "memory_mb": o.memory,
         "repeats": o.repeats,
+        **({"cell_repeats": o.cell_repeats} if o.cell_repeats else {}),
         "rows": rows,
     }, indent=2) + "\n")
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
@@ -685,6 +715,9 @@ def write_outputs(out: Path, o: argparse.Namespace, rows: list[dict],
         f"sha256 `{env.get('set_sha256', '-')}`",
         f"- Cap {o.seconds:g} s, memory {o.memory} MB, `N={o.threads}`, "
         f"repeats {o.repeats}",
+        *([f"- Cell repeats (override --repeats): " + ", ".join(
+            f"`{cell}={n}`" for cell, n in sorted(o.cell_repeats.items()))]
+          if o.cell_repeats else []),
         f"- Reference: `{env['provari_version']}` sha256 `{env['provari_sha256']}`",
         f"- Candidate: sha256 `{env['candidate_sha256']}`",
         "- Candidate threads (effective, from --json): "
@@ -915,6 +948,10 @@ def args() -> argparse.Namespace:
     parser.add_argument("--seconds", type=float, default=10.0)
     parser.add_argument("--memory", type=int, default=192)
     parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--cell-repeats", action="append", default=None,
+                        metavar="ID=N",
+                        help="override --repeats for that cell of a row; "
+                             "repeatable")
     parser.add_argument("--guide", default="model")
     parser.add_argument("--threads", type=int, default=1)
     parser.add_argument("--tablebases", default=None)
@@ -954,6 +991,8 @@ def main() -> None:
     if o.candidate_bundled and (o.candidate_model or o.candidate_network):
         fail("--candidate-bundled and --candidate-model/--candidate-network "
              "are exclusive")
+    if o.cell_repeats and o.mode != "row":
+        fail("--cell-repeats applies only to --mode row")
     check_gates(o)
     cells, calibration = universe(Path(o.corpus), Path(o.high200))
     if o.mode == "select":

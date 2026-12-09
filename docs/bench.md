@@ -78,10 +78,10 @@ re-reads the lines it compares against first
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |
 | **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults: all cores (8 here) | `<= 0.5` | 0.2447 | 24/24 vs 24/24 | parallel plan3 (8-core VM) |
-| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults, `--threads 1` | `< 1.0` | 1.0828 | 20/20 vs 20/20 | parallel plan3 (8-core VM) |
+| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults, `--threads 1` | `< 1.0` | 0.9791 | 20/20 vs 20/20 | solo plan4 (8-core VM) |
 | `guided` step | model, 1 thread (`matched-v1`) | defaults, `--threads 1` | `< 1.0` | 1.0374 | 20/20 vs 20/20 | parallel plan2 (4-core VM) |
 | held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 0.9881 | 5/5 | guided plan20 (macOS VM) |
-| guard | hand, 1 thread | `--guide hand --threads 1` | `<= 1.05` | 0.9427 | 3/3 vs 3/3 | parallel plan3 (8-core VM) |
+| guard | hand, 1 thread | `--guide hand --threads 1` | `<= 1.05` | 0.9417 | 3/3 vs 3/3 | solo plan4 (8-core VM) |
 
 ### Provari ladder (`G12`)
 
@@ -489,6 +489,8 @@ belong in its footnote or in the plan's `measurements/planN/README.md`.
 | parallel plan3 | 2026-12-08 | `best-v1` | `strong-best-v1` (24) | 1 (ours 8) | 3-4-5 | 10 s | 23/24 | **0.2447** |
 | parallel plan3 | 2026-12-08 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 20/20 | **1.0828** |
 | parallel plan3 | 2026-12-08 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **0.9427** |
+| solo plan4 | 2026-12-09 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 20/20 | **0.9791** |
+| solo plan4 | 2026-12-09 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **0.9417** |
 
 Foundation plan1 footnote. **Row A (`matched-v1`)**: reference `--guide model`,
 one thread, no tablebases; candidate `--guide hand`, same cap and memory;
@@ -970,6 +972,21 @@ plan 2 0.8984: a per-run fixed cost, not the search), held-out 0.9912
 every row. See `plans/parallel/report3.md` and
 `plans/parallel/measurements/plan3/`.
 
+Solo plan4 footnote. **The guide's tables read in place, copied after
+100 ms** (adopted on owner question 12). Same 8-core VM as parallel plan 3;
+candidate `final`, the worktree with `solo/measurements/plan3/mixed.patch`,
+sha256 `a7844942…591c447e`; one-thread counters and `.pvr` bytes equal
+`64012768…`'s on all 20 cells. **`goal-v1` strong, `taskset -c 1`,
+`--candidate-threads 1`, 3 repeats:** **0.9791** (factors 1.1278 / 1.1374 /
+0.9695 / 0.836 / 0.821 / 0.8798 / 1.0094 / 1.2675 / 0.9157 / 1.2484 /
+0.7186 / 0.7653 / 0.6446 / 1.3282 / 1.2265 / 0.9345 / 1.1354 / 1.322 /
+1.4721 / 0.5; our mates, nodes and `child_evals` equal parallel plan 3's;
+the 12 cells of 0.5 s or more there 1.1369, was 1.1396; the 7 under 0.2 s
+0.7771, was 1.0344), held-out 0.9424 (5/5); guard **0.9417** (`core`
+1.0057, `easy-win` 1.0039, `deep-win` 0.8272). The multi-thread line was
+not re-read. Claims accepted by both checkers in every row. See
+`plans/solo/report4.md` and `plans/solo/measurements/plan4/`.
+
 ## Pins
 
 | Pin | HEAD | Rows |
@@ -1000,11 +1017,19 @@ every row. See `plans/parallel/report3.md` and
 | `470MI@<sha>` | _owner commits the parallel plan1 tree (opt-in `--threads`); the rows ran `86c003a` | parallel plan1 |
 | `470MI@<sha>` | _owner commits the parallel plan2 tree (all cores by default); the rows ran its worktree build `64012768…` | parallel plan2 |
 | `470MI@<sha>` | _owner commits the parallel plan3 tree (docs only); the rows ran `c344687`, the same binary digest `64012768…` | parallel plan3 |
+| `470MI@<sha>` | _owner commits the solo plan4 tree (tables read in place, `--cell-repeats`); the rows ran its worktree build `a7844942…` | solo plan4 |
 
 The product rename is decided (`MD4`, 2026-11-19): rows measured before the
 rename keep `470m1`; the first adapter row and later rows use `470MI`.
 
 ## History
+
+- **2026-12-09** — the guide's tables read in place until 100 ms (`solo`
+  plan4, same 8-core VM): the single-thread line **1.0828 -> 0.9791**
+  (20/20; same tree; the 7 cells under 0.2 s 1.034 -> 0.777, the 12 of
+  0.5 s or more 1.140 -> 1.137); guard 0.9427 -> 0.9417. The multi-thread
+  line keeps parallel plan 3's binary. No set, digest, cap or memory
+  change.
 
 - **2026-12-08** — 8-core VM re-baseline and `parallel` closure (`parallel`
   plan3, `PD19`): the plan 2 binary, unchanged, re-reads the multi-thread

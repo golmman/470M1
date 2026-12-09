@@ -159,7 +159,7 @@ impl Network {
         for side in 0..2 {
             if follows[side] {
                 change_rows(
-                    &self.threats,
+                    self.threats.get(),
                     &parent.threats[side],
                     &mut accumulator.threats[side],
                     removed[side].as_slice(),
@@ -188,7 +188,7 @@ impl Network {
                 );
             }
             change_rows(
-                &self.piece_squares,
+                self.piece_squares.get(),
                 &parent.piece_squares[side],
                 &mut accumulator.piece_squares[side],
                 removed.as_slice(),

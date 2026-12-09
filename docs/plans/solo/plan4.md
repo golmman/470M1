@@ -1,7 +1,7 @@
 # Plan 4 — S3: re-read the mixed version with repeats sized per band
 
 **Item:** S3 (levers), report 3 next step 1 ([report3](report3.md); [initiative](initiative.md)).
-**Session:** plan 2026-12-09, HEAD `e6c4e29`. **Status:** drafted.
+**Session:** plan 2026-12-09, HEAD `e6c4e29`; executed 2026-12-09. **Status:** executed, adopted on question 12 ([report4](report4.md)).
 **Report:** `report4.md`; evidence in `measurements/plan4/`.
 
 ## Goal

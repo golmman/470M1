@@ -2,7 +2,8 @@
 //! `PRV2` network. They are read from `--model`/`--network` (or their TOML
 //! keys), unless the binary was built with `bundled-data` and no path was
 //! named: then `include_bytes!`/`include_str!` put the same bytes in the
-//! binary, as the reference does it, and the per-run file read disappears.
+//! binary, as the reference does it, and the per-run file read disappears;
+//! the network's two weight tables are read in place, not copied out.
 //!
 //! The data stays out of the repository (`.gitignore`), so `bundled-data` is
 //! off by default and every build without `data/` still compiles. The learned
@@ -43,7 +44,7 @@ pub(crate) fn load(config: &ProveConfig) -> Result<(guide::Model, guide::Network
     };
     let network = match embedded() {
         Some((_, bytes)) if !config.network_named => {
-            guide::Network::from_bytes(bytes).map_err(Error::Guide)?
+            guide::Network::from_static(bytes).map_err(Error::Guide)?
         }
         _ => guide::Network::load(&config.network).map_err(Error::Guide)?,
     };

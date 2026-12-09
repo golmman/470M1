@@ -5,13 +5,14 @@
 //! (`from_bytes`, `read_header`, `read_stack`; `prune` and the varifish
 //! format removed); see `PROVENANCE.md`.
 
+use std::borrow::Cow;
 use std::fs;
 use std::path::Path;
 
 use super::inputs::{BLOCK, BLOCKS, PAIRS, THREATS};
-use super::shared::Reader;
-use super::shared::{HALF, INPUTS};
+use super::shared::{HALF, INPUTS, Reader};
 use super::stacks::{FC0, FC1, LAST, Network, STACKS, Stack};
+use super::weights::Weights;
 use crate::guide::{Error, Reason, Result};
 
 impl From<super::shared::Early> for Reason {
@@ -55,18 +56,32 @@ const fn stack_hash(half: usize) -> u32 {
 impl Network {
     pub fn load(path: &Path) -> Result<Network> {
         let bytes = fs::read(path).map_err(|error| Error::network(path, error))?;
-        Network::parse(&bytes).map_err(|reason| Error::network(path, reason))
+        Network::parse(&bytes, |table| Cow::Owned(table.to_vec()))
+            .map_err(|reason| Error::network(path, reason))
     }
 
     /// A network from its file's bytes, which start with `PRUNED`.
     pub fn from_bytes(bytes: &[u8]) -> Result<Network> {
-        Network::parse(bytes).map_err(|reason| Error::Network {
+        Network::parse(bytes, |table| Cow::Owned(table.to_vec())).map_err(|reason| Error::Network {
             path: "<network bytes>".into(),
             reason: reason.to_string(),
         })
     }
 
-    fn parse(bytes: &[u8]) -> std::result::Result<Network, Reason> {
+    /// A network like `from_bytes`, except that its two weight tables are
+    /// borrowed from `bytes` rather than copied: for data the binary
+    /// embeds.
+    pub fn from_static(bytes: &'static [u8]) -> Result<Network> {
+        Network::parse(bytes, Cow::Borrowed).map_err(|reason| Error::Network {
+            path: "<network bytes>".into(),
+            reason: reason.to_string(),
+        })
+    }
+
+    fn parse<'a>(
+        bytes: &'a [u8],
+        keep: impl Fn(&'a [i8]) -> Cow<'static, [i8]>,
+    ) -> std::result::Result<Network, Reason> {
         let mut file = Reader::new(bytes);
         let header = read_header(&mut file)?;
         let biases = file
@@ -74,8 +89,8 @@ impl Network {
             .into_boxed_slice()
             .try_into()
             .map_err(|_| Reason::from("wrong number of biases"))?;
-        let threats = file.many((THREATS + PAIRS) * HALF, i8::from_le_bytes)?;
-        let piece_squares = file.many(BLOCKS * BLOCK * HALF, i8::from_le_bytes)?;
+        let threats = keep(as_i8(file.bytes((THREATS + PAIRS) * HALF)?));
+        let piece_squares = keep(as_i8(file.bytes(BLOCKS * BLOCK * HALF)?));
         let mut stacks = Vec::with_capacity(header.count);
         for _ in 0..header.count {
             let layers = read_stack(&mut file)?;
@@ -97,13 +112,22 @@ impl Network {
         }
         Ok(Network {
             biases,
-            threats,
-            piece_squares,
+            threats: Weights::new(threats),
+            piece_squares: Weights::new(piece_squares),
+            copying: std::sync::atomic::AtomicBool::new(false),
             stacks,
             stored: header.stored,
             scale: header.scale,
         })
     }
+}
+
+/// `bytes` read as the `i8` weights they encode, without a copy.
+fn as_i8(bytes: &[u8]) -> &[i8] {
+    // SAFETY: `i8` and `u8` have the same size and alignment 1, and every
+    // bit pattern is a valid `i8`; the slice borrows `bytes` for the same
+    // lifetime.
+    unsafe { std::slice::from_raw_parts(bytes.as_ptr().cast::<i8>(), bytes.len()) }
 }
 
 /// What a network file says before its first layer.
@@ -201,7 +225,164 @@ fn read_stack(file: &mut Reader) -> std::result::Result<Stack, Reason> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Network, VERSION};
+    use super::{BLOCK, BLOCKS, FC0, FC1, HALF, LAST, Network, PAIRS, PRUNED, STACKS};
+    use super::{TABLE_HASH, THREATS, VERSION, stack_hash, transformer_hash};
+    use crate::board::Position;
+
+    /// The smallest file `read_header` and `read_stack` accept: one stored
+    /// stack every one of the 192 falls back on, with a nonzero pattern of
+    /// weights so evaluations read the tables.
+    fn synthetic() -> Vec<u8> {
+        let mut bytes = Vec::new();
+        fn put(bytes: &mut Vec<u8>, value: u32) {
+            bytes.extend(value.to_le_bytes());
+        }
+        put(&mut bytes, PRUNED);
+        put(
+            &mut bytes,
+            transformer_hash(HALF) ^ stack_hash(HALF) ^ TABLE_HASH,
+        );
+        put(&mut bytes, 0); // the description's length
+        bytes.extend(1i32.to_le_bytes()); // scale's numerator
+        bytes.extend(1i32.to_le_bytes()); // scale's denominator
+        put(&mut bytes, TABLE_HASH);
+        put(&mut bytes, STACKS as u32);
+        put(&mut bytes, 1); // one stored stack, which every use falls back on
+        bytes.extend([0; 2 * STACKS]);
+        put(&mut bytes, transformer_hash(HALF));
+        for index in 0..HALF {
+            bytes.extend(((index % 9) as i16 - 4).to_le_bytes());
+        }
+        let weights = |index: usize| ((index * 37 + 11) % 7) as i8 - 3;
+        for index in 0..(THREATS + PAIRS) * HALF {
+            bytes.extend(weights(index).to_le_bytes());
+        }
+        for index in 0..BLOCKS * BLOCK * HALF {
+            bytes.extend(weights(index).to_le_bytes());
+        }
+        put(&mut bytes, stack_hash(HALF));
+        for index in 0..FC0 {
+            bytes.extend((index as i32 - 16).to_le_bytes());
+        }
+        for index in 0..FC0 * HALF {
+            bytes.extend(weights(index).to_le_bytes());
+        }
+        for index in 0..FC1 {
+            bytes.extend((index as i32 - 16).to_le_bytes());
+        }
+        for index in 0..FC1 * 2 * FC0 {
+            bytes.extend(weights(index).to_le_bytes());
+        }
+        bytes.extend(11i32.to_le_bytes());
+        for index in 0..LAST {
+            bytes.extend(weights(index).to_le_bytes());
+        }
+        bytes
+    }
+
+    /// `from_static` borrows the two weight tables where `from_bytes` copies
+    /// them, and both parse to the same network.
+    #[test]
+    fn the_embedded_tables_are_borrowed_not_copied() {
+        let bytes: &'static [u8] = Box::leak(synthetic().into_boxed_slice());
+        let borrowed = Network::from_static(bytes).expect("a static network");
+        let owned = Network::from_bytes(bytes).expect("an owned network");
+        let (first, last) = (
+            bytes.as_ptr() as usize,
+            bytes.as_ptr() as usize + bytes.len(),
+        );
+        for (name, table) in [
+            ("threats", borrowed.threats.get()),
+            ("piece_squares", borrowed.piece_squares.get()),
+        ] {
+            let start = table.as_ptr() as usize;
+            assert!(
+                first <= start && start + table.len() <= last,
+                "{name}: the table lies outside the file's bytes"
+            );
+        }
+        for (name, table) in [
+            ("threats", owned.threats.get()),
+            ("piece_squares", owned.piece_squares.get()),
+        ] {
+            let start = table.as_ptr() as usize;
+            assert!(
+                !(first <= start && start + table.len() <= last),
+                "{name}: an owned table lies inside the file's bytes"
+            );
+        }
+        let fens = [
+            "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+            "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+        ];
+        let positions = fens.map(|fen| Position::from_fen(fen).expect("a legal FEN"));
+        let evaluate = |network: &Network| {
+            positions
+                .iter()
+                .map(|pos| network.evaluate(pos).expect("an evaluation"))
+                .collect::<Vec<_>>()
+        };
+        let before = evaluate(&borrowed);
+        assert!(before.iter().any(|&value| value != 0));
+
+        // `copy_tables` moves the reads to owned memory: same bytes, same
+        // evaluations, and a second call leaves the copies in place.
+        borrowed.copy_tables();
+        assert!(borrowed.tables_copied());
+        for (name, table) in [
+            ("threats", borrowed.threats.get()),
+            ("piece_squares", borrowed.piece_squares.get()),
+        ] {
+            let start = table.as_ptr() as usize;
+            assert!(
+                !(first <= start && start + table.len() <= last),
+                "{name}: the copy still lies inside the file's bytes"
+            );
+        }
+        let after = evaluate(&borrowed);
+        assert_eq!(before, after, "the copy changed an evaluation");
+        assert_eq!(before, evaluate(&owned), "the copy differs from owned");
+        let pointers = [
+            borrowed.threats.get().as_ptr(),
+            borrowed.piece_squares.get().as_ptr(),
+        ];
+        borrowed.copy_tables();
+        assert_eq!(
+            pointers,
+            [
+                borrowed.threats.get().as_ptr(),
+                borrowed.piece_squares.get().as_ptr()
+            ],
+            "a second copy_tables moved a table"
+        );
+
+        // On an owned network `copy_tables` is a no-op.
+        let owned_pointers = [
+            owned.threats.get().as_ptr(),
+            owned.piece_squares.get().as_ptr(),
+        ];
+        owned.copy_tables();
+        assert!(!owned.tables_copied());
+        assert_eq!(
+            owned_pointers,
+            [
+                owned.threats.get().as_ptr(),
+                owned.piece_squares.get().as_ptr()
+            ],
+            "copy_tables moved an owned table"
+        );
+    }
+
+    /// `from_static` checks the file like `from_bytes`: an early end and
+    /// trailing bytes are both errors.
+    #[test]
+    fn from_static_checks_the_whole_file() {
+        let bytes: &'static [u8] = Box::leak(synthetic().into_boxed_slice());
+        assert!(Network::from_static(&bytes[..bytes.len() - 1]).is_err());
+        let mut longer = bytes.to_vec();
+        longer.push(0);
+        assert!(Network::from_static(Box::leak(longer.into_boxed_slice())).is_err());
+    }
 
     /// A wrong format version is a typed error that names the remedy.
     #[test]

@@ -1,0 +1,254 @@
+{
+  "aa": {
+    "coverage": "19/20",
+    "geomean": 0.9951,
+    "unstable": [
+      "e026f93c8241"
+    ],
+    "censored": [],
+    "bands": {
+      "short": {
+        "count": 6,
+        "W": 0.9864
+      },
+      "mid": {
+        "count": 2,
+        "W": 1.0007
+      },
+      "long": {
+        "count": 11,
+        "W": 0.9989
+      },
+      "all": {
+        "count": 19,
+        "W": 0.9951
+      }
+    },
+    "all_medians_geomean": 0.9852,
+    "short7_medians_geomean": 0.9599,
+    "max_base_spread": 0.3538,
+    "found": {
+      "1051b3d28a27": [
+        20,
+        20
+      ],
+      "18985b7b1ff9": [
+        20,
+        20
+      ],
+      "1afa6ba696a7": [
+        20,
+        20
+      ],
+      "1eb80b92f92c": [
+        5,
+        5
+      ],
+      "3f93a07c874f": [
+        20,
+        20
+      ],
+      "4445f150cfad": [
+        5,
+        5
+      ],
+      "4610032faa96": [
+        5,
+        5
+      ],
+      "61e7a0c5244b": [
+        20,
+        20
+      ],
+      "69b38a99ef0a": [
+        20,
+        20
+      ],
+      "889610a7f3d7": [
+        20,
+        20
+      ],
+      "8ac94bdaadd9": [
+        20,
+        20
+      ],
+      "9a8566095b1f": [
+        5,
+        5
+      ],
+      "ae8763570b09": [
+        5,
+        5
+      ],
+      "b9a7ed7eb368": [
+        20,
+        20
+      ],
+      "c2bf494a61e0": [
+        20,
+        20
+      ],
+      "c5809c3fdba1": [
+        5,
+        5
+      ],
+      "db6a741c723f": [
+        20,
+        20
+      ],
+      "dd3f89766a40": [
+        20,
+        20
+      ],
+      "dfc0cc9f9cf8": [
+        20,
+        20
+      ],
+      "e026f93c8241": [
+        5,
+        5
+      ]
+    },
+    "counters_identical": true,
+    "mate_equal": true,
+    "claims": 19,
+    "claims_accepted": true
+  },
+  "ab": {
+    "coverage": "18/20",
+    "geomean": 0.9297,
+    "unstable": [
+      "69b38a99ef0a",
+      "e026f93c8241"
+    ],
+    "censored": [],
+    "bands": {
+      "short": {
+        "count": 6,
+        "W": 0.7994
+      },
+      "mid": {
+        "count": 1,
+        "W": 1.0174
+      },
+      "long": {
+        "count": 11,
+        "W": 1.0013
+      },
+      "all": {
+        "count": 18,
+        "W": 0.9297
+      }
+    },
+    "all_medians_geomean": 0.8975,
+    "short7_medians_geomean": 0.7296,
+    "max_base_spread": 0.5552,
+    "found": {
+      "1051b3d28a27": [
+        20,
+        20
+      ],
+      "18985b7b1ff9": [
+        20,
+        20
+      ],
+      "1afa6ba696a7": [
+        20,
+        20
+      ],
+      "1eb80b92f92c": [
+        5,
+        5
+      ],
+      "3f93a07c874f": [
+        20,
+        20
+      ],
+      "4445f150cfad": [
+        5,
+        5
+      ],
+      "4610032faa96": [
+        5,
+        5
+      ],
+      "61e7a0c5244b": [
+        20,
+        20
+      ],
+      "69b38a99ef0a": [
+        20,
+        20
+      ],
+      "889610a7f3d7": [
+        20,
+        20
+      ],
+      "8ac94bdaadd9": [
+        20,
+        20
+      ],
+      "9a8566095b1f": [
+        5,
+        5
+      ],
+      "ae8763570b09": [
+        5,
+        5
+      ],
+      "b9a7ed7eb368": [
+        20,
+        20
+      ],
+      "c2bf494a61e0": [
+        20,
+        20
+      ],
+      "c5809c3fdba1": [
+        5,
+        5
+      ],
+      "db6a741c723f": [
+        20,
+        20
+      ],
+      "dd3f89766a40": [
+        20,
+        20
+      ],
+      "dfc0cc9f9cf8": [
+        20,
+        20
+      ],
+      "e026f93c8241": [
+        5,
+        5
+      ]
+    },
+    "counters_identical": true,
+    "mate_equal": true,
+    "claims": 18,
+    "claims_accepted": true
+  },
+  "gate1_rows": true,
+  "gate3_counters": true,
+  "gate5": {
+    "long_W": 0.9989,
+    "short_W": 0.9864,
+    "unstable": 1,
+    "pass": true
+  },
+  "gate6": {
+    "geomean": 0.9297,
+    "coverage": "18/20",
+    "unstable": [
+      "69b38a99ef0a",
+      "e026f93c8241"
+    ],
+    "counters_identical": true,
+    "long_W": 1.0013,
+    "pass_strict": false,
+    "pass_q11": false,
+    "adopt": false
+  }
+}

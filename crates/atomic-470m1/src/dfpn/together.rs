@@ -165,6 +165,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
         }
         let (nodes, evals) = self.flush();
         let now = Instant::now();
+        self.guide.wall_tick(now.duration_since(self.started));
         let store = &*self.store;
         if self.budget.reached(nodes, evals) || self.budget.passed(now) || store.full.load(Relaxed)
         {

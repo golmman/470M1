@@ -23,6 +23,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
         let stop = self.budget.spent(self.nodes, self.evals);
         if !stop && self.nodes.is_multiple_of(1024) {
             let now = Instant::now();
+            self.guide.wall_tick(now.duration_since(self.started));
             if self.budget.passed(now) {
                 self.budget.stop();
             } else if now >= self.next_progress {

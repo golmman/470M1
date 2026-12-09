@@ -94,8 +94,8 @@ prover at `crates/atomic-470m1/src/`, checker at `crates/atomic-470m1-check/src/
 
 | Module | Size | Layer | Conformance |
 | --- | ---: | --- | --- |
-| `dfpn/` | 22 files, ≤ 10 KB of code each | search | conforming (plan 14; threads: parallel plan 1): `solve`, `mid`, `expand`, `evaluate`, `simulate`, `replay`, `mates`, `record`, `memory`, `memo`, `numbers`, `tick`, `store`, `together`, `spread`, `pause`; seams `guide`, `model_guide` (+ `grade`), `budget`; `tests` |
-| `guide/` | 20 files, ≤ 8.9 KB each | search | conforming (guided plans 1, 11): `model`, `nnue/{mod,format,shared,board,inputs,threats,accumulator,rows,update,transform,stacks,kernel_tests}`, `nnue/avx2/{mod,layer,dense}`, `nnue/neon/{mod,layer,dense}` |
+| `dfpn/` | 23 files, ≤ 10 KB of code each | search | conforming (plan 14; threads: parallel plan 1): `solve`, `mid`, `expand`, `evaluate`, `simulate`, `replay`, `mates`, `record`, `memory`, `memo`, `numbers`, `tick`, `store`, `together`, `spread`, `pause`; seams `guide`, `model_guide` (+ `grade`, `features`), `budget`; `tests` |
+| `guide/` | 21 files, ≤ 8.9 KB each | search | conforming (guided plans 1, 11): `model`, `nnue/{mod,format,weights,shared,board,inputs,threats,accumulator,rows,update,transform,stacks,kernel_tests}`, `nnue/{avx2,neon}/{mod,layer,dense}` |
 | `moves/` | 9 files, ≤ 6.4 KB each | rules | conforming (plan 6): `mod` (`Mover`, construction, `check_squares`), `rules`, `check`, `exposure`, `threat`, `explosion`, `material`, `map`, `tests` |
 | `format/` | 9 files, ≤ 9.6 KB each | proof | conforming (plan 6): `mod` (public surface, `Header`, `Strategy`), `error`, `source`, `order`, `walk`, `encode`, `decode`, `jsonl`, `tests`; `save` moved to `app::write` |
 | `atomic-470m1-check` | 11 files, ≤ 7.2 KB each | checker | conforming (plan 7): `lib` (docs, `VERSION`, `FIELDS`), `error`, `limits`, `run`, `compact`, `jsonl`, `rules`, `checker`, `walk/mod`, `walk/prove`, `tests`; surface is `CheckOptions`, `check_paths`, `check_proof`, `Error`, `Rejection` |
