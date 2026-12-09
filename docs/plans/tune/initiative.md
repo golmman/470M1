@@ -2,7 +2,7 @@
 
 **Serves:** the one-thread margin, before `proof-db`
 ([`PD27`](../../decisions.md#pd27--tune-before-proof-db)).
-**Opened:** 2026-12-09. **Status:** open; T1 **GO** (`EF_B` 5 → 8, [report1](report1.md)); T2 next on the owner's answer.
+**Opened:** 2026-12-09. **Status:** open; T1 **GO** (`EF_B` 5 → 8, [report1](report1.md)); T2 drafted ([plan2](plan2.md)).
 
 ## Goal
 
@@ -77,3 +77,4 @@ seed 0 in selection.
 | 2026-12-09 | plan 1 | drafted: 18 arms × 3 seeds on 20 strong + 58 unscored cells, confirmation on seeds 4–6; no question ([plan1](plan1.md)) |
 | 2026-12-09 | plan 1 amended | ε added as a tenth constant, 20 arms; runs after `speed` plan 1 (`PD28`) |
 | 2026-12-09 | report 1 | **GO**: `EF_B` 8 reads 0.872 nodes (seeds 1–3), confirmed 0.811 (seeds 4–6); the other 19 arms fail; question 16 (Direction): T2 next ([report1](report1.md)) |
+| 2026-12-09 | plan 2 | drafted on question 16's yes: value pick 8–16 on seeds 7–9, A/A, keep A/B vs today's program, rows, `tree-v2`; no question ([plan2](plan2.md)) |

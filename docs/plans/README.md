@@ -36,12 +36,8 @@ both checkers.
 
 ## Waiting for you
 
-- **Question 16 (Direction):** run `tune` T2 next, adopting the probe's
-  constant (`EF_B` 5 → 8) and reading it on every ruler, before `speed`
-  plan 2 and `proof-db`? Recommendation **yes**, as one plan; if you say
-  nothing, T2 is planned next ([report1](tune/report1.md)).
-
-- Answered: the performance review, `speed` first and ε into `tune`
+- Nothing open. Answered: question 16, `tune` T2 next, yes by the kickoff
+  ([plan2](tune/plan2.md)); the performance review, `speed` first and ε into `tune`
   (`PD28`); question 15, the `tune` probe, then `proof-db` (`PD27`);
   question 14 is moot because the closing re-read was below 1.0.
   Questions 6–13 and their answers are in `solo`'s plans, reports and
@@ -59,7 +55,7 @@ both checkers.
 | [`guided`](guided/initiative.md) | `beat-provari` | closed 2026-12-08: learned guide by default; the one-thread gap moves to `solo` ([report22a](guided/report22a.md)) |
 | [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | closed 2026-12-08: all cores by default, goal score 0.245x on 8 cores ([report3](parallel/report3.md)) |
 | [`solo`](solo/initiative.md) | `beat-provari` | closed 2026-12-09: **`beat-provari` met**, one thread 0.979x, re-read 0.986x ([report5](solo/report5.md)) |
-| [`tune`](tune/initiative.md) | one-thread margin, before `proof-db` | open 2026-12-09: probe **GO**, `EF_B` 5 → 8 cuts long nodes 13–19%; T2 next ([report1](tune/report1.md)) |
+| [`tune`](tune/initiative.md) | one-thread margin, before `proof-db` | open 2026-12-09: probe **GO**, `EF_B` 5 → 8 cuts long nodes 13–19%; T2 drafted ([plan2](tune/plan2.md)) |
 | [`speed`](speed/initiative.md) | one-thread margin, goal score | open 2026-12-09: cheaper nodes, same search; plan 1, the profile-guided build, adopted: one thread 0.887x ([report1](speed/report1.md)) |
 
 ## Milestone map
