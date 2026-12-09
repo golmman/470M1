@@ -90,10 +90,11 @@ or measurement code. Moved from `plans/parity/` (product-wide, `PD11`).
   `--seconds`, so a longer cap (e.g. for callgrind) shrinks the table and
   changes the tree; check nodes against the plain run before reading
   per-node counts ([solo report1](plans/solo/report1.md)).
-- **Short cells set an A/A's floor.** On the 8-core VM a 5-repeat
-  strong-20 A/A read 0.9942: the long band 0.9978, the 7 short cells
-  0.9862 (an 11 ms cell moved 9%). Size an A/A bar per band
-  ([solo report2](plans/solo/report2.md)).
+- **Short cells set an A/A's floor.** On the 8-core VM an 11 ms cell
+  moved 9% between runs of one binary: size A/A bars per band. More
+  repeats flag more of them unstable (reference spread `>= 0.20`): none
+  at 5, 1–2 at 10; size repeats per band too
+  ([solo report2](plans/solo/report2.md), [report3](plans/solo/report3.md)).
 - **Proof length is a companion column.** Record our length beside the
   same-session reference mate. A row that cannot state both is incomplete.
 

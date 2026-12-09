@@ -1,7 +1,7 @@
 # Initiative: `solo` — the one-thread search, faster than provari's
 
 **Serves:** `beat-provari` ([`PD26`](../../decisions.md#pd26--close-guided-open-solo)).
-**Opened:** 2026-12-08. **Status:** open; plan 1 executed, the stop rule says continue ([report1](report1.md)); plan 2 executed: start-up −7.6 ms, not adopted (its same-program check missed) ([report2](report2.md)); plan 3 planned: the mixed version ([plan3](plan3.md)).
+**Opened:** 2026-12-08. **Status:** open; plan 1 executed, the stop rule says continue ([report1](report1.md)); plan 2 executed: start-up −7.6 ms, not adopted (its same-program check missed) ([report2](report2.md)); plan 3 executed: the mixed version reads 0.903, not adopted (gate 6) ([report3](report3.md)); plan 4 next: the re-read.
 
 ## Goal
 
@@ -93,3 +93,4 @@ reference, set or cap change; new or retrained guide weights; checker,
 | 2026-12-08 | plan 2 | drafted on question 7's default: the guide's weight tables read in place, tree unchanged; probe: copied tables sit on huge pages, 4 KB pages cost +1.7% per node; question 8 ([plan2](plan2.md)) |
 | 2026-12-08 | report 2 | weight tables read in place: start-up 12.70 → 5.09 ms, tree and `.pvr` bytes equal, claims 40/40; A/A 0.9942 missed gate 5 (0.004), so not adopted; diagnostic A/B 0.9081, long 1.0188; question 9: the mixed version next ([report2](report2.md)) |
 | 2026-12-09 | plan 3 | drafted on question 9 (yes, by the kickoff): tables read in place, copied once after 100 ms, tree unchanged; per-band A/A; estimate ~0.90 of `base`; no question ([plan3](plan3.md)) |
+| 2026-12-09 | report 3 | mixed version: start-up −7.21 ms, tree and `.pvr` bytes equal, claims 37/37; A/A passed per band; A/B 0.9666 on 18/20 (all 20 medians 0.9028), long 1.0057 > 1.005 and 2 unstable short cells, so not adopted; question 10: a re-read with repeats by band ([report3](report3.md)) |

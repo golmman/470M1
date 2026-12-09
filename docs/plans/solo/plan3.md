@@ -1,7 +1,7 @@
 # Plan 3 — S3: read the guide's tables in place, copy them once a search runs long
 
 **Item:** S3 (levers), plan 2's mixed version ([report2](report2.md) next step 1; [initiative](initiative.md)).
-**Session:** plan 2026-12-09, HEAD `8987dc7`. **Status:** planned.
+**Session:** plan 2026-12-09, HEAD `8987dc7`; executed 2026-12-09. **Status:** executed, not adopted ([report3](report3.md)).
 **Report:** `report3.md`; evidence in `measurements/plan3/`.
 
 ## Goal

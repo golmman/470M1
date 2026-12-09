@@ -1,0 +1,946 @@
+diff --git a/PROVENANCE.md b/PROVENANCE.md
+index 8b940df..a1cc45a 100644
+--- a/PROVENANCE.md
++++ b/PROVENANCE.md
+@@ -59,7 +59,7 @@ licence. A copied file keeps its upstream copyright and licence notice.
+ | `crates/atomic-470m1/src/guide/nnue/neon/dense.rs` | this repository's `avx2/dense.rs` | `5abec83ad5f40a788a9fee3df948dc310b3388f9ae7729447ce0c5f6b76a5435` | 2026-12-06 | adapted: `first_layer`/`later_layers` on `vdotq_s32`, `activations` with widening squares and saturating narrowing; `avx2` provenance header kept |
+ | `crates/atomic-470m1/src/guide/nnue/{accumulator,transform,stacks,shared}.rs` | this repository's `avx2` dispatch | `690855a3d89c86e2a3f35fefc0cea8341144c88edfeb22c90e963a46158021e2`, `32b3682cf35d2e8817b45e077ad07778653ebc3222d1d1f7dd7fc78773dd1a92`, `6b7ed63668828174c01c46b142e30754c26ed501ceba4bd10e0f100a3bf5056e`, `9c248bf1cc48f344b4b71c4f151f939bda975e84d1e678aeb4d3a7f301244a15` | 2026-12-06 | adapted: the `neon`/`dotprod` dispatch (`is_aarch64_feature_detected!` per call) added beside the `avx2` one, each keeping its `*_portable` twin |
+ | `crates/atomic-470m1/src/dfpn/guide.rs` | provari `v0.5.0` `src/dfpn/atomic.rs` | `b8cb9dc74305b2f124c0ec55e87643c42ee923df7f303b2c07410ce6d7b0d54c` | 2026-11-30 | adapted fragment: the model guide, the model's 15 features and its step; `Hand` remains the v0.1.0 body |
+-| `crates/atomic-470m1/src/dfpn/model_guide.rs`, `crates/atomic-470m1/src/dfpn/model_guide/grade.rs` | provari `v0.5.0` `src/dfpn/atomic.rs` | `b8cb9dc74305b2f124c0ec55e87643c42ee923df7f303b2c07410ce6d7b0d54c` | 2026-11-30 | adapted fragment: the model guide split out of `dfpn/guide.rs` (a move, not a re-copy) and the grade step (`GRADED`, `UNGRADED`, `grade`); split again to the file budget |
++| `crates/atomic-470m1/src/dfpn/model_guide.rs`, `crates/atomic-470m1/src/dfpn/model_guide/grade.rs`, `crates/atomic-470m1/src/dfpn/model_guide/features.rs` | provari `v0.5.0` `src/dfpn/atomic.rs` | `b8cb9dc74305b2f124c0ec55e87643c42ee923df7f303b2c07410ce6d7b0d54c` | 2026-11-30 | adapted fragment: the model guide split out of `dfpn/guide.rs` (a move, not a re-copy) and the grade step (`GRADED`, `UNGRADED`, `grade`); split again to the file budget (grade, then features) |
+ | `crates/atomic-470m1/src/dfpn/numbers.rs` | provari `v0.5.0` `src/dfpn/atomic.rs` | `b8cb9dc74305b2f124c0ec55e87643c42ee923df7f303b2c07410ce6d7b0d54c` | 2026-11-30 | adapted fragment: the model `scale` branch, `perturb_model_step`, `DECISIVE`, `FITTED_QUIET` |
+ | `crates/atomic-470m1/src/dfpn/expand.rs` | provari `v0.5.0` `src/dfpn/atomic.rs` | `b8cb9dc74305b2f124c0ec55e87643c42ee923df7f303b2c07410ce6d7b0d54c` | 2026-11-30 | adapted fragment: pass the expansion context and depth to `Guide::step` |
+ | `crates/atomic-470m1/src/eval.rs` | provari `v0.5.0` `src/eval.rs` | `8952fec24000d7f37e242e7af4732ed694684878199e6a5eaa3a0a3a0828571a` | 2026-11-30 | fragment: `material(pos, color)` for the model's features |
+diff --git a/crates/atomic-470m1/src/dfpn/guide.rs b/crates/atomic-470m1/src/dfpn/guide.rs
+index d0a42dc..e8467da 100644
+--- a/crates/atomic-470m1/src/dfpn/guide.rs
++++ b/crates/atomic-470m1/src/dfpn/guide.rs
+@@ -13,6 +13,8 @@
+ //! model branch and feature extraction) and `v0.1.0` (`src/dfpn.rs`, the hand
+ //! guide); see `PROVENANCE.md`.
+ 
++use std::time::Duration;
++
+ use crate::board::{Color, Position};
+ use crate::eval;
+ use crate::moves::Mover;
+@@ -57,6 +59,11 @@ pub trait Guide {
+     /// hand guide and the control have none.
+     fn set_seed(&mut self, _seed: u64) {}
+ 
++    /// Called at the search's wall tick with the time since it started; the
++    /// learned guide copies its tables once a search runs long, the hand
++    /// guide and the control do nothing.
++    fn wall_tick(&mut self, _elapsed: Duration) {}
++
+     /// The learned guide's memo counters, when it has a memo. The hand guide
+     /// and the control allocate none.
+     fn memo(&self) -> Option<MemoStats> {
+diff --git a/crates/atomic-470m1/src/dfpn/model_guide.rs b/crates/atomic-470m1/src/dfpn/model_guide.rs
+index 9a6e5fa..bae6aa8 100644
+--- a/crates/atomic-470m1/src/dfpn/model_guide.rs
++++ b/crates/atomic-470m1/src/dfpn/model_guide.rs
+@@ -14,23 +14,30 @@
+ //! model branch, feature extraction and `grade`); see `PROVENANCE.md`.
+ 
+ use crate::board::{Color, Position};
+-use crate::eval;
+-use crate::guide::{Accumulator, FEATURES, Model, Network, RefreshCache, Transformed};
++use crate::guide::{Accumulator, Model, Network, RefreshCache, Transformed};
+ use crate::moves::Mover;
+-use crate::types::{BitboardExt, attacks};
+ 
+ use std::sync::Arc;
++use std::time::Duration;
+ 
+ use super::Child;
+ use super::Guide;
+ use super::memo::{Memo, MemoStats};
+-use super::numbers::{DECISIVE, FITTED_QUIET, QUIET, perturb_model_step};
+ 
+ /// When the plain moves' group opens, the network evaluates the position
+ /// after each, and all but the best `GRADED` start at `UNGRADED` times their
+ /// number.
+ mod grade;
+ 
++/// The provability model's features and the step's perturbation.
++mod features;
++
++/// How long a search runs before the learned guide copies its two weight
++/// tables out of the binary's bytes: a short run reads them in place and
++/// never pays, a long one pays about this much of the small-page cost, then
++/// copies once onto the allocator's huge pages.
++pub const COPY_TABLES_AFTER: Duration = Duration::from_millis(100);
++
+ /// The learned guide: provari's provability model and the pruned SFNNv20
+ /// network it reads, with one first layer per search depth and the refresh
+ /// cache.
+@@ -50,6 +57,10 @@ pub struct ModelGuide {
+     seed: u64,
+     /// The position-pure value and dot, when a memo was asked for.
+     memo: Option<Memo>,
++    /// The elapsed time after which `wall_tick` copies the network's tables.
++    copy_after: Duration,
++    /// Whether that copy was already asked for.
++    copied: bool,
+ }
+ 
+ impl ModelGuide {
+@@ -68,9 +79,18 @@ impl ModelGuide {
+             grade,
+             seed: 0,
+             memo: None,
++            copy_after: COPY_TABLES_AFTER,
++            copied: false,
+         }
+     }
+ 
++    /// The copy's delay, for tests.
++    #[cfg(test)]
++    fn with_copy_after(mut self, after: Duration) -> ModelGuide {
++        self.copy_after = after;
++        self
++    }
++
+     /// Turns the model's plain-move grading on; it stays on if the file had
+     /// it, and an ungraded file stays ungraded without this.
+     pub fn with_grade(mut self, grade: bool) -> ModelGuide {
+@@ -138,93 +158,6 @@ impl ModelGuide {
+         }
+         (value, dot)
+     }
+-
+-    /// A position's features for the provability model, from the attacker's
+-    /// side, given its children's starting numbers before any scaling and
+-    /// the network's evaluation for the side to move.
+-    fn features(
+-        &self,
+-        pos: &Position,
+-        mover: &Mover,
+-        attacker: Color,
+-        children: &[Child],
+-        plain: u32,
+-        value: i32,
+-    ) -> [f32; FEATURES] {
+-        let attacking = pos.turn() == attacker;
+-        let for_attacker = |value: i32| if attacking { value } else { -value };
+-        let clip = |value: f32| value.clamp(-3.0, 3.0);
+-        let net = Some(for_attacker(value));
+-        let material = eval::material(pos, attacker) - eval::material(pos, attacker.flip());
+-        let kings_touch = match (pos.king(attacker), pos.king(attacker.flip())) {
+-            (Some(ours), Some(theirs)) => attacks::king_attacks(ours).contains(theirs),
+-            _ => false,
+-        };
+-        // One pass over the children: those open, the moves, and among the
+-        // fresh moves the forcing, the strong, the cheapest and the good.
+-        let (mut open, mut moves, mut losing) = (0, plain as usize, 0);
+-        let (mut forcing, mut strong, mut good, mut cheapest) = (0, 0, 0, None::<u32>);
+-        for child in children.iter() {
+-            let numbers = child.value.numbers;
+-            open += usize::from(numbers.proof != 0 && numbers.disproof != 0);
+-            losing += usize::from(child.winning);
+-            if child.group {
+-                continue;
+-            }
+-            moves += 1;
+-            if child.fresh {
+-                forcing += usize::from(numbers.proof <= 8);
+-                strong += usize::from(numbers.proof == 1);
+-                good += usize::from(numbers.disproof == 1);
+-                cheapest = Some(cheapest.map_or(numbers.proof, |known| known.min(numbers.proof)));
+-            }
+-        }
+-        let (forcing, strong, cheapest, good, losing) = if attacking {
+-            (forcing, strong, cheapest.unwrap_or(QUIET), 0, 0.0)
+-        } else {
+-            (
+-                0,
+-                0,
+-                QUIET,
+-                good,
+-                losing as f32 / children.len().max(1) as f32,
+-            )
+-        };
+-        let ln = |count: usize| (1.0 + count as f32).ln();
+-        [
+-            net.map_or(0.0, |net| clip(net as f32 / 2080.0)),
+-            net.map_or(0.0, |net| f32::from(net >= DECISIVE)),
+-            net.map_or(0.0, |net| f32::from(net <= -DECISIVE)),
+-            clip(material as f32 / 3000.0),
+-            pos.occupied().count() as f32 / 32.0,
+-            f32::from(kings_touch),
+-            f32::from(mover.in_check()),
+-            ln(moves) / 4.0,
+-            ln(forcing) / 3.0,
+-            strong.min(4) as f32 / 4.0,
+-            if cheapest >= QUIET {
+-                1.0
+-            } else {
+-                cheapest as f32 / FITTED_QUIET
+-            },
+-            if attacking { 0.0 } else { ln(open) / 3.0 },
+-            ln(good) / 3.0,
+-            losing,
+-            pos.halfmoves() as f32 / 100.0,
+-        ]
+-    }
+-
+-    /// A model's step moved through its odds by up to 1% either way when a
+-    /// seed is set, by a hash of the position and the seed, so that every
+-    /// expansion of a position agrees.
+-    fn perturb(&self, pos: &Position, step: f32) -> f32 {
+-        if self.seed == 0 {
+-            return step;
+-        }
+-        let mixed = (pos.hash() ^ self.seed).wrapping_mul(0x9E37_79B9_7F4A_7C15);
+-        let unit = (mixed >> 40) as f32 / (1 << 23) as f32 - 1.0;
+-        perturb_model_step(step, unit)
+-    }
+ }
+ 
+ impl Guide for ModelGuide {
+@@ -240,6 +173,8 @@ impl Guide for ModelGuide {
+             grade: self.grade,
+             seed: self.seed,
+             memo: self.memo.as_ref().and_then(|memo| Memo::new(memo.bytes())),
++            copy_after: self.copy_after,
++            copied: false,
+         }
+     }
+ 
+@@ -279,6 +214,13 @@ impl Guide for ModelGuide {
+         self.seed = seed;
+     }
+ 
++    fn wall_tick(&mut self, elapsed: Duration) {
++        if !self.copied && elapsed >= self.copy_after {
++            self.copied = true;
++            self.network.copy_tables();
++        }
++    }
++
+     fn memo(&self) -> Option<MemoStats> {
+         self.memo.as_ref().map(Memo::stats)
+     }
+@@ -286,10 +228,15 @@ impl Guide for ModelGuide {
+ 
+ #[cfg(test)]
+ mod tests {
++    use std::time::Duration;
++
+     use super::{Guide, ModelGuide};
+     use crate::board::Color;
++    use crate::clock::Instant;
++    use crate::dfpn::Dfpn;
+     use crate::guide::{FEATURES, Model, NAMES, Network};
+     use crate::moves::Mover;
++    use crate::progress::Noop;
+ 
+     fn step_for<G: Guide>(guide: &mut G, fen: &str, attacker: Color) -> Option<f32> {
+         let pos = crate::position(fen).unwrap();
+@@ -431,4 +378,95 @@ mod tests {
+             assert_eq!(Guide::memo(&guide).expect("a memo").hits, 1, "{fen}");
+         }
+     }
++
++    /// The data network's file, read once and leaked to `'static`, for
++    /// `from_static` to borrow its tables from.
++    fn static_bytes() -> Option<&'static [u8]> {
++        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/network.nnue");
++        std::fs::read(path)
++            .ok()
++            .map(|bytes| &*Box::leak(bytes.into_boxed_slice()))
++    }
++
++    /// The published model, from `data/model.json`.
++    fn data_model() -> Model {
++        let text = std::fs::read_to_string(
++            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/model.json"),
++        )
++        .expect("the data model");
++        Model::from_text(&text).expect("the data model")
++    }
++
++    const CORE: &str = "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1";
++
++    /// Copying the tables at a wall tick changes none of the one-thread
++    /// counters: the copy holds the same bytes, so the tree is the same.
++    #[test]
++    fn the_table_copy_keeps_the_counters() {
++        let Some(bytes) = static_bytes() else { return };
++        let run = |after: Duration| {
++            let guide = ModelGuide::new(
++                data_model(),
++                Network::from_static(bytes).expect("the data network"),
++            )
++            .with_copy_after(after);
++            let root = crate::position(CORE).unwrap();
++            let mut search = Dfpn::try_new(
++                &root,
++                guide,
++                Instant::now() + Duration::from_secs(10),
++                (16, 16),
++                Noop,
++            )
++            .expect("the test's memory");
++            search.set_eval_limit(200_000);
++            let moves = search.solve(&root);
++            let counters = (
++                moves,
++                search.nodes,
++                search.evals,
++                search.expansions,
++                search.root_numbers,
++            );
++            (counters, search.guide.network.tables_copied())
++        };
++        let (copied, copied_flag) = run(Duration::ZERO);
++        let (in_place, in_place_flag) = run(Duration::MAX);
++        assert_eq!(copied, in_place, "the copy changed the counters");
++        assert!(copied_flag, "ZERO's search never copied the tables");
++        assert!(!in_place_flag, "MAX's search copied the tables");
++        assert!(copied.1 > 1024, "no wall tick had run yet");
++    }
++
++    /// Two threads still prove a checked win while one copies the tables at
++    /// its wall tick.
++    #[test]
++    fn threads_prove_a_win_while_the_tables_copy() {
++        let Some(bytes) = static_bytes() else { return };
++        let root = crate::position(CORE).unwrap();
++        let guide = ModelGuide::new(
++            data_model(),
++            Network::from_static(bytes).expect("the data network"),
++        )
++        .with_copy_after(Duration::ZERO);
++        let mut search = Dfpn::try_with_threads(
++            &root,
++            guide,
++            Instant::now() + Duration::from_secs(10),
++            (16, 16),
++            Noop,
++            2,
++        )
++        .expect("the test's memory");
++        let moves = search.solve(&root);
++        assert!(moves.is_some(), "two threads found no win");
++        let (_, bytes) = crate::format::encode(&root, root.turn(), |pos| {
++            let key = (pos.hash(), pos.halfmoves());
++            search.winning_move(pos, &key)
++        })
++        .unwrap();
++        let checked = atomic_470m1_check::check_proof("threaded", &bytes);
++        assert_eq!(checked["valid"], true, "{checked}");
++        assert!(search.guide.network.tables_copied());
++    }
+ }
+diff --git a/crates/atomic-470m1/src/dfpn/tick.rs b/crates/atomic-470m1/src/dfpn/tick.rs
+index 5ca751b..28956ef 100644
+--- a/crates/atomic-470m1/src/dfpn/tick.rs
++++ b/crates/atomic-470m1/src/dfpn/tick.rs
+@@ -23,6 +23,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
+         let stop = self.budget.spent(self.nodes, self.evals);
+         if !stop && self.nodes.is_multiple_of(1024) {
+             let now = Instant::now();
++            self.guide.wall_tick(now.duration_since(self.started));
+             if self.budget.passed(now) {
+                 self.budget.stop();
+             } else if now >= self.next_progress {
+diff --git a/crates/atomic-470m1/src/dfpn/together.rs b/crates/atomic-470m1/src/dfpn/together.rs
+index db6aa8c..dca953e 100644
+--- a/crates/atomic-470m1/src/dfpn/together.rs
++++ b/crates/atomic-470m1/src/dfpn/together.rs
+@@ -165,6 +165,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
+         }
+         let (nodes, evals) = self.flush();
+         let now = Instant::now();
++        self.guide.wall_tick(now.duration_since(self.started));
+         let store = &*self.store;
+         if self.budget.reached(nodes, evals) || self.budget.passed(now) || store.full.load(Relaxed)
+         {
+diff --git a/crates/atomic-470m1/src/guide/nnue/format.rs b/crates/atomic-470m1/src/guide/nnue/format.rs
+index 98c7579..825f816 100644
+--- a/crates/atomic-470m1/src/guide/nnue/format.rs
++++ b/crates/atomic-470m1/src/guide/nnue/format.rs
+@@ -5,13 +5,14 @@
+ //! (`from_bytes`, `read_header`, `read_stack`; `prune` and the varifish
+ //! format removed); see `PROVENANCE.md`.
+ 
++use std::borrow::Cow;
+ use std::fs;
+ use std::path::Path;
+ 
+ use super::inputs::{BLOCK, BLOCKS, PAIRS, THREATS};
+-use super::shared::Reader;
+-use super::shared::{HALF, INPUTS};
++use super::shared::{HALF, INPUTS, Reader};
+ use super::stacks::{FC0, FC1, LAST, Network, STACKS, Stack};
++use super::weights::Weights;
+ use crate::guide::{Error, Reason, Result};
+ 
+ impl From<super::shared::Early> for Reason {
+@@ -55,18 +56,32 @@ const fn stack_hash(half: usize) -> u32 {
+ impl Network {
+     pub fn load(path: &Path) -> Result<Network> {
+         let bytes = fs::read(path).map_err(|error| Error::network(path, error))?;
+-        Network::parse(&bytes).map_err(|reason| Error::network(path, reason))
++        Network::parse(&bytes, |table| Cow::Owned(table.to_vec()))
++            .map_err(|reason| Error::network(path, reason))
+     }
+ 
+     /// A network from its file's bytes, which start with `PRUNED`.
+     pub fn from_bytes(bytes: &[u8]) -> Result<Network> {
+-        Network::parse(bytes).map_err(|reason| Error::Network {
++        Network::parse(bytes, |table| Cow::Owned(table.to_vec())).map_err(|reason| Error::Network {
+             path: "<network bytes>".into(),
+             reason: reason.to_string(),
+         })
+     }
+ 
+-    fn parse(bytes: &[u8]) -> std::result::Result<Network, Reason> {
++    /// A network like `from_bytes`, except that its two weight tables are
++    /// borrowed from `bytes` rather than copied: for data the binary
++    /// embeds.
++    pub fn from_static(bytes: &'static [u8]) -> Result<Network> {
++        Network::parse(bytes, Cow::Borrowed).map_err(|reason| Error::Network {
++            path: "<network bytes>".into(),
++            reason: reason.to_string(),
++        })
++    }
++
++    fn parse<'a>(
++        bytes: &'a [u8],
++        keep: impl Fn(&'a [i8]) -> Cow<'static, [i8]>,
++    ) -> std::result::Result<Network, Reason> {
+         let mut file = Reader::new(bytes);
+         let header = read_header(&mut file)?;
+         let biases = file
+@@ -74,8 +89,8 @@ impl Network {
+             .into_boxed_slice()
+             .try_into()
+             .map_err(|_| Reason::from("wrong number of biases"))?;
+-        let threats = file.many((THREATS + PAIRS) * HALF, i8::from_le_bytes)?;
+-        let piece_squares = file.many(BLOCKS * BLOCK * HALF, i8::from_le_bytes)?;
++        let threats = keep(as_i8(file.bytes((THREATS + PAIRS) * HALF)?));
++        let piece_squares = keep(as_i8(file.bytes(BLOCKS * BLOCK * HALF)?));
+         let mut stacks = Vec::with_capacity(header.count);
+         for _ in 0..header.count {
+             let layers = read_stack(&mut file)?;
+@@ -97,8 +112,9 @@ impl Network {
+         }
+         Ok(Network {
+             biases,
+-            threats,
+-            piece_squares,
++            threats: Weights::new(threats),
++            piece_squares: Weights::new(piece_squares),
++            copying: std::sync::atomic::AtomicBool::new(false),
+             stacks,
+             stored: header.stored,
+             scale: header.scale,
+@@ -106,6 +122,14 @@ impl Network {
+     }
+ }
+ 
++/// `bytes` read as the `i8` weights they encode, without a copy.
++fn as_i8(bytes: &[u8]) -> &[i8] {
++    // SAFETY: `i8` and `u8` have the same size and alignment 1, and every
++    // bit pattern is a valid `i8`; the slice borrows `bytes` for the same
++    // lifetime.
++    unsafe { std::slice::from_raw_parts(bytes.as_ptr().cast::<i8>(), bytes.len()) }
++}
++
+ /// What a network file says before its first layer.
+ struct Header {
+     /// The layer stacks it stores, and which of them each of the 192 uses.
+@@ -201,7 +225,164 @@ fn read_stack(file: &mut Reader) -> std::result::Result<Stack, Reason> {
+ 
+ #[cfg(test)]
+ mod tests {
+-    use super::{Network, VERSION};
++    use super::{BLOCK, BLOCKS, FC0, FC1, HALF, LAST, Network, PAIRS, PRUNED, STACKS};
++    use super::{TABLE_HASH, THREATS, VERSION, stack_hash, transformer_hash};
++    use crate::board::Position;
++
++    /// The smallest file `read_header` and `read_stack` accept: one stored
++    /// stack every one of the 192 falls back on, with a nonzero pattern of
++    /// weights so evaluations read the tables.
++    fn synthetic() -> Vec<u8> {
++        let mut bytes = Vec::new();
++        fn put(bytes: &mut Vec<u8>, value: u32) {
++            bytes.extend(value.to_le_bytes());
++        }
++        put(&mut bytes, PRUNED);
++        put(
++            &mut bytes,
++            transformer_hash(HALF) ^ stack_hash(HALF) ^ TABLE_HASH,
++        );
++        put(&mut bytes, 0); // the description's length
++        bytes.extend(1i32.to_le_bytes()); // scale's numerator
++        bytes.extend(1i32.to_le_bytes()); // scale's denominator
++        put(&mut bytes, TABLE_HASH);
++        put(&mut bytes, STACKS as u32);
++        put(&mut bytes, 1); // one stored stack, which every use falls back on
++        bytes.extend([0; 2 * STACKS]);
++        put(&mut bytes, transformer_hash(HALF));
++        for index in 0..HALF {
++            bytes.extend(((index % 9) as i16 - 4).to_le_bytes());
++        }
++        let weights = |index: usize| ((index * 37 + 11) % 7) as i8 - 3;
++        for index in 0..(THREATS + PAIRS) * HALF {
++            bytes.extend(weights(index).to_le_bytes());
++        }
++        for index in 0..BLOCKS * BLOCK * HALF {
++            bytes.extend(weights(index).to_le_bytes());
++        }
++        put(&mut bytes, stack_hash(HALF));
++        for index in 0..FC0 {
++            bytes.extend((index as i32 - 16).to_le_bytes());
++        }
++        for index in 0..FC0 * HALF {
++            bytes.extend(weights(index).to_le_bytes());
++        }
++        for index in 0..FC1 {
++            bytes.extend((index as i32 - 16).to_le_bytes());
++        }
++        for index in 0..FC1 * 2 * FC0 {
++            bytes.extend(weights(index).to_le_bytes());
++        }
++        bytes.extend(11i32.to_le_bytes());
++        for index in 0..LAST {
++            bytes.extend(weights(index).to_le_bytes());
++        }
++        bytes
++    }
++
++    /// `from_static` borrows the two weight tables where `from_bytes` copies
++    /// them, and both parse to the same network.
++    #[test]
++    fn the_embedded_tables_are_borrowed_not_copied() {
++        let bytes: &'static [u8] = Box::leak(synthetic().into_boxed_slice());
++        let borrowed = Network::from_static(bytes).expect("a static network");
++        let owned = Network::from_bytes(bytes).expect("an owned network");
++        let (first, last) = (
++            bytes.as_ptr() as usize,
++            bytes.as_ptr() as usize + bytes.len(),
++        );
++        for (name, table) in [
++            ("threats", borrowed.threats.get()),
++            ("piece_squares", borrowed.piece_squares.get()),
++        ] {
++            let start = table.as_ptr() as usize;
++            assert!(
++                first <= start && start + table.len() <= last,
++                "{name}: the table lies outside the file's bytes"
++            );
++        }
++        for (name, table) in [
++            ("threats", owned.threats.get()),
++            ("piece_squares", owned.piece_squares.get()),
++        ] {
++            let start = table.as_ptr() as usize;
++            assert!(
++                !(first <= start && start + table.len() <= last),
++                "{name}: an owned table lies inside the file's bytes"
++            );
++        }
++        let fens = [
++            "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
++            "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
++        ];
++        let positions = fens.map(|fen| Position::from_fen(fen).expect("a legal FEN"));
++        let evaluate = |network: &Network| {
++            positions
++                .iter()
++                .map(|pos| network.evaluate(pos).expect("an evaluation"))
++                .collect::<Vec<_>>()
++        };
++        let before = evaluate(&borrowed);
++        assert!(before.iter().any(|&value| value != 0));
++
++        // `copy_tables` moves the reads to owned memory: same bytes, same
++        // evaluations, and a second call leaves the copies in place.
++        borrowed.copy_tables();
++        assert!(borrowed.tables_copied());
++        for (name, table) in [
++            ("threats", borrowed.threats.get()),
++            ("piece_squares", borrowed.piece_squares.get()),
++        ] {
++            let start = table.as_ptr() as usize;
++            assert!(
++                !(first <= start && start + table.len() <= last),
++                "{name}: the copy still lies inside the file's bytes"
++            );
++        }
++        let after = evaluate(&borrowed);
++        assert_eq!(before, after, "the copy changed an evaluation");
++        assert_eq!(before, evaluate(&owned), "the copy differs from owned");
++        let pointers = [
++            borrowed.threats.get().as_ptr(),
++            borrowed.piece_squares.get().as_ptr(),
++        ];
++        borrowed.copy_tables();
++        assert_eq!(
++            pointers,
++            [
++                borrowed.threats.get().as_ptr(),
++                borrowed.piece_squares.get().as_ptr()
++            ],
++            "a second copy_tables moved a table"
++        );
++
++        // On an owned network `copy_tables` is a no-op.
++        let owned_pointers = [
++            owned.threats.get().as_ptr(),
++            owned.piece_squares.get().as_ptr(),
++        ];
++        owned.copy_tables();
++        assert!(!owned.tables_copied());
++        assert_eq!(
++            owned_pointers,
++            [
++                owned.threats.get().as_ptr(),
++                owned.piece_squares.get().as_ptr()
++            ],
++            "copy_tables moved an owned table"
++        );
++    }
++
++    /// `from_static` checks the file like `from_bytes`: an early end and
++    /// trailing bytes are both errors.
++    #[test]
++    fn from_static_checks_the_whole_file() {
++        let bytes: &'static [u8] = Box::leak(synthetic().into_boxed_slice());
++        assert!(Network::from_static(&bytes[..bytes.len() - 1]).is_err());
++        let mut longer = bytes.to_vec();
++        longer.push(0);
++        assert!(Network::from_static(Box::leak(longer.into_boxed_slice())).is_err());
++    }
+ 
+     /// A wrong format version is a typed error that names the remedy.
+     #[test]
+diff --git a/crates/atomic-470m1/src/guide/nnue/mod.rs b/crates/atomic-470m1/src/guide/nnue/mod.rs
+index d194b44..e5f3c19 100644
+--- a/crates/atomic-470m1/src/guide/nnue/mod.rs
++++ b/crates/atomic-470m1/src/guide/nnue/mod.rs
+@@ -23,6 +23,7 @@ mod stacks;
+ mod threats;
+ mod transform;
+ mod update;
++mod weights;
+ 
+ pub use accumulator::{Accumulator, RefreshCache};
+ pub use shared::Transformed;
+diff --git a/crates/atomic-470m1/src/guide/nnue/rows.rs b/crates/atomic-470m1/src/guide/nnue/rows.rs
+index f2642e4..3ac0a51 100644
+--- a/crates/atomic-470m1/src/guide/nnue/rows.rs
++++ b/crates/atomic-470m1/src/guide/nnue/rows.rs
+@@ -28,7 +28,7 @@ impl Network {
+         let (white, black) = board.pawns();
+         threats::pairs(side, orient, white | black, white, black, &mut rows);
+         change_rows(
+-            &self.threats,
++            self.threats.get(),
+             &[0; HALF],
+             &mut accumulator.threats[side],
+             &[],
+@@ -66,7 +66,7 @@ impl Network {
+             );
+         }
+         change_rows(
+-            &self.piece_squares,
++            self.piece_squares.get(),
+             from,
+             &mut accumulator.piece_squares[side],
+             removed.as_slice(),
+diff --git a/crates/atomic-470m1/src/guide/nnue/shared.rs b/crates/atomic-470m1/src/guide/nnue/shared.rs
+index df5c537..82ae83a 100644
+--- a/crates/atomic-470m1/src/guide/nnue/shared.rs
++++ b/crates/atomic-470m1/src/guide/nnue/shared.rs
+@@ -65,6 +65,13 @@ impl<'a> Reader<'a> {
+         self.take().map(i8::from_le_bytes)
+     }
+ 
++    /// The next `count` bytes, borrowed rather than copied.
++    pub(super) fn bytes(&mut self, count: usize) -> Result<&'a [u8], Early> {
++        let (head, rest) = self.bytes.split_at_checked(count).ok_or(Early)?;
++        self.bytes = rest;
++        Ok(head)
++    }
++
+     /// `count` values of `N` bytes each, read at once.
+     pub(super) fn many<const N: usize, T>(
+         &mut self,
+diff --git a/crates/atomic-470m1/src/guide/nnue/stacks.rs b/crates/atomic-470m1/src/guide/nnue/stacks.rs
+index 021d6d0..a484a24 100644
+--- a/crates/atomic-470m1/src/guide/nnue/stacks.rs
++++ b/crates/atomic-470m1/src/guide/nnue/stacks.rs
+@@ -6,10 +6,13 @@
+ //! (`Network`, `Stack`, `first_layer`, `later_layers`, `dot`, `clipped`,
+ //! `squared`; the AVX2 kernels are in `avx2/`); see `PROVENANCE.md`.
+ 
++use std::sync::atomic::AtomicBool;
++
+ use crate::board::Color;
+ 
+ use super::accumulator::Accumulator;
+ use super::shared::{HALF, Transformed};
++use super::weights::Weights;
+ 
+ /// The dense layers' outputs before the last.
+ pub(super) const FC0: usize = 32;
+@@ -24,9 +27,11 @@ pub(super) const WEIGHT_SCALE_BITS: u32 = 6;
+ pub struct Network {
+     pub(super) biases: Box<[i16; HALF]>,
+     /// The threats' rows, then the pawn pairs', HALF weights each.
+-    pub(super) threats: Vec<i8>,
++    pub(super) threats: Weights,
+     /// The piece-square rows, block after block.
+-    pub(super) piece_squares: Vec<i8>,
++    pub(super) piece_squares: Weights,
++    /// A `copy_tables` call is already copying, or has copied.
++    pub(super) copying: AtomicBool,
+     pub(super) stacks: Vec<Stack>,
+     /// Which of the stored stacks each of the 192 uses.
+     pub(super) stored: [u16; STACKS],
+diff --git a/crates/atomic-470m1/src/guide/nnue/update.rs b/crates/atomic-470m1/src/guide/nnue/update.rs
+index e80885d..118b246 100644
+--- a/crates/atomic-470m1/src/guide/nnue/update.rs
++++ b/crates/atomic-470m1/src/guide/nnue/update.rs
+@@ -159,7 +159,7 @@ impl Network {
+         for side in 0..2 {
+             if follows[side] {
+                 change_rows(
+-                    &self.threats,
++                    self.threats.get(),
+                     &parent.threats[side],
+                     &mut accumulator.threats[side],
+                     removed[side].as_slice(),
+@@ -188,7 +188,7 @@ impl Network {
+                 );
+             }
+             change_rows(
+-                &self.piece_squares,
++                self.piece_squares.get(),
+                 &parent.piece_squares[side],
+                 &mut accumulator.piece_squares[side],
+                 removed.as_slice(),
+diff --git a/src/app/data.rs b/src/app/data.rs
+index 168db9f..aa69d12 100644
+--- a/src/app/data.rs
++++ b/src/app/data.rs
+@@ -2,7 +2,8 @@
+ //! `PRV2` network. They are read from `--model`/`--network` (or their TOML
+ //! keys), unless the binary was built with `bundled-data` and no path was
+ //! named: then `include_bytes!`/`include_str!` put the same bytes in the
+-//! binary, as the reference does it, and the per-run file read disappears.
++//! binary, as the reference does it, and the per-run file read disappears;
++//! the network's two weight tables are read in place, not copied out.
+ //!
+ //! The data stays out of the repository (`.gitignore`), so `bundled-data` is
+ //! off by default and every build without `data/` still compiles. The learned
+@@ -43,7 +44,7 @@ pub(crate) fn load(config: &ProveConfig) -> Result<(guide::Model, guide::Network
+     };
+     let network = match embedded() {
+         Some((_, bytes)) if !config.network_named => {
+-            guide::Network::from_bytes(bytes).map_err(Error::Guide)?
++            guide::Network::from_static(bytes).map_err(Error::Guide)?
+         }
+         _ => guide::Network::load(&config.network).map_err(Error::Guide)?,
+     };
+diff --git a/crates/atomic-470m1/src/dfpn/model_guide/features.rs b/crates/atomic-470m1/src/dfpn/model_guide/features.rs
+new file mode 100644
+index 0000000..4895905
+--- /dev/null
++++ b/crates/atomic-470m1/src/dfpn/model_guide/features.rs
+@@ -0,0 +1,108 @@
++//! The provability model's 15 features, from the position, its children's
++//! starting numbers and the network's evaluation, and the seed's perturbation
++//! of a step. Split from `model_guide.rs` to keep both files under the
++//! budget; a child module reaches the guide's fields.
++//!
++//! Provenance: adapted from provari `v0.5.0`
++//! (`b87d179c01ef8eae92a8ae93e4ca8b3df924dd71`) `src/dfpn/atomic.rs` (feature
++//! extraction); see `PROVENANCE.md`.
++
++use crate::board::{Color, Position};
++use crate::eval;
++use crate::guide::FEATURES;
++use crate::moves::Mover;
++use crate::types::{BitboardExt, attacks};
++
++use crate::dfpn::Child;
++use crate::dfpn::numbers::{DECISIVE, FITTED_QUIET, QUIET, perturb_model_step};
++
++use super::ModelGuide;
++
++impl ModelGuide {
++    /// A position's features for the provability model, from the attacker's
++    /// side, given its children's starting numbers before any scaling and
++    /// the network's evaluation for the side to move.
++    pub(super) fn features(
++        &self,
++        pos: &Position,
++        mover: &Mover,
++        attacker: Color,
++        children: &[Child],
++        plain: u32,
++        value: i32,
++    ) -> [f32; FEATURES] {
++        let attacking = pos.turn() == attacker;
++        let for_attacker = |value: i32| if attacking { value } else { -value };
++        let clip = |value: f32| value.clamp(-3.0, 3.0);
++        let net = Some(for_attacker(value));
++        let material = eval::material(pos, attacker) - eval::material(pos, attacker.flip());
++        let kings_touch = match (pos.king(attacker), pos.king(attacker.flip())) {
++            (Some(ours), Some(theirs)) => attacks::king_attacks(ours).contains(theirs),
++            _ => false,
++        };
++        // One pass over the children: those open, the moves, and among the
++        // fresh moves the forcing, the strong, the cheapest and the good.
++        let (mut open, mut moves, mut losing) = (0, plain as usize, 0);
++        let (mut forcing, mut strong, mut good, mut cheapest) = (0, 0, 0, None::<u32>);
++        for child in children.iter() {
++            let numbers = child.value.numbers;
++            open += usize::from(numbers.proof != 0 && numbers.disproof != 0);
++            losing += usize::from(child.winning);
++            if child.group {
++                continue;
++            }
++            moves += 1;
++            if child.fresh {
++                forcing += usize::from(numbers.proof <= 8);
++                strong += usize::from(numbers.proof == 1);
++                good += usize::from(numbers.disproof == 1);
++                cheapest = Some(cheapest.map_or(numbers.proof, |known| known.min(numbers.proof)));
++            }
++        }
++        let (forcing, strong, cheapest, good, losing) = if attacking {
++            (forcing, strong, cheapest.unwrap_or(QUIET), 0, 0.0)
++        } else {
++            (
++                0,
++                0,
++                QUIET,
++                good,
++                losing as f32 / children.len().max(1) as f32,
++            )
++        };
++        let ln = |count: usize| (1.0 + count as f32).ln();
++        [
++            net.map_or(0.0, |net| clip(net as f32 / 2080.0)),
++            net.map_or(0.0, |net| f32::from(net >= DECISIVE)),
++            net.map_or(0.0, |net| f32::from(net <= -DECISIVE)),
++            clip(material as f32 / 3000.0),
++            pos.occupied().count() as f32 / 32.0,
++            f32::from(kings_touch),
++            f32::from(mover.in_check()),
++            ln(moves) / 4.0,
++            ln(forcing) / 3.0,
++            strong.min(4) as f32 / 4.0,
++            if cheapest >= QUIET {
++                1.0
++            } else {
++                cheapest as f32 / FITTED_QUIET
++            },
++            if attacking { 0.0 } else { ln(open) / 3.0 },
++            ln(good) / 3.0,
++            losing,
++            pos.halfmoves() as f32 / 100.0,
++        ]
++    }
++
++    /// A model's step moved through its odds by up to 1% either way when a
++    /// seed is set, by a hash of the position and the seed, so that every
++    /// expansion of a position agrees.
++    pub(super) fn perturb(&self, pos: &Position, step: f32) -> f32 {
++        if self.seed == 0 {
++            return step;
++        }
++        let mixed = (pos.hash() ^ self.seed).wrapping_mul(0x9E37_79B9_7F4A_7C15);
++        let unit = (mixed >> 40) as f32 / (1 << 23) as f32 - 1.0;
++        perturb_model_step(step, unit)
++    }
++}
+diff --git a/crates/atomic-470m1/src/guide/nnue/weights.rs b/crates/atomic-470m1/src/guide/nnue/weights.rs
+new file mode 100644
+index 0000000..0117b2b
+--- /dev/null
++++ b/crates/atomic-470m1/src/guide/nnue/weights.rs
+@@ -0,0 +1,76 @@
++//! The two weight tables' mixed storage: read in place from the binary's
++//! bytes, then copied once into owned memory when a search runs long.
++
++use std::borrow::Cow;
++use std::sync::OnceLock;
++use std::sync::atomic::Ordering;
++
++use super::stacks::Network;
++
++/// A weight table read in place until `settle` replaces the reads with a
++/// copy on owned memory (which the allocator puts on huge pages).
++pub(super) struct Weights {
++    /// Where reads come from until the copy is in place.
++    read: Cow<'static, [i8]>,
++    /// The owned copy `settle` publishes to every later read.
++    copy: OnceLock<Box<[i8]>>,
++}
++
++impl Weights {
++    /// A table still read in place: `get` borrows `read` until `settle` runs.
++    pub(super) fn new(read: Cow<'static, [i8]>) -> Weights {
++        Weights {
++            read,
++            copy: OnceLock::new(),
++        }
++    }
++
++    /// The copy when `settle` made one, else the table read in place.
++    #[inline]
++    pub(super) fn get(&self) -> &[i8] {
++        match self.copy.get() {
++            Some(copy) => copy,
++            None => &self.read,
++        }
++    }
++
++    /// Copies a borrowed table once into owned memory, so later reads stop
++    /// touching the binary's small pages; an owned table (a named
++    /// `--network`) is left as it is, and a refused allocation leaves the
++    /// table borrowed, the same bytes either way.
++    pub(super) fn settle(&self) {
++        let Cow::Borrowed(slice) = &self.read else {
++            return;
++        };
++        let mut copy = Vec::new();
++        if copy.try_reserve_exact(slice.len()).is_err() {
++            return;
++        }
++        copy.extend_from_slice(slice);
++        let _ = self.copy.set(copy.into_boxed_slice());
++    }
++
++    /// Whether `settle`'s copy is in place.
++    #[cfg(test)]
++    pub(super) fn copied(&self) -> bool {
++        self.copy.get().is_some()
++    }
++}
++
++impl Network {
++    /// Copies the two weight tables once for a search that runs long. Every
++    /// later caller returns at once, whatever state the copies are in.
++    pub(crate) fn copy_tables(&self) {
++        if self.copying.swap(true, Ordering::Relaxed) {
++            return;
++        }
++        self.threats.settle();
++        self.piece_squares.settle();
++    }
++
++    /// Whether both tables read from their owned copies.
++    #[cfg(test)]
++    pub(crate) fn tables_copied(&self) -> bool {
++        self.threats.copied() && self.piece_squares.copied()
++    }
++}

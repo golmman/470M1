@@ -1,0 +1,18 @@
+{
+  "name": "mixed",
+  "date": "2026-12-09T13:14:28+00:00",
+  "source": {
+    "rev": "worktree",
+    "commit": "0b00fb0c926090778863f3b7a9dd8a9fd0ff9201",
+    "dirty": 16
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "a7844942c9046c7e7576c906d63418fc8723fa24b69ed8fcc795668c591c447e",
+  "binary_bytes": 73798304,
+  "build_seconds": 20
+}

@@ -35,13 +35,21 @@ and the learned guide carry most of the gap ([solo report1](solo/report1.md)).
 
 ## Waiting for you
 
+- **Direction (question 10): re-read the mixed version, with no code
+  change and the same bars, but 5 runs on the 7 short positions and 20 on
+  the 13 longer ones?** It read 0.903 of today's program (about 0.98x
+  provari's on paper), but two short positions were too noisy to count at
+  10 runs and the long ones were 0.57% slower, over the 0.5% bar. Twenty
+  runs make the long reading about twice as sharp. Recommendation: yes. If
+  you say nothing: yes ([solo report3](solo/report3.md)).
+
+- Answered 2026-12-09 (Direction, in session): continue plan 3 past its
+  start-up check's same-program miss (0.53 ms, bar 0.3, cut 7.2 ms).
+
 - **Direction (question 8): if reading the guide's data in place speeds
-  up start-up but slows the long positions by more than 2%, keep it?** The
-  later milestones are long searches; on this machine the smaller memory
-  pages it reads from cost about 1.7% more time per node on one long position. Recommendation: no;
-  a mixed version is sized for a later plan instead. If you say nothing:
-  no ([solo plan 2](solo/plan2.md)). Plan 2 never reached this choice;
-  it matters only if the mixed version fails.
+  up start-up but slows the long positions by more than 2%, keep it?**
+  Recommendation: no. If you say nothing: no ([solo plan 2](solo/plan2.md)).
+  Still moot: the mixed version cost the long positions 0.57%.
 
 - Answered 2026-12-09 (Direction, question 9): yes, by the kickoff: the
   mixed version reads the guide's data in place at start-up and copies it
@@ -117,7 +125,7 @@ and the learned guide carry most of the gap ([solo report1](solo/report1.md)).
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
 | [`guided`](guided/initiative.md) | `beat-provari` | closed 2026-12-08: learned guide by default; the one-thread gap moves to `solo` ([report22a](guided/report22a.md)) |
 | [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | closed 2026-12-08: all cores by default, goal score 0.245x on 8 cores ([report3](parallel/report3.md)) |
-| [`solo`](solo/initiative.md) | `beat-provari` | open: plan 2 cut start-up 7.6 ms, not adopted; plan 3 planned: the mixed version ([plan3](solo/plan3.md)) |
+| [`solo`](solo/initiative.md) | `beat-provari` | open: plan 3's mixed version reads 0.903 of today's, not adopted (long +0.57%); plan 4: a re-read ([report3](solo/report3.md)) |
 
 ## Milestone map
 

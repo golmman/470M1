@@ -1,0 +1,16 @@
+{
+  "keys": [
+    "found",
+    "mate",
+    "nodes",
+    "child_evals",
+    "expansions",
+    "proof_sha256"
+  ],
+  "equal": {
+    "core": true,
+    "1eb80b92f92c": true,
+    "db6a741c723f": true
+  },
+  "all_equal": true
+}

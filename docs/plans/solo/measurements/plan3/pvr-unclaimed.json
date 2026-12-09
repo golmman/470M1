@@ -1,0 +1,40 @@
+{
+  "claimed_both": {
+    "cells": 18,
+    "equal": 18
+  },
+  "unclaimed": {
+    "ae8763570b09": {
+      "base": {
+        "found": true,
+        "mate": 7,
+        "nodes": 979,
+        "proof_sha256": "52fde7aae01e7f6bf15731486cd74e10c492862f0e2d35ffee2fdc62b2e0b7e2"
+      },
+      "mixed": {
+        "found": true,
+        "mate": 7,
+        "nodes": 979,
+        "proof_sha256": "52fde7aae01e7f6bf15731486cd74e10c492862f0e2d35ffee2fdc62b2e0b7e2"
+      },
+      "aa_claim_sha256": "52fde7aae01e7f6bf15731486cd74e10c492862f0e2d35ffee2fdc62b2e0b7e2",
+      "equal": true
+    },
+    "e026f93c8241": {
+      "base": {
+        "found": true,
+        "mate": 7,
+        "nodes": 161,
+        "proof_sha256": "518966a4f44e17c1a588392a44c333a6b80aa2c28cc465ccd98b1ff78cc683f0"
+      },
+      "mixed": {
+        "found": true,
+        "mate": 7,
+        "nodes": 161,
+        "proof_sha256": "518966a4f44e17c1a588392a44c333a6b80aa2c28cc465ccd98b1ff78cc683f0"
+      },
+      "equal": true
+    }
+  },
+  "all_equal": true
+}
