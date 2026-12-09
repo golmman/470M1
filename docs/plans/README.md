@@ -33,10 +33,13 @@ passed both checkers; the search is unchanged to the byte.
 
 ## Waiting for you
 
-- **Direction (question 13): close `solo` now at 0.979x?** That is the
-  goal score re-read, the audits and a closing report; the long positions
-  (1.14) come after. Recommendation: yes. If you say nothing: yes
-  ([solo report4](solo/report4.md)).
+- **Goal (question 14): if closure's one-thread re-read reads 1.0 or
+  more, does the milestone still count on plan 4's 0.979x?**
+  Recommendation: no; closure waits and the report shows both readings.
+  If you say nothing: no ([solo plan 5](solo/plan5.md)).
+
+- Answered 2026-12-09 (Direction, question 13): yes, by the kickoff:
+  `solo` closes at 0.979x ([solo plan 5](solo/plan5.md)).
 
 - Answered 2026-12-09 (Direction, question 12, in session): yes, the mixed
   version is adopted despite two noise-flagged positions
@@ -132,7 +135,7 @@ passed both checkers; the search is unchanged to the byte.
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
 | [`guided`](guided/initiative.md) | `beat-provari` | closed 2026-12-08: learned guide by default; the one-thread gap moves to `solo` ([report22a](guided/report22a.md)) |
 | [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | closed 2026-12-08: all cores by default, goal score 0.245x on 8 cores ([report3](parallel/report3.md)) |
-| [`solo`](solo/initiative.md) | `beat-provari` | open: plan 4 adopted the mixed version (question 12): one thread 0.979x; closure next ([report4](solo/report4.md)) |
+| [`solo`](solo/initiative.md) | `beat-provari` | open: one thread 0.979x (plan 4); plan 5 drafted: closure ([plan5](solo/plan5.md)) |
 
 ## Milestone map
 
