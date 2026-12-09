@@ -1,0 +1,102 @@
+{
+ "gate": 5,
+ "rule": "five base (cell, seed) pairs rerun alone give counters identical to the parallel selection runs",
+ "rows": [
+  {
+   "cell": "1051b3d28a27",
+   "seed": 1,
+   "identical": true,
+   "alone": {
+    "found": true,
+    "mate": 31,
+    "nodes": 4702072,
+    "child_evals": 69372469,
+    "expansions": 3548241
+   },
+   "parallel": {
+    "found": true,
+    "mate": 31,
+    "nodes": 4702072,
+    "child_evals": 69372469,
+    "expansions": 3548241
+   }
+  },
+  {
+   "cell": "1afa6ba696a7",
+   "seed": 2,
+   "identical": true,
+   "alone": {
+    "found": true,
+    "mate": 35,
+    "nodes": 2359693,
+    "child_evals": 30655520,
+    "expansions": 1543479
+   },
+   "parallel": {
+    "found": true,
+    "mate": 35,
+    "nodes": 2359693,
+    "child_evals": 30655520,
+    "expansions": 1543479
+   }
+  },
+  {
+   "cell": "9da3ab788e86",
+   "seed": 1,
+   "identical": true,
+   "alone": {
+    "found": true,
+    "mate": 26,
+    "nodes": 14161987,
+    "child_evals": 198274448,
+    "expansions": 9031288
+   },
+   "parallel": {
+    "found": true,
+    "mate": 26,
+    "nodes": 14161987,
+    "child_evals": 198274448,
+    "expansions": 9031288
+   }
+  },
+  {
+   "cell": "as-m20_white",
+   "seed": 2,
+   "identical": true,
+   "alone": {
+    "found": true,
+    "mate": 22,
+    "nodes": 1215041,
+    "child_evals": 14909754,
+    "expansions": 1103893
+   },
+   "parallel": {
+    "found": true,
+    "mate": 22,
+    "nodes": 1215041,
+    "child_evals": 14909754,
+    "expansions": 1103893
+   }
+  },
+  {
+   "cell": "dd3f89766a40",
+   "seed": 3,
+   "identical": true,
+   "alone": {
+    "found": true,
+    "mate": 24,
+    "nodes": 1449839,
+    "child_evals": 17499855,
+    "expansions": 879521
+   },
+   "parallel": {
+    "found": true,
+    "mate": 24,
+    "nodes": 1449839,
+    "child_evals": 17499855,
+    "expansions": 879521
+   }
+  }
+ ],
+ "pass": true
+}

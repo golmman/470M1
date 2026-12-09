@@ -28,6 +28,7 @@ import profile  # noqa: E402
 import run_bench  # noqa: E402
 import runs  # noqa: E402
 import stress  # noqa: E402
+import sweep  # noqa: E402
 
 PLAN19 = HERE.parent / "docs/plans/guided/measurements/plan19"
 PLAN20 = HERE.parent / "docs/plans/guided/measurements/plan20"
@@ -1294,3 +1295,245 @@ class TrainJsonTests(unittest.TestCase):
             self.assertEqual(r["fen"], fen)
             self.assertNotIn(r["id"], set_ids)
             self.assertNotIn(line_no, run_bench.CALIBRATION_LINES)
+
+
+SWEEP_STUB = """#!{py}
+import hashlib, json, os, sys
+log = os.environ.get("STUB_LOG")
+if log:
+    with open(log, "a") as fh:
+        fh.write(json.dumps({"argv": sys.argv[1:],
+                             "scale": os.environ.get("STUB_SCALE")}) + "\\n")
+fen = sys.argv[2]
+def arg(name, default=None):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
+seed = int(arg("--seed", "0"))
+evals = int(arg("--evals", "0"))
+h = int(hashlib.sha256(fen.encode()).hexdigest(), 16) % 100
+scale = float(os.environ.get("STUB_SCALE", "1"))
+need = int((1000 + h + seed) * scale)
+if os.environ.get("STUB_FAIL"):
+    print("stub failure", file=sys.stderr)
+    sys.exit(1)
+state = os.environ.get("STUB_STATE")
+wall = os.environ.get("STUB_WALL") is not None
+once = os.environ.get("STUB_WALL_ONCE") is not None
+if once and state and not os.path.exists(state):
+    open(state, "w").write("x")
+    wall = True
+found = True
+child_evals = need
+if wall:
+    found = False
+    child_evals = evals // 2
+elif evals and need > evals:
+    found = False
+    child_evals = evals
+row = {"found": found, "mate": 3, "nodes": 2 * child_evals,
+       "child_evals": child_evals, "expansions": 5, "seed": seed,
+       "memo_mb": 1, "ms": 7, "config": {"threads": 1}}
+print("noise")
+print(json.dumps(row))
+"""
+
+
+def fake_cgroup(directory, memory_max="max", anon=0, shmem=0):
+    path = Path(directory) / "cgroup"
+    path.mkdir(parents=True)
+    (path / "memory.max").write_text(memory_max + "\n")
+    (path / "memory.stat").write_text(f"anon {anon}\nshmem {shmem}\n")
+    return str(path)
+
+
+class SweepTests(unittest.TestCase):
+    """sweep.py against a stub whose evals/nodes/found answer to the FEN,
+    --seed, --evals and STUB_SCALE / STUB_WALL / STUB_FAIL."""
+
+    def _argv(self, binary, out, *extra, seeds=("1",), cells=("a=FEN",),
+              budget_max="100000", shared=("--json", "--threads", "1")):
+        return ["--bin", binary, "--cells", *cells, "--seeds", *seeds,
+                *extra, "--cpus", "5-7", "--budget-max", budget_max,
+                "--out", str(out), "--", *shared]
+
+    def _run(self, argv, **env):
+        old = os.environ.copy()
+        os.environ.update(env)
+        try:
+            return sweep.main(argv)
+        finally:
+            os.environ.clear()
+            os.environ.update(old)
+
+    def test_arm_budget_env_and_ratio(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "log.jsonl"
+            binary = stub(SWEEP_STUB, tmp)
+            out = Path(tmp) / "out"
+            rc = self._run(
+                self._argv(binary, out,
+                           "--arm", "half", "STUB_SCALE=0.5"),
+                STUB_LOG=str(log))
+            self.assertEqual(rc, 0)
+            data = json.loads((out / "results.json").read_text())
+            calls = [json.loads(l) for l in log.read_text().splitlines()]
+            self.assertEqual(len(calls), 2)
+            # The base runs first at budget-max, then the arm at
+            # min(3 x base evals, max) with the arm's env.
+            base_call, arm_call = calls
+            self.assertEqual(base_call["argv"][-1], "100000")
+            self.assertIsNone(base_call["scale"])
+            base_evals = data["runs"][0]["child_evals"]
+            self.assertEqual(arm_call["argv"][-1], str(3 * base_evals))
+            self.assertEqual(arm_call["scale"], "0.5")
+            self.assertEqual(
+                data["ratios"]["half"]["a"]["1"],
+                data["runs"][1]["nodes"] / data["runs"][0]["nodes"])
+
+    def test_arm_lost_is_lost_in_ratios(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = stub(SWEEP_STUB, tmp)
+            out = Path(tmp) / "out"
+            rc = self._run(
+                self._argv(binary, out,
+                           "--arm", "dear", "STUB_SCALE=10"))
+            self.assertEqual(rc, 0)
+            data = json.loads((out / "results.json").read_text())
+            arm = [r for r in data["runs"] if r["arm"] == "dear"][0]
+            self.assertEqual(arm["stop"], "lost")
+            self.assertEqual(data["ratios"]["dear"]["a"]["1"], "lost")
+
+    def test_wall_reruns_alone_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = stub(SWEEP_STUB, tmp)
+            out = Path(tmp) / "out"
+            rc = self._run(
+                self._argv(binary, out,
+                           "--arm", "plain", "STUB_SCALE=1"),
+                STUB_WALL_ONCE="1", STUB_STATE=str(Path(tmp) / "walled"))
+            self.assertEqual(rc, 0)
+            data = json.loads((out / "results.json").read_text())
+            stops = [(r["arm"], r["attempt"], r["alone"], r["stop"])
+                     for r in data["runs"]]
+            self.assertIn(("base", 1, False, "wall"), stops)
+            self.assertIn(("base", 2, True, "found"), stops)
+            self.assertEqual(data["dropped"], [])
+
+    def test_wall_twice_drops_pair_for_every_arm(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = stub(SWEEP_STUB, tmp)
+            out = Path(tmp) / "out"
+            rc = self._run(
+                self._argv(binary, out, "--arm", "noop", "STUB_SCALE=1",
+                           cells=("a=FEN", "b=FEN2")),
+                STUB_WALL="1")
+            # STUB_WALL inherited makes every run wall, including base.
+            self.assertEqual(rc, 0)
+            data = json.loads((out / "results.json").read_text())
+            drops = {(d["cell"], d["seed"], d["reason"])
+                     for d in data["dropped"]}
+            self.assertIn(("a", 1, "wall-twice (arm base)"), drops)
+            self.assertIn(("b", 1, "wall-twice (arm base)"), drops)
+            # The base never proved, so no arm ran.
+            self.assertFalse(any(r["arm"] == "noop"
+                                 for r in data["runs"]))
+            self.assertTrue(all(r["excluded"] for r in data["runs"]))
+
+    def test_arm_wall_twice_excludes_pair_and_earlier_rows(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = stub(SWEEP_STUB, tmp)
+            out = Path(tmp) / "out"
+            rc = self._run(
+                self._argv(binary, out,
+                           "--arm", "waller", "STUB_WALL=1"))
+            self.assertEqual(rc, 0)
+            data = json.loads((out / "results.json").read_text())
+            drops = data["dropped"]
+            self.assertEqual(drops[0]["reason"], "wall-twice (arm waller)")
+            arm_rows = [r for r in data["runs"] if r["arm"] == "waller"]
+            self.assertEqual(len(arm_rows), 2)
+            self.assertTrue(all(r["excluded"] for r in arm_rows))
+            base = [r for r in data["runs"] if r["arm"] == "base"]
+            self.assertTrue(all(r["excluded"] for r in base))
+            self.assertIsNone(data["ratios"]["waller"]["a"]["1"])
+
+    def test_base_censored_drops_pair_and_runs_no_arm(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = stub(SWEEP_STUB, tmp)
+            out = Path(tmp) / "out"
+            rc = self._run(
+                self._argv(binary, out, "--arm", "half", "STUB_SCALE=0.5",
+                           budget_max="100"))
+            self.assertEqual(rc, 0)
+            data = json.loads((out / "results.json").read_text())
+            self.assertEqual(data["dropped"][0]["reason"], "base-censored")
+            self.assertFalse(any(r["arm"] == "half"
+                                 for r in data["runs"]))
+
+    def test_refuses_bad_invocations_before_runs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = stub(SWEEP_STUB, tmp)
+            out = Path(tmp) / "out"
+            rc = self._run(
+                self._argv(binary, out, "--arm", "x", "STUB_SCALE=2"),
+                STUB_SCALE="1")
+            self.assertEqual(rc, 2)
+            rc = self._run(
+                self._argv(binary, out, "--arm", "x", "NOVALUE"))
+            self.assertEqual(rc, 2)
+            rc = self._run(
+                self._argv(binary, out, shared=("--json", "--seed", "9")))
+            self.assertEqual(rc, 2)
+            rc = self._run(
+                self._argv(binary, out, "--arm", "base", "STUB_SCALE=2"))
+            self.assertEqual(rc, 2)
+            self.assertFalse((out / "results.json").exists())
+
+    def test_positive_returncode_aborts_with_partial_results(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = stub(SWEEP_STUB, tmp)
+            out = Path(tmp) / "out"
+            rc = self._run(self._argv(binary, out), STUB_FAIL="1")
+            self.assertEqual(rc, 1)
+            data = json.loads((out / "results.json").read_text())
+            self.assertIn("runs", data)
+
+    def test_workers_reads_cgroup(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cg = fake_cgroup(tmp, memory_max=str(8 * 1024 * 1024 * 1024),
+                             anon=1024 * 1024 * 1024,
+                             shmem=1024 * 1024 * 1024)
+            self.assertEqual(sweep.workers([5, 6, 7], cg, 768, 1024), 3)
+            small = fake_cgroup(Path(tmp) / "tight",
+                                memory_max=str(1500 * 1024 * 1024))
+            self.assertEqual(sweep.workers([5, 6, 7], small, 768, 1024), 0)
+            cg = Path(tmp) / "unlimited"
+            cg.mkdir()
+            (cg / "memory.max").write_text("max\n")
+            self.assertEqual(sweep.workers([5, 6, 7], str(cg), 768, 1024), 3)
+            missing = Path(tmp) / "gone"
+            self.assertEqual(
+                sweep.workers([5, 6, 7], str(missing), 768, 1024), 3)
+
+    def test_no_workers_exits_2(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = stub(SWEEP_STUB, tmp)
+            small = fake_cgroup(tmp, memory_max=str(1024 * 1024 * 1024))
+            rc = self._run(
+                self._argv(binary, Path(tmp) / "out",
+                           "--cgroup", small))
+            self.assertEqual(rc, 2)
+
+    def test_parse_cpus(self):
+        self.assertEqual(sweep.parse_cpus("1-7"), [1, 2, 3, 4, 5, 6, 7])
+        self.assertEqual(sweep.parse_cpus("1,3,5"), [1, 3, 5])
+        self.assertEqual(sweep.parse_cpus("0-1,5"), [0, 1, 5])
+
+    def test_prove_env_merges_for_one_child(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = stub(SWEEP_STUB, tmp)
+            plain = runs.prove(binary, "FEN", ["--json", "--evals", "0"])
+            scaled = runs.prove(binary, "FEN", ["--json", "--evals", "0"],
+                                env={"STUB_SCALE": "2"})
+            self.assertEqual(scaled["child_evals"],
+                             2 * plain["child_evals"])
+            self.assertNotIn("STUB_SCALE", os.environ)

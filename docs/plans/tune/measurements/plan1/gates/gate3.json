@@ -1,0 +1,120 @@
+{
+  "cells": [
+    "1051b3d28a27",
+    "dfc0cc9f9cf8"
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "compared": 6,
+  "identical": 6,
+  "mismatches": [],
+  "not_comparable": [],
+  "rows": [
+    {
+      "cell": "1051b3d28a27",
+      "seed": 1,
+      "identical": true,
+      "s40": {
+        "mate": 31,
+        "nodes": 4702072,
+        "child_evals": 69372469,
+        "expansions": 3548241
+      },
+      "s10": {
+        "mate": 31,
+        "nodes": 4702072,
+        "child_evals": 69372469,
+        "expansions": 3548241
+      }
+    },
+    {
+      "cell": "1051b3d28a27",
+      "seed": 2,
+      "identical": true,
+      "s40": {
+        "mate": 39,
+        "nodes": 4121230,
+        "child_evals": 60893025,
+        "expansions": 3108554
+      },
+      "s10": {
+        "mate": 39,
+        "nodes": 4121230,
+        "child_evals": 60893025,
+        "expansions": 3108554
+      }
+    },
+    {
+      "cell": "1051b3d28a27",
+      "seed": 3,
+      "identical": true,
+      "s40": {
+        "mate": 35,
+        "nodes": 4190442,
+        "child_evals": 62044571,
+        "expansions": 3143452
+      },
+      "s10": {
+        "mate": 35,
+        "nodes": 4190442,
+        "child_evals": 62044571,
+        "expansions": 3143452
+      }
+    },
+    {
+      "cell": "dfc0cc9f9cf8",
+      "seed": 1,
+      "identical": true,
+      "s40": {
+        "mate": 33,
+        "nodes": 1617916,
+        "child_evals": 24513974,
+        "expansions": 1138896
+      },
+      "s10": {
+        "mate": 33,
+        "nodes": 1617916,
+        "child_evals": 24513974,
+        "expansions": 1138896
+      }
+    },
+    {
+      "cell": "dfc0cc9f9cf8",
+      "seed": 2,
+      "identical": true,
+      "s40": {
+        "mate": 32,
+        "nodes": 1586410,
+        "child_evals": 24007064,
+        "expansions": 1108728
+      },
+      "s10": {
+        "mate": 32,
+        "nodes": 1586410,
+        "child_evals": 24007064,
+        "expansions": 1108728
+      }
+    },
+    {
+      "cell": "dfc0cc9f9cf8",
+      "seed": 3,
+      "identical": true,
+      "s40": {
+        "mate": 39,
+        "nodes": 1358955,
+        "child_evals": 19950519,
+        "expansions": 953744
+      },
+      "s10": {
+        "mate": 39,
+        "nodes": 1358955,
+        "child_evals": 19950519,
+        "expansions": 953744
+      }
+    }
+  ],
+  "pass": true
+}

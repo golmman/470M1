@@ -22,6 +22,7 @@ pinned `high200` file, the pre-registered sets and the driver.
 | `divergence.py` | where two proofs of a cell first disagree; `--prove` reruns at `--threads 1` |
 | `profile.py` | cost by source-file area: `record` (perf cpu-clock), `callgrind` (exact Ir), `report` (us/node per area, side and cell against a plain row); each run also tallies per chosen `files` |
 | `stress.py` | threaded stress claims: every repeat's `.pvr` through both checkers; `--threads` absent measures the defaults |
+| `sweep.py` | counter sweeps over (cell, seed): base first at `--budget-max`, then each `--arm NAME VAR=VALUE...` (env per run) at `budget-factor` × base evals, in parallel over `--cpus` sized by the cgroup memory; wall stops rerun alone, a second drops the pair; writes `results.json` + `ratios.md`, books nothing |
 | `test_tools.py` | stub-binary unit tests for the tools (no oracle, data or network) |
 | `../scripts/build_bin.sh` | `git archive`/worktree build into `$BINS/NAME` with `build.json` and `build.log`; `PGO_GENERATE=DIR`/`PGO_USE=FILE` set `-Cprofile-generate`/`-Cprofile-use` (mutually exclusive, refuse a caller `RUSTFLAGS`) |
 | `../scripts/pgo_train.sh` | `pgo_train.sh FAMILY REV`: instrumented build, `train.json` runs (one `.profraw` per process), rustup `llvm-profdata` merge into `../pgo/FAMILY.profdata` + `.json` |

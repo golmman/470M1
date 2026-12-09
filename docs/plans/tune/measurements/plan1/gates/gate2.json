@@ -1,0 +1,56 @@
+{
+  "bin": "/tmp/470M1-bins/tune/470MI",
+  "identity": {
+    "expect": "bench/golden/tree-v1.json",
+    "matched": 48,
+    "total": 48,
+    "mismatches": [],
+    "censored": []
+  },
+  "exit2": {
+    "TUNE_NOPE=1": {
+      "returncode": 2,
+      "stderr": "unknown env var: TUNE_NOPE"
+    },
+    "TUNE_QUIET=x": {
+      "returncode": 2,
+      "stderr": "malformed TUNE_QUIET: \"x\""
+    }
+  },
+  "overrides_live": {
+    "cell": "4445",
+    "seed": 1,
+    "base": {
+      "found": true,
+      "mate": 13,
+      "nodes": 30575,
+      "child_evals": 389250,
+      "expansions": 17218,
+      "ms": 56,
+      "wall_s": 0.061395491007715464,
+      "returncode": 0
+    },
+    "TUNE_QUIET_14": {
+      "found": true,
+      "mate": 14,
+      "nodes": 17717,
+      "child_evals": 184419,
+      "expansions": 10771,
+      "ms": 32,
+      "wall_s": 0.03652933400007896,
+      "returncode": 0
+    },
+    "TUNE_EPSILON_4": {
+      "found": true,
+      "mate": 13,
+      "nodes": 26878,
+      "child_evals": 328223,
+      "expansions": 14474,
+      "ms": 48,
+      "wall_s": 0.052894006003043614,
+      "returncode": 0
+    },
+    "gate2": null
+  },
+  "pass": true
+}

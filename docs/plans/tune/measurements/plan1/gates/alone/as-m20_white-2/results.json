@@ -1,0 +1,64 @@
+{
+  "bin": "/tmp/470M1-bins/tune/470MI",
+  "bin_sha256": "d935450e53d7aa1aee6e4b9dd6c196940d9e6db15a531f6e06ebf42898434e39",
+  "shared_args": [
+    "--seconds",
+    "40",
+    "--memory",
+    "192",
+    "--json",
+    "--threads",
+    "1"
+  ],
+  "seeds": [
+    2
+  ],
+  "cells": [
+    {
+      "id": "as-m20_white",
+      "fen": "4r2k/3p4/p1pB2p1/5p1p/7P/2N1PPP1/P1PP4/R5RK w - - 4 20"
+    }
+  ],
+  "arms": {},
+  "budget_max": 280000000,
+  "budget_factor": 3,
+  "workers": {
+    "cpus": [
+      1
+    ],
+    "cgroup": "/sys/fs/cgroup",
+    "memory_max": 8589934592,
+    "anon": 186118144,
+    "shmem": 2148392960,
+    "run_mb": 768,
+    "reserve_mb": 1024,
+    "workers": 1
+  },
+  "started": "2026-12-09T22:34:03.534238+00:00",
+  "runs": [
+    {
+      "found": true,
+      "mate": 22,
+      "nodes": 1215041,
+      "child_evals": 14909754,
+      "expansions": 1103893,
+      "seed": 2,
+      "memo_mb": 1,
+      "ms": 1849,
+      "wall_s": 1.8551694839989068,
+      "returncode": 0,
+      "arm": "base",
+      "cell": "as-m20_white",
+      "budget": 280000000,
+      "env": {},
+      "cpu": "1",
+      "attempt": 1,
+      "alone": false,
+      "stop": "found",
+      "excluded": false
+    }
+  ],
+  "dropped": [],
+  "ratios": {},
+  "finished": "2026-12-09T22:34:05.390085+00:00"
+}

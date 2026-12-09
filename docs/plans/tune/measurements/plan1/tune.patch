@@ -1,0 +1,309 @@
+diff -ruN a/crates/atomic-470m1/src/dfpn/evaluate.rs b/crates/atomic-470m1/src/dfpn/evaluate.rs
+--- a/crates/atomic-470m1/src/dfpn/evaluate.rs	2026-12-09 21:19:53.000000000 +0000
++++ b/crates/atomic-470m1/src/dfpn/evaluate.rs	2026-12-09 21:35:48.456506618 +0000
+@@ -144,7 +144,7 @@
+             let good = check
+                 || (effect.capture && (attackers & !effect.occupied).any())
+                 || mover.connectable(m, effect);
+-            let disproof = if good { 1 } else { UNLIKELY };
++            let disproof = if good { 1 } else { unlikely() };
+             return Child {
+                 fresh: true,
+                 ..child(Value::open(Numbers { proof: 1, disproof }), false)
+@@ -159,10 +159,10 @@
+             check_proof
+         } else {
+             match threats {
+-                0 if mover.plain(m) && mover.blasted_cheaply(m, effect) => HANGING,
+-                0 => QUIET,
+-                1 if mover.blasted_cheaply(m, effect) => WEAK_THREAT,
+-                1 => THREAT,
++                0 if mover.plain(m) && mover.blasted_cheaply(m, effect) => hanging(),
++                0 => quiet(),
++                1 if mover.blasted_cheaply(m, effect) => weak_threat(),
++                1 => threat(),
+                 _ => 1,
+             }
+         };
+diff -ruN a/crates/atomic-470m1/src/dfpn/expand.rs b/crates/atomic-470m1/src/dfpn/expand.rs
+--- a/crates/atomic-470m1/src/dfpn/expand.rs	2026-12-09 21:19:53.000000000 +0000
++++ b/crates/atomic-470m1/src/dfpn/expand.rs	2026-12-09 21:35:48.456540701 +0000
+@@ -55,7 +55,7 @@
+         children.clear();
+         self.mark_repetitions(pos.halfmoves());
+         for &(m, effect, seen) in &legal {
+-            children.push(self.evaluate(pos, &mover, m, &effect, seen, attacking, left, EVASIONS));
++            children.push(self.evaluate(pos, &mover, m, &effect, seen, attacking, left, evasions()));
+         }
+         self.scratch = legal;
+         if plain > 0 {
+@@ -69,7 +69,7 @@
+                 hash: key,
+                 counter,
+                 value: known.unwrap_or(Value::open(Numbers {
+-                    proof: QUIET,
++                    proof: quiet(),
+                     disproof: plain,
+                 })),
+                 exploded: false,
+@@ -111,7 +111,7 @@
+         children.clear();
+         self.mark_repetitions(pos.halfmoves());
+         for &(m, effect, seen) in &legal {
+-            children.push(self.evaluate(pos, mover, m, &effect, seen, true, 0, EVASIONS));
++            children.push(self.evaluate(pos, mover, m, &effect, seen, true, 0, evasions()));
+         }
+         self.scratch = legal;
+     }
+@@ -144,7 +144,7 @@
+         }
+         self.mark_repetitions(pos.halfmoves());
+         for &(m, effect, seen) in &plain {
+-            children.push(self.evaluate(pos, &mover, m, &effect, seen, true, left, EVASIONS));
++            children.push(self.evaluate(pos, &mover, m, &effect, seen, true, left, evasions()));
+         }
+         self.scratch = plain;
+         scale(&mut children[first..], true, step);
+diff -ruN a/crates/atomic-470m1/src/dfpn/mod.rs b/crates/atomic-470m1/src/dfpn/mod.rs
+--- a/crates/atomic-470m1/src/dfpn/mod.rs	2026-12-09 21:19:53.000000000 +0000
++++ b/crates/atomic-470m1/src/dfpn/mod.rs	2026-12-09 21:35:48.456612869 +0000
+@@ -111,8 +111,8 @@
+ use tick::PROGRESS_EVERY;
+ 
+ use numbers::{
+-    ANY_LINE, EVASIONS, HANGING, INFINITY, LOST, Numbers, QUIET, THREAT, UNLIKELY, Value,
+-    WEAK_THREAT, busy_slot, combine, crowd, scale, share, widen,
++    ANY_LINE, INFINITY, LOST, Numbers, Value, busy_slot, combine, crowd, evasions, hanging,
++    quiet, scale, share, threat, unlikely, validate_tune, weak_threat, widen,
+ };
+ 
+ /// The highest 50-move counter at which the game goes on.
+@@ -213,6 +213,7 @@
+         threads: usize,
+     ) -> Result<Dfpn<G, O>, TryReserveError> {
+         let started = Instant::now();
++        validate_tune();
+         Ok(Dfpn {
+             attacker: root.turn(),
+             guide,
+diff -ruN a/crates/atomic-470m1/src/dfpn/model_guide/features.rs b/crates/atomic-470m1/src/dfpn/model_guide/features.rs
+--- a/crates/atomic-470m1/src/dfpn/model_guide/features.rs	2026-12-09 21:19:53.000000000 +0000
++++ b/crates/atomic-470m1/src/dfpn/model_guide/features.rs	2026-12-09 21:35:48.456571410 +0000
+@@ -14,7 +14,7 @@
+ use crate::types::{BitboardExt, attacks};
+ 
+ use crate::dfpn::Child;
+-use crate::dfpn::numbers::{DECISIVE, FITTED_QUIET, QUIET, perturb_model_step};
++use crate::dfpn::numbers::{DECISIVE, FITTED_QUIET, perturb_model_step, quiet};
+ 
+ use super::ModelGuide;
+ 
+@@ -60,12 +60,12 @@
+             }
+         }
+         let (forcing, strong, cheapest, good, losing) = if attacking {
+-            (forcing, strong, cheapest.unwrap_or(QUIET), 0, 0.0)
++            (forcing, strong, cheapest.unwrap_or(quiet()), 0, 0.0)
+         } else {
+             (
+                 0,
+                 0,
+-                QUIET,
++                quiet(),
+                 good,
+                 losing as f32 / children.len().max(1) as f32,
+             )
+@@ -82,7 +82,7 @@
+             ln(moves) / 4.0,
+             ln(forcing) / 3.0,
+             strong.min(4) as f32 / 4.0,
+-            if cheapest >= QUIET {
++            if cheapest >= quiet() {
+                 1.0
+             } else {
+                 cheapest as f32 / FITTED_QUIET
+diff -ruN a/crates/atomic-470m1/src/dfpn/numbers.rs b/crates/atomic-470m1/src/dfpn/numbers.rs
+--- a/crates/atomic-470m1/src/dfpn/numbers.rs	2026-12-09 21:19:53.000000000 +0000
++++ b/crates/atomic-470m1/src/dfpn/numbers.rs	2026-12-09 21:35:48.456441076 +0000
+@@ -6,36 +6,136 @@
+ //! ordering part); see `PROVENANCE.md`.
+ 
+ use crate::board::Move;
++use std::sync::OnceLock;
+ 
+ pub(super) const INFINITY: u32 = 1 << 30;
++
++/// The nine starting-number constants and `widen`'s divisor, read once per
++/// process: `TUNE_<NAME>` overrides the shipped value (absent = shipped,
++/// bit-identical). An unknown `TUNE_*` name or a malformed value — a u32
++/// that does not parse, `TUNE_EPSILON` under 1 or a non-finite
++/// `TUNE_MAGNITUDE` — prints a message and exits 2; `validate_tune` runs
++/// the check before the search starts.
++#[derive(Clone, Copy)]
++struct Tune {
++    /// One threat to explode the king (a check or two threats start at 1).
++    threat: u32,
++    /// A quiet move.
++    quiet: u32,
++    /// A plain move whose piece the defender can blow up for free.
++    hanging: u32,
++    /// A threat from a piece the defender can blow up for free.
++    weak_threat: u32,
++    /// A check's cap on the evasions it starts at.
++    evasions: u32,
++    /// A defence unlikely to refute's starting disproof number.
++    unlikely: u32,
++    /// EF-PN's parameters.
++    ef_a: u32,
++    ef_b: u32,
++    /// How steeply a model's chance scales the starting numbers.
++    magnitude: f32,
++    /// The 1+ε trick's integer divisor in `widen`.
++    epsilon: u32,
++}
++
++fn tune() -> Tune {
++    static TUNE: OnceLock<Tune> = OnceLock::new();
++    *TUNE.get_or_init(|| {
++        let mut tune = Tune {
++            threat: 4,
++            quiet: 9,
++            hanging: 15,
++            weak_threat: 8,
++            evasions: 8,
++            unlikely: 2,
++            ef_a: 10,
++            ef_b: 5,
++            magnitude: 0.25,
++            epsilon: 8,
++        };
++        let u32_or_exit = |name: &str, value: &str| {
++            value.parse::<u32>().unwrap_or_else(|_| {
++                eprintln!("malformed TUNE_{name}: {value:?}");
++                std::process::exit(2);
++            })
++        };
++        for (name, value) in std::env::vars() {
++            let Some(arm) = name.strip_prefix("TUNE_") else {
++                continue;
++            };
++            match arm {
++                "THREAT" => tune.threat = u32_or_exit(arm, &value),
++                "QUIET" => tune.quiet = u32_or_exit(arm, &value),
++                "HANGING" => tune.hanging = u32_or_exit(arm, &value),
++                "WEAK_THREAT" => tune.weak_threat = u32_or_exit(arm, &value),
++                "EVASIONS" => tune.evasions = u32_or_exit(arm, &value),
++                "UNLIKELY" => tune.unlikely = u32_or_exit(arm, &value),
++                "EF_A" => tune.ef_a = u32_or_exit(arm, &value),
++                "EF_B" => tune.ef_b = u32_or_exit(arm, &value),
++                "EPSILON" => {
++                    tune.epsilon = u32_or_exit(arm, &value);
++                    if tune.epsilon < 1 {
++                        eprintln!("malformed TUNE_EPSILON: {value:?}");
++                        std::process::exit(2);
++                    }
++                }
++                "MAGNITUDE" => {
++                    tune.magnitude = value.parse::<f32>().unwrap_or_else(|_| {
++                        eprintln!("malformed TUNE_MAGNITUDE: {value:?}");
++                        std::process::exit(2);
++                    });
++                    if !tune.magnitude.is_finite() {
++                        eprintln!("malformed TUNE_MAGNITUDE: {value:?}");
++                        std::process::exit(2);
++                    }
++                }
++                _ => {
++                    eprintln!("unknown env var: {name}");
++                    std::process::exit(2);
++                }
++            }
++        }
++        tune
++    })
++}
++
++/// Runs the `TUNE_*` environment check now, not on the first override user.
++pub(super) fn validate_tune() {
++    tune();
++}
++
+ /// The starting proof numbers of attacker moves: a check or a threat to
+-/// explode the king two ways starts at 1, one threat at `THREAT`, and a quiet
+-/// move at `QUIET`.
+-pub(super) const THREAT: u32 = 4;
+-pub(super) const QUIET: u32 = 9;
++/// explode the king two ways starts at 1, one threat at `threat()`, and a
++/// quiet move at `quiet()`.
++pub(super) fn threat() -> u32 {
++    tune().threat
++}
++pub(super) fn quiet() -> u32 {
++    tune().quiet
++}
+ /// A plain move whose piece the defender can blow up without losing
+ /// material, after Stockfish's ordering, which ranks a quiet move lower when
+ /// a cheaper piece attacks where it lands.
+-pub(super) const HANGING: u32 = 15;
++pub(super) fn hanging() -> u32 {
++    tune().hanging
++}
+ /// A threat from a piece the defender can blow up without losing material.
+-pub(super) const WEAK_THREAT: u32 = 8;
++pub(super) fn weak_threat() -> u32 {
++    tune().weak_threat
++}
+ /// A check starts at its number of evasions that do not lose at once, up to
+ /// this many.
+-pub(super) const EVASIONS: u32 = 8;
++pub(super) fn evasions() -> u32 {
++    tune().evasions
++}
+ /// A defence unlikely to refute starts at this disproof number, so that
+ /// likelier ones are tried first.
+-pub(super) const UNLIKELY: u32 = 2;
++pub(super) fn unlikely() -> u32 {
++    tune().unlikely
++}
+ /// The depth of a refutation's repetition when it relies on none.
+ pub(super) const ANY_LINE: u32 = u32::MAX;
+-
+-/// EF-PN's parameters: how much a parent's evaluation weighs on its new
+-/// children's starting numbers.
+-const EF_A: u32 = 10;
+-const EF_B: u32 = 5;
+-/// How steeply a model's chance scales the starting numbers: by 10^MAGNITUDE
+-/// for each unit of its logit, down for proof numbers and up for disproof
+-/// numbers.
+-const MAGNITUDE: f32 = 0.25;
+ /// The evaluation that decides a position for the network: five pawns in
+ /// Atomic-Stockfish's 208-to-a-pawn units.
+ pub(super) const DECISIVE: i32 = 5 * 208;
+@@ -125,15 +225,15 @@
+     let Some(step) = step else {
+         return;
+     };
+-    let (a, b) = (EF_A as f32, EF_B as f32);
++    let (a, b) = (tune().ef_a as f32, tune().ef_b as f32);
+     let times = |number: u32, factor: f32| (round(number as f32 * factor) as u32).min(1 << 24);
+     // A model's step scales both numbers, uncapped and alike: proof numbers
+     // grow by 10^(-MAGNITUDE logit) and disproof numbers by
+     // 10^(MAGNITUDE logit) from EF-PN's at an average position. Steps 0 and 2
+     // keep EF-PN's formula, bit for bit, as the hand guide uses it.
+     let logit = (step > 0.0 && step < 2.0).then(|| (step / (2.0 - step)).ln());
+-    let effort = logit.map(|logit| exp10(-MAGNITUDE * logit));
+-    let refute = logit.map(|logit| exp10(MAGNITUDE * logit));
++    let effort = logit.map(|logit| exp10(-tune().magnitude * logit));
++    let refute = logit.map(|logit| exp10(tune().magnitude * logit));
+     for child in children.iter_mut().filter(|child| child.fresh) {
+         let numbers = &mut child.value.numbers;
+         if attacking {
+@@ -320,7 +420,7 @@
+     if second >= INFINITY {
+         INFINITY
+     } else {
+-        capped(second + 1 + second / 8)
++        capped(second + 1 + second / tune().epsilon)
+     }
+ }
+ 

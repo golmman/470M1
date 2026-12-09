@@ -14,6 +14,7 @@ is an error.
 from __future__ import annotations
 
 import json
+import os
 import resource
 import shutil
 import subprocess
@@ -34,19 +35,23 @@ def _rusage():
     return usage.ru_minflt, usage.ru_utime, usage.ru_stime
 
 
-def prove(binary, fen: str, args: list[str], cpu: str | int | None = None) -> dict:
+def prove(binary, fen: str, args: list[str], cpu: str | int | None = None,
+          env: dict | None = None) -> dict:
     """Run `binary prove FEN ARGS` once and return counters plus resources.
 
-    `cpu` is a taskset CPU list ("1", "0-3", "0,2"); None runs unpinned."""
+    `cpu` is a taskset CPU list ("1", "0-3", "0,2"); None runs unpinned.
+    `env` merges over `os.environ` for this child only."""
     binary = str(binary)
     argv = [binary, "prove", fen, *args]
     pinned = False
     if cpu is not None and shutil.which("taskset"):
         argv = ["taskset", "-c", str(cpu), *argv]
         pinned = True
+    child_env = {**os.environ, **env} if env else None
     before = _rusage()
     start = time.monotonic()
-    done = subprocess.run(argv, capture_output=True, text=True, check=False)
+    done = subprocess.run(argv, capture_output=True, text=True, check=False,
+                          env=child_env)
     wall = time.monotonic() - start
     after = _rusage()
     row = last_json(done.stdout)

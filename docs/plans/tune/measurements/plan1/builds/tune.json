@@ -1,0 +1,25 @@
+{
+  "name": "tune",
+  "date": "2026-12-09T21:36:34+00:00",
+  "source": {
+    "rev": "HEAD",
+    "commit": "ff4447c8d48e6966fbcd28c872a60b56d142546d"
+  },
+  "patches": [
+    {
+      "path": "/workspace/470M1/docs/plans/tune/measurements/plan1/tune.patch",
+      "sha256": "e1d0af8d40dfe185bf3b7510b4938ac0857e8edc8d939b63a12fbb28e82f1baa"
+    }
+  ],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": null,
+  "pgo": null,
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "d935450e53d7aa1aee6e4b9dd6c196940d9e6db15a531f6e06ebf42898434e39",
+  "binary_bytes": 73801360,
+  "build_seconds": 23
+}

@@ -1,0 +1,64 @@
+{
+  "bin": "/tmp/470M1-bins/tune/470MI",
+  "bin_sha256": "d935450e53d7aa1aee6e4b9dd6c196940d9e6db15a531f6e06ebf42898434e39",
+  "shared_args": [
+    "--seconds",
+    "40",
+    "--memory",
+    "192",
+    "--json",
+    "--threads",
+    "1"
+  ],
+  "seeds": [
+    1
+  ],
+  "cells": [
+    {
+      "id": "1051b3d28a27",
+      "fen": "rnbq1rk1/p2p2pp/2p1pp1n/1p6/3PP1PP/2NB4/PPP2P2/R1BQK2R w KQ - 0 1"
+    }
+  ],
+  "arms": {},
+  "budget_max": 280000000,
+  "budget_factor": 3,
+  "workers": {
+    "cpus": [
+      1
+    ],
+    "cgroup": "/sys/fs/cgroup",
+    "memory_max": 8589934592,
+    "anon": 193286144,
+    "shmem": 2148388864,
+    "run_mb": 768,
+    "reserve_mb": 1024,
+    "workers": 1
+  },
+  "started": "2026-12-09T22:33:24.873204+00:00",
+  "runs": [
+    {
+      "found": true,
+      "mate": 31,
+      "nodes": 4702072,
+      "child_evals": 69372469,
+      "expansions": 3548241,
+      "seed": 1,
+      "memo_mb": 1,
+      "ms": 7848,
+      "wall_s": 7.854466260992922,
+      "returncode": 0,
+      "arm": "base",
+      "cell": "1051b3d28a27",
+      "budget": 280000000,
+      "env": {},
+      "cpu": "1",
+      "attempt": 1,
+      "alone": false,
+      "stop": "found",
+      "excluded": false
+    }
+  ],
+  "dropped": [],
+  "ratios": {},
+  "finished": "2026-12-09T22:33:32.728163+00:00"
+}

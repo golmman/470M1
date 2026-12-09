@@ -1,7 +1,7 @@
 # Plan 1 — T1: the sensitivity probe
 
 **Item:** T1 ([initiative](initiative.md)). **Session:** plan 2026-12-09.
-**Status:** drafted; amended 2026-12-09 (ε, `PD28`); runs after `speed` plan 1. **Report:** `report1.md`; evidence in `measurements/plan1/`.
+**Status:** executed 2026-12-09: **GO**, `EF_B` 5 → 8 (amended 2026-12-09: ε, `PD28`). **Report:** [`report1.md`](report1.md); evidence in [`measurements/plan1/`](measurements/plan1/README.md).
 
 ## Goal
 
