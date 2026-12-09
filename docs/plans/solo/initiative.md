@@ -1,7 +1,7 @@
 # Initiative: `solo` — the one-thread search, faster than provari's
 
 **Serves:** `beat-provari` ([`PD26`](../../decisions.md#pd26--close-guided-open-solo)).
-**Opened:** 2026-12-08. **Status:** open; plan 1 executed, the stop rule says continue ([report1](report1.md)); plan 2 executed: start-up −7.6 ms, not adopted (its same-program check missed) ([report2](report2.md)); plan 3 executed: the mixed version reads 0.903, not adopted (gate 6) ([report3](report3.md)); plan 4 executed: one thread 0.979x, adopted on question 12 ([report4](report4.md)); plan 5 drafted: closure ([plan5](plan5.md)).
+**Opened:** 2026-12-08. **Status:** closed 2026-12-09: `beat-provari` met at 0.979x, re-read 0.986x; plans 1–5 in the history ([report5](report5.md)).
 
 ## Goal
 
@@ -97,3 +97,4 @@ reference, set or cap change; new or retrained guide weights; checker,
 | 2026-12-09 | plan 4 | drafted on question 10 (yes, by the kickoff): `base` vs `mixed` re-read, 5 repeats on 7 short cells, 20 on 13; `--cell-repeats`; question 11 yes: long band up to 1.01 ([plan4](plan4.md)) |
 | 2026-12-09 | report 4 | re-read: A/A passed; A/B 0.9297 on 18/20 (all 20 medians 0.8975), long 1.0013, missed only on 2 noise-flagged cells; adopted on question 12; rows: strong **0.9791** (20/20), held-out 0.9424, guard 0.9417; question 13: close ([report4](report4.md)) |
 | 2026-12-09 | plan 5 | drafted on question 13 (yes, by the kickoff): closure; `tree-v1`, goal score and one-thread re-read on `a7844942…`, audits 9–11; question 14: a re-read at 1.0 or more holds closure ([plan5](plan5.md)) |
+| 2026-12-09 | report 5 | **closed**: gates 1–5 passed on `close` (`a7844942…`): one thread **0.9860** (20/20; long 1.1588 = nodes 1.0804 × per node 1.0752), held-out 0.9407, guard 0.9439, `tree-v1` 48/48, goal score 0.2448 (24/24; `18985`'s tail), stress 87/87; question 14 moot; audits [9](../../audits/audit9.md), [10](../../audits/audit10.md), [11](../../audits/audit11.md); question 15: next goal ([report5](report5.md)) |

@@ -1,0 +1,733 @@
+{
+  "expect": {
+    "expect": "bench/golden/tree-v1.json",
+    "golden_version": 1,
+    "binary_sha256": "a7844942c9046c7e7576c906d63418fc8723fa24b69ed8fcc795668c591c447e",
+    "total": 48,
+    "matched": 48,
+    "mismatches": [],
+    "censored": [],
+    "rows": [
+      {
+        "column": "goal-strong",
+        "id": "1051b3d28a27",
+        "got": {
+          "mate": 37,
+          "nodes": 4239402,
+          "child_evals": 61951078
+        },
+        "want": {
+          "mate": 37,
+          "nodes": 4239402,
+          "child_evals": 61951078
+        },
+        "match": true
+      },
+      {
+        "column": "goal-strong",
+        "id": "18985b7b1ff9",
+        "got": {
+          "mate": 28,
+          "nodes": 1295847,
+          "child_evals": 15660342
+        },
+        "want": {
+          "mate": 28,
+          "nodes": 1295847,
+          "child_evals": 15660342
+        },
+        "match": true
+      },
+      {
+        "column": "goal-strong",
+        "id": "1afa6ba696a7",
+        "got": {
+          "mate": 37,
+          "nodes": 2395622,
+          "child_evals": 31416081
+        },
+        "want": {
+          "mate": 37,
+          "nodes": 2395622,
+          "child_evals": 31416081
+        },
+        "match": true
+      },
+      {
+        "column": "goal-strong",
+        "id": "1eb80b92f92c",
+        "got": {
+          "mate": 23,
+          "nodes": 8631,
+          "child_evals": 102854
+        },
+        "want": {
+          "mate": 23,
+          "nodes": 8631,
+          "child_evals": 102854
+        },
+        "match": true
+      },
+      {
+        "column": "goal-strong",
+        "id": "3f93a07c874f",
+        "got": {
+          "mate": 18,
+          "nodes": 150477,
+          "child_evals": 1843794
+        },
+        "want": {
+          "mate": 18,
+          "nodes": 150477,
+          "child_evals": 1843794
+        },
+        "match": true
+      },
+      {
+        "column": "goal-strong",
+        "id": "4445f150cfad",
+        "got": {
+          "mate": 13,
+          "nodes": 30782,
+          "child_evals": 386576
+        },
+        "want": {
+          "mate": 13,
+          "nodes": 30782,
+          "child_evals": 386576
+        },
+        "match": true
+      },
+      {
+        "column": "goal-strong",
+        "id": "4610032faa96",
+        "got": {
+          "mate": 17,
+          "nodes": 77839,
+          "child_evals": 870476
+        },
+        "want": {
+          "mate": 17,
+          "nodes": 77839,
+          "child_evals": 870476
+        },
+        "match": true
+      },
+      {
+        "column": "goal-strong",
+        "id": "61e7a0c5244b",
+        "got": {
+          "mate": 29,
+          "nodes": 906649,
+          "child_evals": 11586871
+        },
+        "want": {
+          "mate": 29,
+          "nodes": 906649,
+          "child_evals": 11586871
+        },
+        "match": true
+      },
+      {
+        "column": "goal-strong",
+        "id": "69b38a99ef0a",
+        "got": {
+          "mate": 17,
+          "nodes": 265648,
+          "child_evals": 3753655
+        },
+        "want": {
+          "mate": 17,
+          "nodes": 265648,
+          "child_evals": 3753655
+        },
+        "match": true
+      },
+      {
+        "column": "goal-strong",
+        "id": "889610a7f3d7",
+        "got": {
+          "mate": 31,
+          "nodes": 1929901,
+          "child_evals": 22864604
+        },
+        "want": {
+          "mate": 31,
+          "nodes": 1929901,
+          "child_evals": 22864604
+        },
+        "match": true
+      },
+      {
+        "column": "goal-strong",
+        "id": "8ac94bdaadd9",
+        "got": {
+          "mate": 27,
+          "nodes": 2167389,
+          "child_evals": 30110809
+        },
+        "want": {
+          "mate": 27,
+          "nodes": 2167389,
+          "child_evals": 30110809
+        },
+        "match": true
+      },
+      {
+        "column": "goal-strong",
+        "id": "9a8566095b1f",
+        "got": {
+          "mate": 11,
+          "nodes": 5228,
+          "child_evals": 77439
+        },
+        "want": {
+          "mate": 11,
+          "nodes": 5228,
+          "child_evals": 77439
+        },
+        "match": true
+      },
+      {
+        "column": "goal-strong",
+        "id": "ae8763570b09",
+        "got": {
+          "mate": 7,
+          "nodes": 979,
+          "child_evals": 15543
+        },
+        "want": {
+          "mate": 7,
+          "nodes": 979,
+          "child_evals": 15543
+        },
+        "match": true
+      },
+      {
+        "column": "goal-strong",
+        "id": "b9a7ed7eb368",
+        "got": {
+          "mate": 31,
+          "nodes": 2680334,
+          "child_evals": 31933575
+        },
+        "want": {
+          "mate": 31,
+          "nodes": 2680334,
+          "child_evals": 31933575
+        },
+        "match": true
+      },
+      {
+        "column": "goal-strong",
+        "id": "c2bf494a61e0",
+        "got": {
+          "mate": 37,
+          "nodes": 3467569,
+          "child_evals": 47478091
+        },
+        "want": {
+          "mate": 37,
+          "nodes": 3467569,
+          "child_evals": 47478091
+        },
+        "match": true
+      },
+      {
+        "column": "goal-strong",
+        "id": "c5809c3fdba1",
+        "got": {
+          "mate": 13,
+          "nodes": 46207,
+          "child_evals": 778764
+        },
+        "want": {
+          "mate": 13,
+          "nodes": 46207,
+          "child_evals": 778764
+        },
+        "match": true
+      },
+      {
+        "column": "goal-strong",
+        "id": "db6a741c723f",
+        "got": {
+          "mate": 20,
+          "nodes": 610730,
+          "child_evals": 8025821
+        },
+        "want": {
+          "mate": 20,
+          "nodes": 610730,
+          "child_evals": 8025821
+        },
+        "match": true
+      },
+      {
+        "column": "goal-strong",
+        "id": "dd3f89766a40",
+        "got": {
+          "mate": 24,
+          "nodes": 1614170,
+          "child_evals": 19762478
+        },
+        "want": {
+          "mate": 24,
+          "nodes": 1614170,
+          "child_evals": 19762478
+        },
+        "match": true
+      },
+      {
+        "column": "goal-strong",
+        "id": "dfc0cc9f9cf8",
+        "got": {
+          "mate": 34,
+          "nodes": 1840242,
+          "child_evals": 28082237
+        },
+        "want": {
+          "mate": 34,
+          "nodes": 1840242,
+          "child_evals": 28082237
+        },
+        "match": true
+      },
+      {
+        "column": "goal-strong",
+        "id": "e026f93c8241",
+        "got": {
+          "mate": 7,
+          "nodes": 161,
+          "child_evals": 2947
+        },
+        "want": {
+          "mate": 7,
+          "nodes": 161,
+          "child_evals": 2947
+        },
+        "match": true
+      },
+      {
+        "column": "goal-held-out",
+        "id": "285455b84001",
+        "got": {
+          "mate": 14,
+          "nodes": 23475,
+          "child_evals": 258578
+        },
+        "want": {
+          "mate": 14,
+          "nodes": 23475,
+          "child_evals": 258578
+        },
+        "match": true
+      },
+      {
+        "column": "goal-held-out",
+        "id": "62e7209914b8",
+        "got": {
+          "mate": 27,
+          "nodes": 791243,
+          "child_evals": 10682416
+        },
+        "want": {
+          "mate": 27,
+          "nodes": 791243,
+          "child_evals": 10682416
+        },
+        "match": true
+      },
+      {
+        "column": "goal-held-out",
+        "id": "acb4a127c8c8",
+        "got": {
+          "mate": 27,
+          "nodes": 374406,
+          "child_evals": 4115841
+        },
+        "want": {
+          "mate": 27,
+          "nodes": 374406,
+          "child_evals": 4115841
+        },
+        "match": true
+      },
+      {
+        "column": "goal-held-out",
+        "id": "core",
+        "got": {
+          "mate": 15,
+          "nodes": 304690,
+          "child_evals": 3929183
+        },
+        "want": {
+          "mate": 15,
+          "nodes": 304690,
+          "child_evals": 3929183
+        },
+        "match": true
+      },
+      {
+        "column": "goal-held-out",
+        "id": "faee216ab7f0",
+        "got": {
+          "mate": 13,
+          "nodes": 7922,
+          "child_evals": 94300
+        },
+        "want": {
+          "mate": 13,
+          "nodes": 7922,
+          "child_evals": 94300
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "1051b3d28a27",
+        "got": {
+          "mate": 37,
+          "nodes": 4239402,
+          "child_evals": 61951078
+        },
+        "want": {
+          "mate": 37,
+          "nodes": 4239402,
+          "child_evals": 61951078
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "18985b7b1ff9",
+        "got": {
+          "mate": 28,
+          "nodes": 1295847,
+          "child_evals": 15660342
+        },
+        "want": {
+          "mate": 28,
+          "nodes": 1295847,
+          "child_evals": 15660342
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "1afa6ba696a7",
+        "got": {
+          "mate": 37,
+          "nodes": 2395622,
+          "child_evals": 31416081
+        },
+        "want": {
+          "mate": 37,
+          "nodes": 2395622,
+          "child_evals": 31416081
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "1eb80b92f92c",
+        "got": {
+          "mate": 23,
+          "nodes": 8631,
+          "child_evals": 102854
+        },
+        "want": {
+          "mate": 23,
+          "nodes": 8631,
+          "child_evals": 102854
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "3f93a07c874f",
+        "got": {
+          "mate": 18,
+          "nodes": 150477,
+          "child_evals": 1843794
+        },
+        "want": {
+          "mate": 18,
+          "nodes": 150477,
+          "child_evals": 1843794
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "4445f150cfad",
+        "got": {
+          "mate": 13,
+          "nodes": 30782,
+          "child_evals": 386576
+        },
+        "want": {
+          "mate": 13,
+          "nodes": 30782,
+          "child_evals": 386576
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "4610032faa96",
+        "got": {
+          "mate": 17,
+          "nodes": 77839,
+          "child_evals": 870476
+        },
+        "want": {
+          "mate": 17,
+          "nodes": 77839,
+          "child_evals": 870476
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "61e7a0c5244b",
+        "got": {
+          "mate": 29,
+          "nodes": 906649,
+          "child_evals": 11586871
+        },
+        "want": {
+          "mate": 29,
+          "nodes": 906649,
+          "child_evals": 11586871
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "69b38a99ef0a",
+        "got": {
+          "mate": 17,
+          "nodes": 265648,
+          "child_evals": 3753655
+        },
+        "want": {
+          "mate": 17,
+          "nodes": 265648,
+          "child_evals": 3753655
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "889610a7f3d7",
+        "got": {
+          "mate": 31,
+          "nodes": 1929901,
+          "child_evals": 22864604
+        },
+        "want": {
+          "mate": 31,
+          "nodes": 1929901,
+          "child_evals": 22864604
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "8ac94bdaadd9",
+        "got": {
+          "mate": 27,
+          "nodes": 2167389,
+          "child_evals": 30110809
+        },
+        "want": {
+          "mate": 27,
+          "nodes": 2167389,
+          "child_evals": 30110809
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "9a8566095b1f",
+        "got": {
+          "mate": 11,
+          "nodes": 5228,
+          "child_evals": 77439
+        },
+        "want": {
+          "mate": 11,
+          "nodes": 5228,
+          "child_evals": 77439
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "ae8763570b09",
+        "got": {
+          "mate": 7,
+          "nodes": 979,
+          "child_evals": 15543
+        },
+        "want": {
+          "mate": 7,
+          "nodes": 979,
+          "child_evals": 15543
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "b9a7ed7eb368",
+        "got": {
+          "mate": 31,
+          "nodes": 2680334,
+          "child_evals": 31933575
+        },
+        "want": {
+          "mate": 31,
+          "nodes": 2680334,
+          "child_evals": 31933575
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "c2bf494a61e0",
+        "got": {
+          "mate": 37,
+          "nodes": 3467569,
+          "child_evals": 47478091
+        },
+        "want": {
+          "mate": 37,
+          "nodes": 3467569,
+          "child_evals": 47478091
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "c5809c3fdba1",
+        "got": {
+          "mate": 13,
+          "nodes": 46207,
+          "child_evals": 778764
+        },
+        "want": {
+          "mate": 13,
+          "nodes": 46207,
+          "child_evals": 778764
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "db6a741c723f",
+        "got": {
+          "mate": 20,
+          "nodes": 610730,
+          "child_evals": 8025821
+        },
+        "want": {
+          "mate": 20,
+          "nodes": 610730,
+          "child_evals": 8025821
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "dd3f89766a40",
+        "got": {
+          "mate": 24,
+          "nodes": 1614170,
+          "child_evals": 19762478
+        },
+        "want": {
+          "mate": 24,
+          "nodes": 1614170,
+          "child_evals": 19762478
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "dfc0cc9f9cf8",
+        "got": {
+          "mate": 34,
+          "nodes": 1840242,
+          "child_evals": 28082237
+        },
+        "want": {
+          "mate": 34,
+          "nodes": 1840242,
+          "child_evals": 28082237
+        },
+        "match": true
+      },
+      {
+        "column": "matched-strong",
+        "id": "e026f93c8241",
+        "got": {
+          "mate": 7,
+          "nodes": 161,
+          "child_evals": 2947
+        },
+        "want": {
+          "mate": 7,
+          "nodes": 161,
+          "child_evals": 2947
+        },
+        "match": true
+      },
+      {
+        "column": "guard",
+        "id": "1eb80b92f92c",
+        "got": {
+          "mate": 18,
+          "nodes": 68692,
+          "child_evals": 904368
+        },
+        "want": {
+          "mate": 18,
+          "nodes": 68692,
+          "child_evals": 904368
+        },
+        "match": true
+      },
+      {
+        "column": "guard",
+        "id": "core",
+        "got": {
+          "mate": 14,
+          "nodes": 350430,
+          "child_evals": 3896430
+        },
+        "want": {
+          "mate": 14,
+          "nodes": 350430,
+          "child_evals": 3896430
+        },
+        "match": true
+      },
+      {
+        "column": "guard",
+        "id": "db6a741c723f",
+        "got": {
+          "mate": 20,
+          "nodes": 3553009,
+          "child_evals": 44828946
+        },
+        "want": {
+          "mate": 20,
+          "nodes": 3553009,
+          "child_evals": 44828946
+        },
+        "match": true
+      }
+    ]
+  }
+}

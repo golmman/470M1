@@ -77,11 +77,11 @@ re-reads the lines it compares against first
 
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |
-| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults: all cores (8 here) | `<= 0.5` | 0.2447 | 24/24 vs 24/24 | parallel plan3 (8-core VM) |
-| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults, `--threads 1` | `< 1.0` | 0.9791 | 20/20 vs 20/20 | solo plan4 (8-core VM) |
+| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults: all cores (8 here) | `<= 0.5` | 0.2448 | 24/24 vs 24/24 | solo plan5 (8-core VM) |
+| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults, `--threads 1` | `< 1.0` | 0.9860 | 20/20 vs 20/20 | solo plan5 (8-core VM) |
 | `guided` step | model, 1 thread (`matched-v1`) | defaults, `--threads 1` | `< 1.0` | 1.0374 | 20/20 vs 20/20 | parallel plan2 (4-core VM) |
 | held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 0.9881 | 5/5 | guided plan20 (macOS VM) |
-| guard | hand, 1 thread | `--guide hand --threads 1` | `<= 1.05` | 0.9417 | 3/3 vs 3/3 | solo plan4 (8-core VM) |
+| guard | hand, 1 thread | `--guide hand --threads 1` | `<= 1.05` | 0.9439 | 3/3 vs 3/3 | solo plan5 (8-core VM) |
 
 ### Provari ladder (`G12`)
 
@@ -491,6 +491,9 @@ belong in its footnote or in the plan's `measurements/planN/README.md`.
 | parallel plan3 | 2026-12-08 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **0.9427** |
 | solo plan4 | 2026-12-09 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 20/20 | **0.9791** |
 | solo plan4 | 2026-12-09 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **0.9417** |
+| solo plan5 | 2026-12-09 | `best-v1` | `strong-best-v1` (24) | 1 (ours 8) | 3-4-5 | 10 s | 24/24 | **0.2448** |
+| solo plan5 | 2026-12-09 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 20/20 | **0.9860** |
+| solo plan5 | 2026-12-09 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **0.9439** |
 
 Foundation plan1 footnote. **Row A (`matched-v1`)**: reference `--guide model`,
 one thread, no tablebases; candidate `--guide hand`, same cap and memory;
@@ -987,6 +990,29 @@ the 12 cells of 0.5 s or more there 1.1369, was 1.1396; the 7 under 0.2 s
 not re-read. Claims accepted by both checkers in every row. See
 `plans/solo/report4.md` and `plans/solo/measurements/plan4/`.
 
+Solo plan5 footnote. **Closure re-read, no product change.** Same 8-core
+VM; candidate `close` = `build_bin.sh close HEAD`, sha256 `a7844942…591c447e`,
+plan 4's `final`; `tree-v1` 48/48, guard repeats identical. **`goal-v1`
+strong, `taskset -c 1`, `--candidate-threads 1`, 3 repeats:** **0.9860**
+(factors 1.1259 / 1.1347 / 0.9874 / 0.8275 / 0.8514 / 0.8556 / 1.0346 /
+1.2426 / 0.9274 / 1.2394 / 0.7189 / 0.8301 / 0.6822 / 1.3121 / 1.2255 /
+0.9533 / 1.1399 / 1.3555 / 1.4582 / 0.4775; our mates, nodes and
+`child_evals` equal plan 4's on every cell; plan 4's 12 cells of 0.5 s or
+more 1.1375, was 1.1369; its 7 under 0.2 s 0.7881, was 0.7771; long band
+node ratio 1.0804, time per node 1.0752), held-out 0.9407 (5/5); guard
+**0.9439** (`core` 1.018, `easy-win` 1.0026, `deep-win` 0.8239).
+**`best-v1` strong, 5 repeats, unpinned, candidate with no `--threads`
+(effective 8):** **0.2448** over 24 (factors 0.196 / 1.225 / 0.1816 /
+0.3992 / 0.2234 / 0.2034 / 0.2679 / 0.2441 / 0.2013 / 0.1879 / 0.2007 /
+0.1453 / 0.1515 / 0.2427 / 0.4331 / 0.1821 / 0.2599 / 0.1745 / 0.1898 /
+0.193 / 0.2206 / 0.243 / 0.4273 / 0.3398; no unstable cell); `18985` reads
+1.225 from three of five runs in its threaded tail (2.2–2.8 s; `PD24`),
+0.2282 over the other 23; a 30-run diagnostic per program puts the tail
+at 4/30 runs over 1 s on `close` and 3/30 plus one stall on `64012768…`.
+Held-out **0.2420**, 5/5. Claims accepted by both checkers in every row
+(57 ours, 57 provari's). See `plans/solo/report5.md` and
+`plans/solo/measurements/plan5/`.
+
 ## Pins
 
 | Pin | HEAD | Rows |
@@ -1018,11 +1044,20 @@ not re-read. Claims accepted by both checkers in every row. See
 | `470MI@<sha>` | _owner commits the parallel plan2 tree (all cores by default); the rows ran its worktree build `64012768…` | parallel plan2 |
 | `470MI@<sha>` | _owner commits the parallel plan3 tree (docs only); the rows ran `c344687`, the same binary digest `64012768…` | parallel plan3 |
 | `470MI@<sha>` | _owner commits the solo plan4 tree (tables read in place, `--cell-repeats`); the rows ran its worktree build `a7844942…` | solo plan4 |
+| `470MI@<sha>` | _owner commits the solo plan5 tree (docs only); the rows ran `build_bin.sh close HEAD`, the same digest `a7844942…` | solo plan5 |
 
 The product rename is decided (`MD4`, 2026-11-19): rows measured before the
 rename keep `470m1`; the first adapter row and later rows use `470MI`.
 
 ## History
+
+- **2026-12-09** — `solo` closure re-read (`solo` plan5, same 8-core VM,
+  plan 4's binary): the single-thread line **0.9791 -> 0.9860** (20/20;
+  same tree; plan 4's 12 long cells 1.1369 -> 1.1375, its 7 short 0.777 ->
+  0.788), the multi-thread line **0.2447 -> 0.2448** (24/24 claimed; `18985`
+  in its threaded tail, 0.2282 over the other 23), guard 0.9439. Equal
+  threads, not a score: 0.7186 against `m8t` on 18 stable cells. No set,
+  digest, cap or memory change.
 
 - **2026-12-09** — the guide's tables read in place until 100 ms (`solo`
   plan4, same 8-core VM): the single-thread line **1.0828 -> 0.9791**

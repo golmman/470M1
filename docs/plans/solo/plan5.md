@@ -1,7 +1,7 @@
 # Plan 5 — S5: closing `solo`
 
 **Item:** S5 (closure), report 4 next step 1 ([report4](report4.md); [initiative](initiative.md)).
-**Session:** plan 2026-12-09, HEAD `c6935a0`. **Status:** drafted.
+**Session:** plan 2026-12-09, HEAD `c6935a0`. **Status:** executed ([report5](report5.md)).
 **Report:** `report5.md`; evidence in `measurements/plan5/`.
 
 ## Goal
