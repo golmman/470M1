@@ -316,3 +316,15 @@ I am worried we are in a micro-optimisation loop in `guided`. Should we leave it
 
 We spent a lot of work on trying to get parallelisation into `atomic_solver`, all attempts failed.
 Why does it work in `470MI` and not in `atomic_solver`?
+
+---
+
+Before we start with the `proofdb` or `tune` initiatives i want you to investigate missed performance opportunities.
+
+* don't shy away from proposed algorithm changes.
+* Look at `atomi` and `atomic_solver` for ideas
+* Analyze where we can squeeze out more performance by optimizing `atomic-movgen`
+* maybe a generalized profiling shows some opportunities
+* feel free to propose other approaches as well
+
+Let's put all findings on the table and decide if this warrants a new dedicated initiative.

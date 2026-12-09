@@ -32,6 +32,7 @@ binds only that initiative.
 | PD24 | Goal | All cores by default | `prove` defaults to the machine's available cores; `--threads 1` stays exact and names every one-thread instrument and row; the `18985` detour is the search's, outside `parallel` |
 | PD25 | Goal | The goal ruler stays `m1t` | question 2's default: the multi-thread score keeps provari's one-thread best as its reference; the equal-threads lines are shown beside it, never as the score |
 | PD26 | Goal, Direction | Close `guided`, open `solo` | the goal stays (question 3); `guided` closed, its milestone gates moved to `solo`, which measures where the one-thread run loses before any lever and parks if its levers cannot reach 1.0; supersedes `PD23`'s re-entry, amends `PD4` |
+| PD27 | Goal, Direction | `tune` before `proof-db` | question 15: `proof-db` stays next, after one probe of the search's inherited constants (`tune`); a GO adds one adoption plan; amends `PD4` |
 
 ## PD1 — Reference and goal metric
 
@@ -410,6 +411,23 @@ not in the guide alone.
 **Consequences.** `PD23`'s single re-entry plan is not run; L4 and L5 are
 candidate levers in `solo`. Amends `PD4`: `solo` before `proof-db`. The
 goal, the milestones and the rulers are unchanged; no goal-change row.
+
+## PD27 — `tune` before `proof-db`
+
+**Resolution (2026-12-09).** Owner answer to question 15 (Goal) after a
+consultation on `atomic_solver`'s `tune`: the next milestone stays
+`proof-db`, preceded (Direction) by a new initiative `tune` that probes the
+nine starting-number constants our search inherited from provari. Its
+plan 1 changes no product code; a GO adds one adoption plan, FLAT or
+ROUGH closes `tune`.
+**Why.** Our search equals provari's up to exact ties (guided plan 22), so
+the constants were never fitted to our tree; they are the one lever that
+can make it smaller by design rather than by tie luck. `atomic_solver`'s
+`tune` shipped only an optimizer interface, and its tuned set was never
+adopted or read on held-out cells.
+**Consequences.** Amends `PD4`: `tune` before `proof-db`. The goal,
+milestones and rulers are unchanged; no goal-change row. `ideas.md` §5b's
+surface, the hand evaluation, is superseded: it now drives only the guard.
 
 ## Carried forward from closed initiatives
 

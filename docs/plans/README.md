@@ -11,13 +11,13 @@ The fastest Atomic chess win prover, every win checked by two independent
 checkers ([`product.md`](../product.md)).
 
 - **Met 2026-12-09 (`beat-provari`):** faster than provari, both on one
-  thread. The next stop waits for question 15.
+  thread. Next: the `tune` probe, then `proof-db` (question 15, `PD27`).
 - **Goal:** twice as fast as provari at its best.
 
 ## Where we are
 
 As of `solo` plan 5 (2026-12-09, the 8-core VM): **`beat-provari` is met.**
-`solo` is closed; the next initiative waits for question 15.
+`solo` is closed; `tune` plan 1 is drafted.
 
 | Score | Now | Before | Target |
 | --- | --- | --- | --- |
@@ -32,13 +32,10 @@ a search 8% larger and 7.5% more time per node. With all cores
 
 ## Waiting for you
 
-- **Goal (question 15): which goal comes next?** (a) the next milestone,
-  `proof-db`: runs keep their proofs, needed for the openings; (b) widen
-  the one-thread margin on the long positions; (c) tighten the goal score
-  on a fixed number of cores. Recommendation: (a). If you say nothing:
-  (a) ([solo report5](solo/report5.md)).
+- Nothing.
 
-- Answered: question 14 is moot because the closing re-read was below 1.0.
+- Answered: question 15, the `tune` probe, then `proof-db` (`PD27`);
+  question 14 is moot because the closing re-read was below 1.0.
   Questions 6–13 and their answers are in `solo`'s plans, reports and
   [history](solo/initiative.md#history); questions 1–5 and earlier answers
   are in the closed initiatives' reports and in
@@ -54,13 +51,14 @@ a search 8% larger and 7.5% more time per node. With all cores
 | [`guided`](guided/initiative.md) | `beat-provari` | closed 2026-12-08: learned guide by default; the one-thread gap moves to `solo` ([report22a](guided/report22a.md)) |
 | [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | closed 2026-12-08: all cores by default, goal score 0.245x on 8 cores ([report3](parallel/report3.md)) |
 | [`solo`](solo/initiative.md) | `beat-provari` | closed 2026-12-09: **`beat-provari` met**, one thread 0.979x, re-read 0.986x ([report5](solo/report5.md)) |
+| [`tune`](tune/initiative.md) | one-thread margin, before `proof-db` | open 2026-12-09: plan 1, a probe of the search's inherited constants, drafted ([plan1](tune/plan1.md)) |
 
 ## Milestone map
 
 | Milestone | Planned initiatives (`PD4`) |
 | --- | --- |
 | `beat-provari` | **met 2026-12-09** by `solo` ([report5](solo/report5.md)): `foundation` -> `guided` (learned guide, default `G11`) -> `solo` (`PD26`), at `N = 1`; best provari via `G12` (`PD16`), no re-pin (`PD17`) |
-| `proof-db` | `proof-db` |
+| `proof-db` | `tune` probe first (`PD27`), then `proof-db` |
 | `nf3-d6` | `parallel` (shared-table threads, closed 2026-12-08; also the goal score), then an openings initiative on `parallel` + `proof-db` |
 | `start` | continues `nf3-d6` |
 
