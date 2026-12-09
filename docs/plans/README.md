@@ -35,13 +35,13 @@ and the learned guide carry most of the gap ([solo report1](solo/report1.md)).
 
 ## Waiting for you
 
-- **Direction (question 10): re-read the mixed version, with no code
-  change and the same bars, but 5 runs on the 7 short positions and 20 on
-  the 13 longer ones?** It read 0.903 of today's program (about 0.98x
-  provari's on paper), but two short positions were too noisy to count at
-  10 runs and the long ones were 0.57% slower, over the 0.5% bar. Twenty
-  runs make the long reading about twice as sharp. Recommendation: yes. If
-  you say nothing: yes ([solo report3](solo/report3.md)).
+- Answered 2026-12-09 (Direction, question 11, in session): yes. If the
+  re-read misses only on the long positions and they read 1% slower or
+  less, the mixed version is adopted ([solo plan 4](solo/plan4.md)).
+
+- Answered 2026-12-09 (Direction, question 10): yes, by the kickoff: the
+  mixed version is re-read with 5 runs on the 7 short positions and 20 on
+  the 13 longer ones, as [solo plan 4](solo/plan4.md).
 
 - Answered 2026-12-09 (Direction, in session): continue plan 3 past its
   start-up check's same-program miss (0.53 ms, bar 0.3, cut 7.2 ms).
@@ -125,7 +125,7 @@ and the learned guide carry most of the gap ([solo report1](solo/report1.md)).
 | [`foundation`](foundation/initiative.md) | all | closed 2026-11-29: configuration, logging, errors, bench v2; search unchanged ([report8](foundation/report8.md)) |
 | [`guided`](guided/initiative.md) | `beat-provari` | closed 2026-12-08: learned guide by default; the one-thread gap moves to `solo` ([report22a](guided/report22a.md)) |
 | [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | closed 2026-12-08: all cores by default, goal score 0.245x on 8 cores ([report3](parallel/report3.md)) |
-| [`solo`](solo/initiative.md) | `beat-provari` | open: plan 3's mixed version reads 0.903 of today's, not adopted (long +0.57%); plan 4: a re-read ([report3](solo/report3.md)) |
+| [`solo`](solo/initiative.md) | `beat-provari` | open: plan 3's mixed version reads 0.903 of today's, not adopted (long +0.57%); plan 4 drafted: the re-read ([plan4](solo/plan4.md)) |
 
 ## Milestone map
 
