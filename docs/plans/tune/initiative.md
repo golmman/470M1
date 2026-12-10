@@ -2,7 +2,7 @@
 
 **Serves:** the one-thread margin, before `proof-db`
 ([`PD27`](../../decisions.md#pd27--tune-before-proof-db)).
-**Opened:** 2026-12-09. **Status:** open; T1 **GO** ([report1](report1.md)); T2 **adopted** `EF_B` 5 → 8 ([report2](report2.md)); T4 planned ([plan3](plan3.md)).
+**Opened:** 2026-12-09. **Status:** closed 2026-12-10 **met**; T1 GO ([report1](report1.md)), T2 adopted `EF_B` 5 → 8 ([report2](report2.md)), T4 closure ([report3](report3.md)).
 
 ## Goal
 
@@ -80,3 +80,4 @@ seed 0 in selection.
 | 2026-12-09 | plan 2 | drafted on question 16's yes: value pick 8–16 on seeds 7–9, A/A, keep A/B vs today's program, rows, `tree-v2`; no question ([plan2](plan2.md)) |
 | 2026-12-10 | report 2 | **adopted `EF_B` 8**: the pick chose 16, which failed the keep gate on the short positions (1.14); question 17 (Direction): re-read 8, which passed; one thread 0.887x → **0.738x**, goal score 0.191x, guard 0.92 ([report2](report2.md)) |
 | 2026-12-10 | plan 3 | drafted T4 closure: three audits (12–14), docs-only fixes, backlog rows, status; preflight re-confirms the adopted digest and `tree-v2`; no question ([plan3](plan3.md)) |
+| 2026-12-10 | report 3 | **closed met**: done definition 1–3 with evidence; audits 12–14 (one process change: a pick reads every band its keep gate tests); docs-only fixes; backlog rows in [`notes/ideas.md`](../../notes/ideas.md) §5b ([report3](report3.md)) |

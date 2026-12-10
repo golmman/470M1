@@ -196,7 +196,7 @@ coverage or absolute wall.
 
 ---
 
-### 5b. `tune` — external optimizer interface — **defer; probe sensitivity first**
+### 5b. `tune` — external optimizer interface — **defer; probe sensitivity first** *(superseded 2026-12-09 by `PD27`: the probe ran, GO, `EF_B` adopted; the rows at the end are the remaining levers)*
 
 **What `atomic_solver` did:** `tune` was not an in-house optimizer. It shipped
 a narrow contract (`benchmark --json`, `--config` TOML, `quick`/`thorough`
@@ -241,6 +241,14 @@ axes and a held-out cell.
 **Verdict:** not a standalone initiative before `guided`. Keep it as a
 `guided` follow-on (tune model/guide constants) or a `coverage`-first plan;
 never tune against the three ledger cells alone.
+
+**Backlog after `tune` (2026-12-10, [report 3](../plans/tune/report3.md)).** No new initiative; the order after closure is `speed` plan 2, then `proof-db` (`PD28`).
+
+| Item | Estimated gain | Cheapest decisive experiment |
+| --- | --- | --- |
+| `EF_B` 10–12 with the short cells inside the pick | long band −15–35% at 8's short cost or better; headline ~0.70 | plan 2's pick, seeds 7–9, arms 8/10/12; score strong, long and short |
+| a separate `EF_B` for the hand path | guard back toward 0.80–0.85 | the guard pair, 20 repeats, two values |
+| **reformulation:** fit the fresh-vs-explored ratio itself, instead of the uniform (1 + `EF_B`) weight | unknown; `EF_B`'s gain came from this weight, so the ratio is the axis | the sweep with one scratch arm per ratio, seeds 7–9 |
 
 ---
 

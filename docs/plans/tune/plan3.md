@@ -2,8 +2,7 @@
 
 **Item:** T4 ([initiative](initiative.md)), report 2 next step 1
 ([report2](report2.md)). **Session:** plan 2026-12-10, HEAD `76c41b3`.
-**Status:** drafted. **Report:** `report3.md`; new evidence in
-`measurements/plan3/` (build and tests only, no readings).
+**Status:** executed 2026-12-10; `tune` closed met ([report3](report3.md)). **Report:** `report3.md`; new evidence in `measurements/plan3/` (build and tests only, no readings).
 
 ## Goal
 

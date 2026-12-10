@@ -16,7 +16,7 @@ pinned `high200` file, the pre-registered sets and the driver.
 | `runs.py` | shared helpers: one `prove` run with rusage, `line`, cell spec resolution |
 | `ab.py` | diagnostic A/B of binaries over cells (keep-rule A/Bs stay `run_bench.py --baseline-bin`); a side naming no `--threads` runs `--threads 1`; `--cpu` is a taskset list (default `1`) |
 | `identity.py` | same-tree checks at `--threads 1`: `--expect` a golden, `--repeat` a cell; `--cpu` is a taskset list (default `1`) |
-| `golden/` | recorded trees (`tree-v2.json` = tune plan 2's `identity.py --write` on `ef` (EF_B 16), 48 searches; `tree-v1.json` = plan20 gate4 `got`, kept as history) |
+| `golden/` | recorded trees (`tree-v2.json` = tune plan 2's `identity.py --write` on `ef` (EF_B 8), 48 searches; the failed EF_B 16 golden stays in tune plan 2's measurements; `tree-v1.json` = plan20 gate4 `got`, kept as history) |
 | `census.py` | node census of a booked row (longer/wider class excess) |
 | `decompose.py` | splits a booked row's wall factor into tree size and per-node time, by position band (`run_bench.py` writes the same split into each two-sided row's summary) |
 | `divergence.py` | where two proofs of a cell first disagree; `--prove` reruns at `--threads 1` |

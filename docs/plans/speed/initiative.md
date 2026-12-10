@@ -2,7 +2,7 @@
 
 **Serves:** the one-thread margin and the goal score, before `proof-db`
 ([`PD28`](../../decisions.md#pd28--speed-first-ε-into-tune)).
-**Opened:** 2026-12-09. **Status:** open; V1 adopted (one thread 0.8866), plan 2 next after `tune` plan 1.
+**Opened:** 2026-12-09. **Status:** open; V1 adopted (one thread 0.8866), plan 2 next after the `tune` closure.
 
 ## Goal
 
