@@ -57,7 +57,7 @@ claimed win passed both checkers.
 | [`guided`](guided/initiative.md) | `beat-provari` | closed 2026-12-08: learned guide by default; the one-thread gap moves to `solo` ([report22a](guided/report22a.md)) |
 | [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | closed 2026-12-08: all cores by default, goal score 0.245x on 8 cores ([report3](parallel/report3.md)) |
 | [`solo`](solo/initiative.md) | `beat-provari` | closed 2026-12-09: **`beat-provari` met**, one thread 0.979x, re-read 0.986x ([report5](solo/report5.md)) |
-| [`tune`](tune/initiative.md) | one-thread margin, before `proof-db` | open 2026-12-09: `EF_B` 5 → 8 adopted, one thread 0.738x ([report2](tune/report2.md)); T4 closure next |
+| [`tune`](tune/initiative.md) | one-thread margin, before `proof-db` | open 2026-12-09: `EF_B` 5 → 8 adopted, one thread 0.738x ([report2](tune/report2.md)); T4 closure planned ([plan3](tune/plan3.md)) |
 | [`speed`](speed/initiative.md) | one-thread margin, goal score | open 2026-12-09: cheaper nodes, same search; plan 1, the profile-guided build, adopted: one thread 0.887x ([report1](speed/report1.md)) |
 
 ## Milestone map
