@@ -33,7 +33,7 @@ compose; the headline ~0.82–0.87 from 0.986. Only V1 is measured.
 All rows: cap 10 s, 192 MB, one host and session, band split
 (`decompose.py`), A/A before every keep A/B (audit 11 W1).
 
-1. **Same search.** Every adopted lever keeps `tree-v1` 48/48 and `.pvr`
+1. **Same search.** Every adopted lever keeps `tree-v2` 48/48 and `.pvr`
    bytes; every claim accepted by `470MI check` and `provari check`.
 2. **Single-thread score.** `goal-v1` strong vs `m1t`, defaults with
    `--threads 1`: below the same session's reading of the program before
@@ -73,7 +73,7 @@ in a `wishlistN.md`, `M7`); x86-specific tuning.
 | Profiles are per CPU family; owner hosts may be x86 | one profile per family; a family without one builds plain and says so |
 | Training on bench cells biases the headline | training cells come from outside every set |
 | ~1–3% levers (V2, V4) under the VM's noise | A/A first, band bars, 20 repeats on the long band |
-| A "neutral" change moves the tree | `tree-v1` and `.pvr` bytes gate every lever |
+| A "neutral" change moves the tree | `tree-v2` and `.pvr` bytes gate every lever |
 
 ## History
 

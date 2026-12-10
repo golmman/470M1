@@ -81,11 +81,11 @@ re-reads the lines it compares against first
 
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |
-| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults: all cores (8 here) | `<= 0.5` | 0.2065 | 24/24 vs 24/24 | speed plan1 (8-core VM) |
-| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults, `--threads 1` | `< 1.0` | 0.8866 | 20/20 vs 20/20 | speed plan1 (8-core VM) |
+| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults: all cores (8 here) | `<= 0.5` | 0.1908 | 24/24 vs 24/24 | tune plan2 (8-core VM) |
+| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults, `--threads 1` | `< 1.0` | 0.7380 | 20/20 vs 20/20 | tune plan2 (8-core VM) |
 | `guided` step | model, 1 thread (`matched-v1`) | defaults, `--threads 1` | `< 1.0` | 1.0374 | 20/20 vs 20/20 | parallel plan2 (4-core VM) |
 | held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 0.9881 | 5/5 | guided plan20 (macOS VM) |
-| guard | hand, 1 thread | `--guide hand --threads 1` | `<= 1.05` | 0.8024 | 3/3 vs 3/3 | speed plan1 (8-core VM) |
+| guard | hand, 1 thread | `--guide hand --threads 1` | `<= 1.05` | 0.9205 | 3/3 vs 3/3 | tune plan2 (8-core VM) |
 
 ### Provari ladder (`G12`)
 
@@ -501,6 +501,9 @@ belong in its footnote or in the plan's `measurements/planN/README.md`.
 | speed plan1 | 2026-12-09 | `best-v1` | `strong-best-v1` (24) | 1 (ours 8) | 3-4-5 | 10 s | 24/24 | **0.2065** |
 | speed plan1 | 2026-12-09 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 20/20 | **0.8866** |
 | speed plan1 | 2026-12-09 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **0.8024** |
+| tune plan2 | 2026-12-10 | `best-v1` | `strong-best-v1` (24) | 1 (ours 8) | 3-4-5 | 10 s | 24/24 | **0.1908** |
+| tune plan2 | 2026-12-10 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 20/20 | **0.7380** |
+| tune plan2 | 2026-12-10 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **0.9205** |
 
 Foundation plan1 footnote. **Row A (`matched-v1`)**: reference `--guide model`,
 one thread, no tablebases; candidate `--guide hand`, same cap and memory;
@@ -1040,6 +1043,25 @@ cell); `18985` 0.1559 with no run in its threaded tail, 0.2090 over the
 other 23. Claims accepted by both checkers in every row (52 ours, 52
 provari's). See `plans/speed/report1.md` and
 `plans/speed/measurements/plan1/`.
+
+Tune plan2 footnote. **`EF_B` 5 → 8, a new search** (`tree-v2`). Same
+8-core VM and container as speed plan1 (`930c8996c999`); candidate `ef` =
+`make release` with `EF_B` 8 and a re-trained `pgo/aarch64.profdata`
+(`146acf88…`), sha256 `225d68bc…c33631f`; `tree-v1` 0/48, `tree-v2` 48/48.
+**`goal-v1` strong, `taskset -c 1`, `--candidate-threads 1`, 3 repeats:**
+**0.7380** (factors 0.6047 / 0.8953 / 0.7853 / 0.7127 / 0.9107 / 0.3752 /
+0.7532 / 0.8236 / 0.8043 / 0.7572 / 0.9557 / 0.6103 / 0.587 / 0.8555 /
+1.0882 / 0.6335 / 0.881 / 0.8117 / 0.8865 / 0.4583; short 0.5757 (7),
+long 0.8414 (11) = node ratio 0.8764 × time per node 0.9622), held-out
+0.8452 (5/5); guard **0.9205** (`core` 0.8941, `easy-win` 1.0291,
+`deep-win` 0.8476). **`best-v1` strong, 5 repeats, unpinned, effective 8
+threads:** **0.1908** over 24 (factors 0.1263 / 0.1366 / 0.1252 / 0.3248 /
+0.2184 / 0.1707 / 0.1497 / 0.244 / 0.1882 / 0.1367 / 0.1477 / 0.1464 /
+0.1243 / 0.2424 / 0.4265 / 0.1383 / 0.2071 / 0.1614 / 0.1983 / 0.2219 /
+0.1636 / 0.2086 / 0.3577 / 0.3179; no unstable cell); `18985` 0.1366,
+0.1936 over the other 23; held-out 0.2218 (5/5). Claims accepted by both
+checkers in every row (57 ours, 57 provari's); stress 87/87. See
+`plans/tune/report2.md` and `plans/tune/measurements/plan2/`.
 
 ## Pins
 

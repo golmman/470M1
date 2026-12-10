@@ -1,0 +1,174 @@
+{
+  "family": "aarch64",
+  "date": "2026-12-09T23:25:59+00:00",
+  "source": {
+    "rev": "worktree",
+    "commit": "8e5134c9e9a85deb07589d9b429a93dfc49c092a",
+    "dirty": 8
+  },
+  "rustc": [
+    "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "binary: rustc",
+    "commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a",
+    "commit-date: 2026-11-09",
+    "host: aarch64-unknown-linux-gnu",
+    "release: 1.100.0",
+    "LLVM version: 23.1.5"
+  ],
+  "llvm_profdata": {
+    "path": "/opt/rustup/toolchains/stable-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/bin/llvm-profdata",
+    "version": "23.1.5"
+  },
+  "train": {
+    "path": "/workspace/470M1/pgo/train.json",
+    "sha256": "c110f8445d3e366005d7ec4483afc29ffe830642705baf73b8ff1160407de952"
+  },
+  "gen": {
+    "bin": "/tmp/470M1-bins/pgo-gen-aarch64/470MI",
+    "binary_sha256": "e36ee86b0346afd4ab42646c7e410ab79d02a1e814b1d7f19b9357f60be503cf",
+    "build_binary_sha256": "e36ee86b0346afd4ab42646c7e410ab79d02a1e814b1d7f19b9357f60be503cf"
+  },
+  "runs": [
+    {
+      "id": "2a0443d446ee",
+      "args": [
+        "--threads",
+        "1"
+      ],
+      "pid": 54268,
+      "exit": 0,
+      "found": false,
+      "nodes": 4102144,
+      "ms": 10007,
+      "profraw": "54268.profraw",
+      "profraw_exists": true
+    },
+    {
+      "id": "dd28b23a52e8",
+      "args": [
+        "--threads",
+        "1"
+      ],
+      "pid": 54281,
+      "exit": 0,
+      "found": false,
+      "nodes": 3919872,
+      "ms": 10000,
+      "profraw": "54281.profraw",
+      "profraw_exists": true
+    },
+    {
+      "id": "ac6ebb9faf3c",
+      "args": [
+        "--threads",
+        "1"
+      ],
+      "pid": 54282,
+      "exit": 0,
+      "found": false,
+      "nodes": 4103168,
+      "ms": 10002,
+      "profraw": "54282.profraw",
+      "profraw_exists": true
+    },
+    {
+      "id": "ebb49629fe77",
+      "args": [
+        "--threads",
+        "1"
+      ],
+      "pid": 54294,
+      "exit": 0,
+      "found": false,
+      "nodes": 4024320,
+      "ms": 10000,
+      "profraw": "54294.profraw",
+      "profraw_exists": true
+    },
+    {
+      "id": "bcc5c3ebe435",
+      "args": [
+        "--threads",
+        "1"
+      ],
+      "pid": 54307,
+      "exit": 0,
+      "found": false,
+      "nodes": 4567040,
+      "ms": 10000,
+      "profraw": "54307.profraw",
+      "profraw_exists": true
+    },
+    {
+      "id": "d5e2011583d9",
+      "args": [
+        "--threads",
+        "1"
+      ],
+      "pid": 54308,
+      "exit": 0,
+      "found": false,
+      "nodes": 4048896,
+      "ms": 10001,
+      "profraw": "54308.profraw",
+      "profraw_exists": true
+    },
+    {
+      "id": "2a0443d446ee",
+      "args": [
+        "--guide",
+        "hand",
+        "--threads",
+        "1"
+      ],
+      "pid": 54317,
+      "exit": 0,
+      "found": false,
+      "nodes": 7708672,
+      "ms": 10001,
+      "profraw": "54317.profraw",
+      "profraw_exists": true
+    },
+    {
+      "id": "dd28b23a52e8",
+      "args": [
+        "--guide",
+        "hand",
+        "--threads",
+        "1"
+      ],
+      "pid": 54329,
+      "exit": 0,
+      "found": false,
+      "nodes": 7137280,
+      "ms": 10002,
+      "profraw": "54329.profraw",
+      "profraw_exists": true
+    },
+    {
+      "id": "ac6ebb9faf3c",
+      "args": [],
+      "pid": 54330,
+      "exit": 0,
+      "found": false,
+      "nodes": 1884073,
+      "ms": 10033,
+      "profraw": "54330.profraw",
+      "profraw_exists": true
+    },
+    {
+      "id": "ebb49629fe77",
+      "args": [],
+      "pid": 54351,
+      "exit": 0,
+      "found": false,
+      "nodes": 1798225,
+      "ms": 10018,
+      "profraw": "54351.profraw",
+      "profraw_exists": true
+    }
+  ],
+  "profraw_files": 10,
+  "profdata_sha256": "3e01e9ac69b7be66b20a631ae4db6263ebb32da55f9d2031ad1f4a820ea43a3a",
+  "profdata_bytes": 1198312
+}

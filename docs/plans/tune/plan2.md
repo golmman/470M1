@@ -2,7 +2,7 @@
 
 **Item:** T2 ([initiative](initiative.md)), report 1 next step 1
 ([report1](report1.md)). **Session:** plan 2026-12-09, HEAD `46d39ff`.
-**Status:** drafted. **Report:** `report2.md`; evidence in `measurements/plan2/`.
+**Status:** executed; `EF_B` 8 adopted after 16 failed gate 6 ([report2](report2.md)). **Report:** `report2.md`; evidence in `measurements/plan2/`.
 
 ## Goal
 

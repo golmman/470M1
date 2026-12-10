@@ -1,0 +1,103 @@
+--- diff --stat ---
+ bench/README.md                         |   3 +-
+ bench/test_tools.py                     | 168 +++++++++++++++++++++++++++++++-
+ crates/atomic-470m1/src/dfpn/numbers.rs |  32 +++++-
+ crates/atomic-470m1/src/dfpn/tests.rs   |   4 +-
+ docs/plans/speed/initiative.md          |   4 +-
+ pgo/aarch64.json                        |  88 ++++++++---------
+ pgo/aarch64.profdata                    | Bin 1198312 -> 1198312 bytes
+ tests/logging.rs                        |   3 +-
+ 8 files changed, 248 insertions(+), 54 deletions(-)
+
+--- diff -- crates src tests ---
+diff --git a/crates/atomic-470m1/src/dfpn/numbers.rs b/crates/atomic-470m1/src/dfpn/numbers.rs
+index 23477e4..ba33288 100644
+--- a/crates/atomic-470m1/src/dfpn/numbers.rs
++++ b/crates/atomic-470m1/src/dfpn/numbers.rs
+@@ -29,9 +29,11 @@ pub(super) const UNLIKELY: u32 = 2;
+ pub(super) const ANY_LINE: u32 = u32::MAX;
+ 
+ /// EF-PN's parameters: how much a parent's evaluation weighs on its new
+-/// children's starting numbers.
++/// children's starting numbers. `EF_A`, like the other constants here, is
++/// provari's; `EF_B` was fitted to our tree by the `tune` initiative
++/// (provari's is 5).
+ const EF_A: u32 = 10;
+-const EF_B: u32 = 5;
++const EF_B: u32 = 8;
+ /// How steeply a model's chance scales the starting numbers: by 10^MAGNITUDE
+ /// for each unit of its logit, down for proof numbers and up for disproof
+ /// numbers.
+@@ -343,3 +345,29 @@ pub(super) fn crowd(deciding: u32, busy: u16) -> u32 {
+ pub(super) fn busy_slot(hash: u64) -> usize {
+     (hash >> (64 - super::together::BUSY_BITS)) as usize
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn ef_b_weighs_a_fresh_attacker_proof_number_at_an_even_step() {
++        let mut children = [Child {
++            m: Move::default(),
++            hash: 0,
++            counter: 0,
++            value: Value::open(Numbers {
++                proof: 4,
++                disproof: 3,
++            }),
++            exploded: false,
++            winning: false,
++            score: 0,
++            simulated: false,
++            fresh: true,
++            group: false,
++        }];
++        scale(&mut children, true, Some(1.0));
++        assert_eq!(children[0].value.numbers.proof, 4 * (1 + EF_B));
++    }
++}
+diff --git a/crates/atomic-470m1/src/dfpn/tests.rs b/crates/atomic-470m1/src/dfpn/tests.rs
+index 2ec761b..b304480 100644
+--- a/crates/atomic-470m1/src/dfpn/tests.rs
++++ b/crates/atomic-470m1/src/dfpn/tests.rs
+@@ -104,7 +104,7 @@ fn seed_zero_keeps_the_core_tree_unchanged() {
+     // change cannot slip through unnoticed.
+     assert_eq!(
+         core_counters(0, Some(100_000)),
+-        (None, 100_005, 1_181_957, 58_248, Some((371, 26_198)))
++        (None, 100_008, 1_172_228, 55_607, Some((383, 30_173)))
+     );
+ }
+ 
+@@ -371,7 +371,7 @@ fn one_thread_repeats_exactly() {
+     // The hard rule: `try_with_threads(1)` is `try_new`, counters and all.
+     assert_eq!(
+         core_thread_counters(1, Some(100_000)),
+-        (None, 100_005, 1_181_957, 58_248, Some((371, 26_198)))
++        (None, 100_008, 1_172_228, 55_607, Some((383, 30_173)))
+     );
+ }
+ 
+diff --git a/tests/logging.rs b/tests/logging.rs
+index 3fb175b..699bdaa 100644
+--- a/tests/logging.rs
++++ b/tests/logging.rs
+@@ -7,6 +7,7 @@ use std::process::{Command, Output};
+ const CORE: &str = "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1";
+ const EASY: &str = "rnbq1b1r/pp1p1kpp/2p1pp1n/8/3PP1P1/2N2N2/PPP2P1P/R1BQKB1R w KQ - 0 1";
+ const DEEP: &str = "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1";
++const START: &str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+ const MATE1: &str = "6rk/8/8/8/8/8/8/6QK w - - 0 1";
+ 
+ fn run(args: &[&str]) -> Output {
+@@ -142,7 +143,7 @@ fn info_prints_one_summary_and_debug_adds_lines() {
+ fn progress_is_on_stderr_and_json_stdout_is_one_line() {
+     let output = run(&[
+         "prove",
+-        DEEP,
++        START,
+         "--guide",
+         "hand",
+         "--seconds",

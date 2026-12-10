@@ -29,9 +29,11 @@ pub(super) const UNLIKELY: u32 = 2;
 pub(super) const ANY_LINE: u32 = u32::MAX;
 
 /// EF-PN's parameters: how much a parent's evaluation weighs on its new
-/// children's starting numbers.
+/// children's starting numbers. `EF_A`, like the other constants here, is
+/// provari's; `EF_B` was fitted to our tree by the `tune` initiative
+/// (provari's is 5).
 const EF_A: u32 = 10;
-const EF_B: u32 = 5;
+const EF_B: u32 = 8;
 /// How steeply a model's chance scales the starting numbers: by 10^MAGNITUDE
 /// for each unit of its logit, down for proof numbers and up for disproof
 /// numbers.
@@ -342,4 +344,30 @@ pub(super) fn crowd(deciding: u32, busy: u16) -> u32 {
 /// A position's slot among the threads' marks (`Store::busy`).
 pub(super) fn busy_slot(hash: u64) -> usize {
     (hash >> (64 - super::together::BUSY_BITS)) as usize
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn ef_b_weighs_a_fresh_attacker_proof_number_at_an_even_step() {
+        let mut children = [Child {
+            m: Move::default(),
+            hash: 0,
+            counter: 0,
+            value: Value::open(Numbers {
+                proof: 4,
+                disproof: 3,
+            }),
+            exploded: false,
+            winning: false,
+            score: 0,
+            simulated: false,
+            fresh: true,
+            group: false,
+        }];
+        scale(&mut children, true, Some(1.0));
+        assert_eq!(children[0].value.numbers.proof, 4 * (1 + EF_B));
+    }
 }

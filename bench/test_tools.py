@@ -1,6 +1,6 @@
 """Tests for the reusable measurement tools (runs, ab, identity, census,
-decompose, divergence). Stub binaries are small Python scripts; no
-oracle, data, network or real 470MI build is needed.
+decompose, divergence, sweep, sweep_score). Stub binaries are small
+Python scripts; no oracle, data, network or real 470MI build is needed.
 
 Run by `make test`: `python3 -m unittest discover -s bench -p 'test_*.py'`.
 """
@@ -29,9 +29,11 @@ import run_bench  # noqa: E402
 import runs  # noqa: E402
 import stress  # noqa: E402
 import sweep  # noqa: E402
+import sweep_score  # noqa: E402
 
 PLAN19 = HERE.parent / "docs/plans/guided/measurements/plan19"
 PLAN20 = HERE.parent / "docs/plans/guided/measurements/plan20"
+TUNE_PLAN1 = HERE.parent / "docs/plans/tune/measurements/plan1"
 PAR_PLAN3 = HERE.parent / "docs/plans/parallel/measurements/plan3"
 
 PROVE_STUB = """#!{py}
@@ -1537,3 +1539,165 @@ class SweepTests(unittest.TestCase):
             self.assertEqual(scaled["child_evals"],
                              2 * plain["child_evals"])
             self.assertNotIn("STUB_SCALE", os.environ)
+
+
+TUNE_PLAN1_GROUPS = {
+    g: [c["id"] for c in json.loads(
+        (TUNE_PLAN1 / "cells" / f"{g}.json").read_text())["cells"]]
+    for g in ("S", "U")
+}
+
+
+class SweepScoreTests(unittest.TestCase):
+    """sweep_score.py: plan 1's real sweeps reproduce verdict.json, plus
+    synthetic results.json cases (lost, dropped, wall retry, groups)."""
+
+    def _check_arms(self, got, want_arms):
+        self.assertEqual(set(got["arms"]), set(want_arms))
+        for arm, want in want_arms.items():
+            a = got["arms"][arm]
+            self.assertEqual(a["env"], want["env"])
+            self.assertAlmostEqual(a["score"], want["score"], places=12)
+            self.assertEqual(a["n"], want["n"])
+            for g in ("S", "U"):
+                self.assertAlmostEqual(a["groups"][g]["score"], want[g],
+                                       places=12)
+                self.assertEqual(a["groups"][g]["n"], want[f"n_{g}"])
+            self.assertAlmostEqual(a["short"], want["short"], places=12)
+            self.assertEqual(a["n_short"], want["n_short"])
+            self.assertEqual(a["lost_cells"], want["lost_cells"])
+            self.assertEqual(a["lost_short_cells"], want["lost_short_cells"])
+            self.assertEqual(a["better"], want["better"])
+            self.assertEqual(a["worse"], want["worse"])
+            self.assertEqual(set(a["r"]), set(want["r"]))
+            for pair, r in want["r"].items():
+                self.assertAlmostEqual(a["r"][pair], r, places=12)
+
+    def test_plan1_selection_matches_verdict(self):
+        verdict = json.loads((TUNE_PLAN1 / "verdict.json").read_text())
+        got = sweep_score.score(str(TUNE_PLAN1 / "selection"),
+                                groups=TUNE_PLAN1_GROUPS)
+        self._check_arms(got, verdict["selection"]["arms"])
+        gate6 = verdict["selection"]["gate6"]
+        self.assertEqual(got["validity"]["long_pairs"], gate6["long_pairs"])
+        self.assertEqual(got["validity"]["long_pairs_dropped"],
+                         gate6["long_pairs_dropped"])
+
+    def test_plan1_confirmation_matches_verdict(self):
+        verdict = json.loads((TUNE_PLAN1 / "verdict.json").read_text())
+        got = sweep_score.score(str(TUNE_PLAN1 / "confirmation"),
+                                long_from=str(TUNE_PLAN1 / "selection"),
+                                groups=TUNE_PLAN1_GROUPS)
+        self._check_arms(got, verdict["confirmation"]["arms"])
+        gate6 = verdict["confirmation"]["gate6"]
+        self.assertEqual(got["validity"]["long_pairs"], gate6["long_pairs"])
+        self.assertEqual(got["validity"]["long_pairs_dropped"],
+                         gate6["long_pairs_dropped"])
+
+    def _write_synthetic(self, tmp):
+        """A sweep dir: long cell L, short cell Sh, cell X absent from the
+        --long-from base; arm 'armA' loses L:2, retries a wall on Sh:1,
+        and the pair (L, 3) is dropped."""
+        longref = Path(tmp) / "longref"
+        swept = Path(tmp) / "swept"
+        longref.mkdir()
+        swept.mkdir()
+        base_row = {"arm": "base", "mate": 3, "expansions": 5,
+                    "stop": "found", "attempt": 1}
+        longref_rows = [
+            {**base_row, "cell": "L", "seed": 1, "nodes": 1000,
+             "child_evals": 5_000_000},
+            {**base_row, "cell": "Sh", "seed": 1, "nodes": 500,
+             "child_evals": 100},
+        ]
+        (longref / "results.json").write_text(json.dumps(
+            {"runs": longref_rows, "dropped": [], "cells": [], "seeds": [1],
+             "arms": {}}))
+        rows = []
+        for cell, evals, nodes in (("L", 5_000_000, 1000),
+                                   ("Sh", 100, 500), ("X", 50, 200)):
+            for seed, (ce, n) in enumerate(
+                    ((evals, nodes), (evals + 1_000_000, int(nodes * 1.2))),
+                    start=1):
+                rows.append({**base_row, "cell": cell, "seed": seed,
+                             "nodes": n, "child_evals": ce})
+        rows.append({**base_row, "cell": "L", "seed": 3, "nodes": 900,
+                     "child_evals": 4_500_000, "stop": "wall",
+                     "excluded": True, "alone": False})
+        # Arm rows: L:1 found 0.8x, L:2 lost, L:3 excluded (pair dropped),
+        # Sh:1 wall then found 0.8x, Sh:2 1.2x, X:1 0.5x, X:2 1.375x.
+        arm = {"arm": "armA", "mate": 3, "expansions": 5}
+        rows += [
+            {**arm, "cell": "L", "seed": 1, "nodes": 800,
+             "child_evals": 4_000_000, "stop": "found", "attempt": 1},
+            {**arm, "cell": "L", "seed": 2, "stop": "lost", "attempt": 1},
+            {**arm, "cell": "L", "seed": 3, "stop": "wall", "attempt": 1,
+             "excluded": True, "alone": False},
+            {**arm, "cell": "Sh", "seed": 1, "stop": "wall", "attempt": 1,
+             "excluded": True, "alone": False},
+            {**arm, "cell": "Sh", "seed": 1, "nodes": 400,
+             "child_evals": 80, "stop": "found", "attempt": 2,
+             "alone": True},
+            {**arm, "cell": "Sh", "seed": 2, "nodes": 720,
+             "child_evals": 240, "stop": "found", "attempt": 1},
+            {**arm, "cell": "X", "seed": 1, "nodes": 100,
+             "child_evals": 25, "stop": "found", "attempt": 1},
+            {**arm, "cell": "X", "seed": 2, "nodes": 330,
+             "child_evals": 66, "stop": "found", "attempt": 1},
+        ]
+        (swept / "results.json").write_text(json.dumps({
+            "runs": rows,
+            "dropped": [{"cell": "L", "seed": 3,
+                         "reason": "wall-twice (arm armA)"}],
+            "cells": [{"id": c} for c in ("L", "Sh", "X")],
+            "seeds": [1, 2, 3],
+            "arms": {"armA": {"TUNE_X": "1"}},
+        }))
+        return swept, longref
+
+    def test_synthetic_lost_dropped_wall_and_unknown_length(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            swept, longref = self._write_synthetic(tmp)
+            got = sweep_score.score(str(swept), long_from=str(longref))
+            a = got["arms"]["armA"]
+            self.assertEqual(got["long_cells"]["all"], ["L"])
+            self.assertEqual(got["unknown_length"], ["X"])
+            self.assertEqual(got["validity"]["long_pairs"], 3)
+            self.assertEqual(got["validity"]["long_pairs_dropped"], 1)
+            self.assertEqual(got["validity"]["dropped"], [["L", 3]])
+            # Long r's: 800/1000 = 0.8 and lost = 3.0.
+            self.assertAlmostEqual(a["score"], 1.5491933384829668,
+                                   places=12)
+            self.assertEqual(a["n"], 2)
+            self.assertEqual(a["lost_runs"], {"long": 1, "short": 0})
+            self.assertEqual(a["lost_cells"], ["L"])
+            self.assertEqual(a["lost_short_cells"], [])
+            self.assertEqual(a["better"], 1)
+            self.assertEqual(a["worse"], 1)
+            # Short r's: Sh 0.8 (attempt 2 counted) and 1.2, X 0.5 and
+            # 330/240 = 1.375.
+            self.assertAlmostEqual(a["short"], 0.9013344775740003,
+                                   places=12)
+            self.assertEqual(a["n_short"], 4)
+            self.assertAlmostEqual(a["r"]["Sh:1"], 0.8, places=12)
+            self.assertAlmostEqual(a["r"]["X:2"], 1.375, places=12)
+
+    def test_cell_in_no_group_exits_2(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            swept, _ = self._write_synthetic(tmp)
+            group = Path(tmp) / "g.json"
+            group.write_text(json.dumps({"cells": [{"id": "L"},
+                                                   {"id": "Sh"}]}))
+            rc = sweep_score.main([str(swept), "--group", f"G={group}"])
+            self.assertEqual(rc, 2)
+
+    def test_main_writes_out_json(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            swept, longref = self._write_synthetic(tmp)
+            out = Path(tmp) / "score.json"
+            rc = sweep_score.main([str(swept), "--long-from", str(longref),
+                                   "--out", str(out)])
+            self.assertEqual(rc, 0)
+            got = json.loads(out.read_text())
+            self.assertAlmostEqual(got["arms"]["armA"]["score"],
+                                   1.5491933384829668, places=12)

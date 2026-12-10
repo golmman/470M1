@@ -1,0 +1,25 @@
+{
+  "name": "ef",
+  "date": "2026-12-10T08:07:02+00:00",
+  "source": {
+    "rev": "worktree",
+    "commit": "8e5134c9e9a85deb07589d9b429a93dfc49c092a",
+    "dirty": 10
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": "-Cprofile-use=/workspace/470M1/pgo/aarch64.profdata",
+  "pgo": {
+    "mode": "use",
+    "path": "/workspace/470M1/pgo/aarch64.profdata",
+    "sha256": "146acf88ce31c07c6c004066978c0e1ee858639e3e0fc8f34870e067bb41da38"
+  },
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "225d68bca22c05480c6078776f278f5e9c334b0ad1dd783f9e356adcfc33631f",
+  "binary_bytes": 73764008,
+  "build_seconds": 19
+}

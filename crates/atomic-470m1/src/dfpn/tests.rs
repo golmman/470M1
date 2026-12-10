@@ -104,7 +104,7 @@ fn seed_zero_keeps_the_core_tree_unchanged() {
     // change cannot slip through unnoticed.
     assert_eq!(
         core_counters(0, Some(100_000)),
-        (None, 100_005, 1_181_957, 58_248, Some((371, 26_198)))
+        (None, 100_008, 1_172_228, 55_607, Some((383, 30_173)))
     );
 }
 
@@ -371,7 +371,7 @@ fn one_thread_repeats_exactly() {
     // The hard rule: `try_with_threads(1)` is `try_new`, counters and all.
     assert_eq!(
         core_thread_counters(1, Some(100_000)),
-        (None, 100_005, 1_181_957, 58_248, Some((371, 26_198)))
+        (None, 100_008, 1_172_228, 55_607, Some((383, 30_173)))
     );
 }
 

@@ -7,6 +7,7 @@ use std::process::{Command, Output};
 const CORE: &str = "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1";
 const EASY: &str = "rnbq1b1r/pp1p1kpp/2p1pp1n/8/3PP1P1/2N2N2/PPP2P1P/R1BQKB1R w KQ - 0 1";
 const DEEP: &str = "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1";
+const START: &str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const MATE1: &str = "6rk/8/8/8/8/8/8/6QK w - - 0 1";
 
 fn run(args: &[&str]) -> Output {
@@ -142,7 +143,7 @@ fn info_prints_one_summary_and_debug_adds_lines() {
 fn progress_is_on_stderr_and_json_stdout_is_one_line() {
     let output = run(&[
         "prove",
-        DEEP,
+        START,
         "--guide",
         "hand",
         "--seconds",

@@ -16,13 +16,14 @@ pinned `high200` file, the pre-registered sets and the driver.
 | `runs.py` | shared helpers: one `prove` run with rusage, `line`, cell spec resolution |
 | `ab.py` | diagnostic A/B of binaries over cells (keep-rule A/Bs stay `run_bench.py --baseline-bin`); a side naming no `--threads` runs `--threads 1`; `--cpu` is a taskset list (default `1`) |
 | `identity.py` | same-tree checks at `--threads 1`: `--expect` a golden, `--repeat` a cell; `--cpu` is a taskset list (default `1`) |
-| `golden/` | recorded trees (`tree-v1.json` = plan20 gate4 `got`, 48 searches) |
+| `golden/` | recorded trees (`tree-v2.json` = tune plan 2's `identity.py --write` on `ef` (EF_B 16), 48 searches; `tree-v1.json` = plan20 gate4 `got`, kept as history) |
 | `census.py` | node census of a booked row (longer/wider class excess) |
 | `decompose.py` | splits a booked row's wall factor into tree size and per-node time, by position band (`run_bench.py` writes the same split into each two-sided row's summary) |
 | `divergence.py` | where two proofs of a cell first disagree; `--prove` reruns at `--threads 1` |
 | `profile.py` | cost by source-file area: `record` (perf cpu-clock), `callgrind` (exact Ir), `report` (us/node per area, side and cell against a plain row); each run also tallies per chosen `files` |
 | `stress.py` | threaded stress claims: every repeat's `.pvr` through both checkers; `--threads` absent measures the defaults |
 | `sweep.py` | counter sweeps over (cell, seed): base first at `--budget-max`, then each `--arm NAME VAR=VALUE...` (env per run) at `budget-factor` × base evals, in parallel over `--cpus` sized by the cgroup memory; wall stops rerun alone, a second drops the pair; writes `results.json` + `ratios.md`, books nothing |
+| `sweep_score.py` | per-arm geomean of arm/base nodes over the long pairs of a `sweep.py` dir (long set from `--long-from`'s base), per `--group` and short, lost runs and cells, drops; JSON, no verdict (tune plan 2) |
 | `test_tools.py` | stub-binary unit tests for the tools (no oracle, data or network) |
 | `../scripts/build_bin.sh` | `git archive`/worktree build into `$BINS/NAME` with `build.json` and `build.log`; `PGO_GENERATE=DIR`/`PGO_USE=FILE` set `-Cprofile-generate`/`-Cprofile-use` (mutually exclusive, refuse a caller `RUSTFLAGS`) |
 | `../scripts/pgo_train.sh` | `pgo_train.sh FAMILY REV`: instrumented build, `train.json` runs (one `.profraw` per process), rustup `llvm-profdata` merge into `../pgo/FAMILY.profdata` + `.json` |

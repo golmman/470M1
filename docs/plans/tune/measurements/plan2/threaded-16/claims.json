@@ -1,0 +1,357 @@
+{
+  "reference": [],
+  "candidate": [
+    {
+      "id": "18985b7b1ff9",
+      "run": {
+        "wall_s": 0.2661,
+        "returncode": 0,
+        "found": true,
+        "mate": 21,
+        "nodes": 825551,
+        "child_evals": 9142805,
+        "expansions": 633260,
+        "ms": 170,
+        "config_threads": 8,
+        "error": null,
+        "command": [
+          "/tmp/470M1-bins/ef/470MI",
+          "prove",
+          "rnbqk1nr/p2pp2p/2p3p1/1p2Pp2/3P4/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--proofs",
+          "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/18985b7b1ff9.pvr"
+        ]
+      },
+      "proof": "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/18985b7b1ff9.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    },
+    {
+      "id": "1eb80b92f92c",
+      "run": {
+        "wall_s": 0.0139,
+        "returncode": 0,
+        "found": true,
+        "mate": 14,
+        "nodes": 18897,
+        "child_evals": 208824,
+        "expansions": 11316,
+        "ms": 6,
+        "config_threads": 8,
+        "error": null,
+        "command": [
+          "/tmp/470M1-bins/ef/470MI",
+          "prove",
+          "rnbq1b1r/pp1p1kpp/2p1pp1n/8/3PP1P1/2N2N2/PPP2P1P/R1BQKB1R w KQ - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--proofs",
+          "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/1eb80b92f92c.pvr"
+        ]
+      },
+      "proof": "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/1eb80b92f92c.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    },
+    {
+      "id": "62e7209914b8",
+      "run": {
+        "wall_s": 0.3185,
+        "returncode": 0,
+        "found": true,
+        "mate": 20,
+        "nodes": 891287,
+        "child_evals": 11137736,
+        "expansions": 594090,
+        "ms": 198,
+        "config_threads": 8,
+        "error": null,
+        "command": [
+          "/tmp/470M1-bins/ef/470MI",
+          "prove",
+          "r1b1kbnr/pppp2pp/n4q2/4ppN1/1P1P4/8/P1P1PPPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--proofs",
+          "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/62e7209914b8.pvr"
+        ]
+      },
+      "proof": "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/62e7209914b8.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    },
+    {
+      "id": "69b38a99ef0a",
+      "run": {
+        "wall_s": 0.1132,
+        "returncode": 0,
+        "found": true,
+        "mate": 22,
+        "nodes": 227698,
+        "child_evals": 2879298,
+        "expansions": 144182,
+        "ms": 53,
+        "config_threads": 8,
+        "error": null,
+        "command": [
+          "/tmp/470M1-bins/ef/470MI",
+          "prove",
+          "rnb1kbnr/pp2p1pp/2pq1p2/3p2N1/3PP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--proofs",
+          "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/69b38a99ef0a.pvr"
+        ]
+      },
+      "proof": "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/69b38a99ef0a.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    },
+    {
+      "id": "889610a7f3d7",
+      "run": {
+        "wall_s": 0.4878,
+        "returncode": 0,
+        "found": true,
+        "mate": 25,
+        "nodes": 1284585,
+        "child_evals": 14014163,
+        "expansions": 768673,
+        "ms": 273,
+        "config_threads": 8,
+        "error": null,
+        "command": [
+          "/tmp/470M1-bins/ef/470MI",
+          "prove",
+          "rnbqkbnr/pppp3p/6p1/3P1pN1/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--proofs",
+          "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/889610a7f3d7.pvr"
+        ]
+      },
+      "proof": "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/889610a7f3d7.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    },
+    {
+      "id": "9c659792e468",
+      "run": {
+        "wall_s": 2.0201,
+        "returncode": 0,
+        "found": true,
+        "mate": 27,
+        "nodes": 6443539,
+        "child_evals": 73688886,
+        "expansions": 4251580,
+        "ms": 1319,
+        "config_threads": 8,
+        "error": null,
+        "command": [
+          "/tmp/470M1-bins/ef/470MI",
+          "prove",
+          "rnb1kbnr/pppp2pp/8/3P1p2/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--proofs",
+          "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/9c659792e468.pvr"
+        ]
+      },
+      "proof": "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/9c659792e468.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    },
+    {
+      "id": "b9a7ed7eb368",
+      "run": {
+        "wall_s": 0.7548,
+        "returncode": 0,
+        "found": true,
+        "mate": 29,
+        "nodes": 2385483,
+        "child_evals": 26407585,
+        "expansions": 1675088,
+        "ms": 487,
+        "config_threads": 8,
+        "error": null,
+        "command": [
+          "/tmp/470M1-bins/ef/470MI",
+          "prove",
+          "rnbqkbnr/p1pp2pp/8/1p1P1pN1/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--proofs",
+          "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/b9a7ed7eb368.pvr"
+        ]
+      },
+      "proof": "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/b9a7ed7eb368.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    },
+    {
+      "id": "c5809c3fdba1",
+      "run": {
+        "wall_s": 0.0187,
+        "returncode": 0,
+        "found": true,
+        "mate": 13,
+        "nodes": 44346,
+        "child_evals": 689081,
+        "expansions": 35390,
+        "ms": 12,
+        "config_threads": 8,
+        "error": null,
+        "command": [
+          "/tmp/470M1-bins/ef/470MI",
+          "prove",
+          "rnb1kb1r/pp1p3p/2p1ppp1/3P4/4PB2/8/PPP2P1P/R2QKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--proofs",
+          "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/c5809c3fdba1.pvr"
+        ]
+      },
+      "proof": "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/c5809c3fdba1.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    },
+    {
+      "id": "core",
+      "run": {
+        "wall_s": 0.1283,
+        "returncode": 0,
+        "found": true,
+        "mate": 16,
+        "nodes": 323203,
+        "child_evals": 3990827,
+        "expansions": 201021,
+        "ms": 72,
+        "config_threads": 8,
+        "error": null,
+        "command": [
+          "/tmp/470M1-bins/ef/470MI",
+          "prove",
+          "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--proofs",
+          "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/core.pvr"
+        ]
+      },
+      "proof": "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/core.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    },
+    {
+      "id": "dfc0cc9f9cf8",
+      "run": {
+        "wall_s": 0.3979,
+        "returncode": 0,
+        "found": true,
+        "mate": 28,
+        "nodes": 1595698,
+        "child_evals": 21819998,
+        "expansions": 1062109,
+        "ms": 338,
+        "config_threads": 8,
+        "error": null,
+        "command": [
+          "/tmp/470M1-bins/ef/470MI",
+          "prove",
+          "rnbqkb1r/pp2p2p/2p2pp1/3P1n2/4P1P1/2N5/PPP2P1P/R1BQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--proofs",
+          "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/dfc0cc9f9cf8.pvr"
+        ]
+      },
+      "proof": "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/dfc0cc9f9cf8.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    },
+    {
+      "id": "faee216ab7f0",
+      "run": {
+        "wall_s": 0.0148,
+        "returncode": 0,
+        "found": true,
+        "mate": 13,
+        "nodes": 15074,
+        "child_evals": 162174,
+        "expansions": 9638,
+        "ms": 6,
+        "config_threads": 8,
+        "error": null,
+        "command": [
+          "/tmp/470M1-bins/ef/470MI",
+          "prove",
+          "rnbq1b1r/pppppkpp/5p1n/8/6P1/2N2N2/PPPPPP1P/R1BQKB1R w KQ - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--json",
+          "--proofs",
+          "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/faee216ab7f0.pvr"
+        ]
+      },
+      "proof": "docs/plans/tune/measurements/plan2/threaded/proofs/candidate/faee216ab7f0.pvr",
+      "ours": true,
+      "ours_exit": 0,
+      "theirs": true,
+      "theirs_exit": 0
+    }
+  ]
+}
