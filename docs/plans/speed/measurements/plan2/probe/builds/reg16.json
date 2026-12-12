@@ -1,0 +1,30 @@
+{
+  "name": "v2-reg16",
+  "date": "2026-12-12T18:13:02+00:00",
+  "source": {
+    "rev": "worktree",
+    "commit": "6136c346f2089d10800a6cfaaf72a8fc59978345",
+    "dirty": 0
+  },
+  "patches": [
+    {
+      "path": "/tmp/probe/reg16.patch",
+      "sha256": "e880f811d9dfa4cae55b936d46c707f05888fbde1d4db59bd7a0443775bc17a3"
+    }
+  ],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": "-Cprofile-use=/workspace/470M1/pgo/aarch64.profdata",
+  "pgo": {
+    "mode": "use",
+    "path": "/workspace/470M1/pgo/aarch64.profdata",
+    "sha256": "146acf88ce31c07c6c004066978c0e1ee858639e3e0fc8f34870e067bb41da38"
+  },
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "e44e7d422988103a620e1156a09fc8d27af622d43fe0fba98733cb8b7d1b4e94",
+  "binary_bytes": 73846192,
+  "build_seconds": 26
+}

@@ -1,0 +1,92 @@
+--- a/crates/atomic-470m1/src/guide/nnue/neon/layer.rs
++++ b/crates/atomic-470m1/src/guide/nnue/neon/layer.rs
+@@ -9,10 +9,11 @@
+ //! `PROVENANCE.md`.
+ 
+ use std::arch::aarch64::{
+-    int16x8_t, vadd_u16, vaddq_s16, vceqq_u32, vcombine_u16, vdup_n_u16, vdupq_n_s16, vdupq_n_u32,
++    int8x8_t, int16x8_t, vadd_u16, vaddq_s16, vaddw_s8, vceqq_u32, vcombine_u16, vdup_n_u16, vdupq_n_s16, vdupq_n_u32,
+     vget_lane_u64, vld1_s8, vld1_u16, vld1q_s16, vld1q_u8, vmaxq_s16, vminq_s16, vmovl_s8,
+     vmovn_u16, vmovn_u32, vmulq_u16, vmvnq_u32, vreinterpret_u64_u8, vreinterpretq_u16_s16,
+     vreinterpretq_u32_u8, vshrq_n_u16, vshrq_n_u32, vst1_u8, vst1_u16, vst1q_s16, vsubq_s16,
++    vsubw_s8,
+ };
+ 
+ use super::super::shared::{CHUNKS, HALF, INPUTS};
+@@ -55,6 +56,45 @@
+     }};
+ }
+ 
++/// `change_rows` with widening add and subtract: a row's eight weights are
++/// read as bytes and added to or taken from the sixteen-bit sums in one
++/// instruction, so the widening step is gone. `$registers` registers of
++/// `$lanes` values at a time, every row applied to them before they are
++/// stored, so that the values are read and written once however many rows
++/// change. Every row must lie inside `$weights`.
++macro_rules! change_rows_in_tiles_widening {
++    (
++        $lanes:expr, $registers:expr, $load:ident, $store:ident, $add:ident, $sub:ident,
++        $narrow:ident, $weights:expr, $from:expr, $to:expr, $removed:expr, $added:expr
++    ) => {{
++        const LANES: usize = $lanes;
++        const REGISTERS: usize = $registers;
++        const { assert!(HALF.is_multiple_of(LANES * REGISTERS)) };
++        let (weights, from, to) = ($weights.as_ptr(), $from.as_ptr(), $to.as_mut_ptr());
++        for tile in (0..HALF).step_by(LANES * REGISTERS) {
++            let mut sums = [$load(from.add(tile)); REGISTERS];
++            for (register, sum) in sums.iter_mut().enumerate().skip(1) {
++                *sum = $load(from.add(tile + register * LANES));
++            }
++            for &row in $removed {
++                let row = weights.add(row as usize * HALF + tile);
++                for (register, sum) in sums.iter_mut().enumerate() {
++                    *sum = $sub(*sum, $narrow(row.add(register * LANES)));
++                }
++            }
++            for &row in $added {
++                let row = weights.add(row as usize * HALF + tile);
++                for (register, sum) in sums.iter_mut().enumerate() {
++                    *sum = $add(*sum, $narrow(row.add(register * LANES)));
++                }
++            }
++            for (register, sum) in sums.iter().enumerate() {
++                $store(to.add(tile + register * LANES), *sum);
++            }
++        }
++    }};
++}
++
+ /// For each byte, how many of its even bits and of its odd bits are set.
+ static SET_COUNTS: [[u8; 2]; 256] = {
+     let mut table = [[0; 2]; 256];
+@@ -100,7 +140,18 @@
+     unsafe { vmovl_s8(vld1_s8(row)) }
+ }
+ 
+-/// `change_rows`, 64 values at a time in eight registers.
++/// Eight weights as bytes.
++///
++/// # Safety
++///
++/// The processor must have NEON, and eight bytes at `row` be readable.
++#[target_feature(enable = "neon")]
++unsafe fn bytes(row: *const i8) -> int8x8_t {
++    // SAFETY: the load reads eight bytes at `row`.
++    unsafe { vld1_s8(row) }
++}
++
++/// `change_rows`, 64 values at a time in eight registers, widening add and subtract.
+ ///
+ /// # Safety
+ ///
+@@ -117,8 +168,8 @@
+     // SAFETY: the caller keeps every row inside `weights`; the loads and
+     // stores need no alignment.
+     unsafe {
+-        change_rows_in_tiles!(
+-            8, 8, vld1q_s16, vst1q_s16, vaddq_s16, vsubq_s16, widened, weights, from, to, removed,
++        change_rows_in_tiles_widening!(
++            8, 8, vld1q_s16, vst1q_s16, vaddw_s8, vsubw_s8, bytes, weights, from, to, removed,
+             added
+         );
+     }

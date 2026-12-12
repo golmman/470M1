@@ -1,0 +1,20 @@
+--- a/crates/atomic-470m1/src/guide/nnue/neon/layer.rs
++++ b/crates/atomic-470m1/src/guide/nnue/neon/layer.rs
+@@ -100,7 +100,7 @@
+     unsafe { vmovl_s8(vld1_s8(row)) }
+ }
+ 
+-/// `change_rows`, 64 values at a time in eight registers.
++/// `change_rows`, 128 values at a time in sixteen registers.
+ ///
+ /// # Safety
+ ///
+@@ -118,7 +118,7 @@
+     // stores need no alignment.
+     unsafe {
+         change_rows_in_tiles!(
+-            8, 8, vld1q_s16, vst1q_s16, vaddq_s16, vsubq_s16, widened, weights, from, to, removed,
++            8, 16, vld1q_s16, vst1q_s16, vaddq_s16, vsubq_s16, widened, weights, from, to, removed,
+             added
+         );
+     }

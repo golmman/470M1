@@ -57,7 +57,7 @@ claimed win passed both checkers.
 | [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | closed 2026-12-08: all cores by default, goal score 0.245x on 8 cores ([report3](parallel/report3.md)) |
 | [`solo`](solo/initiative.md) | `beat-provari` | closed 2026-12-09: **`beat-provari` met**, one thread 0.979x, re-read 0.986x ([report5](solo/report5.md)) |
 | [`tune`](tune/initiative.md) | one-thread margin, before `proof-db` | closed 2026-12-10: `EF_B` 8, one thread 0.738x; audits and backlog ([report3](tune/report3.md)) |
-| [`speed`](speed/initiative.md) | one-thread margin, goal score | open 2026-12-09: cheaper nodes, same search; plan 1, the profile-guided build, adopted: one thread 0.887x ([report1](speed/report1.md)); plan 2 next after the `tune` closure |
+| [`speed`](speed/initiative.md) | one-thread margin, goal score | open 2026-12-09: cheaper nodes, same search; plan 1, the profile-guided build, adopted: one thread 0.887x ([report1](speed/report1.md)); [plan 2](speed/plan2.md) drafted 2026-12-12: a new host re-reads the lines first |
 
 ## Milestone map
 
