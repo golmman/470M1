@@ -1,0 +1,8 @@
+{
+  "provari_version": "provari 0.5.0, with its network and model built in",
+  "provari_sha256": "19816d03f5a700d029ecaa120e2d5e2bfeb6836965b30c7d20cb62ff27504fec",
+  "oracle_commit": "b87d179c01ef8eae92a8ae93e4ca8b3df924dd71",
+  "tablebase_manifest": "/tmp/470M1-oracle/tablebases/3-4-5/3-4-5.atbw.md5",
+  "tablebase_manifest_sha256": "a0c7a69bc720dae8c77a776810d2f33486c153655cebdef229e27a40fdeefc37",
+  "tablebase_files": 145
+}

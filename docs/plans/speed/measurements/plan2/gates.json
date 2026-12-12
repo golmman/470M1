@@ -1,0 +1,437 @@
+{
+  "rows": {
+    "goal-strong": {
+      "geomean": 0.8263,
+      "claimed": 17,
+      "coverage": "17/20",
+      "unstable": [
+        "1eb80b92f92c",
+        "9a8566095b1f",
+        "e026f93c8241"
+      ],
+      "censored": [],
+      "cand_found_cells": 20,
+      "ref_found_cells": 20,
+      "cells": 20,
+      "cand_threads_seen": [
+        1
+      ],
+      "cpus_seen": [
+        "4"
+      ],
+      "cand_unfound_runs": 0,
+      "max_wall_s": 9.0018,
+      "claims": 34,
+      "claims_accepted": true,
+      "counters_stable": true,
+      "bands": {
+        "short": {
+          "count": 4,
+          "W": 0.5536,
+          "N": 0.7151,
+          "P": 1.1084
+        },
+        "mid": {
+          "count": 1,
+          "W": 0.9897,
+          "N": 0.9895,
+          "P": 1.0558
+        },
+        "long": {
+          "count": 12,
+          "W": 0.9303,
+          "N": 0.878,
+          "P": 1.0695
+        },
+        "all": {
+          "count": 17,
+          "W": 0.8263,
+          "N": 0.8425,
+          "P": 1.0758
+        }
+      },
+      "factors": {
+        "1051b3d28a27": 0.6826,
+        "18985b7b1ff9": 0.9956,
+        "1afa6ba696a7": 0.8659,
+        "3f93a07c874f": 0.9897,
+        "4445f150cfad": 0.3618,
+        "4610032faa96": 0.8297,
+        "61e7a0c5244b": 0.9062,
+        "69b38a99ef0a": 0.884,
+        "889610a7f3d7": 0.8422,
+        "8ac94bdaadd9": 1.0634,
+        "ae8763570b09": 0.468,
+        "b9a7ed7eb368": 0.9294,
+        "c2bf494a61e0": 1.2366,
+        "c5809c3fdba1": 0.6686,
+        "db6a741c723f": 0.9814,
+        "dd3f89766a40": 0.8921,
+        "dfc0cc9f9cf8": 0.9889
+      }
+    },
+    "goal-held-out": {
+      "geomean": 0.9822,
+      "claimed": 4,
+      "coverage": "4/5",
+      "unstable": [
+        "faee216ab7f0"
+      ],
+      "censored": [],
+      "cand_found_cells": 5,
+      "ref_found_cells": 5,
+      "cells": 5,
+      "cand_threads_seen": [
+        1
+      ],
+      "cpus_seen": [
+        "4"
+      ],
+      "cand_unfound_runs": 0,
+      "max_wall_s": 2.1488,
+      "claims": 8,
+      "claims_accepted": true,
+      "counters_stable": true,
+      "bands": {
+        "short": {
+          "count": 1,
+          "W": 0.702,
+          "N": 0.9127,
+          "P": 0.9418
+        },
+        "mid": {
+          "count": 0,
+          "W": null,
+          "N": null,
+          "P": null
+        },
+        "long": {
+          "count": 3,
+          "W": 1.0986,
+          "N": 1.0615,
+          "P": 1.0612
+        },
+        "all": {
+          "count": 4,
+          "W": 0.9823,
+          "N": 1.0221,
+          "P": 1.03
+        }
+      },
+      "factors": {
+        "285455b84001": 0.702,
+        "62e7209914b8": 1.1497,
+        "acb4a127c8c8": 0.9591,
+        "core": 1.2025
+      }
+    },
+    "guard": {
+      "geomean": 1.1021,
+      "claimed": 3,
+      "coverage": "3/3",
+      "unstable": [],
+      "censored": [],
+      "cand_found_cells": 3,
+      "ref_found_cells": 3,
+      "cells": 3,
+      "cand_threads_seen": [
+        1
+      ],
+      "cpus_seen": [
+        "4"
+      ],
+      "cand_unfound_runs": 0,
+      "max_wall_s": 6.4505,
+      "claims": 6,
+      "claims_accepted": true,
+      "counters_stable": true,
+      "bands": {
+        "short": {
+          "count": 1,
+          "W": 1.2406,
+          "N": 1.1055,
+          "P": 1.2
+        },
+        "mid": {
+          "count": 1,
+          "W": 1.0575,
+          "N": 1.0906,
+          "P": 0.9854
+        },
+        "long": {
+          "count": 1,
+          "W": 1.0204,
+          "N": 0.9352,
+          "P": 1.0925
+        },
+        "all": {
+          "count": 3,
+          "W": 1.1021,
+          "N": 1.0408,
+          "P": 1.0891
+        }
+      },
+      "factors": {
+        "1eb80b92f92c": 1.2406,
+        "core": 1.0575,
+        "db6a741c723f": 1.0204
+      }
+    },
+    "best-strong": {
+      "geomean": 0.2377,
+      "claimed": 15,
+      "coverage": "15/24",
+      "unstable": [
+        "1eb80b92f92c",
+        "ae8763570b09",
+        "c5809c3fdba1",
+        "e026f93c8241",
+        "faee216ab7f0"
+      ],
+      "censored": [
+        "3004d09cef79",
+        "9c659792e468",
+        "ca6a718431cc",
+        "d5fc1d4aa522"
+      ],
+      "cand_found_cells": 24,
+      "ref_found_cells": 20,
+      "cells": 24,
+      "cand_threads_seen": [
+        8
+      ],
+      "cpus_seen": [
+        "0-7"
+      ],
+      "cand_unfound_runs": 0,
+      "max_wall_s": 10.0679,
+      "claims": 30,
+      "claims_accepted": true,
+      "counters_stable": false,
+      "bands": {
+        "short": {
+          "count": 2,
+          "W": 0.2632,
+          "N": 0.9721,
+          "P": 0.2829
+        },
+        "mid": {
+          "count": 1,
+          "W": 0.2489,
+          "N": 1.0939,
+          "P": 0.2315
+        },
+        "long": {
+          "count": 12,
+          "W": 0.2328,
+          "N": 1.0941,
+          "P": 0.2134
+        },
+        "all": {
+          "count": 15,
+          "W": 0.2377,
+          "N": 1.077,
+          "P": 0.2227
+        }
+      },
+      "factors": {
+        "1051b3d28a27": 0.1821,
+        "18985b7b1ff9": 0.1807,
+        "1afa6ba696a7": 0.1793,
+        "3f93a07c874f": 0.2489,
+        "4445f150cfad": 0.2125,
+        "4610032faa96": 0.3261,
+        "62e7209914b8": 0.2779,
+        "69b38a99ef0a": 0.2026,
+        "889610a7f3d7": 0.2066,
+        "8ac94bdaadd9": 0.2342,
+        "acb4a127c8c8": 0.3276,
+        "b9a7ed7eb368": 0.2124,
+        "core": 0.2978,
+        "dd3f89766a40": 0.2428,
+        "dfc0cc9f9cf8": 0.3126
+      }
+    },
+    "best-held-out": {
+      "geomean": 0.2787,
+      "claimed": 4,
+      "coverage": "4/5",
+      "unstable": [
+        "9a8566095b1f"
+      ],
+      "censored": [],
+      "cand_found_cells": 5,
+      "ref_found_cells": 5,
+      "cells": 5,
+      "cand_threads_seen": [
+        8
+      ],
+      "cpus_seen": [
+        "0-7"
+      ],
+      "cand_unfound_runs": 0,
+      "max_wall_s": 6.3998,
+      "claims": 8,
+      "claims_accepted": true,
+      "counters_stable": false,
+      "bands": {
+        "short": {
+          "count": 1,
+          "W": 0.435,
+          "N": 2.1147,
+          "P": 0.2259
+        },
+        "mid": {
+          "count": 0,
+          "W": null,
+          "N": null,
+          "P": null
+        },
+        "long": {
+          "count": 3,
+          "W": 0.2403,
+          "N": 1.1226,
+          "P": 0.2145
+        },
+        "all": {
+          "count": 4,
+          "W": 0.2787,
+          "N": 1.3152,
+          "P": 0.2173
+        }
+      },
+      "factors": {
+        "285455b84001": 0.435,
+        "61e7a0c5244b": 0.2548,
+        "c2bf494a61e0": 0.223,
+        "db6a741c723f": 0.2441
+      }
+    }
+  },
+  "gate1": {
+    "test_full": "green (rc 0)",
+    "claims": 86,
+    "claims_accepted": true,
+    "tree_v2": "48/48",
+    "max_wall_s": 10.0679,
+    "pass": true
+  },
+  "gate2": {
+    "tree_v2": "48/48",
+    "counters_stable": {
+      "goal-strong": true,
+      "goal-held-out": true,
+      "guard": true
+    },
+    "pass": true
+  },
+  "gate3": {
+    "host": "0aa5dec9aa8f",
+    "pin": "taskset -c 4 (Firestorm; cpu 0-3 are Icestorm here)",
+    "cpus_seen": {
+      "goal-strong": [
+        "4"
+      ],
+      "goal-held-out": [
+        "4"
+      ],
+      "guard": [
+        "4"
+      ],
+      "best-strong": [
+        "0-7"
+      ],
+      "best-held-out": [
+        "0-7"
+      ]
+    },
+    "threads_seen": {
+      "goal-strong": [
+        1
+      ],
+      "goal-held-out": [
+        1
+      ],
+      "guard": [
+        1
+      ],
+      "best-strong": [
+        8
+      ],
+      "best-held-out": [
+        8
+      ]
+    },
+    "pass": true
+  },
+  "gate4": {
+    "release_warnings": 0,
+    "release_profile": "pgo/aarch64.profdata",
+    "release_profile_sha256": "146acf88ce31c07c6c004066978c0e1ee858639e3e0fc8f34870e067bb41da38",
+    "calls_warnings": 0,
+    "calls_profile": "146acf88ce31c07c6c004066978c0e1ee858639e3e0fc8f34870e067bb41da38",
+    "calls_counters": {
+      "dfc0cc9f9cf8": true,
+      "1051b3d28a27": true
+    },
+    "pass": true
+  },
+  "gate5": {
+    "a_a": "not run: no candidate (step 2 named no >=2% lever)",
+    "pass": null
+  },
+  "gate6": {
+    "verdict": "V2 negative",
+    "candidate": "none: step 2 named no >=2% lever",
+    "change_rows_delta_us": {
+      "1051b3d28a27": 0.0007,
+      "dfc0cc9f9cf8": 0.0078
+    },
+    "change_rows_delta_pct_of_node": {
+      "1051b3d28a27": 0.03,
+      "dfc0cc9f9cf8": 0.33
+    },
+    "bar_pct_of_node": 2.0,
+    "calls_per_node": {
+      "1051b3d28a27": 3.033,
+      "dfc0cc9f9cf8": 2.785
+    },
+    "rows_per_call": {
+      "1051b3d28a27": 4.328,
+      "dfc0cc9f9cf8": 4.269
+    },
+    "pass": false
+  },
+  "gate7": {
+    "headline": 0.8263,
+    "headline_found": "20 vs 20",
+    "headline_coverage": "17/20",
+    "long": {
+      "count": 12,
+      "W": 0.9303,
+      "N": 0.878,
+      "P": 1.0695
+    },
+    "short": {
+      "count": 4,
+      "W": 0.5536,
+      "N": 0.7151,
+      "P": 1.1084
+    },
+    "held_out": 0.9822,
+    "held_out_delta": 0.1559,
+    "guard": 1.1021,
+    "guard_target": 1.05,
+    "goal_score": 0.2377,
+    "goal_score_coverage": "15/24",
+    "goal_score_held_out": 0.2787,
+    "goal_score_held_out_coverage": "4/5",
+    "goal_score_without_18985": 0.2424,
+    "goal_18985_factor": 0.1807,
+    "goal_found": "24 vs 20",
+    "goal_held_out_found": "5 vs 5",
+    "release_same": true,
+    "release_warnings": 0,
+    "pass": true
+  }
+}

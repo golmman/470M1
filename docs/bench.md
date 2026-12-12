@@ -75,17 +75,19 @@ plan 1 and re-read with `--threads 1` by plan 2, and the multi-thread line
 was read on the M1 aarch64 platform by plans 4, 8 and 9, re-read by
 `parallel` plan 1 and read with the all-core default by plan 2; both, and
 the guard, were re-baselined on the 8-core VM by `parallel` plan 3, while the
-`guided` step keeps the 4-core VM; a plan on another host
+`guided` step keeps the 4-core VM; both one-thread lines and the guard were
+re-baselined on the CPU-4 host by `speed` plan 2 (the host's CPU 1 is an
+efficiency core, so the pin is CPU 4); a plan on another host
 re-reads the lines it compares against first
 ([`PD19`](decisions.md#pd19--no-fixed-bench-host)).
 
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |
-| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults: all cores (8 here) | `<= 0.5` | 0.1908 | 24/24 vs 24/24 | tune plan2 (8-core VM) |
-| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults, `--threads 1` | `< 1.0` | 0.7380 | 20/20 vs 20/20 | tune plan2 (8-core VM) |
+| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults: all cores (8 here) | `<= 0.5` | 0.2377 | 24/24 vs 20/24 | speed plan2 (CPU-4 host) |
+| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults, `--threads 1` | `< 1.0` | 0.8263 | 20/20 vs 20/20 | speed plan2 (CPU-4 host) |
 | `guided` step | model, 1 thread (`matched-v1`) | defaults, `--threads 1` | `< 1.0` | 1.0374 | 20/20 vs 20/20 | parallel plan2 (4-core VM) |
 | held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 0.9881 | 5/5 | guided plan20 (macOS VM) |
-| guard | hand, 1 thread | `--guide hand --threads 1` | `<= 1.05` | 0.9205 | 3/3 vs 3/3 | tune plan2 (8-core VM) |
+| guard | hand, 1 thread | `--guide hand --threads 1` | `<= 1.05` | 1.1021 | 3/3 vs 3/3 | speed plan2 (CPU-4 host) |
 
 ### Provari ladder (`G12`)
 
@@ -504,6 +506,9 @@ belong in its footnote or in the plan's `measurements/planN/README.md`.
 | tune plan2 | 2026-12-10 | `best-v1` | `strong-best-v1` (24) | 1 (ours 8) | 3-4-5 | 10 s | 24/24 | **0.1908** |
 | tune plan2 | 2026-12-10 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 20/20 | **0.7380** |
 | tune plan2 | 2026-12-10 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **0.9205** |
+| speed plan2 | 2026-12-12 | `best-v1` | `strong-best-v1` (24) | 1 (ours 8) | 3-4-5 | 10 s | 15/24 | **0.2377** |
+| speed plan2 | 2026-12-12 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 17/20 | **0.8263** |
+| speed plan2 | 2026-12-12 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **1.1021** |
 
 Foundation plan1 footnote. **Row A (`matched-v1`)**: reference `--guide model`,
 one thread, no tablebases; candidate `--guide hand`, same cap and memory;
@@ -1062,6 +1067,32 @@ threads:** **0.1908** over 24 (factors 0.1263 / 0.1366 / 0.1252 / 0.3248 /
 0.1936 over the other 23; held-out 0.2218 (5/5). Claims accepted by both
 checkers in every row (57 ours, 57 provari's); stress 87/87. See
 `plans/tune/report2.md` and `plans/tune/measurements/plan2/`.
+
+Speed plan2 footnote. **Re-baseline on the CPU-4 host; V2 negative.**
+Host `0aa5dec9aa8f` (aarch64, 8 CPUs: 0–3 Icestorm, 4–7 Firestorm, 16 KB
+pages), CPU 4 for the one-thread rows, `0-7` for the defaults rows;
+candidate `make release` on `pgo/aarch64.profdata` (`146acf88…`), sha256
+`f803b6aa…c2d8a2`, 0 mismatch warnings; `tree-v2` 48/48. **`goal-v1`
+strong, `--threads 1`, 3 repeats:** **0.8263** over 17 claimed (factors
+0.6826 / 0.9956 / 0.8659 / 0.9897 / 0.3618 / 0.8297 / 0.9062 / 0.884 /
+0.8422 / 1.0634 / 0.468 / 0.9294 / 1.2366 / 0.6686 / 0.9814 / 0.8921 /
+0.9889; short 0.5536 (4), mid 0.9897 (1), long **0.9303** (12) = node
+ratio 0.878 × time per node 1.0695); 3 short cells unstable (`1eb8`,
+`9a85`, `e026`; reference spread 27–50%), so 17/20 claimed, 20/20 found.
+Held-out **0.9822** (4/5, `faee` unstable; long 1.0986). Guard **1.1021**
+(`1eb8` 1.2406, `core` 1.0575, `db6a` 1.0204), above the 1.05 target on
+this host. **`best-v1` strong, defaults, 5 repeats, effective 8 threads:**
+**0.2377** over 15 claimed (factors 0.1821 / 0.1807 / 0.1793 / 0.2489 /
+0.2125 / 0.3261 / 0.2779 / 0.2026 / 0.2066 / 0.2342 / 0.3276 / 0.2124 /
+0.2978 / 0.2428 / 0.3126; long 0.2328 (12)); 4 cells censored because
+provari `m1t` capped (`3004`, `9c65`, `ca6a`, `d5fc`), 5 unstable; our
+side found 24/24. Goal held-out **0.2787** (4/5, `9a85` unstable).
+`18985` 0.1807, 0.2424 over the other 14. Claims accepted by both checkers
+in every row (43 each side). V2's `change_rows` gap did not reproduce:
+self +0.0078/0.0007 us/node on `dfc0`/`1051` (0.33%/0.03% of node time),
+calls 2.785/3.033 per node and 4.269/4.328 rows per call, below the 2%
+bar, so no candidate and no A/A. See `plans/speed/report2.md` and
+`plans/speed/measurements/plan2/`.
 
 ## Pins
 

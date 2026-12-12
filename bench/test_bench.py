@@ -10,6 +10,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import shutil
 import stat
 import sys
 import tempfile
@@ -49,6 +50,7 @@ def options(**overrides):
         candidate_seed=0,
         candidate_evals=None,
         candidate_threads=None,
+        cpu=None,
         candidate_grade=False,
         candidate_bundled=False,
         candidate_defaults=False,
@@ -262,6 +264,23 @@ class BenchTests(unittest.TestCase):
             row = bench.Runner(options()).run([str(path), "prove", "FEN"])
             self.assertEqual(row["config_threads"], 4)
             self.assertTrue(row["found"])
+            self.assertIsNone(row["cpu"])
+
+    def test_runner_pins_every_run_when_asked(self) -> None:
+        if not shutil.which("taskset"):
+            self.skipTest("taskset is not installed")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "stub"
+            path.write_text(
+                f"#!{sys.executable}\n"
+                "import json\n"
+                "print(json.dumps({'found': True, 'mate': 3,"
+                " 'config': {'threads': 1}}))\n")
+            path.chmod(path.stat().st_mode | stat.S_IXUSR)
+            row = bench.Runner(options(cpu="4")).run(
+                [str(path), "prove", "FEN"])
+            self.assertEqual(row["cpu"], "4")
+            self.assertEqual(row["command"][:3], ["taskset", "-c", "4"])
 
     def test_split_choice(self) -> None:
         data = {"members": ["a", "b"], "strong": ["a"], "held_out": ["b"]}
@@ -305,11 +324,15 @@ class CellRepeatsTests(unittest.TestCase):
 
     def _stub(self, tmp) -> str:
         path = Path(tmp) / "stub"
+        # The measured wall is the child process's, so the stub must sleep:
+        # Python's own startup (12-28 ms) is a 20%+ spread and marks both
+        # cells unstable (plan 2 step 0).
         path.write_text(
             f"#!{sys.executable}\n"
-            "import json\n"
+            "import json, time\n"
+            "time.sleep(0.2)\n"
             "print(json.dumps({'found': True, 'mate': 3, 'nodes': 5,"
-            " 'child_evals': 5, 'expansions': 5, 'ms': 1,"
+            " 'child_evals': 5, 'expansions': 5, 'ms': 200,"
             " 'config': {'threads': 1}}))\n")
         path.chmod(path.stat().st_mode | stat.S_IXUSR)
         return str(path)

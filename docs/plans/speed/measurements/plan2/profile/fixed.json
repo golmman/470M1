@@ -1,0 +1,1029 @@
+{
+  "mode": "record",
+  "sides": {
+    "ref": {
+      "bin": "/tmp/470M1-oracle/provari/target/release/provari",
+      "sha256": "19816d03f5a700d029ecaa120e2d5e2bfeb6836965b30c7d20cb62ff27504fec",
+      "map": "provari",
+      "args": [
+        "--seconds",
+        "10",
+        "--memory",
+        "192",
+        "--json",
+        "--guide",
+        "model",
+        "--seed",
+        "0",
+        "--tablebases",
+        "/tmp/470M1-oracle/tablebases/3-4-5",
+        "--threads",
+        "1"
+      ]
+    },
+    "cand": {
+      "bin": "target/release/470MI",
+      "sha256": "f803b6aa76ef9e44aa88739973d52d76147450ae9365acf1e1ae98bf98c2d8a2",
+      "map": "ours",
+      "args": [
+        "--seconds",
+        "10",
+        "--memory",
+        "192",
+        "--json",
+        "--threads",
+        "1"
+      ]
+    }
+  },
+  "shared_args": [
+    "--seconds",
+    "10",
+    "--memory",
+    "192",
+    "--json"
+  ],
+  "cpu": "4",
+  "freq": 4000,
+  "repeats": 10,
+  "min_samples": 0,
+  "max_repeats": 8,
+  "maps": {
+    "ours": [
+      [
+        "rules",
+        [
+          "/atomic-movegen-[0-9][^/]*/",
+          "crates/atomic-470m1/src/moves/",
+          "crates/atomic-470m1/src/(board|types)\\.rs$"
+        ]
+      ],
+      [
+        "guide",
+        [
+          "crates/atomic-470m1/src/guide/"
+        ]
+      ],
+      [
+        "search",
+        [
+          "crates/atomic-470m1/src/dfpn/",
+          "crates/atomic-470m1/src/clock\\.rs$"
+        ]
+      ],
+      [
+        "table",
+        [
+          "crates/atomic-470m1/src/table/"
+        ]
+      ],
+      [
+        "proofs",
+        [
+          "crates/atomic-470m1/src/(proofs|format)/",
+          "crates/atomic-470m1/src/(walk|lines)\\.rs$",
+          "(^|/)src/app/write\\.rs$"
+        ]
+      ]
+    ],
+    "provari": [
+      [
+        "tablebases",
+        [
+          "/shakmaty-syzygy-[0-9][^/]*/",
+          "provari/src/tablebase\\.rs$"
+        ]
+      ],
+      [
+        "rules",
+        [
+          "/shakmaty-[0-9][^/]*/",
+          "provari/src/(board|moves)\\.rs$"
+        ]
+      ],
+      [
+        "guide",
+        [
+          "provari/src/nnue/",
+          "provari/src/model\\.rs$"
+        ]
+      ],
+      [
+        "search",
+        [
+          "provari/src/dfpn\\.rs$",
+          "provari/src/dfpn/",
+          "provari/src/(clock|pause)\\.rs$"
+        ]
+      ],
+      [
+        "table",
+        [
+          "provari/src/table\\.rs$"
+        ]
+      ],
+      [
+        "proofs",
+        [
+          "provari/src/(proofs|format|walk|lines)\\.rs$"
+        ]
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "side": "ref",
+      "cell": "e026f93c8241",
+      "repeat": 0,
+      "perf_wall_s": 0.03742590900037612,
+      "returncode": 0,
+      "samples": 37,
+      "found": true,
+      "mate": 7,
+      "nodes": 161,
+      "child_evals": null,
+      "expansions": null,
+      "seed": null,
+      "memo_mb": null,
+      "ms": 0,
+      "threads": null,
+      "total": 9250000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 3750000,
+        "kernel": 0,
+        "other": 5500000
+      },
+      "other": {
+        "sym:<provari::nnue::Network>::from_bytes": 4750000,
+        "sym:<provari::board::Position>::play": 500000,
+        "sym:<provari::board::Position>::legal": 250000
+      },
+      "functions": {
+        "other | <provari::nnue::Network>::from_bytes": 4750000,
+        "other | <provari::board::Position>::play": 500000,
+        "other | <provari::board::Position>::legal": 250000
+      },
+      "files": {
+        "other | -": 5500000
+      }
+    },
+    {
+      "side": "cand",
+      "cell": "e026f93c8241",
+      "repeat": 0,
+      "perf_wall_s": 0.02715718299987202,
+      "returncode": 0,
+      "samples": 14,
+      "found": true,
+      "mate": 7,
+      "nodes": 170,
+      "child_evals": 2988,
+      "expansions": 112,
+      "seed": 0,
+      "memo_mb": 1,
+      "ms": 3,
+      "threads": 1,
+      "total": 3500000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 1000000,
+        "kernel": 0,
+        "other": 2500000
+      },
+      "other": {
+        "sym:470MI::app::run": 2250000,
+        "sym:_init": 250000
+      },
+      "functions": {
+        "other | 470MI::app::run": 2250000,
+        "other | _init": 250000
+      },
+      "files": {
+        "other | -": 2500000
+      }
+    },
+    {
+      "side": "cand",
+      "cell": "e026f93c8241",
+      "repeat": 1,
+      "perf_wall_s": 0.027094433999991452,
+      "returncode": 0,
+      "samples": 12,
+      "found": true,
+      "mate": 7,
+      "nodes": 170,
+      "child_evals": 2988,
+      "expansions": 112,
+      "seed": 0,
+      "memo_mb": 1,
+      "ms": 3,
+      "threads": 1,
+      "total": 3000000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 500000,
+        "kernel": 0,
+        "other": 2500000
+      },
+      "other": {
+        "sym:470MI::app::run": 1750000,
+        "sym:atomic_470m1::guide::nnue::accumulator::change_rows": 250000,
+        "sym:<atomic_470m1::moves::Mover>::connectable": 250000,
+        "sym:<atomic_470m1::board::Position>::pseudo_legal": 250000
+      },
+      "functions": {
+        "other | 470MI::app::run": 1750000,
+        "other | atomic_470m1::guide::nnue::accumulator::change_rows": 250000,
+        "other | <atomic_470m1::moves::Mover>::connectable": 250000,
+        "other | <atomic_470m1::board::Position>::pseudo_legal": 250000
+      },
+      "files": {
+        "other | -": 2500000
+      }
+    },
+    {
+      "side": "ref",
+      "cell": "e026f93c8241",
+      "repeat": 1,
+      "perf_wall_s": 0.04032119300063641,
+      "returncode": 0,
+      "samples": 41,
+      "found": true,
+      "mate": 7,
+      "nodes": 161,
+      "child_evals": null,
+      "expansions": null,
+      "seed": null,
+      "memo_mb": null,
+      "ms": 1,
+      "threads": null,
+      "total": 10250000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 3500000,
+        "kernel": 0,
+        "other": 6750000
+      },
+      "other": {
+        "sym:<provari::nnue::Network>::from_bytes": 6000000,
+        "sym:provari::nnue::sfnnv20::change_rows": 250000,
+        "sym:<provari::board::Position>::effect": 250000,
+        "sym:<provari::nnue::sfnnv20::Network>::follow": 250000
+      },
+      "functions": {
+        "other | <provari::nnue::Network>::from_bytes": 6000000,
+        "other | provari::nnue::sfnnv20::change_rows": 250000,
+        "other | <provari::board::Position>::effect": 250000,
+        "other | <provari::nnue::sfnnv20::Network>::follow": 250000
+      },
+      "files": {
+        "other | -": 6750000
+      }
+    },
+    {
+      "side": "ref",
+      "cell": "e026f93c8241",
+      "repeat": 2,
+      "perf_wall_s": 0.038950697000473156,
+      "returncode": 0,
+      "samples": 35,
+      "found": true,
+      "mate": 7,
+      "nodes": 161,
+      "child_evals": null,
+      "expansions": null,
+      "seed": null,
+      "memo_mb": null,
+      "ms": 0,
+      "threads": null,
+      "total": 8750000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 3000000,
+        "kernel": 0,
+        "other": 5750000
+      },
+      "other": {
+        "sym:<provari::nnue::Network>::from_bytes": 5250000,
+        "sym:<serde_json::value::Value as serde_core::de::Deserialize>::deserialize::<&mut serde_json::de::Deserializer<serde_json::read::StrRead>>": 250000,
+        "sym:<provari::moves::Mover>::new": 250000
+      },
+      "functions": {
+        "other | <provari::nnue::Network>::from_bytes": 5250000,
+        "other | <serde_json::value::Value as serde_core::de::Deserialize>::deserialize::<&mut serde_json::de::Deserializer<serde_json::read::StrRead>>": 250000,
+        "other | <provari::moves::Mover>::new": 250000
+      },
+      "files": {
+        "other | -": 5750000
+      }
+    },
+    {
+      "side": "cand",
+      "cell": "e026f93c8241",
+      "repeat": 2,
+      "perf_wall_s": 0.03609274500013271,
+      "returncode": 0,
+      "samples": 14,
+      "found": true,
+      "mate": 7,
+      "nodes": 170,
+      "child_evals": 2988,
+      "expansions": 112,
+      "seed": 0,
+      "memo_mb": 1,
+      "ms": 5,
+      "threads": 1,
+      "total": 3500000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 250000,
+        "kernel": 0,
+        "other": 3250000
+      },
+      "other": {
+        "sym:470MI::app::run": 2250000,
+        "sym:<serde_json::value::Value as serde_core::de::Deserialize>::deserialize::<&mut serde_json::de::Deserializer<serde_json::read::StrRead>>": 250000,
+        "sym:<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::evaluate": 250000,
+        "sym:atomic_movegen::position::child_view": 250000,
+        "sym:atomic_470m1::guide::nnue::accumulator::change_rows": 250000
+      },
+      "functions": {
+        "other | 470MI::app::run": 2250000,
+        "other | <serde_json::value::Value as serde_core::de::Deserialize>::deserialize::<&mut serde_json::de::Deserializer<serde_json::read::StrRead>>": 250000,
+        "other | <atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::evaluate": 250000,
+        "other | atomic_movegen::position::child_view": 250000,
+        "other | atomic_470m1::guide::nnue::accumulator::change_rows": 250000
+      },
+      "files": {
+        "other | -": 3250000
+      }
+    },
+    {
+      "side": "cand",
+      "cell": "e026f93c8241",
+      "repeat": 3,
+      "perf_wall_s": 0.029638677999173524,
+      "returncode": 0,
+      "samples": 9,
+      "found": true,
+      "mate": 7,
+      "nodes": 170,
+      "child_evals": 2988,
+      "expansions": 112,
+      "seed": 0,
+      "memo_mb": 1,
+      "ms": 3,
+      "threads": 1,
+      "total": 2250000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 250000,
+        "kernel": 0,
+        "other": 2000000
+      },
+      "other": {
+        "sym:470MI::app::run": 1250000,
+        "sym:<alloc::raw_vec::RawVec<serde_spanned::spanned::Spanned<alloc::borrow::Cow<str>>>>::grow_one": 250000,
+        "sym:<atomic_470m1::moves::Mover>::exposes": 250000,
+        "sym:<atomic_470m1::dfpn::model_guide::ModelGuide as atomic_470m1::dfpn::guide::Guide>::step": 250000
+      },
+      "functions": {
+        "other | 470MI::app::run": 1250000,
+        "other | <alloc::raw_vec::RawVec<serde_spanned::spanned::Spanned<alloc::borrow::Cow<str>>>>::grow_one": 250000,
+        "other | <atomic_470m1::moves::Mover>::exposes": 250000,
+        "other | <atomic_470m1::dfpn::model_guide::ModelGuide as atomic_470m1::dfpn::guide::Guide>::step": 250000
+      },
+      "files": {
+        "other | -": 2000000
+      }
+    },
+    {
+      "side": "ref",
+      "cell": "e026f93c8241",
+      "repeat": 3,
+      "perf_wall_s": 0.03976786099974561,
+      "returncode": 0,
+      "samples": 36,
+      "found": true,
+      "mate": 7,
+      "nodes": 161,
+      "child_evals": null,
+      "expansions": null,
+      "seed": null,
+      "memo_mb": null,
+      "ms": 1,
+      "threads": null,
+      "total": 9000000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 3750000,
+        "kernel": 0,
+        "other": 5250000
+      },
+      "other": {
+        "sym:<provari::nnue::Network>::from_bytes": 4250000,
+        "sym:<serde_json::value::Value as serde_core::de::Deserialize>::deserialize::<&mut serde_json::de::Deserializer<serde_json::read::StrRead>>": 250000,
+        "sym:<provari::variant::Atomic as provari::dfpn::Variant>::scored": 250000,
+        "sym:<provari::moves::Mover>::gives_check": 250000,
+        "sym:provari::format::legal_moves": 250000
+      },
+      "functions": {
+        "other | <provari::nnue::Network>::from_bytes": 4250000,
+        "other | <serde_json::value::Value as serde_core::de::Deserialize>::deserialize::<&mut serde_json::de::Deserializer<serde_json::read::StrRead>>": 250000,
+        "other | <provari::variant::Atomic as provari::dfpn::Variant>::scored": 250000,
+        "other | <provari::moves::Mover>::gives_check": 250000,
+        "other | provari::format::legal_moves": 250000
+      },
+      "files": {
+        "other | -": 5250000
+      }
+    },
+    {
+      "side": "ref",
+      "cell": "e026f93c8241",
+      "repeat": 4,
+      "perf_wall_s": 0.03934994600058417,
+      "returncode": 0,
+      "samples": 36,
+      "found": true,
+      "mate": 7,
+      "nodes": 161,
+      "child_evals": null,
+      "expansions": null,
+      "seed": null,
+      "memo_mb": null,
+      "ms": 0,
+      "threads": null,
+      "total": 9000000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 3500000,
+        "kernel": 0,
+        "other": 5500000
+      },
+      "other": {
+        "sym:<provari::nnue::Network>::from_bytes": 4750000,
+        "sym:<serde_json::value::Value as serde_core::de::Deserialize>::deserialize::<&mut serde_json::de::Deserializer<serde_json::read::StrRead>>": 250000,
+        "sym:<provari::board::Position>::pseudo_legal": 250000,
+        "sym:<provari::variant::Atomic as provari::dfpn::Variant>::children": 250000
+      },
+      "functions": {
+        "other | <provari::nnue::Network>::from_bytes": 4750000,
+        "other | <serde_json::value::Value as serde_core::de::Deserialize>::deserialize::<&mut serde_json::de::Deserializer<serde_json::read::StrRead>>": 250000,
+        "other | <provari::board::Position>::pseudo_legal": 250000,
+        "other | <provari::variant::Atomic as provari::dfpn::Variant>::children": 250000
+      },
+      "files": {
+        "other | -": 5500000
+      }
+    },
+    {
+      "side": "cand",
+      "cell": "e026f93c8241",
+      "repeat": 4,
+      "perf_wall_s": 0.026305893999960972,
+      "returncode": 0,
+      "samples": 11,
+      "found": true,
+      "mate": 7,
+      "nodes": 170,
+      "child_evals": 2988,
+      "expansions": 112,
+      "seed": 0,
+      "memo_mb": 1,
+      "ms": 3,
+      "threads": 1,
+      "total": 2750000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 750000,
+        "kernel": 0,
+        "other": 2000000
+      },
+      "other": {
+        "sym:470MI::app::run": 1500000,
+        "sym:<serde_json::de::Deserializer<serde_json::read::StrRead>>::parse_number": 250000,
+        "sym:<atomic_470m1::guide::nnue::threats::THREAT_TABLES::{closure#0} as core::ops::function::FnOnce<()>>::call_once": 250000
+      },
+      "functions": {
+        "other | 470MI::app::run": 1500000,
+        "other | <serde_json::de::Deserializer<serde_json::read::StrRead>>::parse_number": 250000,
+        "other | <atomic_470m1::guide::nnue::threats::THREAT_TABLES::{closure#0} as core::ops::function::FnOnce<()>>::call_once": 250000
+      },
+      "files": {
+        "other | -": 2000000
+      }
+    },
+    {
+      "side": "cand",
+      "cell": "e026f93c8241",
+      "repeat": 5,
+      "perf_wall_s": 0.033462627000517386,
+      "returncode": 0,
+      "samples": 17,
+      "found": true,
+      "mate": 7,
+      "nodes": 170,
+      "child_evals": 2988,
+      "expansions": 112,
+      "seed": 0,
+      "memo_mb": 1,
+      "ms": 5,
+      "threads": 1,
+      "total": 4250000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 0,
+        "kernel": 0,
+        "other": 4250000
+      },
+      "other": {
+        "sym:470MI::app::run": 2500000,
+        "sym:<clap_builder::builder::arg_group::ArgGroup>::args::<clap_builder::util::id::Id, [clap_builder::util::id::Id; 4]>": 250000,
+        "sym:<serde_json::value::Value as serde_core::de::Deserialize>::deserialize::<&mut serde_json::de::Deserializer<serde_json::read::StrRead>>": 250000,
+        "sym:<atomic_470m1::guide::nnue::stacks::Network>::sum_threats": 250000,
+        "sym:<atomic_movegen::board::Board>::is_pseudo_legal": 250000,
+        "sym:<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::mid": 250000,
+        "sym:<atomic_movegen::board::Board>::child_effect_with_occupancy": 250000,
+        "sym:<atomic_470m1::moves::Mover>::plain": 250000
+      },
+      "functions": {
+        "other | 470MI::app::run": 2500000,
+        "other | <clap_builder::builder::arg_group::ArgGroup>::args::<clap_builder::util::id::Id, [clap_builder::util::id::Id; 4]>": 250000,
+        "other | <serde_json::value::Value as serde_core::de::Deserialize>::deserialize::<&mut serde_json::de::Deserializer<serde_json::read::StrRead>>": 250000,
+        "other | <atomic_470m1::guide::nnue::stacks::Network>::sum_threats": 250000,
+        "other | <atomic_movegen::board::Board>::is_pseudo_legal": 250000,
+        "other | <atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::mid": 250000,
+        "other | <atomic_movegen::board::Board>::child_effect_with_occupancy": 250000,
+        "other | <atomic_470m1::moves::Mover>::plain": 250000
+      },
+      "files": {
+        "other | -": 4250000
+      }
+    },
+    {
+      "side": "ref",
+      "cell": "e026f93c8241",
+      "repeat": 5,
+      "perf_wall_s": 0.05385065999962535,
+      "returncode": 0,
+      "samples": 56,
+      "found": true,
+      "mate": 7,
+      "nodes": 161,
+      "child_evals": null,
+      "expansions": null,
+      "seed": null,
+      "memo_mb": null,
+      "ms": 1,
+      "threads": null,
+      "total": 14000000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 4250000,
+        "kernel": 0,
+        "other": 9750000
+      },
+      "other": {
+        "sym:<provari::nnue::Network>::from_bytes": 9000000,
+        "sym:<serde_json::value::Value as serde_core::de::Deserialize>::deserialize::<&mut serde_json::de::Deserializer<serde_json::read::StrRead>>": 250000,
+        "sym:<provari::board::Position>::pseudo_legal": 250000,
+        "sym:<provari::board::Position>::play": 250000
+      },
+      "functions": {
+        "other | <provari::nnue::Network>::from_bytes": 9000000,
+        "other | <serde_json::value::Value as serde_core::de::Deserialize>::deserialize::<&mut serde_json::de::Deserializer<serde_json::read::StrRead>>": 250000,
+        "other | <provari::board::Position>::pseudo_legal": 250000,
+        "other | <provari::board::Position>::play": 250000
+      },
+      "files": {
+        "other | -": 9750000
+      }
+    },
+    {
+      "side": "ref",
+      "cell": "e026f93c8241",
+      "repeat": 6,
+      "perf_wall_s": 0.05042433600010554,
+      "returncode": 0,
+      "samples": 38,
+      "found": true,
+      "mate": 7,
+      "nodes": 161,
+      "child_evals": null,
+      "expansions": null,
+      "seed": null,
+      "memo_mb": null,
+      "ms": 0,
+      "threads": null,
+      "total": 9500000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 3000000,
+        "kernel": 0,
+        "other": 6500000
+      },
+      "other": {
+        "sym:<provari::nnue::Network>::from_bytes": 5750000,
+        "sym:<serde_json::value::Value as serde_core::de::Deserialize>::deserialize::<&mut serde_json::de::Deserializer<serde_json::read::StrRead>>": 250000,
+        "sym:<provari::moves::Mover>::new": 250000,
+        "sym:<provari::board::Position>::play": 250000
+      },
+      "functions": {
+        "other | <provari::nnue::Network>::from_bytes": 5750000,
+        "other | <serde_json::value::Value as serde_core::de::Deserialize>::deserialize::<&mut serde_json::de::Deserializer<serde_json::read::StrRead>>": 250000,
+        "other | <provari::moves::Mover>::new": 250000,
+        "other | <provari::board::Position>::play": 250000
+      },
+      "files": {
+        "other | -": 6500000
+      }
+    },
+    {
+      "side": "cand",
+      "cell": "e026f93c8241",
+      "repeat": 6,
+      "perf_wall_s": 0.026019936000011512,
+      "returncode": 0,
+      "samples": 10,
+      "found": true,
+      "mate": 7,
+      "nodes": 170,
+      "child_evals": 2988,
+      "expansions": 112,
+      "seed": 0,
+      "memo_mb": 1,
+      "ms": 3,
+      "threads": 1,
+      "total": 2500000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 250000,
+        "kernel": 0,
+        "other": 2250000
+      },
+      "other": {
+        "sym:470MI::app::run": 1500000,
+        "sym:<serde_json::de::Deserializer<serde_json::read::StrRead>>::parse_number": 250000,
+        "sym:atomic_470m1::guide::nnue::accumulator::change_rows": 250000,
+        "sym:<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::evaluate": 250000
+      },
+      "functions": {
+        "other | 470MI::app::run": 1500000,
+        "other | <serde_json::de::Deserializer<serde_json::read::StrRead>>::parse_number": 250000,
+        "other | atomic_470m1::guide::nnue::accumulator::change_rows": 250000,
+        "other | <atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::evaluate": 250000
+      },
+      "files": {
+        "other | -": 2250000
+      }
+    },
+    {
+      "side": "cand",
+      "cell": "e026f93c8241",
+      "repeat": 7,
+      "perf_wall_s": 0.038293282000267936,
+      "returncode": 0,
+      "samples": 19,
+      "found": true,
+      "mate": 7,
+      "nodes": 170,
+      "child_evals": 2988,
+      "expansions": 112,
+      "seed": 0,
+      "memo_mb": 1,
+      "ms": 5,
+      "threads": 1,
+      "total": 4750000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 500000,
+        "kernel": 0,
+        "other": 4250000
+      },
+      "other": {
+        "sym:470MI::app::run": 3000000,
+        "sym:<atomic_470m1::board::Position>::pseudo_legal": 250000,
+        "sym:<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide>>::read_filter": 250000,
+        "sym:<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::replay_threat": 250000,
+        "sym:<atomic_movegen::board::Board>::child_effect_with_occupancy": 250000,
+        "sym:atomic_movegen::position::child_view": 250000
+      },
+      "functions": {
+        "other | 470MI::app::run": 3000000,
+        "other | <atomic_470m1::board::Position>::pseudo_legal": 250000,
+        "other | <atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide>>::read_filter": 250000,
+        "other | <atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::replay_threat": 250000,
+        "other | <atomic_movegen::board::Board>::child_effect_with_occupancy": 250000,
+        "other | atomic_movegen::position::child_view": 250000
+      },
+      "files": {
+        "other | -": 4250000
+      }
+    },
+    {
+      "side": "ref",
+      "cell": "e026f93c8241",
+      "repeat": 7,
+      "perf_wall_s": 0.044754390999514726,
+      "returncode": 0,
+      "samples": 37,
+      "found": true,
+      "mate": 7,
+      "nodes": 161,
+      "child_evals": null,
+      "expansions": null,
+      "seed": null,
+      "memo_mb": null,
+      "ms": 0,
+      "threads": null,
+      "total": 9250000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 3500000,
+        "kernel": 0,
+        "other": 5750000
+      },
+      "other": {
+        "sym:<provari::nnue::Network>::from_bytes": 5000000,
+        "sym:<provari::proofs::Proofs>::insert": 250000,
+        "sym:<provari::dfpn::Dfpn>::simulate_defences": 250000,
+        "sym:provari::format::legal_moves": 250000
+      },
+      "functions": {
+        "other | <provari::nnue::Network>::from_bytes": 5000000,
+        "other | <provari::proofs::Proofs>::insert": 250000,
+        "other | <provari::dfpn::Dfpn>::simulate_defences": 250000,
+        "other | provari::format::legal_moves": 250000
+      },
+      "files": {
+        "other | -": 5750000
+      }
+    },
+    {
+      "side": "ref",
+      "cell": "e026f93c8241",
+      "repeat": 8,
+      "perf_wall_s": 0.04300477000015235,
+      "returncode": 0,
+      "samples": 32,
+      "found": true,
+      "mate": 7,
+      "nodes": 161,
+      "child_evals": null,
+      "expansions": null,
+      "seed": null,
+      "memo_mb": null,
+      "ms": 0,
+      "threads": null,
+      "total": 8000000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 2750000,
+        "kernel": 0,
+        "other": 5250000
+      },
+      "other": {
+        "sym:<provari::nnue::Network>::from_bytes": 4000000,
+        "sym:<provari::nnue::legacy::Reader>::many::<1, i8>": 250000,
+        "sym:<serde_json::de::Deserializer<serde_json::read::StrRead>>::parse_number": 250000,
+        "sym:<provari::dfpn::Dfpn>::mid": 250000,
+        "sym:<provari::moves::Mover>::plain": 250000,
+        "sym:<provari::board::Position>::play": 250000
+      },
+      "functions": {
+        "other | <provari::nnue::Network>::from_bytes": 4000000,
+        "other | <provari::nnue::legacy::Reader>::many::<1, i8>": 250000,
+        "other | <serde_json::de::Deserializer<serde_json::read::StrRead>>::parse_number": 250000,
+        "other | <provari::dfpn::Dfpn>::mid": 250000,
+        "other | <provari::moves::Mover>::plain": 250000,
+        "other | <provari::board::Position>::play": 250000
+      },
+      "files": {
+        "other | -": 5250000
+      }
+    },
+    {
+      "side": "cand",
+      "cell": "e026f93c8241",
+      "repeat": 8,
+      "perf_wall_s": 0.03407866700035811,
+      "returncode": 0,
+      "samples": 18,
+      "found": true,
+      "mate": 7,
+      "nodes": 170,
+      "child_evals": 2988,
+      "expansions": 112,
+      "seed": 0,
+      "memo_mb": 1,
+      "ms": 4,
+      "threads": 1,
+      "total": 4500000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 250000,
+        "kernel": 0,
+        "other": 4250000
+      },
+      "other": {
+        "sym:470MI::app::run": 2500000,
+        "sym:<atomic_470m1::dfpn::model_guide::ModelGuide as atomic_470m1::dfpn::guide::Guide>::step": 500000,
+        "sym:<serde_json::de::Deserializer<serde_json::read::StrRead>>::parse_number": 250000,
+        "sym:<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::mid": 250000,
+        "sym:<atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::evaluate": 250000,
+        "sym:atomic_470m1::moves::explosion::exploding_capture": 250000,
+        "sym:atomic_470m1::guide::nnue::accumulator::change_rows": 250000
+      },
+      "functions": {
+        "other | 470MI::app::run": 2500000,
+        "other | <atomic_470m1::dfpn::model_guide::ModelGuide as atomic_470m1::dfpn::guide::Guide>::step": 500000,
+        "other | <serde_json::de::Deserializer<serde_json::read::StrRead>>::parse_number": 250000,
+        "other | <atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::mid": 250000,
+        "other | <atomic_470m1::dfpn::Dfpn<atomic_470m1::dfpn::model_guide::ModelGuide, &mut 470MI::app::log::Logger>>::evaluate": 250000,
+        "other | atomic_470m1::moves::explosion::exploding_capture": 250000,
+        "other | atomic_470m1::guide::nnue::accumulator::change_rows": 250000
+      },
+      "files": {
+        "other | -": 4250000
+      }
+    },
+    {
+      "side": "cand",
+      "cell": "e026f93c8241",
+      "repeat": 9,
+      "perf_wall_s": 0.027054393000071286,
+      "returncode": 0,
+      "samples": 11,
+      "found": true,
+      "mate": 7,
+      "nodes": 170,
+      "child_evals": 2988,
+      "expansions": 112,
+      "seed": 0,
+      "memo_mb": 1,
+      "ms": 3,
+      "threads": 1,
+      "total": 2750000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 250000,
+        "kernel": 0,
+        "other": 2500000
+      },
+      "other": {
+        "sym:470MI::app::run": 1750000,
+        "sym:<serde_json::de::Deserializer<serde_json::read::StrRead>>::parse_number": 250000,
+        "sym:atomic_470m1::guide::nnue::accumulator::change_rows": 250000,
+        "sym:<atomic_470m1::board::Position>::pseudo_legal": 250000
+      },
+      "functions": {
+        "other | 470MI::app::run": 1750000,
+        "other | <serde_json::de::Deserializer<serde_json::read::StrRead>>::parse_number": 250000,
+        "other | atomic_470m1::guide::nnue::accumulator::change_rows": 250000,
+        "other | <atomic_470m1::board::Position>::pseudo_legal": 250000
+      },
+      "files": {
+        "other | -": 2500000
+      }
+    },
+    {
+      "side": "ref",
+      "cell": "e026f93c8241",
+      "repeat": 9,
+      "perf_wall_s": 0.05250841299948661,
+      "returncode": 0,
+      "samples": 37,
+      "found": true,
+      "mate": 7,
+      "nodes": 161,
+      "child_evals": null,
+      "expansions": null,
+      "seed": null,
+      "memo_mb": null,
+      "ms": 0,
+      "threads": null,
+      "total": 9250000,
+      "areas": {
+        "rules": 0,
+        "guide": 0,
+        "search": 0,
+        "table": 0,
+        "proofs": 0,
+        "tablebases": 0,
+        "libc/alloc": 4000000,
+        "kernel": 0,
+        "other": 5250000
+      },
+      "other": {
+        "sym:<provari::nnue::Network>::from_bytes": 4750000,
+        "sym:provari::nnue::sfnnv20::change_rows": 250000,
+        "sym:<provari::moves::Mover>::exposes": 250000
+      },
+      "functions": {
+        "other | <provari::nnue::Network>::from_bytes": 4750000,
+        "other | provari::nnue::sfnnv20::change_rows": 250000,
+        "other | <provari::moves::Mover>::exposes": 250000
+      },
+      "files": {
+        "other | -": 5250000
+      }
+    }
+  ]
+}

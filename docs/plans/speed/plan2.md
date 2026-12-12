@@ -1,7 +1,7 @@
 # Plan 2 — V2: the `change_rows` gap
 
 **Item:** V2 ([initiative](initiative.md)). **Session:** plan 2026-12-12.
-**Status:** draft; execution pending. **Report:** `report2.md`.
+**Status:** executed; V2 negative; the re-baseline is booked. **Report:** `report2.md`.
 
 ## Goal
 

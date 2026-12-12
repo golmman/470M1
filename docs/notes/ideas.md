@@ -250,6 +250,13 @@ never tune against the three ledger cells alone.
 | a separate `EF_B` for the hand path | guard back toward 0.80–0.85 | the guard pair, 20 repeats, two values |
 | **reformulation:** fit the fresh-vs-explored ratio itself, instead of the uniform (1 + `EF_B`) weight | unknown; `EF_B`'s gain came from this weight, so the ratio is the axis | the sweep with one scratch arm per ratio, seeds 7–9 |
 
+**Backlog after `speed` plan 2 (2026-12-12, [report 2](../plans/speed/report2.md)).** V2 is negative: the probe's `change_rows` 0.140 vs 0.093 did not reproduce at the CPU-4 pin (our self is within 0.008 us/node of provari's), so it joins no plan; the order is V4, then V3, then `proof-db`. The re-baseline also reads the hand guard at **1.10** on this 16 KB-page host, above its 1.05 target, so the hand-path `EF_B` row above is now the first guard experiment, read against 1.10 on this host.
+
+| Item | Estimated gain | Cheapest decisive experiment |
+| --- | --- | --- |
+| V2 `change_rows` (16 registers, one-row case, in-place) | none measured on this host: <= 0.33% of node time, below the A/A band | closed: profile `dfc0`/`1051`, both sides, [report 2](../plans/speed/report2.md) |
+| the hand path on a 16 KB-page host | guard 1.10 -> 1.05 or better | the guard pair, 20 repeats, at the CPU-4 pin, two `EF_B` values |
+
 ---
 
 ### 6. `tb` — tablebases — **no, not now**

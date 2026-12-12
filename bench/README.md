@@ -12,7 +12,7 @@ pinned `high200` file, the pre-registered sets and the driver.
 | `sets/best-v1.json` | selection result for the best-provari column (reference `model`, the `G12` grid's choice, tablebases); sha256 `202b225d…861bd40` |
 | `sets/matched-v1.json` | selection result for the matched column (reference `model`, one thread, no tablebases) |
 | `sets/guard.json` | the three historical hand-guide cells (`core`, `easy-win`, `deep-win`) |
-| `run_bench.py` | the driver: calibration, selection, rows and claims; a two-sided row's summary and README carry the `decompose.py` band split; `--cell-repeats ID=N` (repeatable) gives one cell of a row its own repeat count, recorded in `results.json`, `env.json` and the README |
+| `run_bench.py` | the driver: calibration, selection, rows and claims; a two-sided row's summary and README carry the `decompose.py` band split; `--cell-repeats ID=N` (repeatable) gives one cell of a row its own repeat count, recorded in `results.json`, `env.json` and the README; `--cpu` (a taskset list) pins every run and records it in each `results.json` row |
 | `runs.py` | shared helpers: one `prove` run with rusage, `line`, cell spec resolution |
 | `ab.py` | diagnostic A/B of binaries over cells (keep-rule A/Bs stay `run_bench.py --baseline-bin`); a side naming no `--threads` runs `--threads 1`; `--cpu` is a taskset list (default `1`) |
 | `identity.py` | same-tree checks at `--threads 1`: `--expect` a golden, `--repeat` a cell; `--cpu` is a taskset list (default `1`) |

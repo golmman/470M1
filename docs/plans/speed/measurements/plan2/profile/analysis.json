@@ -1,0 +1,63 @@
+{
+  "cells": {
+    "1051b3d28a27": {
+      "ref": {
+        "nodes": 4104157,
+        "ms": 8937,
+        "repeats": 5,
+        "us_per_node": 2.1775,
+        "change_rows_self_us": 0.2045,
+        "follow_self_us": 0.0588,
+        "first_layer_self_us": 0.1139,
+        "guide_step_self_us": null,
+        "mid_self_us": 0.1765
+      },
+      "cand": {
+        "nodes": 2584018,
+        "ms": 6103,
+        "repeats": 5,
+        "us_per_node": 2.3618,
+        "change_rows_self_us": 0.2052,
+        "follow_self_us": 0.0543,
+        "first_layer_self_us": 0.0932,
+        "guide_step_self_us": 0.279,
+        "mid_self_us": 0.3109
+      },
+      "delta_change_rows_us": 0.0007,
+      "delta_change_rows_pct_of_node": 0.03,
+      "calls_per_node": 3.033,
+      "rows_per_call": 4.328,
+      "counters_identical": true
+    },
+    "dfc0cc9f9cf8": {
+      "ref": {
+        "nodes": 1406292,
+        "ms": 2931,
+        "repeats": 5,
+        "us_per_node": 2.0842,
+        "change_rows_self_us": 0.1776,
+        "follow_self_us": 0.0513,
+        "first_layer_self_us": 0.1049,
+        "guide_step_self_us": null,
+        "mid_self_us": 0.1818
+      },
+      "cand": {
+        "nodes": 1241427,
+        "ms": 2936,
+        "repeats": 5,
+        "us_per_node": 2.365,
+        "change_rows_self_us": 0.1854,
+        "follow_self_us": 0.0494,
+        "first_layer_self_us": 0.0848,
+        "guide_step_self_us": 0.2587,
+        "mid_self_us": 0.3212
+      },
+      "delta_change_rows_us": 0.0078,
+      "delta_change_rows_pct_of_node": 0.33,
+      "calls_per_node": 2.785,
+      "rows_per_call": 4.269,
+      "counters_identical": true
+    }
+  },
+  "blind_spot": "release binaries carry no line tables, so profile.py mapped every symbol to `other`; self is by symbol only"
+}

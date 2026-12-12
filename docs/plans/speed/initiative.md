@@ -2,7 +2,7 @@
 
 **Serves:** the one-thread margin and the goal score, before `proof-db`
 ([`PD28`](../../decisions.md#pd28--speed-first-ε-into-tune)).
-**Opened:** 2026-12-09. **Status:** open; V1 adopted (one thread 0.8866), plan 2 next after the `tune` closure.
+**Opened:** 2026-12-09. **Status:** open; V1 adopted (0.8866), V2 negative (re-baselined 0.8263), V4 next.
 
 ## Goal
 
@@ -81,3 +81,4 @@ in a `wishlistN.md`, `M7`); x86-specific tuning.
 | --- | --- | --- |
 | 2026-12-09 | opening | opened on the owner's yes to the performance review (`PD28`); probe evidence in [`measurements/probe/`](measurements/probe/README.md); plan 1 drafted ([plan1](plan1.md)) |
 | 2026-12-09 | report 1 | **V1 adopted**: profile-guided `make release`, same search; vs `close` 0.9112 (long 0.9066); one thread **0.8866** (20/20; long 1.0472 = nodes 1.0804 × per node 0.9722), held-out 0.8400, guard 0.8024, goal score 0.2065 (24/24); gate 4 passed after one resize ([report1](report1.md)) |
+| 2026-12-12 | report 2 | **V2 negative**: the probe's `change_rows` gap did not reproduce at the CPU-4 pin (self +0.0078/0.0007 us/node, 0.33%/0.03% of node time; calls 2.8–3.0 per node, 4.3 rows per call), so no candidate and no A/A; the three lines were re-baselined on the new host: one thread **0.8263** (17/20), guard **1.1021**, goal score **0.2377** (15/24); next V4, then V3 ([report2](report2.md)) |

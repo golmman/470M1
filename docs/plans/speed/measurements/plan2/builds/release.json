@@ -1,0 +1,9 @@
+{
+  "binary_sha256": "f803b6aa76ef9e44aa88739973d52d76147450ae9365acf1e1ae98bf98c2d8a2",
+  "expected_sha256": "f803b6aa76ef9e44aa88739973d52d76147450ae9365acf1e1ae98bf98c2d8a2",
+  "same_binary": true,
+  "mismatch_warnings": 0,
+  "plain_notice": false,
+  "profile": "pgo/aarch64.profdata",
+  "profile_sha256": "146acf88ce31c07c6c004066978c0e1ee858639e3e0fc8f34870e067bb41da38"
+}

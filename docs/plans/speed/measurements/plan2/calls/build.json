@@ -1,0 +1,30 @@
+{
+  "name": "calls",
+  "date": "2026-12-12T19:24:27+00:00",
+  "source": {
+    "rev": "worktree",
+    "commit": "a3cd6ebdcc2b8fa983ff70d8ca189025db22d6fd",
+    "dirty": 12
+  },
+  "patches": [
+    {
+      "path": "/workspace/470M1/docs/plans/speed/measurements/plan2/calls/calls.patch",
+      "sha256": "ffec9b77631ebf9af25003456105bf9d3a0e97b4cf6093a3931abd2793f76ae5"
+    }
+  ],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": "-Cprofile-use=/workspace/470M1/pgo/aarch64.profdata",
+  "pgo": {
+    "mode": "use",
+    "path": "/workspace/470M1/pgo/aarch64.profdata",
+    "sha256": "146acf88ce31c07c6c004066978c0e1ee858639e3e0fc8f34870e067bb41da38"
+  },
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "cb1cc72350c109c045204fba4adef894c5da37e7a09ac0e0d4e90b1f080554f1",
+  "binary_bytes": 73846376,
+  "build_seconds": 29
+}

@@ -1,0 +1,321 @@
+{
+  "fixed_cell": "e026f93c8241",
+  "floor": {
+    "ref": {
+      "F_s": 0.0206,
+      "fixed_runs": 10,
+      "fixed_sampled_s": 0.009625
+    },
+    "cand": {
+      "F_s": 0.0066,
+      "fixed_runs": 10,
+      "fixed_sampled_s": 0.0033750000000000004
+    }
+  },
+  "fixed_area_s": {
+    "ref": {
+      "rules": 0.0,
+      "guide": 0.0,
+      "search": 0.0,
+      "table": 0.0,
+      "proofs": 0.0,
+      "tablebases": 0.0,
+      "libc/alloc": 0.0035,
+      "kernel": 0.0,
+      "other": 0.006125
+    },
+    "cand": {
+      "rules": 0.0,
+      "guide": 0.0,
+      "search": 0.0,
+      "table": 0.0,
+      "proofs": 0.0,
+      "tablebases": 0.0,
+      "libc/alloc": 0.0004,
+      "kernel": 0.0,
+      "other": 0.002975
+    }
+  },
+  "cells": {
+    "1051b3d28a27": {
+      "ref": {
+        "plain_wall_s": 8.9988,
+        "plain_ms": 8973,
+        "nodes": 4104157,
+        "search_s": 8.9782,
+        "P_wall_us": 2.187586878377216,
+        "P_ms_us": 2.186319870316852,
+        "areas_us": {
+          "rules": 0.0,
+          "guide": 0.0,
+          "search": 0.0,
+          "table": 0.0,
+          "proofs": 0.0,
+          "tablebases": 0.0,
+          "libc/alloc": 0.06424487665062559,
+          "kernel": 0.0,
+          "other": 2.117608322563055
+        },
+        "range_us": {
+          "rules": 0.0,
+          "guide": 0.0,
+          "search": 0.0,
+          "table": 0.0,
+          "proofs": 0.0,
+          "tablebases": 0.0,
+          "libc/alloc": 0.002512185173972087,
+          "kernel": 0.0,
+          "other": 0.007786774058602397
+        },
+        "unsampled_us": 0.005733679163535399,
+        "repeats": 5,
+        "samples": 178634,
+        "other_share": 0.9701960433064254,
+        "profiled_ms_ratio": [
+          0.9927560459155244,
+          0.995987963891675,
+          0.9946506185222334,
+          1.000668672684721,
+          0.9977710910509305
+        ],
+        "counters_equal": true
+      },
+      "cand": {
+        "plain_wall_s": 6.1424,
+        "plain_ms": 6137,
+        "nodes": 2584018,
+        "search_s": 6.135800000000001,
+        "P_wall_us": 2.374519062947704,
+        "P_ms_us": 2.3749834559975973,
+        "areas_us": {
+          "rules": 0.0,
+          "guide": 0.0,
+          "search": 0.0,
+          "table": 0.0,
+          "proofs": 0.0,
+          "tablebases": 0.0,
+          "libc/alloc": 0.05997716652142999,
+          "kernel": 0.0,
+          "other": 2.306528004599151
+        },
+        "range_us": {
+          "rules": 0.0,
+          "guide": 0.0,
+          "search": 0.0,
+          "table": 0.0,
+          "proofs": 0.0,
+          "tablebases": 0.0,
+          "libc/alloc": 0.008714499689311275,
+          "kernel": 0.0,
+          "other": 0.005012350171330393
+        },
+        "unsampled_us": 0.00801389182712331,
+        "repeats": 5,
+        "samples": 121763,
+        "other_share": 0.9746064075293809,
+        "profiled_ms_ratio": [
+          0.9978817011569171,
+          0.9934821574058986,
+          0.9969040247678018,
+          0.9925044810167835,
+          0.9944598337950139
+        ],
+        "counters_equal": true
+      },
+      "delta_us": {
+        "rules": 0.0,
+        "guide": 0.0,
+        "search": 0.0,
+        "table": 0.0,
+        "proofs": 0.0,
+        "tablebases": 0.0,
+        "libc/alloc": -0.0042677101291956,
+        "kernel": 0.0,
+        "other": 0.18891968203609588,
+        "unsampled": 0.0022802126635879105
+      },
+      "delta_P_wall_us": 0.18693218457048832
+    },
+    "dfc0cc9f9cf8": {
+      "ref": {
+        "plain_wall_s": 2.9521,
+        "plain_ms": 2925,
+        "nodes": 1406292,
+        "search_s": 2.9315,
+        "P_wall_us": 2.08455996336465,
+        "P_ms_us": 2.079937879188675,
+        "areas_us": {
+          "rules": 0.0,
+          "guide": 0.0,
+          "search": 0.0,
+          "table": 0.0,
+          "proofs": 0.0,
+          "tablebases": 0.0,
+          "libc/alloc": 0.05859788901419283,
+          "kernel": 0.0,
+          "other": 2.014326164278076
+        },
+        "range_us": {
+          "rules": 0.0,
+          "guide": 0.0,
+          "search": 0.0,
+          "table": 0.0,
+          "proofs": 0.0,
+          "tablebases": 0.0,
+          "libc/alloc": 0.009218908753166659,
+          "kernel": 0.0,
+          "other": 0.007132666789612774
+        },
+        "unsampled_us": 0.011635910072381073,
+        "repeats": 5,
+        "samples": 58663,
+        "other_share": 0.9706288461210644,
+        "profiled_ms_ratio": [
+          1.0020512820512821,
+          1.005128205128205,
+          1.005128205128205,
+          1.0,
+          1.0020512820512821
+        ],
+        "counters_equal": true
+      },
+      "cand": {
+        "plain_wall_s": 2.9192,
+        "plain_ms": 2914,
+        "nodes": 1241427,
+        "search_s": 2.9126,
+        "P_wall_us": 2.3461709790426664,
+        "P_ms_us": 2.347298713496645,
+        "areas_us": {
+          "rules": 0.0,
+          "guide": 0.0,
+          "search": 0.0,
+          "table": 0.0,
+          "proofs": 0.0,
+          "tablebases": 0.0,
+          "libc/alloc": 0.05839344151809102,
+          "kernel": 0.0,
+          "other": 2.2779130459757027
+        },
+        "range_us": {
+          "rules": 0.0,
+          "guide": 0.0,
+          "search": 0.0,
+          "table": 0.0,
+          "proofs": 0.0,
+          "tablebases": 0.0,
+          "libc/alloc": 0.00912550852621561,
+          "kernel": 0.0,
+          "other": 0.003029175040810017
+        },
+        "unsampled_us": 0.00986449154887259,
+        "repeats": 5,
+        "samples": 58521,
+        "other_share": 0.9748978998991815,
+        "profiled_ms_ratio": [
+          1.007206588881263,
+          1.0051475634866163,
+          1.0085792724776939,
+          1.009951956074125,
+          1.0075497597803706
+        ],
+        "counters_equal": true
+      },
+      "delta_us": {
+        "rules": 0.0,
+        "guide": 0.0,
+        "search": 0.0,
+        "table": 0.0,
+        "proofs": 0.0,
+        "tablebases": 0.0,
+        "libc/alloc": -0.0002044474961018089,
+        "kernel": 0.0,
+        "other": 0.26358688169762656,
+        "unsampled": -0.0017714185235084834
+      },
+      "delta_P_wall_us": 0.2616110156780165
+    }
+  },
+  "areas": {
+    "rules": {
+      "mean_delta_us": 0.0,
+      "same_sign_cells": 0,
+      "cells": 2,
+      "noise_range_us": 0.0,
+      "mean_ref_us": 0.0,
+      "mean_cand_us": 0.0
+    },
+    "guide": {
+      "mean_delta_us": 0.0,
+      "same_sign_cells": 0,
+      "cells": 2,
+      "noise_range_us": 0.0,
+      "mean_ref_us": 0.0,
+      "mean_cand_us": 0.0
+    },
+    "search": {
+      "mean_delta_us": 0.0,
+      "same_sign_cells": 0,
+      "cells": 2,
+      "noise_range_us": 0.0,
+      "mean_ref_us": 0.0,
+      "mean_cand_us": 0.0
+    },
+    "table": {
+      "mean_delta_us": 0.0,
+      "same_sign_cells": 0,
+      "cells": 2,
+      "noise_range_us": 0.0,
+      "mean_ref_us": 0.0,
+      "mean_cand_us": 0.0
+    },
+    "proofs": {
+      "mean_delta_us": 0.0,
+      "same_sign_cells": 0,
+      "cells": 2,
+      "noise_range_us": 0.0,
+      "mean_ref_us": 0.0,
+      "mean_cand_us": 0.0
+    },
+    "tablebases": {
+      "mean_delta_us": 0.0,
+      "same_sign_cells": 0,
+      "cells": 2,
+      "noise_range_us": 0.0,
+      "mean_ref_us": 0.0,
+      "mean_cand_us": 0.0
+    },
+    "libc/alloc": {
+      "mean_delta_us": -0.0022360788126487043,
+      "same_sign_cells": 2,
+      "cells": 2,
+      "noise_range_us": 0.008920004107763443,
+      "mean_ref_us": 0.06142138283240921,
+      "mean_cand_us": 0.05918530401976051
+    },
+    "kernel": {
+      "mean_delta_us": 0.0,
+      "same_sign_cells": 0,
+      "cells": 2,
+      "noise_range_us": 0.0,
+      "mean_ref_us": 0.0,
+      "mean_cand_us": 0.0
+    },
+    "other": {
+      "mean_delta_us": 0.22625328186686122,
+      "same_sign_cells": 2,
+      "cells": 2,
+      "noise_range_us": 0.007459720424107585,
+      "mean_ref_us": 2.0659672434205656,
+      "mean_cand_us": 2.292220525287427
+    },
+    "unsampled": {
+      "mean_delta_us": 0.00025439707003971357,
+      "same_sign_cells": 1,
+      "cells": 2,
+      "noise_range_us": null,
+      "mean_ref_us": 0.008684794617958236,
+      "mean_cand_us": 0.00893919168799795
+    }
+  }
+}

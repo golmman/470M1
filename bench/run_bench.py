@@ -30,6 +30,7 @@ import json
 import math
 import os
 import platform
+import shutil
 import statistics
 import subprocess
 import sys
@@ -203,6 +204,10 @@ class Runner:
         return command
 
     def run(self, command: list[str]) -> dict:
+        command = list(command)
+        cpu = getattr(self.o, "cpu", None)
+        if cpu and shutil.which("taskset"):
+            command = ["taskset", "-c", str(cpu), *command]
         started = time.perf_counter()
         proc = subprocess.run(
             command, capture_output=True, text=True,
@@ -221,6 +226,7 @@ class Runner:
             "ms": payload.get("ms"),
             "config_threads": (payload.get("config") or {}).get("threads"),
             "error": payload.get("error"),
+            "cpu": cpu,
             "command": command,
         }
 
@@ -975,6 +981,8 @@ def args() -> argparse.Namespace:
                              "--model/--network (needs --candidate-bundled)")
     parser.add_argument("--candidate-evals", type=int, default=None)
     parser.add_argument("--candidate-threads", type=int, default=None)
+    parser.add_argument("--cpu", default=None,
+                        help="taskset CPU list for every run, e.g. 4 or 0-7")
     parser.add_argument("--expect-set-sha256", default=None)
     parser.add_argument("--expect-provari-sha256", default=None)
     parser.add_argument("--expect-candidate-sha256", default=None)
