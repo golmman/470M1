@@ -1,0 +1,58 @@
+{
+  "gate3": {
+    "source_commit": "483b30e4f3fce119f770add0c235a221f70f8e74",
+    "dirty_field_absent": true,
+    "train_sha256": "c110f8445d3e366005d7ec4483afc29ffe830642705baf73b8ff1160407de952",
+    "runs": 10,
+    "profraw_files": 10,
+    "llvm_profdata": "23.1.5",
+    "rustc_llvm": "23.1.5",
+    "profdata_sha256": "52cd23a5a4bfde8af1916c11cc2cafbb799298ee971d5536e25fa0791e308b94",
+    "differs_from_committed": true,
+    "base_binary": "f803b6aa76ef9e44aa88739973d52d76147450ae9365acf1e1ae98bf98c2d8a2",
+    "cand_binary": "0134336183e7b426a2587f9146ea93a0e6ebb9e86c16e201adcf259df8fd2c32",
+    "base_reproduces_f803b6aa": true,
+    "mismatch_warnings": [
+      0,
+      0
+    ],
+    "pass": true
+  },
+  "gate4": {
+    "aa_long_geomean": 0.9997209386100063,
+    "aa_long_max_abs_dev": 0.004697583502862979,
+    "aa_long_cells": 12,
+    "aa_short_geomean": 0.9756124541343808,
+    "aa_short_resized_geomean": 1.078353603444487,
+    "cpu": "4",
+    "pass": true
+  },
+  "gate5": {
+    "long_geomean": 0.9060045099628484,
+    "long_worst": 0.9125307258666429,
+    "long_cells": 12,
+    "long_counters_identical": true,
+    "short_geomean": 0.9684556259971073,
+    "guard_cand_vs_base": 0.8703347702224759,
+    "guard_worst": 0.8853914682107863,
+    "defaults_cand_vs_base": 0.9137,
+    "defaults_claimed": "13/24",
+    "defaults_unstable": 11,
+    "defaults_stalls": [],
+    "pass": true
+  },
+  "gate6": {
+    "release_binary": "0134336183e7b426a2587f9146ea93a0e6ebb9e86c16e201adcf259df8fd2c32",
+    "measured_candidate": "0134336183e7b426a2587f9146ea93a0e6ebb9e86c16e201adcf259df8fd2c32",
+    "mismatch_warnings": 0,
+    "pass": true
+  },
+  "gate1_2": {
+    "proof_cells": 19,
+    "all_bytes_equal": true,
+    "all_counters_equal": true,
+    "all_accepted": true,
+    "identity_base": null,
+    "pass": true
+  }
+}

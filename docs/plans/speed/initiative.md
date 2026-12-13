@@ -2,7 +2,7 @@
 
 **Serves:** the one-thread margin and the goal score, before `proof-db`
 ([`PD28`](../../decisions.md#pd28--speed-first-ε-into-tune)).
-**Opened:** 2026-12-09. **Status:** open; V1 adopted (0.8866), V2 negative (re-baselined 0.8263), V4 negative; a profile refresh (V7, proposed) is next.
+**Opened:** 2026-12-09. **Status:** open; V1 adopted (0.8866), V2 negative (re-baselined 0.8263), V4 negative, V7 adopted (headline 0.7551, guard 0.9549); V3 is next.
 
 ## Goal
 
@@ -63,7 +63,7 @@ in a `wishlistN.md`, `M7`); x86-specific tuning.
 | V4 | **Children layout** | `Child` smaller or split so `combine` reads less; tie order must not move |
 | V5 | **Child-list cache** | probe first: the position-pure part of `children` cached by full key, sized by the census; a miss must cost less than the memo's did (`PD20`) |
 | V6 | **Closure** | audits, docs, status, ledger |
-| V7 | **Profile refresh** *(proposed)* | plan 4: retrain the committed profile on the current tree (it is stale; HEAD alone reads 0.9075 on the long band), replace its provenance row, run the V1 gates |
+| V7 | **Profile refresh** *(adopted)* | plan 4: retrain the committed profile on the current tree (it was stale; HEAD alone read 0.9075 on the long band), replace its provenance pair, run the V1 gates; the A/B long band reads 0.9060 and the profile is committed |
 
 ## Risks
 
@@ -84,3 +84,4 @@ in a `wishlistN.md`, `M7`); x86-specific tuning.
 | 2026-12-09 | report 1 | **V1 adopted**: profile-guided `make release`, same search; vs `close` 0.9112 (long 0.9066); one thread **0.8866** (20/20; long 1.0472 = nodes 1.0804 × per node 0.9722), held-out 0.8400, guard 0.8024, goal score 0.2065 (24/24); gate 4 passed after one resize ([report1](report1.md)) |
 | 2026-12-12 | report 2 | **V2 negative**: the probe's `change_rows` gap did not reproduce at the CPU-4 pin (self +0.0078/0.0007 us/node, 0.33%/0.03% of node time; calls 2.8–3.0 per node, 4.3 rows per call), so no candidate and no A/A; the three lines were re-baselined on the new host: one thread **0.8263** (17/20), guard **1.1021**, goal score **0.2377** (15/24); next V4, then V3 ([report2](report2.md)) |
 | 2026-12-12 | report 3 | **V4 negative**: the split layout is **1.0050** on the 20-repeat long band (12/12 cells worse; counters, `tree-v2` and `.pvr` bytes identical), while a profile retrained on the unchanged HEAD tree is **0.9075**: the committed profile is stale, and that refresh (V7, proposed) is the gain; no row, guard diagnostic **1.1068** ([report3](report3.md)) |
+| 2026-12-13 | report 4 | **V7 adopted**: the stale profile is retrained on HEAD (`52cd23a5…`), the A/B long band is **0.9060** (12/12 cells better; counters, `tree-v2` and `.pvr` bytes identical), `make release` reproduces the measured binary; one thread **0.7551** (17/20; same-session old 0.7828), goal **0.2404** (17/24), guard **0.9549** (3/3, target met), held-out 0.8932; next V3 ([report4](report4.md)) |

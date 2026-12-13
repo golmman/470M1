@@ -11,47 +11,41 @@ The fastest Atomic chess win prover, every win checked by two independent
 checkers ([`product.md`](../product.md)).
 
 - **Met 2026-12-09 (`beat-provari`):** faster than provari, both on one
-  thread. Next: `speed` plan 4 (profile refresh), then V3 and `proof-db` (`PD27`, `PD28`).
+  thread. Next: V3, then `proof-db` (`PD27`, `PD28`).
 - **Goal:** twice as fast as provari at its best.
 
 ## Where we are
 
-As of `speed` plan 3 (2026-12-12, the 8-core host `0aa5dec9aa8f`, CPU 4
-pinned): the children layout (V4) was measured and recorded negative — it is
-0.5% slower on every long cell, with counters and proof bytes unchanged. The
-surprise is the profile: retraining the committed profile on the unchanged
-tree moves the long band by **9.25%** (0.908), because the committed profile
-was trained on an older tree. That refresh is not booked yet; it is the next
-plan. On one thread the program still takes 0.83 times provari's time (the
-previous host read 0.74); with all cores 0.24 (was 0.19). The hand guard reads
-1.10, above its 1.05 target here (was 0.92). The shift is the host, not the
-search: both programs time differently on this 16 KB-page machine, and
-provari is hit harder on the long cells.
+As of `speed` plan 4 (2026-12-13, the 8-core host `0aa5dec9aa8f`, CPU 4
+pinned): the profile refresh (V7) was measured and adopted. The committed
+profile was stale; retraining it on the current tree takes **9.4%** off the
+long band with counters and proof bytes unchanged. In the same session the
+headline moves from **0.783** to **0.755** times provari's time on one
+thread, and the hand guard drops to **0.955**, below its 1.05 target for the
+first time on this host (was 1.10). With all cores the goal reads **0.240**;
+on the 15 cells the old and new rows both claim it improved from 0.247 to
+0.231, and the goal number rose from 0.238 only because two more cells
+joined the claimed set. The surprise is the guard: the stale profile was
+costing the hand path more than the model path.
 
 | Score | Now | Before | Target |
 | --- | --- | --- | --- |
-| **Headline: one thread** (`--threads 1`, CPU-4 host) | **0.826x** provari's time, 17/20 claimed (3 unstable short) | 0.738x (8-core VM) | below 1.0x: **met** |
-| Goal: provari at its best, `470MI` defaults (all cores) | **0.238x**, 15/24 claimed (4 capped by provari), 5 unstable | 0.191x (8-core VM) | 0.5x or less: **met here** |
-| Guard: hand guide (`--guide hand`, one thread) | **1.10x** provari's time, 3/3 proved | 0.92x (8-core VM) | 1.05x or less: **missed on this host** |
+| **Headline: one thread** (`--threads 1`, CPU-4 host) | **0.755x** provari's time, 17/20 claimed (20/20 found) | 0.826x (speed plan2) | below 1.0x: **met** |
+| Goal: provari at its best, `470MI` defaults (all cores) | **0.240x**, 17/24 claimed (4 capped by provari), 3 unstable | 0.238x (speed plan2) | 0.5x or less: **met here** |
+| Guard: hand guide (`--guide hand`, one thread) | **0.955x** provari's time, 3/3 proved | 1.10x (speed plan2) | 1.05x or less: **met** |
 
-In plain words: on one thread `470MI` takes 0.83 times provari's time.
-The short positions run at 0.55. The long ones read 0.93: our search is
-12% smaller than provari's and our time per node 7% higher. The held-out
-positions read 0.98, so most of the gain is on the positions we tune on.
-With all cores `470MI` takes a quarter of provari's time. Every claimed win
-passed both checkers. The re-baseline is a new host, not a search change:
-provari is slower on this 16 KB-page machine, so both scores move. The
-children layout did not help; the stale profile is worth 9% on the long band,
-and the next plan books it properly.
+In plain words: on one thread `470MI` takes 0.76 times provari's time.
+The short positions run at 0.52, the long ones at 0.84; our search is 12%
+smaller than provari's and our time per node is now 3% lower (it was 7%
+higher). The held-out positions read 0.89. With all cores `470MI` takes a
+quarter of provari's time. Every claimed win passed both checkers. The
+profile refresh is the gain: no search, node or proof byte moved.
 
 ## Waiting for you
 
-- **Question 18 (Direction):** insert a profile-refresh plan before V3?
-  Recommendation **yes**: retraining the committed profile on the current
-  tree is a measured 9% on the long band, with identical counters and proofs,
-  and needs its own gates. If you say nothing, plan 4 is the profile refresh,
-  then V3. The hand guard reads 1.10 on this host, above its 1.05 target; the
-  profile plan re-checks it and treats that as the baseline.
+- **Nothing.** Question 18 (Direction) is answered by execution: the profile
+  refresh is booked ([report4](speed/report4.md)). The pre-registered
+  direction is V3 (the upstream castling-rights ask), then `proof-db`.
   Question 17 (Direction) is answered: re-read with 8 after 16 failed the
   keep rule ([report2](tune/report2.md)); question 16 is in
   [plan2](tune/plan2.md). Questions 6–14 are in `solo`'s plans, reports and
@@ -70,14 +64,14 @@ and the next plan books it properly.
 | [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | closed 2026-12-08: all cores by default, goal score 0.245x on 8 cores ([report3](parallel/report3.md)) |
 | [`solo`](solo/initiative.md) | `beat-provari` | closed 2026-12-09: **`beat-provari` met**, one thread 0.979x, re-read 0.986x ([report5](solo/report5.md)) |
 | [`tune`](tune/initiative.md) | one-thread margin, before `proof-db` | closed 2026-12-10: `EF_B` 8, one thread 0.738x; audits and backlog ([report3](tune/report3.md)) |
-| [`speed`](speed/initiative.md) | one-thread margin, goal score | open 2026-12-09: cheaper nodes, same search; plan 1 adopted (one thread 0.887); plan 2 negative and the lines re-baselined on the CPU-4 host (one thread 0.826, guard 1.10); plan 3 V4 negative, profile refresh next ([report3](speed/report3.md)) |
+| [`speed`](speed/initiative.md) | one-thread margin, goal score | open 2026-12-09: cheaper nodes, same search; plan 1 adopted (one thread 0.887); plan 2 negative, lines re-baselined (0.826, guard 1.10); plan 3 V4 negative; plan 4 V7 adopted (one thread 0.755, goal 0.240, guard 0.955); V3 next ([report4](speed/report4.md)) |
 
 ## Milestone map
 
 | Milestone | Planned initiatives (`PD4`) |
 | --- | --- |
 | `beat-provari` | **met 2026-12-09** by `solo` ([report5](solo/report5.md)): `foundation` -> `guided` (learned guide, default `G11`) -> `solo` (`PD26`), at `N = 1`; best provari via `G12` (`PD16`), no re-pin (`PD17`) |
-| `proof-db` | `speed` plan 1 (done), `speed` plan 2 (done, negative), the `tune` probe (done, GO), `tune` T2 (done, `EF_B` 8), then `proof-db` (`PD27`, `PD28`) |
+| `proof-db` | `speed` plan 1 (done), plan 2 (negative), plan 3 (negative), plan 4 (profile refresh, done), the `tune` probe (done, GO), `tune` T2 (done, `EF_B` 8), `speed` V3, then `proof-db` (`PD27`, `PD28`) |
 | `nf3-d6` | `parallel` (shared-table threads, closed 2026-12-08; also the goal score), then an openings initiative on `parallel` + `proof-db` |
 | `start` | continues `nf3-d6` |
 

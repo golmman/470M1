@@ -83,11 +83,11 @@ re-reads the lines it compares against first
 
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |
-| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults: all cores (8 here) | `<= 0.5` | 0.2377 | 24/24 vs 20/24 | speed plan2 (CPU-4 host) |
-| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults, `--threads 1` | `< 1.0` | 0.8263 | 20/20 vs 20/20 | speed plan2 (CPU-4 host) |
+| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults: all cores (8 here) | `<= 0.5` | 0.2404 | 24/24 vs 20/24 | speed plan4 (CPU-4 host) |
+| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults, `--threads 1` | `< 1.0` | 0.7551 | 20/20 vs 20/20 | speed plan4 (CPU-4 host) |
 | `guided` step | model, 1 thread (`matched-v1`) | defaults, `--threads 1` | `< 1.0` | 1.0374 | 20/20 vs 20/20 | parallel plan2 (4-core VM) |
 | held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 0.9881 | 5/5 | guided plan20 (macOS VM) |
-| guard | hand, 1 thread | `--guide hand --threads 1` | `<= 1.05` | 1.1021 | 3/3 vs 3/3 | speed plan2 (CPU-4 host) |
+| guard | hand, 1 thread | `--guide hand --threads 1` | `<= 1.05` | 0.9549 | 3/3 vs 3/3 | speed plan4 (CPU-4 host) |
 
 ### Provari ladder (`G12`)
 
@@ -1094,6 +1094,39 @@ calls 2.785/3.033 per node and 4.269/4.328 rows per call, below the 2%
 bar, so no candidate and no A/A. See `plans/speed/report2.md` and
 `plans/speed/measurements/plan2/`.
 
+Speed plan4 footnote. **Profile refresh (V7) adopted; same search.** Host
+`0aa5dec9aa8f` (aarch64, 8 CPUs: 0–3 Icestorm, 4–7 Firestorm, 16 KB pages),
+CPU 4 for the one-thread rows, `0-7` for the defaults rows. The committed
+profile was stale (`146acf88…`, trained at `8e5134c`, dirty 10, rustc
+1.100.0); a retrain on HEAD `483b30e` with the unchanged `pgo/train.json`
+(`c110f844…`, 10 runs, rustc 1.100.1, LLVM 23.1.5) gives `52cd23a5…`, now
+in `pgo/`. Baseline `f803b6aa…c2d8a2` (same session, reproduces speed plan
+2), candidate `01343361…fd2c32`, 0 mismatch warnings; `tree-v2` 48/48 both;
+19/19 `.pvr` bytes equal and both checkers accept. **A/B, CPU 4:** long band
+12 cells × 20 repeats **0.9060** (worst cell 0.9125; every counter
+identical); short 4 cells × 5 **0.9685** (`ae87` unstable); hand guard
+candidate/old **0.8703**. **`goal-v1` strong, `--threads 1`, 3 repeats:**
+**0.7551** over 17 claimed (factors 0.6194 / 0.9013 / 0.7851 / 0.9056 /
+0.3380 / 0.7684 / 0.8214 / 0.8006 / 0.7710 / 0.9575 / 0.4615 / 0.8431 /
+1.1114 / 0.6061 / 0.8843 / 0.8145 / 0.8929; short 0.5192 (4), mid 0.9056
+(1), long **0.8427** (12) = node ratio 0.878 × time per node 1.0697 ->
+0.9682); `1eb8`, `9a85`, `e026` unstable, 20/20 found. Same-session old row
+**0.7828** (19 claimed; 0.8280 on the 17 common cells; the previous booked
+row was 0.8263). Held-out **0.8932**
+(4/5, `faee` unstable; bar strong + 0.15 = 0.9051). Guard **0.9549**
+(`1eb8` 1.0690, `core` 0.9281, `db6a` 0.8777), below the 1.05 target; the
+5-repeat diagnostic reads 0.9396. **`best-v1` strong, defaults, 5 repeats,
+effective 8 threads:** **0.2404** over 17 claimed (factors 0.1767 / 0.1829 /
+0.1674 / 0.2679 / 0.2210 / 0.2715 / 0.2512 / 0.2060 / 0.1986 / 0.2103 /
+0.3136 / 0.4885 / 0.1980 / 0.2893 / 0.2805 / 0.2199 / 0.2947; long 0.2205
+(12)); 4 cells censored because provari `m1t` capped (`3004`, `9c65`,
+`ca6a`, `d5fc`), 3 unstable; our side found 24/24 with no stalls; old row
+**0.2471** (15/24), and on the 15 common cells 0.2471 -> 0.2306 (the
+previous booked row was 0.2377). Claims
+accepted by both checkers in every row. `make release` on the adopted
+profile reproduces `01343361…`. See `plans/speed/report4.md` and
+`plans/speed/measurements/plan4/`.
+
 ## Pins
 
 | Pin | HEAD | Rows |
@@ -1126,11 +1159,24 @@ bar, so no candidate and no A/A. See `plans/speed/report2.md` and
 | `470MI@<sha>` | _owner commits the parallel plan3 tree (docs only); the rows ran `c344687`, the same binary digest `64012768…` | parallel plan3 |
 | `470MI@<sha>` | _owner commits the solo plan4 tree (tables read in place, `--cell-repeats`); the rows ran its worktree build `a7844942…` | solo plan4 |
 | `470MI@<sha>` | _owner commits the solo plan5 tree (docs only); the rows ran `build_bin.sh close HEAD`, the same digest `a7844942…` | solo plan5 |
+| `470MI@<sha>` | _owner commits the speed plan4 tree (retrained profile `52cd23a5…`; the row ran `01343361…`) | speed plan4 |
 
 The product rename is decided (`MD4`, 2026-11-19): rows measured before the
 rename keep `470m1`; the first adapter row and later rows use `470MI`.
 
 ## History
+
+- **2026-12-13** — profile refresh (`speed` plan4, V7, CPU-4 host): the
+  committed profile was stale (`146acf88…` from `8e5134c`, dirty 10, rustc
+  1.100.0). Retraining it on HEAD `483b30e` with the unchanged list gives
+  `52cd23a5…`; the A/B long band is **0.9060** (12/12 cells better, counters
+  and `.pvr` bytes identical), so the profile is adopted. The single-thread
+  line reads **0.7551** (was 0.8263; 17/20; same-session old 0.7828, 0.8280
+  on the 17 common cells), the multi-thread line **0.2404** (was 0.2377;
+  17/24; same-session old 0.2471, 0.2306 on the 15 common cells), and the
+  guard **0.9549** (3/3),
+  now below its 1.05 target (was 1.1021). Held-out 0.8932. `make release`
+  reproduces `01343361…`. No set, digest, cap or memory change.
 
 - **2026-12-09** — profile-guided build (`speed` plan1, 8-core VM, new
   container): the single-thread line **0.9860 -> 0.8866** (20/20; same

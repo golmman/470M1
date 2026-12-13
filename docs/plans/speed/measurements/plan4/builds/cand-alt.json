@@ -1,0 +1,24 @@
+{
+  "name": "plan4-cand-alt",
+  "date": "2026-12-13T09:55:50+00:00",
+  "source": {
+    "rev": "HEAD",
+    "commit": "483b30e4f3fce119f770add0c235a221f70f8e74"
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": "-Cprofile-use=/tmp/470M1-plan4-pgo-alt/aarch64.profdata",
+  "pgo": {
+    "mode": "use",
+    "path": "/tmp/470M1-plan4-pgo-alt/aarch64.profdata",
+    "sha256": "52cd23a5a4bfde8af1916c11cc2cafbb799298ee971d5536e25fa0791e308b94"
+  },
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "0134336183e7b426a2587f9146ea93a0e6ebb9e86c16e201adcf259df8fd2c32",
+  "binary_bytes": 73764192,
+  "build_seconds": 25
+}
