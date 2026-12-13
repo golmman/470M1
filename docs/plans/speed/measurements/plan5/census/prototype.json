@@ -1,0 +1,61 @@
+{
+  "note": "Prototype comparison on no-PGO debug-info builds of HEAD with atomic-movegen 2.11.0 (current) and a local copy with the proposed rights fast path (fast). Same ten FENs, --evals 200000, CPU 4, callgrind; two passes reproduce exactly.",
+  "current_binary_sha256": "fc48d2a510a0beade754ef988f107efb944351ade701924c4cc3a88ed1f39b5d",
+  "fast_binary_sha256": "34faf9633b8528c2ff3779ae131e0a3e1ffa334ac580ad7a8dfd9e0602377043",
+  "patch_sha256": "e8472aa0cc3cc09bd44e8522892d90ddbc46d3a762421fec3d84536b657d9b05",
+  "current": {
+    "castling_rights_after": {
+      "ir": 19512822,
+      "calls": 1065179,
+      "nodes": 80304,
+      "instructions_per_call": 18.31881965378589,
+      "calls_per_node": 13.264333034469018
+    },
+    "child_effect_with_occupancy": {
+      "ir": 216155541,
+      "calls": 6520558,
+      "nodes": 80304,
+      "instructions_per_call": 33.14985327942792,
+      "calls_per_node": 81.19842100019925
+    }
+  },
+  "fast": {
+    "castling_rights_after": {
+      "ir": 0,
+      "calls": 0,
+      "nodes": 80304,
+      "instructions_per_call": null,
+      "calls_per_node": 0.0
+    },
+    "child_effect_with_occupancy": {
+      "ir": 203060347,
+      "calls": 6633312,
+      "nodes": 80304,
+      "instructions_per_call": 30.612211064397393,
+      "calls_per_node": 82.60251046025104
+    }
+  },
+  "effect_plus_rights_ir": {
+    "current": 235668363,
+    "fast": 203060347
+  },
+  "delta_pct": {
+    "castling_rights_after": null,
+    "child_effect_with_occupancy": -6.058227302162933,
+    "effect_plus_rights": -13.83639941522401
+  },
+  "dfc0_share": {
+    "total_ir": 397250636,
+    "nodes": 11623,
+    "castling_ir_per_node": 316.8586,
+    "castling_share_pct": 1.1582,
+    "child_effect_ir_per_node": 3035.9592,
+    "child_effect_share_pct": 11.0968,
+    "source": "one callgrind pass on the adopted debug probe, dfc0, --evals 200000"
+  },
+  "crate_tests": {
+    "command": "cargo test --lib --release in /tmp/plan5-fast",
+    "passed": 196,
+    "failed": 0
+  }
+}

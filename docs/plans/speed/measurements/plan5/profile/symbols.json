@@ -1,0 +1,53 @@
+{
+  "source": "profile/record-symbol.json; release binary, no debug info; symbol-only",
+  "aggregate": {
+    "total_ns": 46515000000,
+    "atomic_movegen_ns": 312750000,
+    "atomic_movegen_share_pct": 0.6723637536278619,
+    "functions": {
+      "<atomic_movegen::board::Board>::is_pseudo_legal": 160000000,
+      "atomic_movegen::position::legal_in::<atomic_movegen::position::LegalNode>": 101750000,
+      "<atomic_movegen::board::Board>::legal_ep_square": 28250000,
+      "atomic_movegen::position::legal_in::<atomic_movegen::position::PositionView>": 15750000,
+      "<atomic_movegen::board::Board>::checkers": 6750000,
+      "<atomic_movegen::board::Board>::from_setup_parts": 250000
+    }
+  },
+  "per_cell": {
+    "dfc0cc9f9cf8": {
+      "total_ns": 13270250000,
+      "atomic_movegen_share_pct": 0.5877809385655884,
+      "functions": {
+        "<atomic_movegen::board::Board>::is_pseudo_legal": 41750000,
+        "atomic_movegen::position::legal_in::<atomic_movegen::position::LegalNode>": 26750000,
+        "<atomic_movegen::board::Board>::legal_ep_square": 7750000,
+        "<atomic_movegen::board::Board>::checkers": 1000000,
+        "atomic_movegen::position::legal_in::<atomic_movegen::position::PositionView>": 500000,
+        "<atomic_movegen::board::Board>::from_setup_parts": 250000
+      }
+    },
+    "1051b3d28a27": {
+      "total_ns": 27754750000,
+      "atomic_movegen_share_pct": 0.6422324106684442,
+      "functions": {
+        "<atomic_movegen::board::Board>::is_pseudo_legal": 83000000,
+        "atomic_movegen::position::legal_in::<atomic_movegen::position::LegalNode>": 60250000,
+        "<atomic_movegen::board::Board>::legal_ep_square": 15750000,
+        "atomic_movegen::position::legal_in::<atomic_movegen::position::PositionView>": 15000000,
+        "<atomic_movegen::board::Board>::checkers": 4250000
+      }
+    },
+    "db6a741c723f": {
+      "total_ns": 5490000000,
+      "atomic_movegen_share_pct": 1.029143897996357,
+      "functions": {
+        "<atomic_movegen::board::Board>::is_pseudo_legal": 35250000,
+        "atomic_movegen::position::legal_in::<atomic_movegen::position::LegalNode>": 14750000,
+        "<atomic_movegen::board::Board>::legal_ep_square": 4750000,
+        "<atomic_movegen::board::Board>::checkers": 1500000,
+        "atomic_movegen::position::legal_in::<atomic_movegen::position::PositionView>": 250000
+      }
+    }
+  },
+  "blind_spot": "child_effect_with_occupancy and castling_rights_after are inlined into our frames and do not appear by symbol; the callgrind census measures them."
+}

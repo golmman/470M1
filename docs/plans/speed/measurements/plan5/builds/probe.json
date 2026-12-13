@@ -1,0 +1,40 @@
+{
+  "binary_sha256": "fc309f4f4c4be982cf637d29a6e6e944990b52e64043da695967c5a3e137b94f",
+  "release_sha256": "0134336183e7b426a2587f9146ea93a0e6ebb9e86c16e201adcf259df8fd2c32",
+  "text_sha256": "79635c11ca8c62cf3a3b8aaef5a14e228b47f198bb21c430ef45de2cd78e3439",
+  "release_text_sha256": "a0399a1b7650d497c006a135df4c10682edaa728053b18f50a3e9dede45f2259",
+  "text_identical": false,
+  "rustflags": "-Cprofile-use=/workspace/470M1/pgo/aarch64.profdata -Cdebuginfo=2",
+  "profile": "pgo/aarch64.profdata",
+  "profile_sha256": "52cd23a5a4bfde8af1916c11cc2cafbb799298ee971d5536e25fa0791e308b94",
+  "mismatch_warnings": 0,
+  "source_commit": "8189b0cab60cd3ba2203a373d59af9d501ecbef9",
+  "probe_ab": {
+    "dfc0cc9f9cf8": {
+      "release": 2.674793662998127,
+      "probe": 2.963667495001573
+    },
+    "1051b3d28a27": {
+      "release": 5.556024090998108,
+      "probe": 6.136912593996385
+    },
+    "db6a741c723f": {
+      "release": 1.1219531819951953,
+      "probe": 1.2375747939950088
+    }
+  },
+  "counters_identical": true,
+  "wall_ratio_to_release": 1.105199237382836,
+  "wall_gate": {
+    "bar": 0.004,
+    "pass": false,
+    "note": "debug-info build is 10.5% slower; the profile is not effective with debug info on this toolchain. Gate 3 miss recorded; sampled profile is symbol-only on the release binary."
+  },
+  "profile_effect_check": {
+    "plan3_probe_text_sha256": "79635c11ca8c62cf3a3b8aaef5a14e228b47f198bb21c430ef45de2cd78e3439",
+    "plan5_probe_text_sha256": "79635c11ca8c62cf3a3b8aaef5a14e228b47f198bb21c430ef45de2cd78e3439",
+    "plan3_profile_sha256": "146acf88ce31c07c6c004066978c0e1ee858639e3e0fc8f34870e067bb41da38",
+    "plan5_profile_sha256": "52cd23a5a4bfde8af1916c11cc2cafbb799298ee971d5536e25fa0791e308b94",
+    "conclusion": "two debug-info builds with different committed profiles have identical .text; the profile is not applied with debug info on this toolchain"
+  }
+}

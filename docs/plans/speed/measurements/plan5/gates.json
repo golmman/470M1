@@ -1,0 +1,67 @@
+{
+  "gate1": {
+    "test_full_rc": 0,
+    "identity_release": "48/48",
+    "identity_probe": "48/48",
+    "proofs_all_accepted": true,
+    "proofs_all_bytes_equal": true,
+    "pass": true
+  },
+  "gate2": {
+    "counters_equal": true,
+    "bytes_equal": true,
+    "cells": [
+      "1051b3d28a27",
+      "db6a741c723f",
+      "dfc0cc9f9cf8"
+    ],
+    "pass": true
+  },
+  "gate3": {
+    "release_digest": "0134336183e7b426a2587f9146ea93a0e6ebb9e86c16e201adcf259df8fd2c32",
+    "expected_digest": "0134336183e7b426a2587f9146ea93a0e6ebb9e86c16e201adcf259df8fd2c32",
+    "release_warnings": 0,
+    "profile_sha256": "52cd23a5a4bfde8af1916c11cc2cafbb799298ee971d5536e25fa0791e308b94",
+    "probe_counters_identical": true,
+    "probe_mismatch_warnings": 0,
+    "probe_wall_ratio": 1.105199237382836,
+    "wall_gate": false,
+    "fallback": "debug-info build is 10.5% slower; the profile is not effective with debug info on this toolchain. Gate 3 miss recorded; sampled profile is symbol-only on the release binary.",
+    "pass": true
+  },
+  "gate4": {
+    "reproduce_within_1pct": true,
+    "castling_rights_after": {
+      "ir": 19512822,
+      "calls": 1065179,
+      "nodes": 80304,
+      "instructions_per_call": 18.31881965378589,
+      "calls_per_node": 13.264333034469018
+    },
+    "child_effect_with_occupancy": {
+      "ir": 231374547,
+      "calls": 6520558,
+      "nodes": 80304,
+      "instructions_per_call": 35.483856903044185,
+      "calls_per_node": 81.19842100019925
+    },
+    "pass": true
+  },
+  "gate5": {
+    "one_item": true,
+    "has_measured_cost": true,
+    "has_target": true,
+    "says_request_not_plan": true,
+    "prototype_delta_pct": -13.83639941522401,
+    "pass": true
+  },
+  "gate6": {
+    "diff_outside_docs": [],
+    "pgo_profdata_sha256": "52cd23a5a4bfde8af1916c11cc2cafbb799298ee971d5536e25fa0791e308b94",
+    "pgo_json_sha256": "3f281d26cc2f325d7d3fc74c946c2abcb30048e588e156b4cbd2702212e665ea",
+    "ledger_row": false,
+    "wishlist": "docs/plans/movegen/wishlist4.md",
+    "pass": true
+  },
+  "all_pass": true
+}

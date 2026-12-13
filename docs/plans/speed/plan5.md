@@ -1,9 +1,8 @@
 # Plan 5 — V3: the `atomic-movegen` ask
 
-**Item:** V3 ([initiative](initiative.md)), report 4 next step 1
-([report4](report4.md)). **Session:** plan 2026-12-13, HEAD `6c00f47`.
-**Status:** drafted. **Report:** [`report5.md`](report5.md);
-evidence in `measurements/plan5/`.
+**Item:** V3 ([initiative](initiative.md)), report 4 next 1
+([report4](report4.md)). **Session:** 2026-12-13, HEAD `6c00f47`.
+**Status:** done; `W11` filed; gate 3 miss. **Report:** [`report5.md`](report5.md); evidence `measurements/plan5/`.
 
 ## Goal
 

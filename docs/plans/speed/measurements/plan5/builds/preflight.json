@@ -1,0 +1,26 @@
+{
+  "test_full_rc": 0,
+  "test_full_log": "/tmp/plan5-testfull.log (not committed)",
+  "release": {
+    "binary_sha256": "0134336183e7b426a2587f9146ea93a0e6ebb9e86c16e201adcf259df8fd2c32",
+    "expected_sha256": "0134336183e7b426a2587f9146ea93a0e6ebb9e86c16e201adcf259df8fd2c32",
+    "same_binary": true,
+    "mismatch_warnings": 0,
+    "profile": "pgo/aarch64.profdata",
+    "profile_sha256": "52cd23a5a4bfde8af1916c11cc2cafbb799298ee971d5536e25fa0791e308b94",
+    "provenance_sha256": "3f281d26cc2f325d7d3fc74c946c2abcb30048e588e156b4cbd2702212e665ea",
+    "source_commit": "8189b0cab60cd3ba2203a373d59af9d501ecbef9"
+  },
+  "identity": {
+    "release_matched": 48,
+    "release_total": 48,
+    "probe_matched": 48,
+    "probe_total": 48
+  },
+  "proofs": {
+    "cells": 3,
+    "all_bytes_equal": true,
+    "all_counters_equal": true,
+    "all_accepted": true
+  }
+}

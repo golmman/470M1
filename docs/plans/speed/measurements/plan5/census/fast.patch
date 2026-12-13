@@ -1,0 +1,89 @@
+--- /opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/atomic-movegen-2.11.0/src/board.rs	2006-07-24 01:21:28.000000000 +0000
++++ /tmp/plan5-fast/src/board.rs	2026-12-13 15:15:34.099501560 +0000
+@@ -3732,66 +3732,52 @@
+     is_capture: bool,
+     post_blast: &[Piece; 6],
+ ) -> u8 {
+-    let mut rights = old_rights;
+-
+-    // King side
+-    if from == Square::E1
+-        || from == Square::H1
+-        || (is_capture && (to == Square::H1 || to == Square::E1))
+-    {
+-        rights &= !WK_CASTLE;
+-    }
+-    if from == Square::E1
+-        || from == Square::A1
+-        || (is_capture && (to == Square::A1 || to == Square::E1))
+-    {
+-        rights &= !WQ_CASTLE;
+-    }
+-    if from == Square::E8
+-        || from == Square::H8
+-        || (is_capture && (to == Square::H8 || to == Square::E8))
+-    {
+-        rights &= !BK_CASTLE;
+-    }
+-    if from == Square::E8
+-        || from == Square::A8
+-        || (is_capture && (to == Square::A8 || to == Square::E8))
+-    {
+-        rights &= !BQ_CASTLE;
++    // Fast path for the common case: no rights left to lose.
++    if old_rights == 0 {
++        return 0;
+     }
+-
++    // The rights a move from a home square can clear. A non-capture costs
++    // one indexed load and one AND; a capture also consults the destination.
++    const BY_SQUARE: [u8; 64] = {
++        let mut t = [0u8; 64];
++        t[Square::E1 as usize] = WK_CASTLE | WQ_CASTLE;
++        t[Square::H1 as usize] = WK_CASTLE;
++        t[Square::A1 as usize] = WQ_CASTLE;
++        t[Square::E8 as usize] = BK_CASTLE | BQ_CASTLE;
++        t[Square::H8 as usize] = BK_CASTLE;
++        t[Square::A8 as usize] = BQ_CASTLE;
++        t
++    };
++    let mut rights = old_rights & !BY_SQUARE[from as usize];
+     if is_capture {
++        rights &= !BY_SQUARE[to as usize];
++        if rights == 0 {
++            return 0;
++        }
+         let [h1, a1, e1, h8, a8, e8] = *post_blast;
+-        // Clear white king-side right if the H1 rook is gone.
+         if rights & WK_CASTLE != 0 && h1 != make_piece(Color::White, PieceType::Rook) {
+             rights &= !WK_CASTLE;
+         }
+-        // Clear white queen-side right if the A1 rook is gone.
+         if rights & WQ_CASTLE != 0 && a1 != make_piece(Color::White, PieceType::Rook) {
+             rights &= !WQ_CASTLE;
+         }
+-        // Clear black king-side right if the H8 rook is gone.
+         if rights & BK_CASTLE != 0 && h8 != make_piece(Color::Black, PieceType::Rook) {
+             rights &= !BK_CASTLE;
+         }
+-        // Clear black queen-side right if the A8 rook is gone.
+         if rights & BQ_CASTLE != 0 && a8 != make_piece(Color::Black, PieceType::Rook) {
+             rights &= !BQ_CASTLE;
+         }
+-        // Clear all white castling rights if the commoner on E1 is gone.
+         if rights & (WK_CASTLE | WQ_CASTLE) != 0
+             && e1 != make_piece(Color::White, PieceType::Commoner)
+         {
+             rights &= !(WK_CASTLE | WQ_CASTLE);
+         }
+-        // Clear all black castling rights if the commoner on E8 is gone.
+         if rights & (BK_CASTLE | BQ_CASTLE) != 0
+             && e8 != make_piece(Color::Black, PieceType::Commoner)
+         {
+             rights &= !(BK_CASTLE | BQ_CASTLE);
+         }
+     }
+-
+     rights
+ }
+ 
