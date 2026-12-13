@@ -125,9 +125,25 @@ or measurement code. Moved from `plans/parity/` (product-wide, `PD11`).
 - **A refactor can move inlining.** Splitting hot modules can change
   instruction counts with identical counters (movegen plan 6); measure
   `instructions:u` on every hot-path refactor.
-- **A profile goes stale.** A plan touching `dfpn/`, `moves/`,
-  `board.rs`, `guide/`, `table/` or `proofs/` runs `make pgo` before its
-  keep A/B and reads `build.json`'s `pgo_mismatch_warnings`.
+- **A profile goes stale, and the warning count does not see it.**
+  `pgo_mismatch_warnings` fires only on a changed control-flow graph; a
+  profile trained at an older tree or from a dirty worktree keeps reading
+  **0** while costing ~9% (speed plan 3: 0 warnings, 0.9075 on the long
+  band, from a profile trained at `8e5134c` with 10 dirty files). So the
+  baseline and the candidate of every A/B share **one** profile digest
+  (`build.json`), the profile is retrained on the parent commit before the
+  A/A, and the warning count is a diagnostic, never the staleness test. A
+  plan touching `dfpn/`, `moves/`, `board.rs`, `guide/`, `table/` or
+  `proofs/` always retrains before its keep A/B.
+- **A profile is data, not a host measurement.** It holds branch counts,
+  not timings: at `--threads 1` the same commit gives the same weights on
+  every machine, so one profile per CPU family (`pgo/$(uname -m)`) is the
+  rule and per-host profiles are not. The one host-dependent ingredient is
+  a training run that leaves `--threads` at its default, because the core
+  count changes the interleaving; such a run must pin `--threads`, so the
+  committed profile stays host-invariant. `pgo/train.json`'s two
+  default-thread runs are the pending fix: editing the list retrains the
+  profile, because `pgo/<family>.json` pins the list's digest.
 
 ## Licence and provenance
 
