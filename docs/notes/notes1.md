@@ -331,4 +331,11 @@ Let's put all findings on the table and decide if this warrants a new dedicated 
 
 ---
 
+Last session we finished with `docs/plans/speed/report4.md` and updated the PGO data.
 
+The old PGO data was based on an apple m4 host, the new PGO is based on this machine (apple m1 host). Testing and development is done on different recurring host machines, mostly on 3 hosts: the m4 and the m1 but also an x86_64 machine.
+
+Let's discuss the following questions to decide the direction of the upcoming tasks:
+1. Should we store distinct PGOs of the different hosts instead of only one profile?
+1.1. If so, should we restore the old PGO which was based on the apple m4?
+2. Should we revisit plan2 and plan3 with the updated profile?
