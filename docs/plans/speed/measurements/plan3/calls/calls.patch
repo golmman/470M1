@@ -1,0 +1,86 @@
+diff -ruN a/crates/atomic-470m1/src/dfpn/expand.rs b/crates/atomic-470m1/src/dfpn/expand.rs
+--- a/crates/atomic-470m1/src/dfpn/expand.rs	2026-12-12 20:29:56.173458634 +0000
++++ b/crates/atomic-470m1/src/dfpn/expand.rs	2026-12-12 20:29:56.193460632 +0000
+@@ -6,6 +6,10 @@
+ 
+ use super::memory::GROUP;
+ use super::*;
++use std::sync::atomic::{AtomicU64, Ordering};
++
++/// Observation-only: children scored by `children` and `last_children`.
++pub static EXPANDED_CHILDREN: AtomicU64 = AtomicU64::new(0);
+ 
+ impl<G: Guide, O: Observer> Dfpn<G, O> {
+     /// Scores a position's moves into `children`, with `remaining` attacker
+@@ -83,6 +87,7 @@
+         let step = self
+             .guide
+             .step(pos, &mover, self.attacker, children, plain, depth);
++        EXPANDED_CHILDREN.fetch_add(children.len() as u64, Ordering::Relaxed);
+         scale(children, attacking, step);
+         (step, mover.in_check())
+     }
+@@ -114,6 +119,7 @@
+             children.push(self.evaluate(pos, mover, m, &effect, seen, true, 0, EVASIONS));
+         }
+         self.scratch = legal;
++        EXPANDED_CHILDREN.fetch_add(children.len() as u64, Ordering::Relaxed);
+     }
+ 
+     /// Scores the plain moves a group held, as `children` would have.
+diff -ruN a/crates/atomic-470m1/src/dfpn/mod.rs b/crates/atomic-470m1/src/dfpn/mod.rs
+--- a/crates/atomic-470m1/src/dfpn/mod.rs	2026-12-12 20:29:56.174576476 +0000
++++ b/crates/atomic-470m1/src/dfpn/mod.rs	2026-12-12 20:29:56.193528297 +0000
+@@ -102,10 +102,11 @@
+ 
+ use budget::Budget;
+ pub use guide::{Guide, Hand, NoGuide};
++pub use expand::EXPANDED_CHILDREN;
+ pub use memo::MemoStats;
+ pub use memory::{AUTO_MEMO_MB, MemoryPlan, plan, proofs_needed, split};
+ pub use model_guide::ModelGuide;
+-pub use numbers::Child;
++pub use numbers::{Child, COMBINE_CALLS, COMBINE_CHILDREN};
+ pub use solve::Shortening;
+ use store::Store;
+ use tick::PROGRESS_EVERY;
+diff -ruN a/crates/atomic-470m1/src/dfpn/numbers.rs b/crates/atomic-470m1/src/dfpn/numbers.rs
+--- a/crates/atomic-470m1/src/dfpn/numbers.rs	2026-12-12 20:29:56.172218461 +0000
++++ b/crates/atomic-470m1/src/dfpn/numbers.rs	2026-12-12 20:29:56.193307345 +0000
+@@ -6,6 +6,11 @@
+ //! ordering part); see `PROVENANCE.md`.
+ 
+ use crate::board::Move;
++use std::sync::atomic::{AtomicU64, Ordering};
++
++/// Observation-only: `combine` calls and the children they read.
++pub static COMBINE_CALLS: AtomicU64 = AtomicU64::new(0);
++pub static COMBINE_CHILDREN: AtomicU64 = AtomicU64::new(0);
+ 
+ pub(super) const INFINITY: u32 = 1 << 30;
+ /// The starting proof numbers of attacker moves: a check or a threat to
+@@ -201,6 +206,8 @@
+     seed: u64,
+     mut seen: impl FnMut(&Child, u32) -> u32,
+ ) -> (Value, usize, u32) {
++    COMBINE_CALLS.fetch_add(1, Ordering::Relaxed);
++    COMBINE_CHILDREN.fetch_add(children.len() as u64, Ordering::Relaxed);
+     let mut best_score = 0;
+     let mut best_tie = 0;
+     let mut best = 0;
+diff -ruN a/src/app/commands/prove.rs b/src/app/commands/prove.rs
+--- a/src/app/commands/prove.rs	2026-12-12 20:29:56.175656944 +0000
++++ b/src/app/commands/prove.rs	2026-12-12 20:29:56.193554463 +0000
+@@ -156,6 +156,12 @@
+         "grade": grade,
+         "seed": config.seed,
+         "config": shown,
++        "combine_calls": atomic_470m1::dfpn::COMBINE_CALLS
++            .load(std::sync::atomic::Ordering::Relaxed),
++        "combine_children": atomic_470m1::dfpn::COMBINE_CHILDREN
++            .load(std::sync::atomic::Ordering::Relaxed),
++        "expanded_children": atomic_470m1::dfpn::EXPANDED_CHILDREN
++            .load(std::sync::atomic::Ordering::Relaxed),
+     });
+     if let Some(header) = &written {
+         result["proof_moves"] = json!(header.positions);

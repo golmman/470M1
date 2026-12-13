@@ -258,6 +258,14 @@ never tune against the three ledger cells alone.
 | **V2 revisit on the other host** | up to ~2% of node time; headline ~0.81 if the 0.140 vs 0.093 gap reproduces | `plan2a` on `0a94a44e9403` (or `340fc781148c`): profile `dfc0`/`1051` and the call counter, then the one-row/in-place candidate, 20 repeats long band, `tree-v2`/`.pvr` gates |
 | the hand path on a 16 KB-page host | guard 1.10 -> 1.05 or better | the guard pair, 20 repeats, at the CPU-4 pin, two `EF_B` values |
 
+**Backlog after `speed` plan 3 (2026-12-12, [report 3](../plans/speed/report3.md)).** V4 is negative on the CPU-4 host: the split children layout reads **1.0050** on the 20-repeat long band (12/12 cells worse) with identical counters, `tree-v2` and `.pvr` bytes. The surprise is the profile: the committed `pgo/aarch64.profdata` was trained on an older tree, and retraining it on the unchanged HEAD tree reads **0.9075** on the same band, counters and proofs identical. That refresh is V7 (proposed), plan 4; the headline, held-out, guard and goal score are not read for it yet. The guard diagnostic is **1.1068** (`core` 1.0683, `1eb8` 1.2438, `db6a` 1.0206), still above 1.05, so the hand-path `EF_B` row stays first among guard experiments. V4's layout is not worth revisiting without a cache-miss instrument.
+
+| Item | Estimated gain | Cheapest decisive experiment |
+| --- | --- | --- |
+| **profile refresh** (V7) | long band 0.908; headline ~0.75 if the other bands follow | plan 4: `scripts/pgo_train.sh aarch64 HEAD`, build with the new profile, `tree-v2`/`.pvr` gates, headline/held-out/guard/goal-score rows |
+| V4 split children layout | negative: 1.0050 long band | closed on this host: [`measurements/plan3/`](../plans/speed/measurements/plan3/README.md); no PMU to size a cache-miss variant |
+| a second profile per guide/thread mix | unknown; the refresh already covers model, hand and all-core training | build one candidate profile per mix and A/B the guard and goal-score cells |
+
 ---
 
 ### 6. `tb` — tablebases — **no, not now**

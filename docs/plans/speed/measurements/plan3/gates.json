@@ -1,0 +1,220 @@
+{
+  "rows": {
+    "aa_long": 0.9997430611420941,
+    "aa_short_5": 0.9261101904995384,
+    "aa_short_20": 0.9677448181813929,
+    "v4_long": 1.0049671174031092,
+    "v4_short": 0.9442920634798603,
+    "cand_long": 0.9092877224202127,
+    "cand_short": 0.8736616955947988,
+    "head_new_long": 0.9075181890397316,
+    "head_new_short": 0.9348648427462021
+  },
+  "calls": {
+    "dfc0cc9f9cf8": {
+      "combine_calls_per_node": 1.43475935355039,
+      "children_per_expansion": 17.38172660138993,
+      "children_per_combine": 21.99444403584428
+    },
+    "1051b3d28a27": {
+      "combine_calls_per_node": 1.5466862072942216,
+      "children_per_expansion": 15.278565883698533,
+      "children_per_combine": 19.087558001483735
+    }
+  },
+  "gate1": {
+    "test_full": "green (rc 0)",
+    "tree_v2": "48/48",
+    "candidate_tree_v2": "48/48",
+    "proofs": {
+      "1051b3d28a27": {
+        "bytes_equal": true,
+        "accepted": true,
+        "counters_equal": true
+      },
+      "18985b7b1ff9": {
+        "bytes_equal": true,
+        "accepted": true,
+        "counters_equal": true
+      },
+      "1afa6ba696a7": {
+        "bytes_equal": true,
+        "accepted": true,
+        "counters_equal": true
+      },
+      "61e7a0c5244b": {
+        "bytes_equal": true,
+        "accepted": true,
+        "counters_equal": true
+      },
+      "69b38a99ef0a": {
+        "bytes_equal": true,
+        "accepted": true,
+        "counters_equal": true
+      },
+      "889610a7f3d7": {
+        "bytes_equal": true,
+        "accepted": true,
+        "counters_equal": true
+      },
+      "8ac94bdaadd9": {
+        "bytes_equal": true,
+        "accepted": true,
+        "counters_equal": true
+      },
+      "b9a7ed7eb368": {
+        "bytes_equal": true,
+        "accepted": true,
+        "counters_equal": true
+      },
+      "c2bf494a61e0": {
+        "bytes_equal": true,
+        "accepted": true,
+        "counters_equal": true
+      },
+      "db6a741c723f": {
+        "bytes_equal": true,
+        "accepted": true,
+        "counters_equal": true
+      },
+      "dd3f89766a40": {
+        "bytes_equal": true,
+        "accepted": true,
+        "counters_equal": true
+      },
+      "dfc0cc9f9cf8": {
+        "bytes_equal": true,
+        "accepted": true,
+        "counters_equal": true
+      },
+      "4445f150cfad": {
+        "bytes_equal": true,
+        "accepted": true,
+        "counters_equal": true
+      },
+      "4610032faa96": {
+        "bytes_equal": true,
+        "accepted": true,
+        "counters_equal": true
+      },
+      "ae8763570b09": {
+        "bytes_equal": true,
+        "accepted": true,
+        "counters_equal": true
+      },
+      "c5809c3fdba1": {
+        "bytes_equal": true,
+        "accepted": true,
+        "counters_equal": true
+      },
+      "1eb80b92f92c-hand": {
+        "bytes_equal": true,
+        "accepted": true,
+        "counters_equal": true
+      },
+      "core-hand": {
+        "bytes_equal": true,
+        "accepted": true,
+        "counters_equal": true
+      },
+      "db6a741c723f-hand": {
+        "bytes_equal": true,
+        "accepted": true,
+        "counters_equal": true
+      }
+    },
+    "pass": true
+  },
+  "gate2": {
+    "tree_v2": "48/48",
+    "v4_counters": true,
+    "cand_counters": true,
+    "pass": true
+  },
+  "gate3": {
+    "cells": {
+      "dfc0cc9f9cf8": {
+        "combine_us": 0.1703684550118533,
+        "mid_us": 0.02033949640212433,
+        "ref_mid_us": 0.17688360596519073,
+        "node_us": 2.385158370165946,
+        "combine_share": 0.07142857142857144,
+        "gap_us": 0.013824345448786884
+      },
+      "1051b3d28a27": {
+        "combine_us": 0.16669775520139565,
+        "mid_us": 0.021671675661702045,
+        "ref_mid_us": 0.17926945777171782,
+        "node_us": 2.3819493517460018,
+        "combine_share": 0.06998375304630382,
+        "gap_us": 0.009099973091379887
+      }
+    },
+    "bar_share": 0.02,
+    "bar_gap_us": 0.01,
+    "combine_share_min": 0.06998375304630382,
+    "gap_mean_us": 0.011462159270083386,
+    "blind_spot": "provari's combine is inlined into its mid; the gap is our combine+mid minus provari's mid, an upper bound on the combine gap",
+    "pass": true
+  },
+  "gate4": {
+    "release_warnings": 0,
+    "probe_warnings": 0,
+    "candidate_warnings": 0,
+    "candidate_profile": "bec3f40b27c3c3b5be1ae1c8f4ba19dfad3d0e29f0a7bd1d0994ae2d08840fcd",
+    "head_new_warnings": 0,
+    "head_new_profile": "f534b23d4ee95ea3c8fc90abec1cd6059b897dda46d4895dff4535aa7a47c39c",
+    "calls_warnings": 0,
+    "calls_profile": "146acf88ce31c07c6c004066978c0e1ee858639e3e0fc8f34870e067bb41da38",
+    "probe_wall": 0.9993943831926895,
+    "probe_counters": true,
+    "pass": true
+  },
+  "gate5": {
+    "long": {
+      "geomean": 0.9997430611420941,
+      "max_abs_delta": 0.00186302102857272,
+      "max_spread": 0.04036668791497195,
+      "bar": 0.004
+    },
+    "short_5": {
+      "geomean": 0.9261101904995384,
+      "max_abs_delta": 0.410443237479874,
+      "max_spread": 0.746917532902276,
+      "bar": 0.02
+    },
+    "short_20_resize": {
+      "geomean": 0.9677448181813929,
+      "max_abs_delta": 0.2893219697045162,
+      "max_spread": 0.7216744384360125,
+      "bar": 0.02
+    },
+    "unstable_short": 4,
+    "note": "long passes; the four short cells are below the instrument's resolution on this host (spreads 15-72%) and carry no factor",
+    "pass_long": true,
+    "pass_short": false,
+    "pass": false
+  },
+  "gate6": {
+    "v4_alone_long": 1.0049671174031092,
+    "v4_alone_cells_worse_than_1": 12,
+    "v4_alone_cells": 12,
+    "retrain_alone_long": 0.9075181890397316,
+    "candidate_long": 0.9092877224202127,
+    "keep_bar": 0.98,
+    "verdict": "V4 negative: the layout alone is 1.005; the candidate's 0.909 is the stale-profile retrain, which HEAD alone reproduces at 0.908",
+    "pass": false
+  },
+  "gate7": {
+    "row": null,
+    "reason": "V4 negative: no ledger row",
+    "guard": 1.106846162127561,
+    "guard_target": 1.05,
+    "guard_cells": {
+      "1eb80b92f92c": 1.2437638947955694,
+      "core": 1.0682610960454644,
+      "db6a741c723f": 1.0205785411124253
+    },
+    "pass": null
+  }
+}

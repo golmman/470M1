@@ -1,0 +1,50 @@
+{
+  "cells": {
+    "dfc0cc9f9cf8": {
+      "release": {
+        "found": true,
+        "mate": 31,
+        "nodes": 1241427,
+        "child_evals": 18031017,
+        "expansions": 864218
+      },
+      "calls": {
+        "found": true,
+        "mate": 31,
+        "nodes": 1241427,
+        "child_evals": 18031017,
+        "expansions": 864218,
+        "combine_calls": 1781149,
+        "combine_children": 39175382,
+        "expanded_children": 15021601,
+        "combine_calls_per_node": 1.43475935355039,
+        "children_per_expansion": 17.38172660138993,
+        "children_per_combine": 21.99444403584428
+      },
+      "counters_identical": true
+    },
+    "1051b3d28a27": {
+      "release": {
+        "found": true,
+        "mate": 35,
+        "nodes": 2584018,
+        "child_evals": 36038814,
+        "expansions": 1959339
+      },
+      "calls": {
+        "found": true,
+        "mate": 35,
+        "nodes": 2584018,
+        "child_evals": 36038814,
+        "expansions": 1959339,
+        "combine_calls": 3996665,
+        "combine_children": 76286575,
+        "expanded_children": 29935890,
+        "combine_calls_per_node": 1.5466862072942216,
+        "children_per_expansion": 15.278565883698533,
+        "children_per_combine": 19.087558001483735
+      },
+      "counters_identical": true
+    }
+  }
+}

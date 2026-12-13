@@ -2,7 +2,7 @@
 
 **Item:** V4 ([initiative](initiative.md)), report 2 next step 1
 ([report2](report2.md)). **Session:** plan 2026-12-12, HEAD `e888966`.
-**Status:** drafted; not executed. **Report:** `report3.md`.
+**Status:** executed; V4 negative; no row, the guard diagnostic is recorded. **Report:** [`report3.md`](report3.md); evidence in `measurements/plan3/`.
 
 ## Goal
 

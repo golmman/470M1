@@ -1,0 +1,30 @@
+{
+  "name": "plan3-calls",
+  "date": "2026-12-12T20:30:26+00:00",
+  "source": {
+    "rev": "worktree",
+    "commit": "3fd1b14a79c7bc2681ccb98d2093691619b0859a",
+    "dirty": 1
+  },
+  "patches": [
+    {
+      "path": "/workspace/470M1/docs/plans/speed/measurements/plan3/calls/calls.patch",
+      "sha256": "29c227b811ce9b1089fc0c492afe1e979e729f6a3b54a152b8c2302f02f64967"
+    }
+  ],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": "-Cprofile-use=/workspace/470M1/pgo/aarch64.profdata",
+  "pgo": {
+    "mode": "use",
+    "path": "/workspace/470M1/pgo/aarch64.profdata",
+    "sha256": "146acf88ce31c07c6c004066978c0e1ee858639e3e0fc8f34870e067bb41da38"
+  },
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "db00336c94198856294338563e03412cb75af8585a2da4b582f74ff51221cfab",
+  "binary_bytes": 73846488,
+  "build_seconds": 28
+}

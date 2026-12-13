@@ -1,0 +1,24 @@
+{
+  "name": "headf",
+  "date": "2026-12-12T20:48:29+00:00",
+  "source": {
+    "rev": "HEAD",
+    "commit": "3fd1b14a79c7bc2681ccb98d2093691619b0859a"
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": "-Cprofile-use=/tmp/470M1-plan3-headpgo-f/aarch64.profdata",
+  "pgo": {
+    "mode": "use",
+    "path": "/tmp/470M1-plan3-headpgo-f/aarch64.profdata",
+    "sha256": "f534b23d4ee95ea3c8fc90abec1cd6059b897dda46d4895dff4535aa7a47c39c"
+  },
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "7e78f928c9d98a6f1e86413881d6202654db8d8b964e9ea35cbe7ed6a4115af1",
+  "binary_bytes": 73764072,
+  "build_seconds": 25
+}

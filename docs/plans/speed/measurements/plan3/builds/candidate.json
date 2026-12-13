@@ -1,0 +1,25 @@
+{
+  "name": "plan3-cand",
+  "date": "2026-12-12T20:37:06+00:00",
+  "source": {
+    "rev": "worktree",
+    "commit": "3fd1b14a79c7bc2681ccb98d2093691619b0859a",
+    "dirty": 8
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": "-Cprofile-use=/tmp/470M1-plan3-pgo/aarch64.profdata",
+  "pgo": {
+    "mode": "use",
+    "path": "/tmp/470M1-plan3-pgo/aarch64.profdata",
+    "sha256": "bec3f40b27c3c3b5be1ae1c8f4ba19dfad3d0e29f0a7bd1d0994ae2d08840fcd"
+  },
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "052e4403b480e8dafa0bd8cf91d00db6bf3e56ca142f84e19a42f1c21a8792c6",
+  "binary_bytes": 73765544,
+  "build_seconds": 26
+}
