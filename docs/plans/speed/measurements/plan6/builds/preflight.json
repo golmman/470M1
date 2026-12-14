@@ -1,0 +1,17 @@
+{
+  "test_full_rc": 0,
+  "test_full_log": "/tmp/plan6-testfull.log",
+  "release_digest": "0134336183e7b426a2587f9146ea93a0e6ebb9e86c16e201adcf259df8fd2c32",
+  "expected_digest": "0134336183e7b426a2587f9146ea93a0e6ebb9e86c16e201adcf259df8fd2c32",
+  "differential": {
+    "mismatches": 0,
+    "key_mismatches": 0,
+    "ep_child": 87,
+    "ep_threats_verdicts": 0,
+    "ep_threats_difference": 0,
+    "positions": 27088,
+    "legal_moves": 540383
+  },
+  "doc_rc": 0,
+  "date": "2026-12-13T22:35:00Z"
+}

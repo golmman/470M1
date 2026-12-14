@@ -2,7 +2,7 @@
 
 **Serves:** the one-thread margin and the goal score, before `proof-db`
 ([`PD28`](../../decisions.md#pd28--speed-first-ε-into-tune)).
-**Opened:** 2026-12-09. **Status:** open; V1 adopted (0.8866), V2 negative (re-baselined 0.8263), V4 negative, V7 adopted (headline 0.7551, guard 0.9549); V3 closed with `W11` filed.
+**Opened:** 2026-12-09. **Status:** open; V1 adopted, V2/V4 negative, V7 adopted (0.7551/0.9549), V3 integrated by plan 6 (2.11.1; 0.7345/0.9396).
 
 ## Goal
 
@@ -86,3 +86,4 @@ in a `wishlistN.md`, `M7`); x86-specific tuning.
 | 2026-12-12 | report 3 | **V4 negative**: the split layout is **1.0050** on the 20-repeat long band (12/12 cells worse; counters, `tree-v2` and `.pvr` bytes identical), while a profile retrained on the unchanged HEAD tree is **0.9075**: the committed profile is stale, and that refresh (V7, proposed) is the gain; no row, guard diagnostic **1.1068** ([report3](report3.md)) |
 | 2026-12-13 | report 4 | **V7 adopted**: the stale profile is retrained on HEAD (`52cd23a5…`), the A/B long band is **0.9060** (12/12 cells better; counters, `tree-v2` and `.pvr` bytes identical), `make release` reproduces the measured binary; one thread **0.7551** (17/20; same-session old 0.7828), goal **0.2404** (17/24), guard **0.9549** (3/3, target met), held-out 0.8932; next V3 ([report4](report4.md)) |
 | 2026-12-13 | report 5 | **V3 closes with one ask**: `W11` in [`../movegen/wishlist4.md`](../movegen/wishlist4.md); `castling_rights_after` **18.32 Ir/call** at **13.26 calls/node** (**1.16%** of `dfc0`), `child_effect_with_occupancy` **35.48** at **81.20**; a local prototype removes the out-of-line helper and reads **-13.84%** on the two functions; probe build wall gate missed (1.1052), symbol-only profile fallback; no row, pin or profile change; next `proof-db` ([report5](report5.md)) |
+| 2026-12-13 | report 6 | **V3 integrated**: `atomic-movegen` **2.11.1** (`W11`) is pinned and adopted; the two crate functions' census instructions fall **-14.01%** (castling inlined, child effect 30.55 Ir/call), the 20-repeat long band is **0.99094** (12/12 cells better; counters, `tree-v2` and `.pvr` bytes identical), the profile is retrained (`72a4722e…`), `make release` reproduces `4a5d7e5b…`; one thread **0.7345** (18/20; same-session old 0.7442), goal **0.2354** (17/24; old 0.2326), guard **0.9396** (3/3), held-out 0.8832; next `proof-db` ([report6](report6.md)) |

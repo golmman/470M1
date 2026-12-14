@@ -83,11 +83,11 @@ re-reads the lines it compares against first
 
 | Score | 1.0 = provari … | `470MI` runs | Target | Latest | Coverage | From |
 | --- | --- | --- | --- | ---: | --- | --- |
-| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults: all cores (8 here) | `<= 0.5` | 0.2404 | 24/24 vs 20/24 | speed plan4 (CPU-4 host) |
-| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults, `--threads 1` | `< 1.0` | 0.7551 | 20/20 vs 20/20 | speed plan4 (CPU-4 host) |
+| **multi-thread** | best, `N` chosen (`G12`): model + 3-4-5, `N = 1` on this host | defaults: all cores (8 here) | `<= 0.5` | 0.2354 | 17/24 vs 20/24 | speed plan6 (CPU-4 host) |
+| **single-thread** (`beat-provari`) | model + 3-4-5, 1 thread (`goal-v1`) | defaults, `--threads 1` | `< 1.0` | 0.7345 | 18/20 vs 20/20 | speed plan6 (CPU-4 host) |
 | `guided` step | model, 1 thread (`matched-v1`) | defaults, `--threads 1` | `< 1.0` | 1.0374 | 20/20 vs 20/20 | parallel plan2 (4-core VM) |
 | held-out | as the `guided` step | as the `guided` step | `<= 1.742` | 0.9881 | 5/5 | guided plan20 (macOS VM) |
-| guard | hand, 1 thread | `--guide hand --threads 1` | `<= 1.05` | 0.9549 | 3/3 vs 3/3 | speed plan4 (CPU-4 host) |
+| guard | hand, 1 thread | `--guide hand --threads 1` | `<= 1.05` | 0.9396 | 3/3 vs 3/3 | speed plan6 (CPU-4 host) |
 
 ### Provari ladder (`G12`)
 
@@ -509,6 +509,9 @@ belong in its footnote or in the plan's `measurements/planN/README.md`.
 | speed plan2 | 2026-12-12 | `best-v1` | `strong-best-v1` (24) | 1 (ours 8) | 3-4-5 | 10 s | 15/24 | **0.2377** |
 | speed plan2 | 2026-12-12 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 17/20 | **0.8263** |
 | speed plan2 | 2026-12-12 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **1.1021** |
+| speed plan6 | 2026-12-13 | `best-v1` | `strong-best-v1` (24) | 1 (ours 8) | 3-4-5 | 10 s | 17/24 | **0.2354** |
+| speed plan6 | 2026-12-13 | `goal-v1` | `strong-goal-v1` (20) | 1 | 3-4-5 | 10 s | 18/20 | **0.7345** |
+| speed plan6 | 2026-12-13 | `guard` | `guard` (3) | 1 | none | 10 s | 3/3 | **0.9396** |
 
 Foundation plan1 footnote. **Row A (`matched-v1`)**: reference `--guide model`,
 one thread, no tablebases; candidate `--guide hand`, same cap and memory;
@@ -1127,6 +1130,46 @@ accepted by both checkers in every row. `make release` on the adopted
 profile reproduces `01343361…`. See `plans/speed/report4.md` and
 `plans/speed/measurements/plan4/`.
 
+Speed plan6 footnote. **`atomic-movegen` 2.11.1 adopted (`W11`); same search.**
+Host `0aa5dec9aa8f` (aarch64, 8 CPUs: 0–3 Icestorm, 4–7 Firestorm, 16 KB
+pages), CPU 4 for the one-thread rows, `0-7` for the defaults rows. Pin
+`12099e6e…`, checksum `0052e1fa…`, MIT; the changelog says no public API,
+legality, perft, move order, FEN, terminality, key or `ZOBRIST_VERSION`
+change. The profile is retrained on the pinned tree with the unchanged list
+(`c110f844…`, 10 runs, rustc 1.100.1, LLVM 23.1.5): `72a4722e…`, now in
+`pgo/`. Baseline `01343361…` (2.11.0, committed profile `52cd23a5…`),
+candidate `4a5d7e5b…`, 0 mismatch warnings; `tree-v2` 48/48 both; 18/18
+`.pvr` bytes equal and both checkers accept. **A/B, CPU 4:** long band 12
+cells × 20 repeats **0.99094** (worst cell 0.99353; every counter and
+`.pvr` byte identical); short 4 × 5 **0.8964**. A/A long **1.00052** (bar
+0.004); short 1.1751, resized to 20 repeats 1.0756 (recorded; short carries
+no factor). Hand guard candidate/old **0.9880**; the 5-repeat diagnostic
+against provari reads 0.9306. **Census (no-PGO debug, two passes 0.0%
+apart, 80,304 nodes both):** the two functions 235.67M -> 202.66M Ir
+(**-14.01%**); `castling_rights_after` inlined with no out-of-line call
+(was 18.32 Ir/call); `child_effect_with_occupancy` 33.15 -> **30.55**
+Ir/call (target ≤31, recorded). **`goal-v1` strong, `--threads 1`, 3
+repeats:** **0.7345** over 18 claimed (factors 0.6106 / 0.8918 / 0.7783 /
+0.9114 / 0.3316 / 0.7652 / 0.8142 / 0.7959 / 0.7632 / 0.9463 / 0.5429 /
+0.4476 / 0.8420 / 1.1028 / 0.6001 / 0.8767 / 0.8032 / 0.8852; short 0.5172
+(5), mid 0.9114 (1), long **0.8350** (12) = node ratio 0.878 × time per node
+0.9684 -> 0.9594); `1eb8`, `e026` unstable, 20/20 found. Same-session old row
+**0.7442** (18 claimed); on the 18 common cells 0.7442 -> 0.7345 (0.9870;
+the previous booked row was 0.7551). Held-out **0.8832** (4/5, `faee`
+unstable; bar strong + 0.15 = 0.8845). Guard **0.9396** (`1eb8` 1.0656,
+`core` 0.9024, `db6a` 0.8626), 3/3, below the 1.05 target. **`best-v1`
+strong, defaults, 5 repeats, effective 8 threads:** **0.2354** over 17
+claimed (factors 0.2003 / 0.1768 / 0.1782 / 0.2512 / 0.2036 / 0.3181 /
+0.2649 / 0.1862 / 0.2030 / 0.1802 / 0.3164 / 0.3298 / 0.2039 / 0.2726 /
+0.2906 / 0.2154 / 0.3118; long 0.2220 (12)); 4 cells censored because
+provari `m1t` capped (`3004`, `9c65`, `ca6a`, `d5fc`), 3 unstable; our side
+found 24/24 with no stalls; old row **0.2326** (15/24), and on the 15 common
+cells 0.2326 -> 0.2324 (0.9995; the previous booked row was 0.2404).
+Defaults candidate/old 0.9881 with no stalls. Claims accepted by both
+checkers in every row. `make release` on the adopted profile reproduces
+`4a5d7e5b…`. See `plans/speed/report6.md` and
+`plans/speed/measurements/plan6/`.
+
 ## Pins
 
 | Pin | HEAD | Rows |
@@ -1160,11 +1203,23 @@ profile reproduces `01343361…`. See `plans/speed/report4.md` and
 | `470MI@<sha>` | _owner commits the solo plan4 tree (tables read in place, `--cell-repeats`); the rows ran its worktree build `a7844942…` | solo plan4 |
 | `470MI@<sha>` | _owner commits the solo plan5 tree (docs only); the rows ran `build_bin.sh close HEAD`, the same digest `a7844942…` | solo plan5 |
 | `470MI@<sha>` | _owner commits the speed plan4 tree (retrained profile `52cd23a5…`; the row ran `01343361…`) | speed plan4 |
+| `470MI@<sha>` | _owner commits the speed plan6 tree (`atomic-movegen` 2.11.1 pin, profile `72a4722e…`; the rows ran `4a5d7e5b…`) | speed plan6 |
 
 The product rename is decided (`MD4`, 2026-11-19): rows measured before the
 rename keep `470m1`; the first adapter row and later rows use `470MI`.
 
 ## History
+
+- **2026-12-13** — `atomic-movegen` 2.11.1 (`W11`) adopted (`speed` plan6,
+  CPU-4 host): the crate-private castling-rights fast path cuts the two
+  crate functions' census instructions **-14.01%** and the long band
+  **0.99094** (12/12 cells better, counters and `.pvr` bytes identical); the
+  profile is retrained on the pinned tree (`72a4722e…`). The single-thread
+  line reads **0.7345** (was 0.7551; 18/20; same-session old 0.7442, 0.9870
+  on the 18 common cells), the multi-thread line **0.2354** (was 0.2404;
+  17/24; same-session old 0.2326, 0.9995 on the 15 common cells), and the
+  guard **0.9396** (3/3). Held-out 0.8832. `make release` reproduces
+  `4a5d7e5b…`. No set, digest, cap or memory change.
 
 - **2026-12-13** — profile refresh (`speed` plan4, V7, CPU-4 host): the
   committed profile was stale (`146acf88…` from `8e5134c`, dirty 10, rustc

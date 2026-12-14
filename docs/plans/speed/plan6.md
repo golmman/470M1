@@ -1,9 +1,9 @@
 # Plan 6 — V3 integration: adopt `atomic-movegen` 2.11.1 (`W11`)
 
-**Item:** V3 integration ([initiative](initiative.md)); plan 5 filed `W11`
+**Item:** V3 ([initiative](initiative.md)); plan 5 filed `W11`
 and closed its ask phase ([report5](report5.md)). **Session:** plan
-2026-12-13, HEAD `14fcd93`. **Status:** drafted; not executed. **Report:**
-[`report6.md`](report6.md); evidence in `measurements/plan6/`.
+2026-12-13, HEAD `14fcd93`. **Status:** done; 2.11.1 adopted (speed win); gates 1–9 pass. **Report:**
+[`report6.md`](report6.md); evidence `measurements/plan6/`.
 
 ## Goal
 

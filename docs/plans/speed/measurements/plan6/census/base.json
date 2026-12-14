@@ -1,0 +1,581 @@
+{
+  "binary": "/tmp/470M1-bins/plan6-census-base/470MI",
+  "binary_sha256": "ca527266692d471efdae20d3e9002a895646269bc9fae2f8c4adaf4bd327a0ce",
+  "evals": 200000,
+  "cpu": "4",
+  "fens": [
+    "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rn2k2r/pp3ppp/2p5/3pP3/8/2N5/PPP2PPP/R3K2R w KQkq d6 0 1",
+    "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+    "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3",
+    "k7/8/3npn2/4P3/8/8/3nnn2/3nKn2 w - - 0 1",
+    "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+    "r1b1Brk1/ppp5/6pp/3p4/5p2/P3PP2/1P4PP/R4RK1 b - - 1 15",
+    "rnbqkbnr/ppp4p/4p1p1/3pNp2/7Q/4P3/PPPP1PPP/RNB1KB1R b KQkq - 1 5",
+    "8/6kp/8/6P1/8/8/8/K7 b - - 0 1"
+  ],
+  "targets": {
+    "castling_rights_after": "castling_rights_after",
+    "child_effect_with_occupancy": "child_effect_with_occupancy"
+  },
+  "passes": [
+    [
+      {
+        "fen": "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+        "nodes": 14520,
+        "child_evals": 200059,
+        "found": false,
+        "mate": null,
+        "ms": 1669,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 4873441,
+            "calls": 282923,
+            "symbols": [
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after",
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after'2"
+            ]
+          },
+          "child_effect_with_occupancy": {
+            "ir": 39830268,
+            "calls": 1150788,
+            "symbols": [
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy",
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy'2"
+            ]
+          }
+        }
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "nodes": 14869,
+        "child_evals": 200022,
+        "found": false,
+        "mate": null,
+        "ms": 1633,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 3763147,
+            "calls": 197838,
+            "symbols": [
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after",
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after'2"
+            ]
+          },
+          "child_effect_with_occupancy": {
+            "ir": 42765282,
+            "calls": 1293497,
+            "symbols": [
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy",
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy'2"
+            ]
+          }
+        }
+      },
+      {
+        "fen": "rn2k2r/pp3ppp/2p5/3pP3/8/2N5/PPP2PPP/R3K2R w KQkq d6 0 1",
+        "nodes": 16225,
+        "child_evals": 200040,
+        "found": false,
+        "mate": null,
+        "ms": 1657,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 2180675,
+            "calls": 112472,
+            "symbols": [
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after",
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after'2"
+            ]
+          },
+          "child_effect_with_occupancy": {
+            "ir": 36536464,
+            "calls": 1053869,
+            "symbols": [
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy",
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy'2"
+            ]
+          }
+        }
+      },
+      {
+        "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+        "nodes": 1,
+        "child_evals": 15,
+        "found": true,
+        "mate": 1,
+        "ms": 34,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 960,
+            "calls": 60,
+            "symbols": [
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after",
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after'2"
+            ]
+          },
+          "child_effect_with_occupancy": {
+            "ir": 4237,
+            "calls": 102,
+            "symbols": [
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy",
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy'2"
+            ]
+          }
+        }
+      },
+      {
+        "fen": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3",
+        "nodes": 0,
+        "child_evals": 0,
+        "found": false,
+        "mate": null,
+        "ms": 5,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 0,
+            "calls": 0,
+            "symbols": []
+          },
+          "child_effect_with_occupancy": {
+            "ir": 0,
+            "calls": 0,
+            "symbols": []
+          }
+        }
+      },
+      {
+        "fen": "k7/8/3npn2/4P3/8/8/3nnn2/3nKn2 w - - 0 1",
+        "nodes": 1,
+        "child_evals": 2,
+        "found": false,
+        "mate": null,
+        "ms": 28,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 256,
+            "calls": 16,
+            "symbols": [
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after",
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after'2"
+            ]
+          },
+          "child_effect_with_occupancy": {
+            "ir": 489,
+            "calls": 10,
+            "symbols": [
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy",
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy'2"
+            ]
+          }
+        }
+      },
+      {
+        "fen": "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+        "nodes": 1,
+        "child_evals": 14,
+        "found": false,
+        "mate": null,
+        "ms": 30,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 108,
+            "calls": 6,
+            "symbols": [
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after",
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after'2"
+            ]
+          },
+          "child_effect_with_occupancy": {
+            "ir": 2154,
+            "calls": 71,
+            "symbols": [
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy",
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy'2"
+            ]
+          }
+        }
+      },
+      {
+        "fen": "r1b1Brk1/ppp5/6pp/3p4/5p2/P3PP2/1P4PP/R4RK1 b - - 1 15",
+        "nodes": 12126,
+        "child_evals": 200032,
+        "found": false,
+        "mate": null,
+        "ms": 1393,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 2752932,
+            "calls": 157911,
+            "symbols": [
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after",
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after'2"
+            ]
+          },
+          "child_effect_with_occupancy": {
+            "ir": 33253989,
+            "calls": 998397,
+            "symbols": [
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy",
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy'2"
+            ]
+          }
+        }
+      },
+      {
+        "fen": "rnbqkbnr/ppp4p/4p1p1/3pNp2/7Q/4P3/PPPP1PPP/RNB1KB1R b KQkq - 1 5",
+        "nodes": 13814,
+        "child_evals": 200008,
+        "found": false,
+        "mate": null,
+        "ms": 1719,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 5518324,
+            "calls": 293992,
+            "symbols": [
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after",
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after'2"
+            ]
+          },
+          "child_effect_with_occupancy": {
+            "ir": 48988765,
+            "calls": 1553352,
+            "symbols": [
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy",
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy'2"
+            ]
+          }
+        }
+      },
+      {
+        "fen": "8/6kp/8/6P1/8/8/8/K7 b - - 0 1",
+        "nodes": 8747,
+        "child_evals": 95472,
+        "found": false,
+        "mate": null,
+        "ms": 689,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 422979,
+            "calls": 19961,
+            "symbols": [
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after",
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after'2"
+            ]
+          },
+          "child_effect_with_occupancy": {
+            "ir": 14773893,
+            "calls": 470472,
+            "symbols": [
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy",
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy'2"
+            ]
+          }
+        }
+      }
+    ],
+    [
+      {
+        "fen": "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+        "nodes": 14520,
+        "child_evals": 200059,
+        "found": false,
+        "mate": null,
+        "ms": 1673,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 4873441,
+            "calls": 282923,
+            "symbols": [
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after",
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after'2"
+            ]
+          },
+          "child_effect_with_occupancy": {
+            "ir": 39830268,
+            "calls": 1150788,
+            "symbols": [
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy",
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy'2"
+            ]
+          }
+        }
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "nodes": 14869,
+        "child_evals": 200022,
+        "found": false,
+        "mate": null,
+        "ms": 1629,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 3763147,
+            "calls": 197838,
+            "symbols": [
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after",
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after'2"
+            ]
+          },
+          "child_effect_with_occupancy": {
+            "ir": 42765282,
+            "calls": 1293497,
+            "symbols": [
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy",
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy'2"
+            ]
+          }
+        }
+      },
+      {
+        "fen": "rn2k2r/pp3ppp/2p5/3pP3/8/2N5/PPP2PPP/R3K2R w KQkq d6 0 1",
+        "nodes": 16225,
+        "child_evals": 200040,
+        "found": false,
+        "mate": null,
+        "ms": 1647,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 2180675,
+            "calls": 112472,
+            "symbols": [
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after",
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after'2"
+            ]
+          },
+          "child_effect_with_occupancy": {
+            "ir": 36536464,
+            "calls": 1053869,
+            "symbols": [
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy",
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy'2"
+            ]
+          }
+        }
+      },
+      {
+        "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+        "nodes": 1,
+        "child_evals": 15,
+        "found": true,
+        "mate": 1,
+        "ms": 33,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 960,
+            "calls": 60,
+            "symbols": [
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after",
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after'2"
+            ]
+          },
+          "child_effect_with_occupancy": {
+            "ir": 4237,
+            "calls": 102,
+            "symbols": [
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy",
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy'2"
+            ]
+          }
+        }
+      },
+      {
+        "fen": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3",
+        "nodes": 0,
+        "child_evals": 0,
+        "found": false,
+        "mate": null,
+        "ms": 6,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 0,
+            "calls": 0,
+            "symbols": []
+          },
+          "child_effect_with_occupancy": {
+            "ir": 0,
+            "calls": 0,
+            "symbols": []
+          }
+        }
+      },
+      {
+        "fen": "k7/8/3npn2/4P3/8/8/3nnn2/3nKn2 w - - 0 1",
+        "nodes": 1,
+        "child_evals": 2,
+        "found": false,
+        "mate": null,
+        "ms": 28,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 256,
+            "calls": 16,
+            "symbols": [
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after",
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after'2"
+            ]
+          },
+          "child_effect_with_occupancy": {
+            "ir": 489,
+            "calls": 10,
+            "symbols": [
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy",
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy'2"
+            ]
+          }
+        }
+      },
+      {
+        "fen": "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+        "nodes": 1,
+        "child_evals": 14,
+        "found": false,
+        "mate": null,
+        "ms": 29,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 108,
+            "calls": 6,
+            "symbols": [
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after",
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after'2"
+            ]
+          },
+          "child_effect_with_occupancy": {
+            "ir": 2154,
+            "calls": 71,
+            "symbols": [
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy",
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy'2"
+            ]
+          }
+        }
+      },
+      {
+        "fen": "r1b1Brk1/ppp5/6pp/3p4/5p2/P3PP2/1P4PP/R4RK1 b - - 1 15",
+        "nodes": 12126,
+        "child_evals": 200032,
+        "found": false,
+        "mate": null,
+        "ms": 1390,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 2752932,
+            "calls": 157911,
+            "symbols": [
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after",
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after'2"
+            ]
+          },
+          "child_effect_with_occupancy": {
+            "ir": 33253989,
+            "calls": 998397,
+            "symbols": [
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy",
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy'2"
+            ]
+          }
+        }
+      },
+      {
+        "fen": "rnbqkbnr/ppp4p/4p1p1/3pNp2/7Q/4P3/PPPP1PPP/RNB1KB1R b KQkq - 1 5",
+        "nodes": 13814,
+        "child_evals": 200008,
+        "found": false,
+        "mate": null,
+        "ms": 1723,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 5518324,
+            "calls": 293992,
+            "symbols": [
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after",
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after'2"
+            ]
+          },
+          "child_effect_with_occupancy": {
+            "ir": 48988765,
+            "calls": 1553352,
+            "symbols": [
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy",
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy'2"
+            ]
+          }
+        }
+      },
+      {
+        "fen": "8/6kp/8/6P1/8/8/8/K7 b - - 0 1",
+        "nodes": 8747,
+        "child_evals": 95472,
+        "found": false,
+        "mate": null,
+        "ms": 689,
+        "functions": {
+          "castling_rights_after": {
+            "ir": 422979,
+            "calls": 19961,
+            "symbols": [
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after",
+              "_RNvNtCsit6krvvwHj6_14atomic_movegen5board21castling_rights_after'2"
+            ]
+          },
+          "child_effect_with_occupancy": {
+            "ir": 14773893,
+            "calls": 470472,
+            "symbols": [
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy",
+              "_RNvMs2_NtCsit6krvvwHj6_14atomic_movegen7effectsNtNtB7_5board5Board27child_effect_with_occupancy'2"
+            ]
+          }
+        }
+      }
+    ]
+  ],
+  "aggregate": [
+    {
+      "castling_rights_after": {
+        "ir": 19512822,
+        "calls": 1065179,
+        "nodes": 80304,
+        "instructions_per_call": 18.31881965378589,
+        "calls_per_node": 13.264333034469018
+      },
+      "child_effect_with_occupancy": {
+        "ir": 216155541,
+        "calls": 6520558,
+        "nodes": 80304,
+        "instructions_per_call": 33.14985327942792,
+        "calls_per_node": 81.19842100019925
+      }
+    },
+    {
+      "castling_rights_after": {
+        "ir": 19512822,
+        "calls": 1065179,
+        "nodes": 80304,
+        "instructions_per_call": 18.31881965378589,
+        "calls_per_node": 13.264333034469018
+      },
+      "child_effect_with_occupancy": {
+        "ir": 216155541,
+        "calls": 6520558,
+        "nodes": 80304,
+        "instructions_per_call": 33.14985327942792,
+        "calls_per_node": 81.19842100019925
+      }
+    }
+  ],
+  "reproduction_relative_difference": {
+    "castling_rights_after": {
+      "instructions_per_call": 0.0,
+      "calls_per_node": 0.0
+    },
+    "child_effect_with_occupancy": {
+      "instructions_per_call": 0.0,
+      "calls_per_node": 0.0
+    }
+  },
+  "reproduce_within_1pct": true
+}

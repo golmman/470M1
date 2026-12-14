@@ -1,0 +1,24 @@
+{
+  "name": "plan6-base",
+  "date": "2026-12-13T22:39:27+00:00",
+  "source": {
+    "rev": "14fcd93",
+    "commit": "14fcd93dbb8e0a5fc5e10e62f80f8bb2333f547b"
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": "-Cprofile-use=/workspace/470M1/pgo/aarch64.profdata",
+  "pgo": {
+    "mode": "use",
+    "path": "/workspace/470M1/pgo/aarch64.profdata",
+    "sha256": "52cd23a5a4bfde8af1916c11cc2cafbb799298ee971d5536e25fa0791e308b94"
+  },
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "0134336183e7b426a2587f9146ea93a0e6ebb9e86c16e201adcf259df8fd2c32",
+  "binary_bytes": 73764192,
+  "build_seconds": 25
+}

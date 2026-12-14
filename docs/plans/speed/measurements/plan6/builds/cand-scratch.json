@@ -1,0 +1,24 @@
+{
+  "name": "plan6-cand",
+  "date": "2026-12-13T22:39:55+00:00",
+  "source": {
+    "rev": "HEAD",
+    "commit": "4604d5b37f216bc8f6ecff47da012ca5c0379648"
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": "-Cprofile-use=/tmp/470M1-plan6-pgo/aarch64.profdata",
+  "pgo": {
+    "mode": "use",
+    "path": "/tmp/470M1-plan6-pgo/aarch64.profdata",
+    "sha256": "72a4722e76461e316b3a4eeaf1f9756552b0a1bcb33409a40eab479c4fb8bb98"
+  },
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "4a5d7e5bce9b407faf0739b7acf0cdf05f1d82f68322f6a524fdde26c198fcc1",
+  "binary_bytes": 73764144,
+  "build_seconds": 26
+}

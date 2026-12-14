@@ -49,9 +49,9 @@ dependencies = [
 
 [[package]]
 name = "atomic-movegen"
-version = "2.11.0"
+version = "2.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "46b5519a627865f4288aefe4d9b738ae19b4b7cd35d6584a7ff90035c799602d"
+checksum = "0052e1fa4f67535d2226f66af88ea434ce4a4fda554b9392708020434e933bbc"
 
 [[package]]
 name = "autocfg"

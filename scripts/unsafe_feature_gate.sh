@@ -6,7 +6,7 @@ set -eu
 
 root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 src=$(cd "$root" && cargo metadata --format-version 1 --locked --offline |
-	python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(p["manifest_path"] for p in d["packages"] if p["name"]=="atomic-movegen" and p["version"]=="2.11.0").rsplit("/",1)[0])')
+	python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(p["manifest_path"] for p in d["packages"] if p["name"]=="atomic-movegen").rsplit("/",1)[0])')
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cp -a "$src/." "$tmp/"

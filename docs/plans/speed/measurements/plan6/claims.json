@@ -1,0 +1,576 @@
+{
+  "best-strong-new": {
+    "candidate": {
+      "1051b3d28a27": {
+        "ours": true,
+        "provari": true
+      },
+      "18985b7b1ff9": {
+        "ours": true,
+        "provari": true
+      },
+      "1afa6ba696a7": {
+        "ours": true,
+        "provari": true
+      },
+      "3f93a07c874f": {
+        "ours": true,
+        "provari": true
+      },
+      "4445f150cfad": {
+        "ours": true,
+        "provari": true
+      },
+      "4610032faa96": {
+        "ours": true,
+        "provari": true
+      },
+      "62e7209914b8": {
+        "ours": true,
+        "provari": true
+      },
+      "69b38a99ef0a": {
+        "ours": true,
+        "provari": true
+      },
+      "889610a7f3d7": {
+        "ours": true,
+        "provari": true
+      },
+      "8ac94bdaadd9": {
+        "ours": true,
+        "provari": true
+      },
+      "acb4a127c8c8": {
+        "ours": true,
+        "provari": true
+      },
+      "ae8763570b09": {
+        "ours": true,
+        "provari": true
+      },
+      "b9a7ed7eb368": {
+        "ours": true,
+        "provari": true
+      },
+      "c5809c3fdba1": {
+        "ours": true,
+        "provari": true
+      },
+      "core": {
+        "ours": true,
+        "provari": true
+      },
+      "dd3f89766a40": {
+        "ours": true,
+        "provari": true
+      },
+      "dfc0cc9f9cf8": {
+        "ours": true,
+        "provari": true
+      }
+    },
+    "reference": {
+      "1051b3d28a27": {
+        "provari": true
+      },
+      "18985b7b1ff9": {
+        "provari": true
+      },
+      "1afa6ba696a7": {
+        "provari": true
+      },
+      "3f93a07c874f": {
+        "provari": true
+      },
+      "4445f150cfad": {
+        "provari": true
+      },
+      "4610032faa96": {
+        "provari": true
+      },
+      "62e7209914b8": {
+        "provari": true
+      },
+      "69b38a99ef0a": {
+        "provari": true
+      },
+      "889610a7f3d7": {
+        "provari": true
+      },
+      "8ac94bdaadd9": {
+        "provari": true
+      },
+      "acb4a127c8c8": {
+        "provari": true
+      },
+      "ae8763570b09": {
+        "provari": true
+      },
+      "b9a7ed7eb368": {
+        "provari": true
+      },
+      "c5809c3fdba1": {
+        "provari": true
+      },
+      "core": {
+        "provari": true
+      },
+      "dd3f89766a40": {
+        "provari": true
+      },
+      "dfc0cc9f9cf8": {
+        "provari": true
+      }
+    },
+    "all_candidate_accepted": true,
+    "all_reference_accepted": true
+  },
+  "best-strong-old": {
+    "candidate": {
+      "1051b3d28a27": {
+        "ours": true,
+        "provari": true
+      },
+      "18985b7b1ff9": {
+        "ours": true,
+        "provari": true
+      },
+      "1afa6ba696a7": {
+        "ours": true,
+        "provari": true
+      },
+      "3f93a07c874f": {
+        "ours": true,
+        "provari": true
+      },
+      "4610032faa96": {
+        "ours": true,
+        "provari": true
+      },
+      "62e7209914b8": {
+        "ours": true,
+        "provari": true
+      },
+      "69b38a99ef0a": {
+        "ours": true,
+        "provari": true
+      },
+      "889610a7f3d7": {
+        "ours": true,
+        "provari": true
+      },
+      "8ac94bdaadd9": {
+        "ours": true,
+        "provari": true
+      },
+      "acb4a127c8c8": {
+        "ours": true,
+        "provari": true
+      },
+      "b9a7ed7eb368": {
+        "ours": true,
+        "provari": true
+      },
+      "c5809c3fdba1": {
+        "ours": true,
+        "provari": true
+      },
+      "core": {
+        "ours": true,
+        "provari": true
+      },
+      "dd3f89766a40": {
+        "ours": true,
+        "provari": true
+      },
+      "dfc0cc9f9cf8": {
+        "ours": true,
+        "provari": true
+      }
+    },
+    "reference": {
+      "1051b3d28a27": {
+        "provari": true
+      },
+      "18985b7b1ff9": {
+        "provari": true
+      },
+      "1afa6ba696a7": {
+        "provari": true
+      },
+      "3f93a07c874f": {
+        "provari": true
+      },
+      "4610032faa96": {
+        "provari": true
+      },
+      "62e7209914b8": {
+        "provari": true
+      },
+      "69b38a99ef0a": {
+        "provari": true
+      },
+      "889610a7f3d7": {
+        "provari": true
+      },
+      "8ac94bdaadd9": {
+        "provari": true
+      },
+      "acb4a127c8c8": {
+        "provari": true
+      },
+      "b9a7ed7eb368": {
+        "provari": true
+      },
+      "c5809c3fdba1": {
+        "provari": true
+      },
+      "core": {
+        "provari": true
+      },
+      "dd3f89766a40": {
+        "provari": true
+      },
+      "dfc0cc9f9cf8": {
+        "provari": true
+      }
+    },
+    "all_candidate_accepted": true,
+    "all_reference_accepted": true
+  },
+  "goal-held-out-new": {
+    "candidate": {
+      "285455b84001": {
+        "ours": true,
+        "provari": true
+      },
+      "62e7209914b8": {
+        "ours": true,
+        "provari": true
+      },
+      "acb4a127c8c8": {
+        "ours": true,
+        "provari": true
+      },
+      "core": {
+        "ours": true,
+        "provari": true
+      }
+    },
+    "reference": {
+      "285455b84001": {
+        "provari": true
+      },
+      "62e7209914b8": {
+        "provari": true
+      },
+      "acb4a127c8c8": {
+        "provari": true
+      },
+      "core": {
+        "provari": true
+      }
+    },
+    "all_candidate_accepted": true,
+    "all_reference_accepted": true
+  },
+  "goal-strong-new": {
+    "candidate": {
+      "1051b3d28a27": {
+        "ours": true,
+        "provari": true
+      },
+      "18985b7b1ff9": {
+        "ours": true,
+        "provari": true
+      },
+      "1afa6ba696a7": {
+        "ours": true,
+        "provari": true
+      },
+      "3f93a07c874f": {
+        "ours": true,
+        "provari": true
+      },
+      "4445f150cfad": {
+        "ours": true,
+        "provari": true
+      },
+      "4610032faa96": {
+        "ours": true,
+        "provari": true
+      },
+      "61e7a0c5244b": {
+        "ours": true,
+        "provari": true
+      },
+      "69b38a99ef0a": {
+        "ours": true,
+        "provari": true
+      },
+      "889610a7f3d7": {
+        "ours": true,
+        "provari": true
+      },
+      "8ac94bdaadd9": {
+        "ours": true,
+        "provari": true
+      },
+      "9a8566095b1f": {
+        "ours": true,
+        "provari": true
+      },
+      "ae8763570b09": {
+        "ours": true,
+        "provari": true
+      },
+      "b9a7ed7eb368": {
+        "ours": true,
+        "provari": true
+      },
+      "c2bf494a61e0": {
+        "ours": true,
+        "provari": true
+      },
+      "c5809c3fdba1": {
+        "ours": true,
+        "provari": true
+      },
+      "db6a741c723f": {
+        "ours": true,
+        "provari": true
+      },
+      "dd3f89766a40": {
+        "ours": true,
+        "provari": true
+      },
+      "dfc0cc9f9cf8": {
+        "ours": true,
+        "provari": true
+      }
+    },
+    "reference": {
+      "1051b3d28a27": {
+        "provari": true
+      },
+      "18985b7b1ff9": {
+        "provari": true
+      },
+      "1afa6ba696a7": {
+        "provari": true
+      },
+      "3f93a07c874f": {
+        "provari": true
+      },
+      "4445f150cfad": {
+        "provari": true
+      },
+      "4610032faa96": {
+        "provari": true
+      },
+      "61e7a0c5244b": {
+        "provari": true
+      },
+      "69b38a99ef0a": {
+        "provari": true
+      },
+      "889610a7f3d7": {
+        "provari": true
+      },
+      "8ac94bdaadd9": {
+        "provari": true
+      },
+      "9a8566095b1f": {
+        "provari": true
+      },
+      "ae8763570b09": {
+        "provari": true
+      },
+      "b9a7ed7eb368": {
+        "provari": true
+      },
+      "c2bf494a61e0": {
+        "provari": true
+      },
+      "c5809c3fdba1": {
+        "provari": true
+      },
+      "db6a741c723f": {
+        "provari": true
+      },
+      "dd3f89766a40": {
+        "provari": true
+      },
+      "dfc0cc9f9cf8": {
+        "provari": true
+      }
+    },
+    "all_candidate_accepted": true,
+    "all_reference_accepted": true
+  },
+  "goal-strong-old": {
+    "candidate": {
+      "1051b3d28a27": {
+        "ours": true,
+        "provari": true
+      },
+      "18985b7b1ff9": {
+        "ours": true,
+        "provari": true
+      },
+      "1afa6ba696a7": {
+        "ours": true,
+        "provari": true
+      },
+      "3f93a07c874f": {
+        "ours": true,
+        "provari": true
+      },
+      "4445f150cfad": {
+        "ours": true,
+        "provari": true
+      },
+      "4610032faa96": {
+        "ours": true,
+        "provari": true
+      },
+      "61e7a0c5244b": {
+        "ours": true,
+        "provari": true
+      },
+      "69b38a99ef0a": {
+        "ours": true,
+        "provari": true
+      },
+      "889610a7f3d7": {
+        "ours": true,
+        "provari": true
+      },
+      "8ac94bdaadd9": {
+        "ours": true,
+        "provari": true
+      },
+      "9a8566095b1f": {
+        "ours": true,
+        "provari": true
+      },
+      "ae8763570b09": {
+        "ours": true,
+        "provari": true
+      },
+      "b9a7ed7eb368": {
+        "ours": true,
+        "provari": true
+      },
+      "c2bf494a61e0": {
+        "ours": true,
+        "provari": true
+      },
+      "c5809c3fdba1": {
+        "ours": true,
+        "provari": true
+      },
+      "db6a741c723f": {
+        "ours": true,
+        "provari": true
+      },
+      "dd3f89766a40": {
+        "ours": true,
+        "provari": true
+      },
+      "dfc0cc9f9cf8": {
+        "ours": true,
+        "provari": true
+      }
+    },
+    "reference": {
+      "1051b3d28a27": {
+        "provari": true
+      },
+      "18985b7b1ff9": {
+        "provari": true
+      },
+      "1afa6ba696a7": {
+        "provari": true
+      },
+      "3f93a07c874f": {
+        "provari": true
+      },
+      "4445f150cfad": {
+        "provari": true
+      },
+      "4610032faa96": {
+        "provari": true
+      },
+      "61e7a0c5244b": {
+        "provari": true
+      },
+      "69b38a99ef0a": {
+        "provari": true
+      },
+      "889610a7f3d7": {
+        "provari": true
+      },
+      "8ac94bdaadd9": {
+        "provari": true
+      },
+      "9a8566095b1f": {
+        "provari": true
+      },
+      "ae8763570b09": {
+        "provari": true
+      },
+      "b9a7ed7eb368": {
+        "provari": true
+      },
+      "c2bf494a61e0": {
+        "provari": true
+      },
+      "c5809c3fdba1": {
+        "provari": true
+      },
+      "db6a741c723f": {
+        "provari": true
+      },
+      "dd3f89766a40": {
+        "provari": true
+      },
+      "dfc0cc9f9cf8": {
+        "provari": true
+      }
+    },
+    "all_candidate_accepted": true,
+    "all_reference_accepted": true
+  },
+  "row": {
+    "candidate": {
+      "1eb80b92f92c": {
+        "ours": true,
+        "provari": true
+      },
+      "core": {
+        "ours": true,
+        "provari": true
+      },
+      "db6a741c723f": {
+        "ours": true,
+        "provari": true
+      }
+    },
+    "reference": {
+      "1eb80b92f92c": {
+        "provari": true
+      },
+      "core": {
+        "provari": true
+      },
+      "db6a741c723f": {
+        "provari": true
+      }
+    },
+    "all_candidate_accepted": true,
+    "all_reference_accepted": true
+  },
+  "all_pass": true
+}

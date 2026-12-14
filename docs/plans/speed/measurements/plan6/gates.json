@@ -1,0 +1,139 @@
+{
+  "gate1": {
+    "test_full_rc": 0,
+    "differential": {
+      "mismatches": 0,
+      "key_mismatches": 0,
+      "ep_child": 87,
+      "ep_threats_verdicts": 0,
+      "ep_threats_difference": 0,
+      "positions": 27088,
+      "legal_moves": 540383
+    },
+    "identity_base": "48/48",
+    "identity_cand": "48/48",
+    "proofs_all_accepted": true,
+    "proofs_all_bytes_equal": true,
+    "proofs_all_counters_equal": true,
+    "proofs_cells": 18,
+    "claims_all_pass": true,
+    "pass": true
+  },
+  "gate2": {
+    "long_cells": 12,
+    "short_cells": 4,
+    "long_counters_identical": true,
+    "short_counters_identical": true,
+    "proof_bytes_equal": true,
+    "pass": true
+  },
+  "gate3": {
+    "version": "2.11.1",
+    "checksum": "0052e1fa4f67535d2226f66af88ea434ce4a4fda554b9392708020434e933bbc",
+    "commit": "12099e6eeaa6bb8ede2bd24c71fcd6a5cbaef9ca",
+    "licence": "MIT",
+    "cargo_lock_versions": [
+      "2.11.1"
+    ],
+    "changelog": "no public API, legality, perft, move order, FEN, terminality, Always/Legal key or ZOBRIST_VERSION change",
+    "pass": true
+  },
+  "gate4": {
+    "profile_commit": "4604d5b37f216bc8f6ecff47da012ca5c0379648",
+    "pinned_tree_commit": "4604d5b37f216bc8f6ecff47da012ca5c0379648",
+    "dirty_field": false,
+    "train_sha256": "c110f8445d3e366005d7ec4483afc29ffe830642705baf73b8ff1160407de952",
+    "train_expected": "c110f8445d3e366005d7ec4483afc29ffe830642705baf73b8ff1160407de952",
+    "runs": 10,
+    "profraw_files": 10,
+    "llvm": "23.1.5",
+    "rustc_llvm": "23.1.5",
+    "base_warnings": 0,
+    "cand_warnings": 0,
+    "base_profile": "52cd23a5a4bfde8af1916c11cc2cafbb799298ee971d5536e25fa0791e308b94",
+    "cand_profile": "72a4722e76461e316b3a4eeaf1f9756552b0a1bcb33409a40eab479c4fb8bb98",
+    "pass": true
+  },
+  "gate5": {
+    "host": "0aa5dec9aa8f",
+    "cpu_map": {
+      "0": "Icestorm",
+      "1": "Icestorm",
+      "2": "Icestorm",
+      "3": "Icestorm",
+      "4": "Firestorm",
+      "5": "Firestorm",
+      "6": "Firestorm",
+      "7": "Firestorm"
+    },
+    "pins": {
+      "single_thread": "taskset -c 4 (Firestorm; cpu 0-3 are Icestorm here)",
+      "defaults": "--threads 8, taskset -c 0-7"
+    },
+    "aa_long": 1.0005168691082997,
+    "aa_long_abs_error": 0.0005168691082997334,
+    "aa_short": 1.1750883484652095,
+    "aa_short_resized": 1.0756107026757855,
+    "pass": true
+  },
+  "gate6": {
+    "reproduce_within_1pct": true,
+    "nodes_base": 80304,
+    "nodes_cand": 80304,
+    "two_functions_ir_base": 235668363,
+    "two_functions_ir_cand": 202663723,
+    "two_functions_delta_pct": -14.00469693083072,
+    "castling": {
+      "ir": 0,
+      "calls": 0,
+      "nodes": 80304,
+      "instructions_per_call": null,
+      "calls_per_node": 0.0
+    },
+    "child_effect": {
+      "ir": 202663723,
+      "calls": 6633312,
+      "nodes": 80304,
+      "instructions_per_call": 30.552418309285017,
+      "calls_per_node": 82.60251046025104
+    },
+    "child_effect_target": 31,
+    "pass": true
+  },
+  "gate7": {
+    "long_band": 0.9909447834842268,
+    "long_worst_cell": 0.993527591017935,
+    "long_worst_id": "69b38a99ef0a",
+    "short_band": 0.8964380523888656,
+    "guard_cand_base": 0.9880449800732849,
+    "defaults_cand_base": 0.9881,
+    "stalls": {
+      "base": 0,
+      "cand": 0
+    },
+    "pass": true
+  },
+  "gate8": {
+    "release_sha256": "4a5d7e5bce9b407faf0739b7acf0cdf05f1d82f68322f6a524fdde26c198fcc1",
+    "candidate_sha256": "4a5d7e5bce9b407faf0739b7acf0cdf05f1d82f68322f6a524fdde26c198fcc1",
+    "same": true,
+    "mismatch_warnings": 0,
+    "pass": true
+  },
+  "gate9": {
+    "headline_new": 0.7345,
+    "headline_old": 0.7442,
+    "headline_claimed": 18,
+    "headline_coverage": "18/20",
+    "held_out": 0.8832,
+    "held_out_bar": 0.8845000000000001,
+    "guard_row": 0.9396,
+    "goal_new": 0.2354,
+    "goal_old": 0.2326,
+    "goal_claimed": 17,
+    "goal_coverage": "17/24",
+    "goal_target": 0.5,
+    "pass": true
+  },
+  "all_pass": true
+}

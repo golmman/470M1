@@ -1,0 +1,9 @@
+{
+  "binary_sha256": "4a5d7e5bce9b407faf0739b7acf0cdf05f1d82f68322f6a524fdde26c198fcc1",
+  "expected_candidate_sha256": "4a5d7e5bce9b407faf0739b7acf0cdf05f1d82f68322f6a524fdde26c198fcc1",
+  "same_as_candidate": true,
+  "mismatch_warnings": 0,
+  "profile": "pgo/aarch64.profdata",
+  "profile_sha256": "72a4722e76461e316b3a4eeaf1f9756552b0a1bcb33409a40eab479c4fb8bb98",
+  "provenance_sha256": "4dc66806eaa8225effc287a7d810e2d5e645c0723548e9d1be64086fd09c4fae"
+}

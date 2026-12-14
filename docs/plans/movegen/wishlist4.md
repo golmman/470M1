@@ -2,8 +2,10 @@
 
 **Status:** a request list, not a plan. One item, `W11`, raised by the `speed`
 plan 5 measurement ([`../speed/report5.md`](../speed/report5.md),
-[`../speed/measurements/plan5/`](../speed/measurements/plan5/README.md)).
-**Baseline:** `atomic-movegen` 2.11.0 (`0aaf958`, MIT), `unsafe-optimizations`.
+[`../speed/measurements/plan5/`](../speed/measurements/plan5/README.md)) and
+released in 2.11.1 (`12099e6e`, MIT); the relative gate passed, the absolute
+child-effect target was missed, so `W11` stays open.
+**Baseline:** `atomic-movegen` 2.11.1 (`12099e6e`, MIT), `unsafe-optimizations`.
 **Supersedes nothing:** [`wishlist1.md`](wishlist1.md) stays open (`W4`
 watchlist, `W5` only on a key-driven regression), [`wishlist2.md`](wishlist2.md)
 is closed into 2.10.0 and [`wishlist3.md`](wishlist3.md) into 2.11.0.
@@ -16,9 +18,9 @@ row. No fork, path dependency or implicit sync.
 
 ## Priority
 
-| # | Ask | Expected saving | Priority | 2.11.0 |
+| # | Ask | Expected saving | Priority | 2.11.1 |
 | --- | --- | ---: | --- | --- |
-| `W11` | castling-rights fast path in the child effect | ~0.3–1.0% of long-band wall | P2 | open |
+| `W11` | castling-rights fast path in the child effect | ~0.3–1.0% of long-band wall | P2 | open (2.11.1: relative gate passed, absolute missed) |
 
 ## W11 — castling-rights fast path
 
@@ -55,6 +57,13 @@ census it makes the helper fully inlined (no out-of-line call), lowers
 `child_effect_with_occupancy` from **33.15 to 30.61** instructions per call on
 the no-PGO debug builds, and lowers the two functions' instructions by
 **13.84%** with the same nodes. The prototype is evidence, not a release.
+
+**Released.** 2.11.1 implements the shape crate-private, with the origin and
+capture-destination tables merged. The changelog reports the helper's
+out-of-line self instructions at **10.58** per call and the shipped `child 20 3`
+probe at **-7.5%** with `unsafe-optimizations`; the wishlist's absolute
+`child_effect_with_occupancy` target (**≤ 31**) was missed, so the item stays
+open. Speed plan 6 records the downstream census and A/B.
 
 **Acceptance.** Field-for-field equal to today's helper on the differential
 corpus, the fixture positions and seeded play-outs; per-call instructions on
