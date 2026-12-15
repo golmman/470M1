@@ -1,0 +1,80 @@
+{
+  "1051b3d28a27": {
+    "expansions": 1959339,
+    "reexpansions": 605787,
+    "reexpansion_share": 0.3091792691310692,
+    "max_scored_moves": 48,
+    "median_scored_moves": 12
+  },
+  "db6a741c723f": {
+    "expansions": 324986,
+    "reexpansions": 93006,
+    "reexpansion_share": 0.28618463564584323,
+    "max_scored_moves": 44,
+    "median_scored_moves": 14
+  },
+  "dfc0cc9f9cf8": {
+    "expansions": 864218,
+    "reexpansions": 245119,
+    "reexpansion_share": 0.28363098199759784,
+    "max_scored_moves": 51,
+    "median_scored_moves": 14
+  }
+}
+1051b3d28a27
+  1MB cap24: slots 2048 rehit 0.336 all 0.104
+  2MB cap24: slots 4096 rehit 0.384 all 0.119
+  4MB cap24: slots 8192 rehit 0.438 all 0.135
+  1MB cap32: slots 2048 rehit 0.379 all 0.117
+  2MB cap32: slots 4096 rehit 0.431 all 0.133
+  4MB cap32: slots 8192 rehit 0.488 all 0.151
+  1MB cap40: slots 2048 rehit 0.383 all 0.118
+  2MB cap40: slots 4096 rehit 0.435 all 0.135
+  4MB cap40: slots 8192 rehit 0.493 all 0.152
+  1MB cap48: slots 1024 rehit 0.336 all 0.104
+  2MB cap48: slots 2048 rehit 0.383 all 0.118
+  4MB cap48: slots 4096 rehit 0.435 all 0.135
+  1MB cap64: slots 1024 rehit 0.336 all 0.104
+  2MB cap64: slots 2048 rehit 0.383 all 0.118
+  4MB cap64: slots 4096 rehit 0.435 all 0.135
+  1MB cap96: slots 512 rehit 0.292 all 0.090
+  2MB cap96: slots 1024 rehit 0.336 all 0.104
+  4MB cap96: slots 2048 rehit 0.383 all 0.118
+db6a741c723f
+  1MB cap24: slots 2048 rehit 0.380 all 0.109
+  2MB cap24: slots 4096 rehit 0.451 all 0.129
+  4MB cap24: slots 8192 rehit 0.535 all 0.153
+  1MB cap32: slots 2048 rehit 0.414 all 0.119
+  2MB cap32: slots 4096 rehit 0.488 all 0.140
+  4MB cap32: slots 8192 rehit 0.581 all 0.166
+  1MB cap40: slots 2048 rehit 0.414 all 0.119
+  2MB cap40: slots 4096 rehit 0.489 all 0.140
+  4MB cap40: slots 8192 rehit 0.580 all 0.166
+  1MB cap48: slots 1024 rehit 0.351 all 0.101
+  2MB cap48: slots 2048 rehit 0.414 all 0.119
+  4MB cap48: slots 4096 rehit 0.489 all 0.140
+  1MB cap64: slots 1024 rehit 0.351 all 0.101
+  2MB cap64: slots 2048 rehit 0.414 all 0.119
+  4MB cap64: slots 4096 rehit 0.489 all 0.140
+  1MB cap96: slots 512 rehit 0.295 all 0.084
+  2MB cap96: slots 1024 rehit 0.351 all 0.101
+  4MB cap96: slots 2048 rehit 0.414 all 0.119
+dfc0cc9f9cf8
+  1MB cap24: slots 2048 rehit 0.317 all 0.090
+  2MB cap24: slots 4096 rehit 0.378 all 0.107
+  4MB cap24: slots 8192 rehit 0.432 all 0.122
+  1MB cap32: slots 2048 rehit 0.377 all 0.107
+  2MB cap32: slots 4096 rehit 0.448 all 0.127
+  4MB cap32: slots 8192 rehit 0.513 all 0.146
+  1MB cap40: slots 2048 rehit 0.404 all 0.114
+  2MB cap40: slots 4096 rehit 0.476 all 0.135
+  4MB cap40: slots 8192 rehit 0.543 all 0.154
+  1MB cap48: slots 1024 rehit 0.354 all 0.100
+  2MB cap48: slots 2048 rehit 0.405 all 0.115
+  4MB cap48: slots 4096 rehit 0.478 all 0.135
+  1MB cap64: slots 1024 rehit 0.354 all 0.100
+  2MB cap64: slots 2048 rehit 0.405 all 0.115
+  4MB cap64: slots 4096 rehit 0.478 all 0.135
+  1MB cap96: slots 512 rehit 0.307 all 0.087
+  2MB cap96: slots 1024 rehit 0.354 all 0.100
+  4MB cap96: slots 2048 rehit 0.405 all 0.115

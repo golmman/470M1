@@ -1,0 +1,65 @@
+{
+  "method": "callgrind --dump-instr=yes --dump-line=yes, 1,000,000 child evals, probe binary; self Ir by source module/line; pure module Ir is an upper bound (includes pure calls outside children/evaluate); pure lines in expand/evaluate use the children/evaluate source ranges",
+  "cells": {
+    "dfc0cc9f9cf8": {
+      "total_ir": 1876745100,
+      "source_share": {
+        "other": 0.0228,
+        "libc": 0.0001,
+        "movegen": 0.3427,
+        "rust": 0.2594,
+        "board": 0.0303,
+        "guide": 0.084,
+        "dfpn_other": 0.0529,
+        "table": 0.0248,
+        "proofs": 0.0031,
+        "expand": 0.018,
+        "types": 0.0186,
+        "moves": 0.0937,
+        "evaluate": 0.0497
+      },
+      "pure_module_share": 0.4853,
+      "pure_lines_expand_evaluate_share": 0.0108
+    },
+    "1051b3d28a27": {
+      "total_ir": 1836347032,
+      "source_share": {
+        "other": 0.0249,
+        "libc": 0.0001,
+        "rust": 0.279,
+        "board": 0.0287,
+        "movegen": 0.3095,
+        "guide": 0.0971,
+        "table": 0.025,
+        "proofs": 0.0027,
+        "dfpn_other": 0.0528,
+        "evaluate": 0.0511,
+        "moves": 0.0931,
+        "types": 0.0179,
+        "expand": 0.0182
+      },
+      "pure_module_share": 0.4491,
+      "pure_lines_expand_evaluate_share": 0.012
+    },
+    "db6a741c723f": {
+      "total_ir": 2050498684,
+      "source_share": {
+        "other": 0.0241,
+        "libc": 0.0001,
+        "dfpn_other": 0.0513,
+        "rust": 0.2597,
+        "movegen": 0.3392,
+        "table": 0.0242,
+        "proofs": 0.0044,
+        "expand": 0.0173,
+        "board": 0.0324,
+        "evaluate": 0.0458,
+        "guide": 0.0863,
+        "types": 0.0182,
+        "moves": 0.097
+      },
+      "pure_module_share": 0.4868,
+      "pure_lines_expand_evaluate_share": 0.0113
+    }
+  }
+}

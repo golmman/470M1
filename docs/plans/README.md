@@ -70,14 +70,14 @@ upstream only because its absolute child-effect target was missed.
 | [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | closed 2026-12-08: all cores by default, goal score 0.245x on 8 cores ([report3](parallel/report3.md)) |
 | [`solo`](solo/initiative.md) | `beat-provari` | closed 2026-12-09: **`beat-provari` met**, one thread 0.979x, re-read 0.986x ([report5](solo/report5.md)) |
 | [`tune`](tune/initiative.md) | one-thread margin, before `proof-db` | closed 2026-12-10: `EF_B` 8, one thread 0.738x; audits and backlog ([report3](tune/report3.md)) |
-| [`speed`](speed/initiative.md) | one-thread margin, goal score | open 2026-12-09: cheaper nodes, same search; plan 1 adopted (one thread 0.887); plan 2 negative, lines re-baselined (0.826, guard 1.10); plan 3 V4 negative; plan 4 V7 adopted (one thread 0.755, goal 0.240, guard 0.955); plan 5 V3 closed with `W11` filed; plan 6 adopted `atomic-movegen` 2.11.1 (one thread 0.735, goal 0.235, guard 0.940); next `proof-db` ([report6](speed/report6.md)) |
+| [`speed`](speed/initiative.md) | one-thread margin, goal score | open 2026-12-09: cheaper nodes, same search; plan 1 adopted (one thread 0.887); plan 2 negative, lines re-baselined (0.826, guard 1.10); plan 3 V4 negative; plan 4 V7 adopted (one thread 0.755, goal 0.240, guard 0.955); plan 5 V3 closed with `W11` filed; plan 6 adopted `atomic-movegen` 2.11.1 (one thread 0.735, goal 0.235, guard 0.940); plan 7 V5 child-list cache negative at its probe (4 MB hit 49–58%, bar 60%); next `proof-db` ([report7](speed/report7.md)) |
 
 ## Milestone map
 
 | Milestone | Planned initiatives (`PD4`) |
 | --- | --- |
 | `beat-provari` | **met 2026-12-09** by `solo` ([report5](solo/report5.md)): `foundation` -> `guided` (learned guide, default `G11`) -> `solo` (`PD26`), at `N = 1`; best provari via `G12` (`PD16`), no re-pin (`PD17`) |
-| `proof-db` | `speed` plan 1 (done), plan 2 (negative), plan 3 (negative), plan 4 (profile refresh, done), the `tune` probe (done, GO), `tune` T2 (done, `EF_B` 8), `speed` V3 (ask filed), `speed` plan 6 (pin 2.11.1, done), then `proof-db` (`PD27`, `PD28`) |
+| `proof-db` | `speed` plan 1 (done), plan 2 (negative), plan 3 (negative), plan 4 (profile refresh, done), the `tune` probe (done, GO), `tune` T2 (done, `EF_B` 8), `speed` V3 (ask filed), `speed` plan 6 (pin 2.11.1, done), `speed` plan 7 (V5 negative at probe), then `proof-db` (`PD27`, `PD28`) |
 | `nf3-d6` | `parallel` (shared-table threads, closed 2026-12-08; also the goal score), then an openings initiative on `parallel` + `proof-db` |
 | `start` | continues `nf3-d6` |
 

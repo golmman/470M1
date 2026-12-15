@@ -1,0 +1,137 @@
+--- a/crates/atomic-470m1/src/dfpn/mod.rs
++++ b/crates/atomic-470m1/src/dfpn/mod.rs
+@@ -182,6 +182,16 @@
+     flushed_expansions: u64,
+     /// Table entries written since the last `count`, together.
+     puts: usize,
++    /// Scratch probe: expansion sequence and re-expansion census.
++    probe_last: std::collections::HashMap<u64, u64>,
++    probe_re: u64,
++    probe_re_attacking: u64,
++    probe_re_defending: u64,
++    probe_hist: [u64; 40],
++    probe_seq: Vec<(u64, u32, u32, u32)>,
++    probe_scored: u16,
++    probe_plain: u16,
++    probe_evals_children: u64,
+ }
+ 
+ /// A move's place in the history tables: its piece and destination.
+@@ -243,6 +253,15 @@
+             flushed_evals: 0,
+             flushed_expansions: 0,
+             puts: 0,
++            probe_last: std::collections::HashMap::new(),
++            probe_re: 0,
++            probe_re_attacking: 0,
++            probe_re_defending: 0,
++            probe_hist: [0; 40],
++            probe_seq: Vec::new(),
++            probe_scored: 0,
++            probe_plain: 0,
++            probe_evals_children: 0,
+         })
+     }
+ 
+@@ -288,6 +307,26 @@
+     pub fn memo_stats(&self) -> Option<MemoStats> {
+         self.guide.memo()
+     }
++
++    /// Scratch probe dump (not kept in product).
++    pub fn probe_dump(&self) {
++        if let Ok(path) = std::env::var("PLAN7_PROBE_OUT") {
++            let mut out = Vec::with_capacity(self.probe_seq.len() * 16);
++            for &(h, c, s, p) in &self.probe_seq {
++                out.extend_from_slice(&h.to_le_bytes());
++                out.extend_from_slice(&c.to_le_bytes());
++                out.extend_from_slice(&s.to_le_bytes());
++                out.extend_from_slice(&p.to_le_bytes());
++            }
++            let _ = std::fs::write(path, out);
++        }
++        eprintln!(
++            "PROBE {{\"expansions\":{},\"reexpansions\":{},\"reexpansions_attacking\":{},\"reexpansions_defending\":{},\"distinct\":{},\"histogram\":{:?},\"evals_in_children\":{}}}",
++            self.expansions, self.probe_re, self.probe_re_attacking,
++            self.probe_re_defending, self.probe_last.len(), self.probe_hist,
++            self.probe_evals_children
++        );
++    }
+ }
+ 
+ #[cfg(test)]
+--- a/crates/atomic-470m1/src/dfpn/mid.rs
++++ b/crates/atomic-470m1/src/dfpn/mid.rs
+@@ -40,6 +40,15 @@
+         self.tick();
+         self.expansions += 1;
+         let attacking = pos.turn() == self.attacker;
++        let prev = self.probe_last.insert(hash, self.expansions);
++        if let Some(previous) = prev {
++            self.probe_re += 1;
++            if attacking { self.probe_re_attacking += 1; } else { self.probe_re_defending += 1; }
++            let distance = self.expansions - previous;
++            let bucket = (64 - distance.leading_zeros() - 1).min(39) as usize;
++            self.probe_hist[bucket] += 1;
++        }
++        let evals_before = self.evals;
+         let level = self.path.len();
+         if self.buffers.len() <= level {
+             self.buffers.resize_with(level + 1, Vec::new);
+@@ -47,6 +56,8 @@
+         let mut children = std::mem::take(&mut self.buffers[level]);
+         let depth = level as u32;
+         let (step, in_check) = self.children(pos, attacking, remaining, &mut children, depth);
++        self.probe_evals_children += self.evals - evals_before;
++        self.probe_seq.push((hash, counter, u32::from(self.probe_scored), u32::from(self.probe_plain)));
+         if !attacking && known.is_none() && !children.is_empty() && !in_check {
+             self.replay_threat(pos, remaining, &mut children);
+         }
+--- a/crates/atomic-470m1/src/dfpn/expand.rs
++++ b/crates/atomic-470m1/src/dfpn/expand.rs
+@@ -58,6 +58,8 @@
+             children.push(self.evaluate(pos, &mover, m, &effect, seen, attacking, left, EVASIONS));
+         }
+         self.scratch = legal;
++        self.probe_scored = self.scratch.len() as u16;
++        self.probe_plain = plain as u16;
+         if plain > 0 {
+             let key = self.key(pos.hash(), remaining) ^ GROUP;
+             let counter = pos.halfmoves();
+@@ -114,6 +116,8 @@
+             children.push(self.evaluate(pos, mover, m, &effect, seen, true, 0, EVASIONS));
+         }
+         self.scratch = legal;
++        self.probe_scored = self.scratch.len() as u16;
++        self.probe_plain = 0;
+     }
+ 
+     /// Scores the plain moves a group held, as `children` would have.
+--- a/crates/atomic-470m1/src/dfpn/solve.rs
++++ b/crates/atomic-470m1/src/dfpn/solve.rs
+@@ -33,6 +33,7 @@
+             self.mid(&root, INFINITY, INFINITY).numbers
+         };
+         self.root_numbers = Some((numbers.proof, numbers.disproof));
++        self.probe_dump();
+         // Once the proofs are full, a win may rest on a proof never kept.
+         if numbers.proof != 0 || self.full {
+             return None;
+--- a/crates/atomic-470m1/src/dfpn/together.rs
++++ b/crates/atomic-470m1/src/dfpn/together.rs
+@@ -115,6 +115,15 @@
+             flushed_evals: 0,
+             flushed_expansions: 0,
+             puts: 0,
++            probe_last: std::collections::HashMap::new(),
++            probe_re: 0,
++            probe_re_attacking: 0,
++            probe_re_defending: 0,
++            probe_hist: [0; 40],
++            probe_seq: Vec::new(),
++            probe_scored: 0,
++            probe_plain: 0,
++            probe_evals_children: 0,
+         }
+     }
+ }

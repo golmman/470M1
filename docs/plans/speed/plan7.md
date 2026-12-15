@@ -2,7 +2,7 @@
 
 **Item:** V5 ([initiative](initiative.md)); owner plan request 2026-12-14,
 after report 6 ([report6](report6.md)). **Session:** plan 2026-12-14, HEAD
-`e1cc999`, host `adb5eabf7e55`. **Status:** drafted; not executed.
+`e1cc999`, host `adb5eabf7e55`. **Status:** V5 negative (probe).
 **Report:** [`report7.md`](report7.md); evidence in `measurements/plan7/`.
 
 ## Goal

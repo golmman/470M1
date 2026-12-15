@@ -1,0 +1,29 @@
+{
+  "name": "plan7-probe",
+  "date": "2026-12-14T21:58:16+00:00",
+  "source": {
+    "rev": "HEAD",
+    "commit": "99b10c1c5306e53f18e43ab53593dab338a489be"
+  },
+  "patches": [
+    {
+      "path": "/workspace/470M1/docs/plans/speed/measurements/plan7/probe/probe.patch",
+      "sha256": "f131646226dea05376e17f2db6f91ab1935a6f272dc24c4fac466be263387258"
+    }
+  ],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": "-Cprofile-use=/workspace/470M1/pgo/aarch64.profdata",
+  "pgo": {
+    "mode": "use",
+    "path": "/workspace/470M1/pgo/aarch64.profdata",
+    "sha256": "72a4722e76461e316b3a4eeaf1f9756552b0a1bcb33409a40eab479c4fb8bb98"
+  },
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "0fba75d6b1d8a03f9e14cf9bda68a3a306992f23823aa2a161609a56e730a700",
+  "binary_bytes": 112839448,
+  "build_seconds": 40
+}

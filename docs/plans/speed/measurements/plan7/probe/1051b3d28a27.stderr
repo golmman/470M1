@@ -1,0 +1,8 @@
+1.0s info prove: 382k nodes 382k/s root 9829/35680 table 3% proofs 1%
+2.0s info prove: 775k nodes 386k/s root 12511/57067 table 6% proofs 2%
+3.0s info prove: 1.2M nodes 385k/s root 14084/74760 table 8% proofs 3%
+4.0s info prove: 1.5M nodes 385k/s root 15942/104188 table 11% proofs 3%
+5.0s info prove: 1.9M nodes 388k/s root 18091/129522 table 13% proofs 5%
+6.0s info prove: 2.4M nodes 399k/s root 18091/129522 table 15% proofs 6%
+PROBE {"expansions":1959339,"reexpansions":605787,"reexpansions_attacking":265808,"reexpansions_defending":339979,"distinct":1353552,"histogram":[28, 4181, 10107, 24430, 36205, 39840, 30606, 25228, 23367, 23365, 26252, 30253, 39256, 36825, 38444, 42728, 37529, 52219, 50878, 29569, 4477, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],"evals_in_children":28997495}
+6.4s info prove: win in 35, 2584018 nodes, 36038814 child evals
