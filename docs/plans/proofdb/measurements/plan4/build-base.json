@@ -1,0 +1,24 @@
+{
+  "name": "plan4-base2",
+  "date": "2026-12-15T21:20:46+00:00",
+  "source": {
+    "rev": "125889e",
+    "commit": "125889e9bb7b43565e12552ddf59f8c5a5c4d663"
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": "-Cprofile-use=/tmp/470M1-plan4-pgo/aarch64.profdata",
+  "pgo": {
+    "mode": "use",
+    "path": "/tmp/470M1-plan4-pgo/aarch64.profdata",
+    "sha256": "b7ef3d8b67213567d1c8cef58c60fdef73cf76fd72ab45bfe9a8c8439654b04e"
+  },
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "2c2864bdf0a39fba750d657021a1edd8a9cb2c65b9bb6e988702446a8d765c83",
+  "binary_bytes": 73764144,
+  "build_seconds": 33
+}

@@ -1,0 +1,21 @@
+{
+  "name": "plan4-cand-plain",
+  "date": "2026-12-15T21:14:08+00:00",
+  "source": {
+    "rev": "worktree",
+    "commit": "125889e9bb7b43565e12552ddf59f8c5a5c4d663",
+    "dirty": 29
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": null,
+  "pgo": null,
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "511b65c75d59456d1d3488cbf75f8165001b0800a4148c96f5f4ddf8c91fa9fb",
+  "binary_bytes": 74177368,
+  "build_seconds": 32
+}

@@ -14,7 +14,7 @@ use super::*;
 /// Where the table keeps a position's plain moves together.
 pub(super) const GROUP: u64 = 0x2545_f491_4f6c_dd1d;
 
-impl<G: Guide, O: Observer> Dfpn<G, O> {
+impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
     /// Remembers a finished game that is not won, as a refutation: a won one
     /// is the defender mated, which `recomputed` finds again.
     pub(super) fn settle(&mut self, hash: u64, counter: u32, value: Value, work: u64) -> Value {
@@ -156,12 +156,15 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
         }
     }
 
-    /// The shortest proof of a position that holds at this counter.
+    /// The shortest proof of a position that holds at this counter, from
+    /// the in-memory proof table first, then a warm lookup on a miss.
     pub(super) fn proof_at(&self, hash: u64, counter: u32) -> Option<Proof> {
-        if !self.table().may_hold(hash) {
-            return None;
+        if self.table().may_hold(hash)
+            && let Some(proof) = self.proofs().get(hash, counter)
+        {
+            return Some(proof);
         }
-        self.proofs().get(hash, counter)
+        self.sink.warm(hash, counter)
     }
 }
 

@@ -9,7 +9,7 @@ use super::mates::mated;
 use super::*;
 use std::sync::atomic::Ordering::Relaxed;
 
-impl<G: Guide, O: Observer> Dfpn<G, O> {
+impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
     /// Keeps an attacker position's proof, mated whether its move mates,
     /// unless it explodes the king at once: those make up most short proofs,
     /// and replays make many of them.
@@ -35,7 +35,7 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
                 return;
             }
             self.table().note(hash);
-            if self.proofs().add_mate(hash, proof) {
+            if self.proofs().add_mate_with_sink(hash, proof, &self.sink) {
                 return;
             }
             // Dropped with the others.
@@ -152,12 +152,12 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
     /// mates in one (`drop_mates`), and the second the search stops.
     pub(super) fn add_proof(&mut self, hash: u64, proof: Proof) {
         self.table().note(hash);
-        if self.proofs().add(hash, proof) {
+        if self.proofs().add_with_sink(hash, proof, &self.sink) {
             return;
         }
         if self.mates_kept() {
             self.drop_mates();
-            if self.proofs().add(hash, proof) {
+            if self.proofs().add_with_sink(hash, proof, &self.sink) {
                 return;
             }
         }

@@ -8,7 +8,7 @@ use super::mates::mated;
 use super::simulate::SIMULATION;
 use super::*;
 
-impl<G: Guide, O: Observer> Dfpn<G, O> {
+impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
     /// Replays on a defender position's open defences the win the attacker
     /// would have at once if the defender passed: the first move the tactics
     /// that score moves find winning (an explosion, a check every evasion of

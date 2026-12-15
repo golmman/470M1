@@ -8,7 +8,7 @@
 
 use super::*;
 
-impl<G: Guide, O: Observer> Dfpn<G, O> {
+impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
     /// Together: what the store now knows of the open children, as `mid`
     /// would find it on reaching each.
     pub(super) fn refresh(&self, pos: &Position, children: &mut [Child]) {

@@ -10,7 +10,7 @@ use super::*;
 /// How many positions a replay of a sibling's proof may visit.
 pub(super) const SIMULATION: u32 = 16;
 
-impl<G: Guide, O: Observer> Dfpn<G, O> {
+impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
     /// The depth of a child's position on the current line, if it repeats
     /// one. The line ends with the child's parent's parent, and only positions
     /// since the last capture or pawn move can recur, with the same side to

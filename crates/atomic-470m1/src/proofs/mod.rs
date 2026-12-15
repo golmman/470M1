@@ -52,6 +52,36 @@ use crate::table::{Padded, Pages, large};
 pub use entry::Proof;
 use entry::{Entry, FREE, REPLACED, Slot, key};
 
+/// What the search tells a hook about accepted proofs and warm lookups.
+/// The default `NoSink` is a no-op and is inlined out of the search.
+pub trait ProofSink: Send + Sync {
+    /// A fact was just written into the proof table under the raw full hash.
+    fn accept(&self, _hash: u64, _proof: Proof) {}
+
+    /// A read-only warm fact on an in-memory proof-table miss.
+    fn warm(&self, _hash: u64, _counter: u32) -> Option<Proof> {
+        None
+    }
+
+    /// Whether the sink's failure should stop the search.
+    fn stopped(&self) -> bool {
+        false
+    }
+}
+
+/// The default no-op sink: no database path is compiled out of the search.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct NoSink;
+
+impl ProofSink for NoSink {}
+
+/// What `Proofs::insert` did with one entry.
+pub(super) enum Inserted {
+    Written,
+    Known,
+    Full,
+}
+
 #[cfg(test)]
 mod tests;
 
@@ -129,12 +159,42 @@ impl Proofs {
     /// drops the known ones it beats on both. Returns false if the table is
     /// too full to take it.
     pub fn add(&self, hash: u64, proof: Proof) -> bool {
-        self.insert(Entry::new(key(hash), proof, false))
+        self.add_with_sink_flag(hash, proof, false, &NoSink)
     }
 
     /// Adds a mate in one, as `add` does, marked for `drop_mates`.
     pub fn add_mate(&self, hash: u64, proof: Proof) -> bool {
-        self.insert(Entry::new(key(hash), proof, true))
+        self.add_with_sink_flag(hash, proof, true, &NoSink)
+    }
+
+    pub(crate) fn add_with_sink<S: ProofSink>(&self, hash: u64, proof: Proof, sink: &S) -> bool {
+        self.add_with_sink_flag(hash, proof, false, sink)
+    }
+
+    pub(crate) fn add_mate_with_sink<S: ProofSink>(
+        &self,
+        hash: u64,
+        proof: Proof,
+        sink: &S,
+    ) -> bool {
+        self.add_with_sink_flag(hash, proof, true, sink)
+    }
+
+    fn add_with_sink_flag<S: ProofSink>(
+        &self,
+        hash: u64,
+        proof: Proof,
+        mate: bool,
+        sink: &S,
+    ) -> bool {
+        match self.insert(Entry::new(key(hash), proof, mate)) {
+            Inserted::Written => {
+                sink.accept(hash, proof);
+                true
+            }
+            Inserted::Known => true,
+            Inserted::Full => false,
+        }
     }
 
     /// Drops every mate in one, and the slots of replaced proofs, and packs

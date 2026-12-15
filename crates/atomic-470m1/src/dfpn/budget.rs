@@ -13,6 +13,7 @@ use crate::progress::Observer;
 
 use super::Dfpn;
 use super::guide::Guide;
+use crate::proofs::ProofSink;
 
 #[derive(Clone)]
 pub(super) struct Budget {
@@ -85,7 +86,7 @@ impl Budget {
     }
 }
 
-impl<G: Guide, O: Observer> Dfpn<G, O> {
+impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
     /// Stops the search after `nodes` nodes as well as at the deadline: unlike
     /// a time limit, a node budget gives the same search on any machine.
     pub fn set_limit(&mut self, nodes: u64) {

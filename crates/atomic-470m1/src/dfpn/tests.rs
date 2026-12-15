@@ -11,6 +11,7 @@ use std::time::{Duration, Instant};
 use super::{Child, Dfpn, Hand, INFINITY, NoGuide, Numbers, Value, combine, share, widen};
 use crate::board::Position;
 use crate::progress::{Noop, Observer, Progress};
+use crate::proofs::{Proof, ProofSink};
 
 fn child_at(hash: u64, proof: u32, disproof: u32) -> Child {
     Child {
@@ -514,4 +515,116 @@ fn each_thread_has_its_own_seed() {
     }
     assert!(seeds.iter().all(|&seed| seed != search.seed));
     assert!(seeds.windows(2).all(|pair| pair[0] != pair[1]));
+}
+
+/// A sink that records accepted proofs; a clone is a fresh sink.
+#[derive(Clone, Default)]
+struct Capture(std::sync::Arc<std::sync::Mutex<Vec<(u64, Proof)>>>);
+
+impl Capture {
+    fn facts(&self) -> Vec<(u64, Proof)> {
+        self.0.lock().unwrap().clone()
+    }
+}
+
+impl ProofSink for Capture {
+    fn accept(&self, hash: u64, proof: Proof) {
+        self.0.lock().unwrap().push((hash, proof));
+    }
+}
+
+/// A warm source over a fixed map; no accept.
+#[derive(Clone, Default)]
+struct Warm(std::sync::Arc<std::collections::HashMap<u64, Proof>>);
+
+impl ProofSink for Warm {
+    fn warm(&self, hash: u64, counter: u32) -> Option<Proof> {
+        self.0
+            .get(&hash)
+            .copied()
+            .filter(|proof| proof.limit >= counter)
+    }
+}
+
+fn mate_one() -> Position {
+    crate::position("6rk/8/8/8/8/8/8/6QK w - - 0 1").unwrap()
+}
+
+#[test]
+fn a_warm_hit_bypasses_the_table_filter_and_skips_the_search() {
+    let root = mate_one();
+    let capture = Capture::default();
+    let mut cold = Dfpn::try_with_sink(
+        &root,
+        Hand,
+        Instant::now() + Duration::from_secs(10),
+        (1, 1),
+        Noop,
+        1,
+        capture.clone(),
+    )
+    .expect("the test's memory");
+    let moves = cold.solve(&root);
+    assert_eq!(moves, Some(1));
+    let accepted = capture.facts();
+    assert!(!accepted.is_empty());
+    let mut map = std::collections::HashMap::new();
+    for (key, proof) in accepted {
+        map.entry(key).or_insert(proof);
+    }
+    let mut warm = Dfpn::try_with_sink(
+        &root,
+        Hand,
+        Instant::now() + Duration::from_secs(10),
+        (1, 1),
+        Noop,
+        1,
+        Warm(std::sync::Arc::new(map)),
+    )
+    .expect("the test's memory");
+    assert_eq!(warm.solve(&root), Some(1));
+    assert_eq!(warm.nodes, 0, "the warm root fact settled the search");
+    let checked = crate::format::encode(&root, root.turn(), |pos| {
+        let key = (pos.hash(), pos.halfmoves());
+        warm.winning_move(pos, &key)
+    })
+    .expect("warm export");
+    assert_eq!(
+        atomic_470m1_check::check_proof("warm-mate1", &checked.1)["valid"],
+        true
+    );
+}
+
+#[test]
+fn a_no_hit_warm_source_keeps_the_one_thread_counters() {
+    let root = mate_one();
+    let mut plain = Dfpn::try_new(
+        &root,
+        Hand,
+        Instant::now() + Duration::from_secs(10),
+        (1, 1),
+        Noop,
+    )
+    .expect("the test's memory");
+    let moves = plain.solve(&root);
+    let mut warm = Dfpn::try_with_sink(
+        &root,
+        Hand,
+        Instant::now() + Duration::from_secs(10),
+        (1, 1),
+        Noop,
+        1,
+        Warm::default(),
+    )
+    .expect("the test's memory");
+    assert_eq!(warm.solve(&root), moves);
+    assert_eq!(
+        (warm.nodes, warm.evals, warm.expansions, warm.root_numbers),
+        (
+            plain.nodes,
+            plain.evals,
+            plain.expansions,
+            plain.root_numbers
+        )
+    );
 }

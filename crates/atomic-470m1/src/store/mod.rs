@@ -6,12 +6,14 @@
 //! table) and depends only on the rules layer's `Move`, not on search.
 
 mod compact;
+mod coordinator;
 #[cfg(test)]
 mod crash_tests;
 mod crc;
 mod error;
 mod frame;
 mod record;
+mod snapshot;
 #[cfg(test)]
 mod tests;
 
@@ -20,7 +22,9 @@ use std::path::Path;
 
 use crate::board::Move;
 
+pub use coordinator::{BATCH_RECORDS, BATCH_WAIT, Coordinator, Opened, Report};
 pub use error::{Error, IoOp};
+pub use snapshot::Snapshot;
 
 /// The proofdb file format version this module reads and writes.
 pub const VERSION: u16 = 1;

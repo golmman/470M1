@@ -90,6 +90,9 @@ pub(crate) struct ProveArgs {
     /// where the proof is written
     #[arg(long, value_name = "PATH")]
     pub(crate) proofs: Option<PathBuf>,
+    /// the proof database to read and add to
+    #[arg(long, value_name = "PATH")]
+    pub(crate) db: Option<PathBuf>,
     /// print one JSON line
     #[arg(long)]
     pub(crate) json: bool,

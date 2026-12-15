@@ -14,13 +14,20 @@ pub(super) const PROGRESS_EVERY: Duration = Duration::from_secs(1);
 /// more, and the filter's own estimate keeps the full sample.
 const PROGRESS_TABLE_CLUSTERS: usize = 4096;
 
-impl<G: Guide, O: Observer> Dfpn<G, O> {
+impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
     pub(super) fn tick(&mut self) {
         self.nodes += 1;
+        let sink_stop = self.sink.stopped();
+        if sink_stop {
+            self.budget.stop();
+            if self.together {
+                self.store.stop.store(true, Relaxed);
+            }
+        }
         if self.together {
             return self.tick_together();
         }
-        let stop = self.budget.spent(self.nodes, self.evals);
+        let stop = sink_stop || self.budget.spent(self.nodes, self.evals);
         if !stop && self.nodes.is_multiple_of(1024) {
             let now = Instant::now();
             self.guide.wall_tick(now.duration_since(self.started));

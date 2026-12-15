@@ -7,7 +7,7 @@ use std::io;
 use std::path::PathBuf;
 
 use atomic_470m1::board::FenError;
-use atomic_470m1::{format, guide, lines};
+use atomic_470m1::{format, guide, lines, store};
 use atomic_470m1_check as check;
 
 /// A command's failure; `exit_code` is the process code it maps to.
@@ -44,6 +44,8 @@ pub(crate) enum Error {
     Guide(guide::Error),
     /// A proof could not be encoded or walked after a win (exit 3).
     Proof(format::Error),
+    /// The proof database failed (exit 3).
+    Store(store::Error),
     /// stdout could not be written, e.g. a closed pipe (exit 3).
     Stdout(io::Error),
 }
@@ -65,6 +67,7 @@ impl Error {
             | Error::Reference { .. }
             | Error::Checker(_)
             | Error::Proof(_)
+            | Error::Store(_)
             | Error::Stdout(_) => 3,
         }
     }
@@ -99,6 +102,7 @@ impl fmt::Display for Error {
             Error::Checker(source) => write!(out, "{source}"),
             Error::Guide(source) => write!(out, "{source}"),
             Error::Proof(source) => write!(out, "{source}"),
+            Error::Store(source) => write!(out, "{source}"),
             Error::Stdout(source) => write!(out, "cannot write to stdout: {source}"),
         }
     }
@@ -117,6 +121,7 @@ impl std::error::Error for Error {
             Error::Checker(source) => Some(source),
             Error::Guide(source) => Some(source),
             Error::Proof(source) => Some(source),
+            Error::Store(source) => Some(source),
             _ => None,
         }
     }

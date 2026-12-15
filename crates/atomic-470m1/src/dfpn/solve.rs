@@ -5,7 +5,7 @@
 
 use super::*;
 
-impl<G: Guide + Send, O: Observer> Dfpn<G, O> {
+impl<G: Guide + Send, O: Observer, S: ProofSink + Clone> Dfpn<G, O, S> {
     /// How many attacker moves the proven win takes, if one is found in time.
     pub fn solve(&mut self, root: &Position) -> Option<u32> {
         // A new pass must not show the previous pass's root numbers.

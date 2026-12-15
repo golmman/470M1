@@ -1,0 +1,88 @@
+{
+  "binary": "/tmp/470M1-bins/plan4-cand-plain/470MI",
+  "binary_sha256": "511b65c75d59456d1d3488cbf75f8165001b0800a4148c96f5f4ddf8c91fa9fb",
+  "stress": [
+    {
+      "repeat": 0,
+      "entries_added": 6,
+      "reloaded": 6,
+      "root_hits": 1,
+      "proof_sha256": "62639dc3f5a73c77e6bc51dfbe319411e98faa725e3f0141cae2de81a6469552",
+      "check": {
+        "ours": {
+          "exit": 0,
+          "valid": true,
+          "stderr": null
+        },
+        "provari": {
+          "exit": 0,
+          "valid": true,
+          "stderr": null
+        }
+      }
+    },
+    {
+      "repeat": 1,
+      "entries_added": 6,
+      "reloaded": 6,
+      "root_hits": 1,
+      "proof_sha256": "62639dc3f5a73c77e6bc51dfbe319411e98faa725e3f0141cae2de81a6469552",
+      "check": {
+        "ours": {
+          "exit": 0,
+          "valid": true,
+          "stderr": null
+        },
+        "provari": {
+          "exit": 0,
+          "valid": true,
+          "stderr": null
+        }
+      }
+    },
+    {
+      "repeat": 2,
+      "entries_added": 6,
+      "reloaded": 6,
+      "root_hits": 1,
+      "proof_sha256": "62639dc3f5a73c77e6bc51dfbe319411e98faa725e3f0141cae2de81a6469552",
+      "check": {
+        "ours": {
+          "exit": 0,
+          "valid": true,
+          "stderr": null
+        },
+        "provari": {
+          "exit": 0,
+          "valid": true,
+          "stderr": null
+        }
+      }
+    },
+    {
+      "repeat": 3,
+      "entries_added": 6,
+      "reloaded": 6,
+      "root_hits": 1,
+      "proof_sha256": "62639dc3f5a73c77e6bc51dfbe319411e98faa725e3f0141cae2de81a6469552",
+      "check": {
+        "ours": {
+          "exit": 0,
+          "valid": true,
+          "stderr": null
+        },
+        "provari": {
+          "exit": 0,
+          "valid": true,
+          "stderr": null
+        }
+      }
+    }
+  ],
+  "failure": {
+    "exit": 3,
+    "stdout_empty": true,
+    "proof_unchanged": true,
+    "stderr": "error: proofdb /proc/470m1-plan4-53054.proofdb: open failed at offset 0: No such file or directory (os error 2): check the path, permissions and free disk space, then retry"
+  }
+}

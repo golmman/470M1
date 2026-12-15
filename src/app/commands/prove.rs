@@ -1,9 +1,13 @@
 //! `prove FEN`: searches one position for a win and writes its proof.
 
+mod db;
+
 use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
 
+use atomic_470m1::board::Position;
+use atomic_470m1::proofs::{NoSink, ProofSink};
 use atomic_470m1::{dfpn, format, position};
 
 use crate::app::cli::ProveArgs;
@@ -90,15 +94,20 @@ fn prove_with<G: dfpn::Guide + Send>(
     config: &config::ProveConfig,
     args: &ProveArgs,
     digests: Option<(String, String)>,
-    (table, proof_mb): (usize, usize),
+    memory: (usize, usize),
     plan_memo_mb: usize,
 ) -> Result<Status, Error> {
-    let shown = config_value(config)?;
-    let grade = guide.grades();
     let root = position(&args.fen).map_err(Error::Position)?;
     if let Some(path) = &config.proofs {
         write::check_target(path)?;
     }
+    let database = match &config.db {
+        Some(path) => {
+            write::check_target(path)?;
+            Some(db::Db::open(path)?)
+        }
+        None => None,
+    };
     let started = Instant::now();
     let deadline = match config.seconds {
         Some(seconds) => started
@@ -116,24 +125,85 @@ fn prove_with<G: dfpn::Guide + Send>(
         ));
     }
     logger.debug(&format!("searching {}", args.fen));
-    let mut search = dfpn::Dfpn::try_with_threads(
-        &root,
+    if let Some(database) = &database {
+        database.root_lookup(root.hash(), root.halfmoves());
+    }
+    match database {
+        Some(database) => {
+            let sink = database.sink();
+            run_search(
+                guide,
+                config,
+                &root,
+                digests,
+                memory,
+                plan_memo_mb,
+                config.threads.0,
+                started,
+                deadline,
+                &mut logger,
+                sink,
+                Some(&database),
+            )
+        }
+        None => run_search(
+            guide,
+            config,
+            &root,
+            digests,
+            memory,
+            plan_memo_mb,
+            config.threads.0,
+            started,
+            deadline,
+            &mut logger,
+            NoSink,
+            None,
+        ),
+    }
+}
+
+/// One search body for the no-database and database sink types.
+#[allow(clippy::too_many_arguments)]
+fn run_search<G: dfpn::Guide + Send, S: ProofSink + Clone>(
+    guide: G,
+    config: &config::ProveConfig,
+    root: &Position,
+    digests: Option<(String, String)>,
+    (table, proof_mb): (usize, usize),
+    plan_memo_mb: usize,
+    threads: usize,
+    started: Instant,
+    deadline: Instant,
+    logger: &mut Logger,
+    sink: S,
+    database: Option<&db::Db>,
+) -> Result<Status, Error> {
+    let shown = config_value(config)?;
+    let grade = guide.grades();
+    let mut search = dfpn::Dfpn::try_with_sink(
+        root,
         guide,
         deadline,
         (table, proof_mb),
-        &mut logger,
-        config.threads.0,
+        &mut *logger,
+        threads,
+        sink,
     )
     .map_err(Error::Memory)?;
     search.set_seed(config.seed);
     if let Some(evals) = config.evals {
         search.set_eval_limit(evals.0);
     }
-    let moves = search.solve(&root);
+    let moves = search.solve(root);
     let elapsed = started.elapsed().as_millis() as u64;
+    let drained = match database {
+        Some(database) => Some(database.drain()?),
+        None => None,
+    };
     let mut written = None;
     if let (Some(_), Some(path)) = (moves, &config.proofs) {
-        let (header, bytes) = format::encode(&root, root.turn(), |pos| {
+        let (header, bytes) = format::encode(root, root.turn(), |pos| {
             let key = (pos.hash(), pos.halfmoves());
             search.winning_move(pos, &key)
         })
@@ -144,6 +214,10 @@ fn prove_with<G: dfpn::Guide + Send>(
         })?;
         written = Some(header);
     }
+    let db_value = match (database, drained) {
+        (Some(database), Some(drained)) => database.counts(drained).to_json(),
+        _ => Value::Null,
+    };
     let mate = written.as_ref().map_or(moves, |header| Some(header.moves));
     let mut result = json!({
         "found": moves.is_some(),
@@ -156,6 +230,7 @@ fn prove_with<G: dfpn::Guide + Send>(
         "grade": grade,
         "seed": config.seed,
         "config": shown,
+        "db": db_value,
     });
     if let Some(header) = &written {
         result["proof_moves"] = json!(header.positions);
@@ -218,6 +293,9 @@ fn text_config(config: &Value) -> String {
     let mut pairs = Vec::new();
     if let Some(map) = config.as_object() {
         for (key, value) in map {
+            if key == "db" && value.is_null() {
+                continue;
+            }
             let shown = match value {
                 Value::Null => "none".to_owned(),
                 Value::String(text) => text.clone(),

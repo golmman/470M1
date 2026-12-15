@@ -1,0 +1,183 @@
+{
+  "binary": "/tmp/470M1-bins/plan4-cand-plain/470MI",
+  "binary_sha256": "511b65c75d59456d1d3488cbf75f8165001b0800a4148c96f5f4ddf8c91fa9fb",
+  "provari": "/tmp/470M1-oracle/provari/target/release/provari",
+  "cells": [
+    {
+      "id": "core",
+      "role": "guard",
+      "fen": "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+      "cold": {
+        "found": true,
+        "mate": 14,
+        "nodes": 373304,
+        "entries_added": 101202
+      },
+      "warm": {
+        "found": true,
+        "mate": 14,
+        "nodes": 0,
+        "child_evals": 0,
+        "db": {
+          "compacted": false,
+          "entries_added": 0,
+          "entries_loaded": 101202,
+          "entries_used": 1020,
+          "hits": 1033,
+          "ignored_tail_bytes": 0,
+          "inner_hits": 1032,
+          "inner_lookups": 1032,
+          "lookups": 1033,
+          "path": "/tmp/470m1-plan4-warm-r31qqh0w/core.proofdb",
+          "root_hits": 1,
+          "root_lookups": 1
+        }
+      },
+      "proof_sha256": "11252bc37338917740b84f893f6a145c7288d43ec9c66f728f4690889889db6b",
+      "check": {
+        "ours": {
+          "exit": 0,
+          "valid": true,
+          "error": null
+        },
+        "provari": {
+          "exit": 0,
+          "valid": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "1eb80b92f92c",
+      "role": "guard",
+      "fen": "rnbq1b1r/pp1p1kpp/2p1pp1n/8/3PP1P1/2N2N2/PPP2P1P/R1BQKB1R w KQ - 0 1",
+      "cold": {
+        "found": true,
+        "mate": 18,
+        "nodes": 80171,
+        "entries_added": 6355
+      },
+      "warm": {
+        "found": true,
+        "mate": 18,
+        "nodes": 0,
+        "child_evals": 0,
+        "db": {
+          "compacted": false,
+          "entries_added": 0,
+          "entries_loaded": 6355,
+          "entries_used": 336,
+          "hits": 342,
+          "ignored_tail_bytes": 0,
+          "inner_hits": 341,
+          "inner_lookups": 341,
+          "lookups": 342,
+          "path": "/tmp/470m1-plan4-warm-llnvi9h8/1eb80b92f92c.proofdb",
+          "root_hits": 1,
+          "root_lookups": 1
+        }
+      },
+      "proof_sha256": "475af335706deca737a18719a8c815c406dca129320095dc098d70380c087b85",
+      "check": {
+        "ours": {
+          "exit": 0,
+          "valid": true,
+          "error": null
+        },
+        "provari": {
+          "exit": 0,
+          "valid": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "db6a741c723f",
+      "role": "guard",
+      "fen": "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+      "cold": {
+        "found": true,
+        "mate": 21,
+        "nodes": 4278284,
+        "entries_added": 687062
+      },
+      "warm": {
+        "found": true,
+        "mate": 21,
+        "nodes": 0,
+        "child_evals": 0,
+        "db": {
+          "compacted": false,
+          "entries_added": 0,
+          "entries_loaded": 687062,
+          "entries_used": 4772,
+          "hits": 4847,
+          "ignored_tail_bytes": 0,
+          "inner_hits": 4846,
+          "inner_lookups": 4846,
+          "lookups": 4847,
+          "path": "/tmp/470m1-plan4-warm-7zigi5h9/db6a741c723f.proofdb",
+          "root_hits": 1,
+          "root_lookups": 1
+        }
+      },
+      "proof_sha256": "0e72e6a0eb2213b41016f4274a66cba5ba4b1ba30b6583f512ec5aee9cf528a6",
+      "check": {
+        "ours": {
+          "exit": 0,
+          "valid": true,
+          "error": null
+        },
+        "provari": {
+          "exit": 0,
+          "valid": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "4445f150cfad",
+      "role": "strong",
+      "fen": "rnbq1bnr/pp1ppkpp/2p2p2/1N6/8/5N2/PPPPPPPP/R1BQKB1R w KQ - 0 1",
+      "cold": {
+        "found": true,
+        "mate": 15,
+        "nodes": 138058,
+        "entries_added": 16055
+      },
+      "warm": {
+        "found": true,
+        "mate": 15,
+        "nodes": 0,
+        "child_evals": 0,
+        "db": {
+          "compacted": false,
+          "entries_added": 0,
+          "entries_loaded": 16055,
+          "entries_used": 300,
+          "hits": 303,
+          "ignored_tail_bytes": 0,
+          "inner_hits": 302,
+          "inner_lookups": 302,
+          "lookups": 303,
+          "path": "/tmp/470m1-plan4-warm-m94o54ay/4445f150cfad.proofdb",
+          "root_hits": 1,
+          "root_lookups": 1
+        }
+      },
+      "proof_sha256": "f7fc9dd670ad09c3db5b7b1d6c2e897f32c68a8b13c5766af58cb7402474d41a",
+      "check": {
+        "ours": {
+          "exit": 0,
+          "valid": true,
+          "error": null
+        },
+        "provari": {
+          "exit": 0,
+          "valid": true,
+          "error": null
+        }
+      }
+    }
+  ]
+}

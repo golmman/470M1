@@ -9,7 +9,7 @@ use super::simulate::SIMULATION;
 use super::together::REFRESH_AFTER;
 use super::*;
 
-impl<G: Guide, O: Observer> Dfpn<G, O> {
+impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
     pub(super) fn mid(&mut self, pos: &Position, proof_limit: u32, disproof_limit: u32) -> Value {
         let start = self.nodes;
         let hash = pos.hash();

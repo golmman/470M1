@@ -1,7 +1,7 @@
 //! The proof table's tests: one contract run for a table of its own and for
 //! one threads share, plus a threaded stress test.
 
-use super::{Proof, Proofs};
+use super::{Proof, ProofSink, Proofs};
 use crate::board::Move;
 use std::sync::atomic::AtomicU32;
 
@@ -237,5 +237,53 @@ fn threads_share_a_proof_table() {
                 });
             }
         });
+    }
+}
+
+struct Recording {
+    accepted: std::sync::Mutex<Vec<(u64, Proof)>>,
+}
+
+impl Recording {
+    fn new() -> Recording {
+        Recording {
+            accepted: std::sync::Mutex::new(Vec::new()),
+        }
+    }
+
+    fn facts(&self) -> Vec<(u64, Proof)> {
+        self.accepted.lock().unwrap().clone()
+    }
+}
+
+impl ProofSink for Recording {
+    fn accept(&self, hash: u64, proof: Proof) {
+        self.accepted.lock().unwrap().push((hash, proof));
+    }
+}
+
+#[test]
+fn the_sink_hears_only_facts_actually_written() {
+    for shared in [false, true] {
+        let proofs = Proofs::new(1, shared).unwrap();
+        let sink = Recording::new();
+        assert!(proofs.add_with_sink(7, proof(5, 40), &sink));
+        assert_eq!(sink.facts(), vec![(7, proof(5, 40))]);
+        assert!(proofs.add_with_sink(7, proof(6, 40), &sink));
+        assert_eq!(sink.facts().len(), 1, "a dominated fact is not written");
+        assert!(proofs.add_with_sink(7, proof(5, 90), &sink));
+        assert_eq!(sink.facts(), vec![(7, proof(5, 40)), (7, proof(5, 90))]);
+        assert!(proofs.add_with_sink(0, proof(5, 40), &sink));
+        assert!(sink.facts().contains(&(0, proof(5, 40))));
+        let mate = Proof {
+            m: Some(Move::from_bits(0x0123)),
+            length: 1,
+            limit: 99,
+        };
+        assert!(proofs.add_mate_with_sink(0, mate, &sink));
+        assert!(proofs.add_mate_with_sink(u64::MAX, mate, &sink));
+        let facts = sink.facts();
+        assert!(facts.contains(&(0, mate)));
+        assert!(facts.contains(&(u64::MAX, mate)));
     }
 }

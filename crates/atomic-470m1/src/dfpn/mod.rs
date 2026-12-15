@@ -74,7 +74,7 @@ use std::sync::atomic::Ordering::Relaxed;
 use crate::board::{Effect, Move, Position};
 use crate::moves::{self, Mover};
 use crate::progress::{Noop, Observer, Progress};
-use crate::proofs::{Proof, Proofs};
+use crate::proofs::{NoSink, Proof, ProofSink, Proofs};
 use crate::search::Key;
 use crate::table::{self, Known, Table};
 use crate::types::{BitboardExt, Color, Role};
@@ -118,9 +118,11 @@ use numbers::{
 /// The highest 50-move counter at which the game goes on.
 const LAST: u32 = 99;
 
-pub struct Dfpn<G: Guide = Hand, O: Observer = Noop> {
+pub struct Dfpn<G: Guide = Hand, O: Observer = Noop, S: ProofSink = NoSink> {
     attacker: Color,
     guide: G,
+    /// Database hooks: accepted proofs go out, warm lookups come in.
+    sink: S,
     /// What the threads share: the table, the proofs and the shared flags.
     /// The proofs keep the proven positions, in a fixed amount of memory. A
     /// proof that comes out the same whenever it is worked out again
@@ -190,7 +192,7 @@ fn history_index(pos: &Position, m: Move) -> usize {
     role * 64 + m.to() as usize
 }
 
-impl<G: Guide, O: Observer> Dfpn<G, O> {
+impl<G: Guide, O: Observer> Dfpn<G, O, NoSink> {
     /// As `new`, unless the memory cannot be had.
     pub fn try_new(
         root: &Position,
@@ -212,10 +214,35 @@ impl<G: Guide, O: Observer> Dfpn<G, O> {
         observer: O,
         threads: usize,
     ) -> Result<Dfpn<G, O>, TryReserveError> {
+        Self::try_with_sink(
+            root,
+            guide,
+            deadline,
+            (table_mb, proofs_mb),
+            observer,
+            threads,
+            NoSink,
+        )
+    }
+}
+
+impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
+    /// `try_with_threads` with a proof sink or warm source; the default
+    /// constructors use `NoSink`.
+    pub fn try_with_sink(
+        root: &Position,
+        guide: G,
+        deadline: Instant,
+        (table_mb, proofs_mb): (usize, usize),
+        observer: O,
+        threads: usize,
+        sink: S,
+    ) -> Result<Dfpn<G, O, S>, TryReserveError> {
         let started = Instant::now();
         Ok(Dfpn {
             attacker: root.turn(),
             guide,
+            sink,
             store: Arc::new(Store::new((table_mb, proofs_mb), threads)?),
             path: Vec::new(),
             attack_history: vec![0; 7 * 64],

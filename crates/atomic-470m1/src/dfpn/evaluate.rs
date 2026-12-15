@@ -6,7 +6,7 @@
 
 use super::*;
 
-impl<G: Guide, O: Observer> Dfpn<G, O> {
+impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
     /// What is known about a child before searching it, from its move's
     /// effect, with `remaining` attacker moves left there; the child position
     /// is built only for a check, a table lookup, or en passant.

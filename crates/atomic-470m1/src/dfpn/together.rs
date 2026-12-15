@@ -20,7 +20,7 @@ pub(super) const REFRESH_AFTER: u64 = 16;
 /// A helper thread's stack: the descent recurses without a depth bound.
 const STACK: usize = 256 << 20;
 
-impl<G: Guide + Send, O: Observer> Dfpn<G, O> {
+impl<G: Guide + Send, O: Observer, S: ProofSink + Clone> Dfpn<G, O, S> {
     /// Searches the root with the other threads until one settles it or they
     /// stop; the numbers are the settler's, else this thread's.
     pub(super) fn search_together(&mut self, root: &Position) -> Numbers {
@@ -82,13 +82,14 @@ impl<G: Guide + Send, O: Observer> Dfpn<G, O> {
 
     /// A helper's search: the same store, attacker, deadline and limits,
     /// fresh state of its own, a seed `k` spreads away and no observer.
-    pub(super) fn helper(&self, k: usize) -> Dfpn<G, Noop> {
+    pub(super) fn helper(&self, k: usize) -> Dfpn<G, Noop, S> {
         let seed = self.seed.wrapping_add(SEED_SPREAD.wrapping_mul(k as u64));
         let mut guide = self.guide.helper();
         guide.set_seed(seed);
         Dfpn {
             attacker: self.attacker,
             guide,
+            sink: self.sink.clone(),
             store: Arc::clone(&self.store),
             path: Vec::new(),
             attack_history: vec![0; 7 * 64],
@@ -119,7 +120,7 @@ impl<G: Guide + Send, O: Observer> Dfpn<G, O> {
     }
 }
 
-impl<G: Guide, O: Observer> Dfpn<G, O> {
+impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
     /// One thread's search of the root among others: once it settles the
     /// root, the others stop.
     fn search_root(&mut self, root: &Position) -> Numbers {

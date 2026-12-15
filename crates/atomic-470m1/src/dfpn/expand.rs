@@ -7,7 +7,7 @@
 use super::memory::GROUP;
 use super::*;
 
-impl<G: Guide, O: Observer> Dfpn<G, O> {
+impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
     /// Scores a position's moves into `children`, with `remaining` attacker
     /// moves left; returns the step its evaluation scaled their starting
     /// numbers by, and whether the position is in check, which `mid` needs

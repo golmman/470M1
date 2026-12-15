@@ -10,7 +10,7 @@ use std::sync::atomic::Ordering::{Acquire, Relaxed, Release};
 use std::sync::atomic::{AtomicU32, fence};
 
 use super::entry::{Entry, FREE, REPLACED, key};
-use super::{Proof, Proofs};
+use super::{Inserted, Proof, Proofs};
 
 impl Proofs {
     /// `get` while threads share the table: the walk from the key's place,
@@ -85,7 +85,7 @@ impl Proofs {
         }
     }
 
-    pub(super) fn insert(&self, entry: Entry) -> bool {
+    pub(super) fn insert(&self, entry: Entry) -> Inserted {
         let key = entry.key();
         // The run of taken slots from the key's place: a known proof as
         // good ends the search, ones the new proof beats give up their
@@ -103,7 +103,7 @@ impl Proofs {
             if held == key {
                 let known = Entry::with_rest(key, self.entries[index].rest());
                 if known.length() <= entry.length() && known.limit() >= entry.limit() {
-                    return true;
+                    return Inserted::Known;
                 }
                 if known.length() >= entry.length() && known.limit() <= entry.limit() {
                     self.entries[index].store_key(REPLACED);
@@ -120,10 +120,10 @@ impl Proofs {
         let index = match slot {
             Some(slot) => slot,
             None if self.take() => index,
-            None => return false,
+            None => return Inserted::Full,
         };
         self.entries[index].store(entry);
-        true
+        Inserted::Written
     }
 
     /// Counts a new proof in, unless the table holds the most it takes:

@@ -122,6 +122,8 @@ pub enum Error {
     InvalidInputLimit { path: PathBuf, key: u64, limit: u32 },
     /// A frame count outside 1..=1,048,576.
     FrameCount { path: PathBuf, count: usize },
+    /// The database writer thread stopped unexpectedly.
+    Worker { path: PathBuf },
 }
 
 impl Error {
@@ -286,6 +288,12 @@ impl fmt::Display for Error {
                 out,
                 "proofdb {}: frame record count {count} is outside 1..=1048576: \
                  write one or more frames of at most 1048576 records",
+                path.display()
+            ),
+            Error::Worker { path } => write!(
+                out,
+                "proofdb {}: writer thread stopped unexpectedly at offset 0: \
+                 rerun; earlier committed entries remain intact",
                 path.display()
             ),
         }

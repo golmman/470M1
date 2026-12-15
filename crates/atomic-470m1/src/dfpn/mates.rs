@@ -6,7 +6,7 @@
 
 use super::*;
 
-impl<G: Guide, O: Observer> Dfpn<G, O> {
+impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
     /// The proof of a position, defender to move, in which every move lets
     /// the attacker explode the king at once, short of the 50-move limit: a
     /// win in two attacker moves, settled without a search and not kept.
