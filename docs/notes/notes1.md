@@ -339,3 +339,13 @@ Let's discuss the following questions to decide the direction of the upcoming ta
 1. Should we store distinct PGOs of the different hosts instead of only one profile?
 1.1. If so, should we restore the old PGO which was based on the apple m4?
 2. Should we revisit plan2 and plan3 with the updated profile?
+
+---
+
+Help me understand the difference between the goals of `nf3-d6` and `proofdb`.
+`nf3-d6` would allow us to store a snapshot mid-check and later continue from there, whereas `proofdb` only aims at storing finished checks.
+Right?
+
+---
+
+Please check if the most recent release of `provari` has a more efficient way to store proofs.

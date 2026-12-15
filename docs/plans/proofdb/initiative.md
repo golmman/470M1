@@ -16,6 +16,16 @@ corrupting earlier entries or written proofs, it answers warm-run lookups and
 exports `.pvr` proof files that both checkers accept, with warm and cold runs
 reported apart.
 
+**What the store holds.** One entry per proven position: its full key, the
+winning move where the attacker is to move, its proof length in attacker
+moves, the highest 50-move counter it holds at, a format version and a
+checksum. A run adds entries as positions are proven, before its root is
+finished. Entries are proof facts, not a run history, a complete `.pvr` or
+unsolved search state: an export walks them and the rules regenerate the
+defences, and an entry is never a claim. It cannot resume an interrupted
+search; `nf3-d6` and `start` are outcome milestones, not store capabilities,
+and checkpoint/resume stays with the openings initiative.
+
 ## Evidence at opening
 
 - The milestone and the growth path already name the shape
@@ -108,3 +118,4 @@ path dependency of `atomic-movegen` (asks go in a `wishlistN.md`, `M7`).
 | Date | Session | Result |
 | --- | --- | --- |
 | 2026-12-15 | opening | opened on the owner's request; named `proofdb`; plan 1 next |
+| 2026-12-15 | clarification | recorded what the store holds and its boundary with openings/checkpoints |
