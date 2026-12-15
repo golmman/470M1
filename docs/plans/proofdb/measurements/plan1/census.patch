@@ -1,0 +1,64 @@
+Scratch census hook on a /tmp worktree (not product code).
+--- a/crates/atomic-470m1/src/format/walk.rs
++++ b/crates/atomic-470m1/src/format/walk.rs
+--- /workspace/470M1/crates/atomic-470m1/src/format/walk.rs	2026-12-06 12:35:58.679365289 +0000
++++ /tmp/plan1-census/crates/atomic-470m1/src/format/walk.rs	2026-12-15 18:05:37.034999688 +0000
+@@ -33,11 +33,20 @@
+     line: HashSet<u64>,
+ }
+ 
++fn emit(kind: &str, pos: &Position) {
++    use std::io::Write;
++    let mut out = std::io::stdout().lock();
++    let _ = writeln!(out, "{kind}\t{:016x}", pos.hash());
++}
++
+ impl<C: Chooser> Walk<C> {
+     fn root(&mut self, root: &Position) -> Result<u32, Error> {
+         let legal = root.legal_moves();
+         match judge(root, self.attacker, &legal) {
+-            State::Won => Ok(0),
++            State::Won => {
++                emit(if root.turn() == self.attacker { "a" } else { "d" }, root);
++                Ok(0)
++            }
+             State::Failed => Err(Error::Walk(format!(
+                 "the root is over or at the 50-move limit: {}",
+                 root.to_fen()
+@@ -48,6 +57,7 @@
+     }
+ 
+     fn attacker_to_move(&mut self, pos: &Position, legal: Vec<Move>) -> Result<u32, Error> {
++        emit("a", pos);
+         let (hash, counter) = (pos.hash(), pos.halfmoves());
+         if let Some(&(highest, length)) = self.proven.get(&hash)
+             && counter <= highest
+@@ -95,6 +105,7 @@
+         let mut ordered = legal;
+         ordered.clear();
+         ordered.extend(moves.iter().map(|&(.., m)| m));
++        emit("w", pos);
+         let m = ordered[self.chooser.choose(pos, &ordered)?];
+         let next = pos.play(m);
+         let replies = next.legal_moves();
+@@ -133,6 +144,7 @@
+     }
+ 
+     fn defender_to_move(&mut self, pos: &Position, mut replies: Vec<Move>) -> Result<u32, Error> {
++        emit("d", pos);
+         match judge(pos, self.attacker, &replies) {
+             State::Won => return Ok(0),
+             State::Failed => {
+--- /dev/null
++++ b/src/bin/census.rs
++//! Scratch census walker: walks one proof file and emits its visited positions.
++use std::error::Error;
++use std::path::PathBuf;
++
++fn main() -> Result<(), Box<dyn Error>> {
++    let path = PathBuf::from(std::env::args().nth(1).ok_or("usage: census PROOF")?);
++    let (header, indices) = atomic_470m1::format::read(&path)?.ok_or("not a compact proof")?;
++    let (_root, _attacker, _strategy) = atomic_470m1::format::strategy(&header, &indices)?;
++    eprintln!("positions={}", header.positions);
++    Ok(())
++}

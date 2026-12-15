@@ -1,0 +1,9 @@
+{
+  "raw_files": 27,
+  "raw_digest_sha256": "0b84a967141bd08567290c6143d3c1af6f6f6e2b46f97615a55985878ba33977",
+  "rerun_raw_identical": true,
+  "analyzed_overlap_identical": true,
+  "command": "python3 census.py walk --walker BIN --raw DIR; python3 census.py analyze --raw DIR --out overlap.json",
+  "walker": "scratch /tmp/plan1-census build (format::walk hook, patch census.patch)",
+  "note": "Two independent walks of the same 27 .pvr files produced byte-identical raw TSV files and identical overlap.json."
+}
