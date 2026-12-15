@@ -6,6 +6,8 @@
 //! table) and depends only on the rules layer's `Move`, not on search.
 
 mod compact;
+#[cfg(test)]
+mod crash_tests;
 mod crc;
 mod error;
 mod frame;

@@ -4,7 +4,7 @@
 `atomic_solver`, where runs add to it, it survives restarts and crashes, it
 exports checkable `.pvr`, and warm and cold runs are reported apart
 ([`product.md`](../../product.md#milestones)).
-**Opened:** 2026-12-15. **Status:** open; plans 1–2 done, plan 3 next.
+**Opened:** 2026-12-15. **Status:** open; plans 1–3 done, plan 4 next.
 **Naming:** the initiative is `proofdb` (owner), not `proof-db`; the product
 milestone keeps its `product.md` name.
 
@@ -125,3 +125,4 @@ path dependency of `atomic-movegen` (asks go in a `wishlistN.md`, `M7`).
 | 2026-12-15 | provari check | `v0.8.0` has no proof database; only `.pvr` v2 walk/format changes, no store benefit |
 | 2026-12-15 | plan 1 | 27/29 proofs; overlap 38.8%; format fixed ([report1](report1.md)) |
 | 2026-12-15 | plan 2 | store core done; 27 tests; gates green ([report2](report2.md)) |
+| 2026-12-15 | plan 3 | crash safety done; cut/bitflip matrix, kill harness, first-create dir sync; gates green ([report3](report3.md)) |

@@ -41,7 +41,7 @@ impl Store {
         let (bytes_after, frames_after) =
             write_temp(&temp_path, &path, &entries, frame::MAX_RECORDS)?;
 
-        let directory = directory_of(&path);
+        let directory = frame::directory_of(&path);
         let open_dir = match File::open(directory) {
             Ok(dir) => dir,
             Err(error) => {
@@ -74,13 +74,6 @@ impl Store {
     }
 }
 
-fn directory_of(path: &Path) -> &Path {
-    match path.parent() {
-        Some(parent) if !parent.as_os_str().is_empty() => parent,
-        _ => Path::new("."),
-    }
-}
-
 fn temp_path(path: &Path, name: &OsString, counter: u64) -> std::path::PathBuf {
     let mut temp_name = OsString::from(".");
     temp_name.push(name);
@@ -93,7 +86,7 @@ fn remove_stale(path: &Path, name: &OsString) {
     let Some(name) = name.to_str() else {
         return;
     };
-    let Ok(entries) = fs::read_dir(directory_of(path)) else {
+    let Ok(entries) = fs::read_dir(frame::directory_of(path)) else {
         return;
     };
     for entry in entries.flatten() {

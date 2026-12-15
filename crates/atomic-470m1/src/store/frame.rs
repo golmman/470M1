@@ -1,7 +1,7 @@
 //! The proofdb v1 file header, frame codec, recovery load and the commit
 //! append step.
 
-use std::fs::{self, OpenOptions};
+use std::fs::{self, File, OpenOptions};
 use std::io::{self, Write};
 use std::path::Path;
 
@@ -12,6 +12,41 @@ use super::{Fact, VERSION};
 
 pub(super) const HEADER_LEN: usize = 12;
 const MAGIC: &[u8; 8] = b"470M1PDB";
+
+#[cfg(test)]
+thread_local! {
+    static DIR_SYNCS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+#[cfg(test)]
+pub(super) fn reset_dir_syncs() {
+    DIR_SYNCS.with(|counts| counts.set(0));
+}
+
+#[cfg(test)]
+pub(super) fn dir_syncs() -> usize {
+    DIR_SYNCS.with(std::cell::Cell::get)
+}
+
+/// The directory holding `path`, current directory for a bare file name.
+pub(super) fn directory_of(path: &Path) -> &Path {
+    match path.parent() {
+        Some(parent) if !parent.as_os_str().is_empty() => parent,
+        _ => Path::new("."),
+    }
+}
+
+/// Syncs the parent directory of `path`, making a new or renamed entry
+/// durable.
+pub(super) fn sync_directory(path: &Path, offset: u64) -> Result<(), Error> {
+    let dir = File::open(directory_of(path))
+        .map_err(|error| Error::io(path, offset, IoOp::SyncDir, error))?;
+    dir.sync_all()
+        .map_err(|error| Error::io(path, offset, IoOp::SyncDir, error))?;
+    #[cfg(test)]
+    DIR_SYNCS.with(|counts| counts.set(counts.get() + 1));
+    Ok(())
+}
 
 /// The most records one frame may hold.
 pub(super) const MAX_RECORDS: usize = 1_048_576;
@@ -222,7 +257,15 @@ pub(super) fn append(
     }
     buffer.extend_from_slice(frame);
     match write_and_sync(path, base_len, &mut file, &buffer) {
-        Ok(()) => Ok(base_len + buffer.len() as u64),
+        Ok(()) => {
+            let new_len = base_len + buffer.len() as u64;
+            if new_file && let Err(error) = sync_directory(path, new_len) {
+                drop(file);
+                let _ = fs::remove_file(path);
+                return Err(error);
+            }
+            Ok(new_len)
+        }
         Err(error) => {
             if new_file {
                 drop(file);
