@@ -4,7 +4,7 @@
 `atomic_solver`, where runs add to it, it survives restarts and crashes, it
 exports checkable `.pvr`, and warm and cold runs are reported apart
 ([`product.md`](../../product.md#milestones)).
-**Opened:** 2026-12-15. **Status:** open; plan 1 done, plan 2 next.
+**Opened:** 2026-12-15. **Status:** open; plans 1–2 done, plan 3 next.
 **Naming:** the initiative is `proofdb` (owner), not `proof-db`; the product
 milestone keeps its `product.md` name.
 
@@ -36,10 +36,10 @@ and checkpoint/resume stays with the openings initiative.
 - The seams exist: `ProofTable` and `ProofSource` are in place, and
   `format::encode_source`/`walk_source` already accept any source. Today the
   proofs live only in the in-memory `Proofs` table and die with the process.
-- provari `v0.8.0` (latest release) adds no proof store: its `.pvr` v2 keeps
-  the JSON + zstd + LEB128 layout and only changes the walk (a single legal
-  move and budgeted repeats are omitted; default tablebase lines are played
-  out); its in-memory proof table is unchanged since `v0.5.0`.
+- provari `v0.8.0` adds no proof store: `.pvr` v2 keeps JSON + zstd + LEB128
+  and only changes the walk (one legal move and budgeted repeats omitted;
+  default tablebase lines played out); its memory proof table is unchanged
+  since `v0.5.0`.
 - [`ideas.md`](../../notes/ideas.md) §3 records `atomic_solver`'s shape
   (proof events, `finalize()`, validation, compact binary export) and the
   value: batch/corpus throughput, proof reuse, a proof corpus and training
@@ -47,9 +47,8 @@ and checkpoint/resume stays with the openings initiative.
   proof positions are shared across corpus proofs; the milestone is a product
   capability either way.
 - A store entry is not a claim (`PD6`); warm is not cold
-  ([`gotchas.md`](../../gotchas.md#product-growth-prd-2026-11-24)). The first
-  decisive probe is the overlap census, which only tells whether warm reuse
-  is also a speed lever.
+  ([`gotchas.md`](../../gotchas.md#product-growth-prd-2026-11-24)). The
+  overlap census only tells whether warm reuse is also a speed lever.
 
 ## Done definition
 
@@ -125,3 +124,4 @@ path dependency of `atomic-movegen` (asks go in a `wishlistN.md`, `M7`).
 | 2026-12-15 | clarification | recorded what the store holds and its boundary with openings/checkpoints |
 | 2026-12-15 | provari check | `v0.8.0` has no proof database; only `.pvr` v2 walk/format changes, no store benefit |
 | 2026-12-15 | plan 1 | 27/29 proofs; overlap 38.8%; format fixed ([report1](report1.md)) |
+| 2026-12-15 | plan 2 | store core done; 27 tests; gates green ([report2](report2.md)) |

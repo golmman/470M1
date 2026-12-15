@@ -21,6 +21,7 @@ pub mod moves;
 pub mod progress;
 pub mod proofs;
 pub mod search;
+pub mod store;
 pub mod table;
 pub mod types;
 pub mod walk;

@@ -34,9 +34,9 @@ How `470MI` is built and how it must grow. Rules for writing the code are in
 | checker | independent verification | `check` | shakmaty, serde_json, zstd |
 
 **Crate boundary (as built, plan 7; renamed by plan 2).** A Cargo workspace
-makes the boundaries compile-time facts: `atomic-470m1` (prover library: rules,
+makes the boundaries compile-time: `atomic-470m1` (prover library: rules,
 search, proof, store), `atomic-470m1-check` (checker library, shakmaty only)
-and `atomic-470m1-app` (the `470MI` binary and its CLI), which depends on both.
+and `atomic-470m1-app` (the `470MI` binary/CLI), which depends on both.
 Each package is `atomic-` plus the repository string, verbatim (`PD15`); Cargo
 derives the lib targets `atomic_470m1` and `atomic_470m1_check`. The
 source-reading independence test stays as a second guard.
@@ -89,33 +89,34 @@ notice; `make pgo` re-trains it (rustup `llvm-tools`). Same search;
   `proof-db`: resumable search seeded from the store, periodic checkpoints,
   progress logs, and proofs exported per subtree and checked.
 
-## As-built map (2026-11-29)
+## As-built map (2026-12-15)
 
 Workspace (plan 7): app at the root (`src/main.rs`, `src/app/`, `tests/`),
 prover at `crates/atomic-470m1/src/`, checker at `crates/atomic-470m1-check/src/`.
 
 | Module | Size | Layer | Conformance |
 | --- | ---: | --- | --- |
-| `dfpn/` | 23 files, ≤ 10 KB of code each | search | conforming (plan 14; threads: parallel plan 1): `solve`, `mid`, `expand`, `evaluate`, `simulate`, `replay`, `mates`, `record`, `memory`, `memo`, `numbers`, `tick`, `store`, `together`, `spread`, `pause`; seams `guide`, `model_guide` (+ `grade`, `features`), `budget`; `tests` |
+| `dfpn/` | 23 files, ≤ 10 KB each | search | conforming (plan 14; parallel 1): `solve`, `mid`, `expand`, `evaluate`, `simulate`, `replay`, `mates`, `record`, `memory`, `memo`, `numbers`, `tick`, `store`, `together`, `spread`, `pause`; seams `guide`, `model_guide` (+ `grade`, `features`), `budget`; `tests` |
 | `guide/` | 21 files, ≤ 8.9 KB each | search | conforming (guided plans 1, 11): `model`, `nnue/{mod,format,weights,shared,board,inputs,threats,accumulator,rows,update,transform,stacks,kernel_tests}`, `nnue/{avx2,neon}/{mod,layer,dense}` |
 | `moves/` | 9 files, ≤ 6.4 KB each | rules | conforming (plan 6): `mod` (`Mover`, construction, `check_squares`), `rules`, `check`, `exposure`, `threat`, `explosion`, `material`, `map`, `tests` |
-| `format/` | 9 files, ≤ 9.6 KB each | proof | conforming (plan 6): `mod` (public surface, `Header`, `Strategy`), `error`, `source`, `order`, `walk`, `encode`, `decode`, `jsonl`, `tests`; `save` moved to `app::write` |
-| `atomic-470m1-check` | 11 files, ≤ 7.2 KB each | checker | conforming (plan 7): `lib` (docs, `VERSION`, `FIELDS`), `error`, `limits`, `run`, `compact`, `jsonl`, `rules`, `checker`, `walk/mod`, `walk/prove`, `tests`; surface is `CheckOptions`, `check_paths`, `check_proof`, `Error`, `Rejection` |
+| `format/` | 9 files, ≤ 9.6 KB each | proof | conforming (plan 6): `mod` (public surface, `Header`, `Strategy`), `error`, `source`, `order`, `walk`, `encode`, `decode`, `jsonl`, `tests`; `save` in `app::write` |
+| `atomic-470m1-check` | 11 files, ≤ 7.2 KB each | checker | conforming (plan 7): `lib` (docs, `VERSION`, `FIELDS`), `error`, `limits`, `run`, `compact`, `jsonl`, `rules`, `checker`, `walk/mod`, `walk/prove`, `tests`; surface: `CheckOptions`, `check_paths`, `check_proof`, `Error`, `Rejection` |
 | `app/` | — | app | conforming: `cli` (clap), `values`, `config`, `log`, `error`, `write`, `data`, `digest`, `commands/{prove,check,line,bench}` |
 | `table/` | 3 files + tests, ≤ 9.8 KB | search | conforming (parallel plan 1): `mod`, `filter`, `pages` |
 | `proofs/` | 3 files + tests, ≤ 9.0 KB | search | conforming (parallel plan 1): `mod`, `entry`, `shared` (stretch locks) |
+| `store/` | 6 files + tests, ≤10 KB each | store | conforming (proofdb plan 2): `mod`, `error`, `crc`, `record`, `frame`, `compact` |
 | `lines.rs`, `board.rs` | 17–18 KB | — | — |
-| `main.rs` | ≤ 10 KB | app | entry only: parse, dispatch, print the error, exit |
+| `main.rs` | ≤ 10 KB | app | entry only: parse, dispatch, print error, exit |
 | `progress.rs`, `eval.rs`, `search.rs`, `types.rs`, `lib.rs`, `walk.rs`, `clock.rs` | ≤ 10 KB | — | conforming; `search.rs` is a reference baseline, unused by the CLI |
 
-Every layer has its own error enum (plan 3).
-Progress logging exists (plan 4): `Dfpn<G: Guide = Hand, O: Observer = Noop>`
-samples a `Progress` at its 1 s wall tick, and `app::log` alone formats it for
-stderr. Three seams are built (plan 5): `Guide` (a trait, monomorphised;
-`Hand` and `NoGuide`), `Budget` (a value: deadline, node and evaluation
-limits, move limit, stop flag) and `ProofSource` (a trait over a closure or a
-table; `walk`/`encode` keep their closure signature through `Closure`). The
-table and the proof table are shared under `--threads N` (parallel plan 1).
-Eighteen panic-like sites remain outside tests, all
+Each layer has an error enum (plan 3).
+Progress logging (plan 4): `Dfpn<G: Guide = Hand, O: Observer = Noop>`
+samples a `Progress` each 1 s tick, and `app::log` formats it for stderr.
+Seams (plan 5): `Guide` (a trait, monomorphised; `Hand` and `NoGuide`),
+`Budget` (a value: deadline, node and evaluation limits, move limit, stop
+flag) and `ProofSource` (a trait over a closure or table; `walk`/`encode`
+keep their closure signature through `Closure`). Tables shared under
+`--threads N` (parallel plan 1).
+18 panic-like sites remain, all
 `expect("invariant: ...")`: `board` 3, `moves` 6, `dfpn/model_guide` 4,
 `guide` 3, `check` 1, `app/commands/bench` 1 (audit 6).
