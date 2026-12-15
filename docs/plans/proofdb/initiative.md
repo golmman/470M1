@@ -36,6 +36,10 @@ and checkpoint/resume stays with the openings initiative.
 - The seams exist: `ProofTable` and `ProofSource` are in place, and
   `format::encode_source`/`walk_source` already accept any source. Today the
   proofs live only in the in-memory `Proofs` table and die with the process.
+- provari `v0.8.0` (latest release) adds no proof store: its `.pvr` v2 keeps
+  the JSON + zstd + LEB128 layout and only changes the walk (a single legal
+  move and budgeted repeats are omitted; default tablebase lines are played
+  out); its in-memory proof table is unchanged since `v0.5.0`.
 - [`ideas.md`](../../notes/ideas.md) §3 records `atomic_solver`'s shape
   (proof events, `finalize()`, validation, compact binary export) and the
   value: batch/corpus throughput, proof reuse, a proof corpus and training
@@ -119,3 +123,4 @@ path dependency of `atomic-movegen` (asks go in a `wishlistN.md`, `M7`).
 | --- | --- | --- |
 | 2026-12-15 | opening | opened on the owner's request; named `proofdb`; plan 1 next |
 | 2026-12-15 | clarification | recorded what the store holds and its boundary with openings/checkpoints |
+| 2026-12-15 | provari check | `v0.8.0` has no proof database; only `.pvr` v2 walk/format changes, no store benefit |

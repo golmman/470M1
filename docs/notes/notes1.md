@@ -348,4 +348,4 @@ Right?
 
 ---
 
-Please check if the most recent release of `provari` has a more efficient way to store proofs.
+Please check if the most recent release of `provari` has a more efficient way to store proofs and if we could benefit for the `proofdb` initiative.
