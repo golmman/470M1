@@ -2,13 +2,13 @@
 
 **Item:** V7 refresh follow-up ([initiative](initiative.md), [proofdb
 report 6](../proofdb/report6.md) Problems). **Session:** plan 2026-12-16,
-HEAD `33bb5bf` (after proofdb plan 7). **Status:** drafted.
+HEAD `96372ee` (after proofdb closure). **Status:** drafted.
 **Report:** `report8.md` (when executed); evidence in `measurements/plan8/`.
 
 ## Goal
 
 Replace the committed `pgo/aarch64.{profdata,json}` with a profile trained
-on the current tree after proofdb plan 7, keeping the search unchanged, if
+on the current tree after proofdb closure, keeping the search unchanged, if
 it lowers the long-band time per node by the pre-registered bar and the
 headline does not regress; otherwise record the refresh negative and leave
 `pgo/` untouched.
@@ -33,7 +33,7 @@ bar, record negative and keep `pgo/`.
 | Host | report 6 host `2dfe37a03b4b`, aarch64, 8 CPUs; re-probe at execution (`PD19`) |
 | Committed profile | `pgo/aarch64.profdata` `72a4722e…`, 1,198,144 B; JSON source commit `4604d5b`, rustc 1.100.1, LLVM 23.1.5, train digest `c110f844…`, 10/10 runs |
 | Staleness | report 6: `make release` prints 49 mismatch warnings after proofdb plans 4–5; profile unchanged (boundary) |
-| Current tree | HEAD `33bb5bf` after proofdb plan 6; proofdb plan 7 changes the store/app seam first |
+| Current tree | HEAD `96372ee` after proofdb closure; plan 7 already changed the store/app seam |
 | Tools | `scripts/pgo_train.sh`, `scripts/build_bin.sh`, `bench/ab.py`, `bench/run_bench.py`, `pgo/train.json`; no new tool |
 
 ## Design (Detail, recorded)
@@ -41,8 +41,8 @@ bar, record negative and keep `pgo/`.
 1. **Pin and host.** Single-thread `taskset -c 4`; defaults `0-7`; one
    process at a time. A host other than `0aa5dec9aa8f` re-reads the headline,
    guard and goal lines first (`PD19`).
-2. **Train once, temp dir.** On a clean tree after proofdb plan 7 (else stop
-   for the owner's commit), run `PGO_DIR=/tmp/470M1-plan8-pgo
+2. **Train once, temp dir.** On a clean tree after proofdb closure (else
+   stop for the owner's commit), run `PGO_DIR=/tmp/470M1-plan8-pgo
    scripts/pgo_train.sh aarch64 HEAD`. It records `source.commit`, no dirty
    field, and leaves `pgo/` untouched until adoption. The training list is
    not edited (digest `c110f844…`).
@@ -76,7 +76,7 @@ bar, record negative and keep `pgo/`.
 
 ## Steps
 
-0. **Preflight (30 min).** Clean tree after proofdb plan 7; `make
+0. **Preflight (30 min).** Clean tree after proofdb closure; `make
    test-full`; `make release` and digest; `identity.py --expect
    bench/golden/tree-v2.json --cpu 4` 48/48; oracle, tablebases, `env.json`.
 1. **Train and build (30 min).** Designs 2–3; gate 3; record profile and
@@ -113,8 +113,8 @@ drops to 3 repeats; never gates 1–6.
 5. **Keep.** Adopt iff the 20-repeat long band `<= 0.95`, no long cell worse
    than 1.01, counters identical, short `<= 1.05`, guard candidate/old
    `<= 1.02`, and defaults candidate/old `<= 1.02` with no more stalls.
-   Below the bar, the refresh is negative, `pgo/` stays untouched, and B7
-   closure proceeds with the stale-profile finding recorded.
+   Below the bar, the refresh is negative, `pgo/` stays untouched, and the
+   stale-profile finding is recorded.
 6. **Product build.** After adoption, `make release` on the committed profile
    reproduces the measured candidate digest; a difference stops before any
    row.
@@ -126,12 +126,12 @@ drops to 3 repeats; never gates 1–6.
 **Stop rule.** A profile whose `source.commit` is not HEAD, a failed
 training run, a mismatch warning, or a non-identical tree at gate 2 ends the
 plan: the committed profile stays. A long band above 0.95 records negative
-and hands B7 closure the next slot. The training list is not retuned.
+with the stale-profile finding. The training list is not retuned.
 
 ## Owner questions
 
 None. Direction is pre-registered: refresh the stale committed profile
-before `proofdb` closure, then close `proofdb`; silence means this plan.
+after `proofdb` closure; silence means this plan.
 Detail for veto: train to a temp dir, copy the measured pair into `pgo/`
 only on adoption, keep the training list unchanged, keep bar 0.95 long.
 
