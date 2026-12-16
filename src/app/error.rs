@@ -23,6 +23,8 @@ pub(crate) enum Error {
     Corpus { path: PathBuf, reason: String },
     /// An output path is a directory or its parent is missing (exit 2).
     Output { path: PathBuf, reason: String },
+    /// A `db` database path is missing or not a regular file (exit 2).
+    DbPath { path: PathBuf, reason: String },
     /// The MOVES given to `line` are not in the proof (exit 2).
     Moves {
         played: String,
@@ -58,6 +60,7 @@ impl Error {
             | Error::Position(_)
             | Error::Corpus { .. }
             | Error::Output { .. }
+            | Error::DbPath { .. }
             | Error::Moves { .. }
             | Error::Guide(_) => 2,
             Error::Invalid(_) => 1,
@@ -86,6 +89,9 @@ impl fmt::Display for Error {
             }
             Error::Output { path, reason } => {
                 write!(out, "cannot write {}: {reason}", path.display())
+            }
+            Error::DbPath { path, reason } => {
+                write!(out, "the database {}: {reason}", path.display())
             }
             Error::Moves { played, source } => write!(out, "the moves \"{played}\": {source}"),
             Error::Invalid(message) => write!(out, "{message}"),

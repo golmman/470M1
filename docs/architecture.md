@@ -70,8 +70,8 @@ flags + config file -> ProveConfig -> Position (rules)
 **Guide data (`G11`).** `prove`'s default guide is the learned model. Its
 inputs resolve a named flag, then the embedded copy of a `bundled-data`
 build, then `data/`; there is no hand fallback. A missing file is a typed
-`guide::Error` naming `data/fetch.sh`; `--guide hand`/`--guide none` still run
-without data. Product rows use the bundled binary.
+`guide::Error` naming `data/fetch.sh`; `--guide hand`/`none` need no data.
+Product rows use bundled.
 
 **Build (`speed` V1).** `make release` uses `-Cprofile-use` on
 `pgo/<family>.profdata` if the CPU family has one, else plain with a
@@ -82,9 +82,9 @@ notice; `make pgo` re-trains it (rustup `llvm-tools`). Same search;
 
 - **`parallel`** (built): shared `Table`/`ProofTable` and stop flag, after
   provari's (GPL, provenance); one worker keeps identical counters.
-- **`proof-db`** (built B2–B4): `store` persists facts, commits, compacts
-  and serves a warm snapshot; `prove --db` writes via one coordinator and
-  reads warm facts on a proof-table miss; B5/B6 remain.
+- **`proof-db`** (built B2–B5): `store` persists facts, commits, compacts
+  and serves warm snapshots; `prove --db` writes via one coordinator and reads
+  warm facts; `db` stats/verify/compact/export via `ProofSource`; B6/B7 remain.
 - **Openings (`nf3-d6`, `start`)**: long runs combine `parallel` and
   `proof-db`: resumable search seeded from the store, periodic checkpoints,
   progress logs, and proofs exported per subtree and checked.
@@ -101,7 +101,7 @@ prover at `crates/atomic-470m1/src/`, checker at `crates/atomic-470m1-check/src/
 | `moves/` | 9 files, ≤ 6.4 KB each | rules | conforming (plan 6): `mod` (`Mover`, construction, `check_squares`), `rules`, `check`, `exposure`, `threat`, `explosion`, `material`, `map`, `tests` |
 | `format/` | 9 files, ≤ 9.6 KB each | proof | conforming (plan 6): `mod` (public surface, `Header`, `Strategy`), `error`, `source`, `order`, `walk`, `encode`, `decode`, `jsonl`, `tests`; `save` in `app::write` |
 | `atomic-470m1-check` | 11 files, ≤ 7.2 KB each | checker | conforming (plan 7): `lib` (docs, `VERSION`, `FIELDS`), `error`, `limits`, `run`, `compact`, `jsonl`, `rules`, `checker`, `walk/mod`, `walk/prove`, `tests`; surface: `CheckOptions`, `check_paths`, `check_proof`, `Error`, `Rejection` |
-| `app/` | — | app | conforming: `cli` (clap), `values`, `config`, `log`, `error`, `write`, `data`, `digest`, `commands/{prove (+ db),check,line,bench}` |
+| `app/` | — | app | conforming: `cli` (clap), `values`, `config`, `dbconfig`, `log`, `error`, `write`, `data`, `digest`, `commands/{prove (+ db),check,line,bench,db}` |
 | `table/` | 3 files + tests, ≤ 9.8 KB | search | conforming (parallel plan 1): `mod`, `filter`, `pages` |
 | `proofs/` | 3 files + tests, ≤ 9.0 KB | search | conforming (parallel plan 1): `mod`, `entry`, `shared` (stretch locks) |
 | `store/` | 8 files + tests, ≤10 KB each | store | conforming (proofdb plans 2, 4): `mod`, `error`, `crc`, `record`, `frame`, `compact`, `snapshot`, `coordinator` |
@@ -109,13 +109,12 @@ prover at `crates/atomic-470m1/src/`, checker at `crates/atomic-470m1-check/src/
 | `main.rs` | ≤ 10 KB | app | entry only: parse, dispatch, print error, exit |
 | `progress.rs`, `eval.rs`, `search.rs`, `types.rs`, `lib.rs`, `walk.rs`, `clock.rs` | ≤ 10 KB | — | conforming; `search.rs` is a reference baseline, unused by the CLI |
 
-Layers have error enums. Progress (plan 4):
-`Dfpn<G: Guide = Hand, O: Observer = Noop, S: ProofSink = NoSink>` samples
-`Progress` per 1 s; `app::log` formats. Seams (plan 5; proof-db plan 4):
-`Guide` (trait, monomorphised; `Hand`/`NoGuide`), `Budget` (value),
-`ProofSource` (trait over closure/table; `Closure` keeps call sites) and
-`ProofSink` (trait, monomorphised; `NoSink` without a database): proof writes
-out, warm lookups in. Tables share at `--threads N`
+Layers have error enums. Progress (plan 4): `Dfpn<G: Guide = Hand, O: Observer
+= Noop, S: ProofSink = NoSink>` samples `Progress` per 1 s; `app::log` formats.
+Seams (plan 5; proof-db plan 4): `Guide` (monomorphised; `Hand`/`NoGuide`),
+`Budget` (value), `ProofSource` (closure/table/store; `Closure` keeps call
+sites) and `ProofSink` (monomorphised; `NoSink` without a database): proof
+writes out, warm lookups in. Tables share at `--threads N`
 18 panic-like sites remain, all
 `expect("invariant: ...")`: `board` 3, `moves` 6, `dfpn/model_guide` 4,
 `guide` 3, `check` 1, `app/commands/bench` 1 (audit 6).

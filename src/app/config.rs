@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 use serde::{Deserialize, Serialize};
 
 use crate::app::cli::{BenchArgs, CheckArgs, LineArgs, ProveArgs};
+use crate::app::dbconfig;
 use crate::app::error::Error;
 use crate::app::log::Level;
 use crate::app::values::{
@@ -24,6 +25,7 @@ pub(crate) struct ConfigFile {
     check: Option<CheckTable>,
     line: Option<LineTable>,
     bench: Option<BenchTable>,
+    pub(crate) db: Option<dbconfig::DbTable>,
 }
 
 impl ConfigFile {
@@ -47,6 +49,7 @@ impl ConfigFile {
             check: None,
             line: None,
             bench: None,
+            db: None,
         }
     }
 }

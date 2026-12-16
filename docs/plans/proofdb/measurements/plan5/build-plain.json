@@ -1,0 +1,21 @@
+{
+  "name": "plan5-plain",
+  "date": "2026-12-15T21:41:03+00:00",
+  "source": {
+    "rev": "worktree",
+    "commit": "a2e62ec641359386e2d4e8504bf0e9e875a6ed4b",
+    "dirty": 9
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": null,
+  "pgo": null,
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "fdec2a3044addb6734a95a43357c94c39066a15ce03fa3375a6e4e4661c866b3",
+  "binary_bytes": 74255352,
+  "build_seconds": 32
+}

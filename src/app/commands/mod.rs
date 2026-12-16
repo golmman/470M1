@@ -2,6 +2,7 @@
 
 pub(crate) mod bench;
 pub(crate) mod check;
+pub(crate) mod db;
 pub(crate) mod line;
 pub(crate) mod prove;
 

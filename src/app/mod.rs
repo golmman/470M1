@@ -5,6 +5,7 @@ pub(crate) mod cli;
 mod commands;
 mod config;
 mod data;
+mod dbconfig;
 mod digest;
 mod error;
 mod log;
@@ -45,6 +46,7 @@ pub(crate) fn run(cli: Cli) -> Result<Status, Error> {
         cli::Command::Bench(args) => commands::bench::run(&file, &args, level),
         cli::Command::Check(args) => commands::check::run(&file, &args, level),
         cli::Command::Line(args) => commands::line::run(&file, &args, level),
+        cli::Command::Db(args) => commands::db::run(&file, &args, level),
         cli::Command::Version => {
             commands::print_line(&format!("470MI {}", env!("CARGO_PKG_VERSION")))?;
             Ok(Status::Ok)

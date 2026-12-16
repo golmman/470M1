@@ -4,7 +4,7 @@
 `atomic_solver`, where runs add to it, it survives restarts and crashes, it
 exports checkable `.pvr`, and warm and cold runs are reported apart
 ([`product.md`](../../product.md#milestones)).
-**Opened:** 2026-12-15. **Status:** open; plans 1–4 done, plan 5 next.
+**Opened:** 2026-12-15. **Status:** open; plans 1–5 done, plan 6 next.
 **Naming:** the initiative is `proofdb` (owner), not `proof-db`; the product
 milestone keeps its `product.md` name.
 
@@ -127,3 +127,4 @@ path dependency of `atomic-movegen` (asks go in a `wishlistN.md`, `M7`).
 | 2026-12-15 | plan 2 | store core done; 27 tests; gates green ([report2](report2.md)) |
 | 2026-12-15 | plan 3 | crash safety done; cut/bitflip matrix, kill harness, first-create dir sync; gates green ([report3](report3.md)) |
 | 2026-12-15 | plan 4 | prove --db cold adds, warm reads, coordinator; no-db A/B 1.001, identity 48/48; gates green ([report4](report4.md)) |
+| 2026-12-15 | plan 5 | db stats/verify/compact/export commands; guard 3 + strong exports 4/4 both checkers; identity 48/48; gates green ([report5](report5.md)) |

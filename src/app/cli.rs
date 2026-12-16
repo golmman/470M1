@@ -5,6 +5,7 @@ use std::path::PathBuf;
 
 use clap::{Args, Parser, Subcommand};
 
+use crate::app::dbconfig::Attacker;
 use crate::app::log::Level;
 use crate::app::values::{
     Evals, Guide, Megabytes, MemoMegabytes, Repeats, Seconds, Threads, Until, Workers,
@@ -58,6 +59,8 @@ pub(crate) enum Command {
     Check(CheckArgs),
     /// shows a proof's lines
     Line(LineArgs),
+    /// inspects, verifies, compacts or exports a proof database
+    Db(DbArgs),
     /// prints the version
     Version,
 }
@@ -162,4 +165,66 @@ pub(crate) struct LineArgs {
     /// where --pgn stops the tree, in attacker moves
     #[arg(long, value_name = "N", allow_hyphen_values = true)]
     pub(crate) until: Option<Until>,
+}
+
+#[derive(Args)]
+pub(crate) struct DbArgs {
+    #[command(subcommand)]
+    pub(crate) command: DbCommand,
+}
+
+#[derive(Subcommand)]
+pub(crate) enum DbCommand {
+    /// prints a database's counts, ranges and health
+    Stats(DbStatsArgs),
+    /// scans every header, frame, checksum and record
+    Verify(DbVerifyArgs),
+    /// exports a position's proof from the database
+    Export(DbExportArgs),
+    /// rewrites the database with only its live facts
+    Compact(DbCompactArgs),
+}
+
+#[derive(Args)]
+pub(crate) struct DbStatsArgs {
+    /// the proof database file
+    pub(crate) path: PathBuf,
+    /// print one JSON line
+    #[arg(long)]
+    pub(crate) json: bool,
+}
+
+#[derive(Args)]
+pub(crate) struct DbVerifyArgs {
+    /// the proof database file
+    pub(crate) path: PathBuf,
+    /// print one JSON line
+    #[arg(long)]
+    pub(crate) json: bool,
+}
+
+#[derive(Args)]
+pub(crate) struct DbExportArgs {
+    /// the proof database file
+    pub(crate) path: PathBuf,
+    /// the position to export, as a FEN
+    pub(crate) fen: String,
+    /// where the proof is written
+    #[arg(long, value_name = "FILE")]
+    pub(crate) proofs: Option<PathBuf>,
+    /// the side the proof wins for (default: the side to move)
+    #[arg(long, value_name = "COLOR")]
+    pub(crate) attacker: Option<Attacker>,
+    /// print one JSON line
+    #[arg(long)]
+    pub(crate) json: bool,
+}
+
+#[derive(Args)]
+pub(crate) struct DbCompactArgs {
+    /// the proof database file
+    pub(crate) path: PathBuf,
+    /// print one JSON line
+    #[arg(long)]
+    pub(crate) json: bool,
 }
