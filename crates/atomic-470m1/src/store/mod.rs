@@ -5,6 +5,7 @@
 //! This layer owns `Fact` (a full-key proof entry independent of the search
 //! table) and depends only on the rules layer's `Move`, not on search.
 
+mod batch;
 mod compact;
 mod coordinator;
 #[cfg(test)]

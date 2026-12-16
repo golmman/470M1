@@ -1,0 +1,21 @@
+{
+  "name": "plan7-cand",
+  "date": "2026-12-16T20:52:24+00:00",
+  "source": {
+    "rev": "worktree",
+    "commit": "50f25c6f5efba4ab0b2df0860ad9d5dca9ea01a2",
+    "dirty": 10
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": null,
+  "pgo": null,
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "00b3cc9ab1f7c7e5ec2fc942a0adcedf17bb175cd4460f93574163025b4e70e9",
+  "binary_bytes": 74256256,
+  "build_seconds": 19
+}

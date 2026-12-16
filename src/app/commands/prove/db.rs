@@ -6,12 +6,13 @@ use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
 
 use atomic_470m1::board::Move;
 use atomic_470m1::proofs::{Proof, ProofSink};
-use atomic_470m1::store::{Coordinator, Fact, Opened, Snapshot};
+use atomic_470m1::store::{BATCH_RECORDS, BATCH_WAIT, Coordinator, Fact, Opened, Snapshot};
 
 use crate::app::error::Error;
 
@@ -68,6 +69,7 @@ impl DbCounts {
 
 struct Inner {
     coordinator: Mutex<Option<Coordinator>>,
+    pending: Mutex<Pending>,
     failed: Arc<AtomicBool>,
     snapshot: Option<Snapshot>,
     root_lookups: AtomicU64,
@@ -77,7 +79,60 @@ struct Inner {
     used: Mutex<HashSet<FactId>>,
 }
 
+/// Accepted facts buffered on the search side before one channel send. The
+/// buffer flushes at the writer's record limit or its wait after the first
+/// fact, and `drain` always flushes the remainder before the result.
+struct Pending {
+    facts: Vec<(u64, Fact)>,
+    first: Option<Instant>,
+    records: usize,
+    wait: Duration,
+}
+
+impl Pending {
+    fn new(records: usize, wait: Duration) -> Pending {
+        Pending {
+            facts: Vec::with_capacity(records),
+            first: None,
+            records,
+            wait,
+        }
+    }
+
+    fn push(&mut self, now: Instant, key: u64, fact: Fact) -> bool {
+        if self.first.is_none() {
+            self.first = Some(now);
+        }
+        self.facts.push((key, fact));
+        self.facts.len() >= self.records
+            || self
+                .first
+                .is_some_and(|first| now.duration_since(first) >= self.wait)
+    }
+
+    fn take(&mut self) -> Vec<(u64, Fact)> {
+        self.first = None;
+        std::mem::replace(&mut self.facts, Vec::with_capacity(self.records))
+    }
+
+    fn is_empty(&self) -> bool {
+        self.facts.is_empty()
+    }
+}
+
 impl Inner {
+    /// Flushes the buffered facts to the writer; called with `pending`
+    /// locked so drain cannot commit before a taken batch is queued.
+    fn flush_locked(&self, pending: &mut Pending) {
+        if pending.is_empty() {
+            return;
+        }
+        let batch = pending.take();
+        if let Some(coordinator) = lock(&self.coordinator).as_ref() {
+            coordinator.add_batch(batch);
+        }
+    }
+
     fn record_used(&self, key: u64, fact: &Fact) {
         let id = (key, fact.length, fact.limit, fact.m.map_or(0, Move::bits));
         lock(&self.used).insert(id);
@@ -106,16 +161,14 @@ pub(super) struct Sink {
 
 impl ProofSink for Sink {
     fn accept(&self, hash: u64, proof: Proof) {
-        let guard = lock(&self.inner.coordinator);
-        if let Some(coordinator) = guard.as_ref() {
-            coordinator.add(
-                hash,
-                Fact {
-                    m: proof.m,
-                    length: proof.length,
-                    limit: proof.limit,
-                },
-            );
+        let fact = Fact {
+            m: proof.m,
+            length: proof.length,
+            limit: proof.limit,
+        };
+        let mut pending = lock(&self.inner.pending);
+        if pending.push(Instant::now(), hash, fact) {
+            self.inner.flush_locked(&mut pending);
         }
     }
 
@@ -148,6 +201,7 @@ impl Db {
         Ok(Db {
             inner: Arc::new(Inner {
                 coordinator: Mutex::new(Some(coordinator)),
+                pending: Mutex::new(Pending::new(BATCH_RECORDS, BATCH_WAIT)),
                 failed,
                 snapshot,
                 root_lookups: AtomicU64::new(0),
@@ -186,6 +240,10 @@ impl Db {
     /// Drains/flushes the coordinator before the root proof is encoded or
     /// the result is printed; a failed commit returns the typed store error.
     pub(super) fn drain(&self) -> Result<Drained, Error> {
+        {
+            let mut pending = lock(&self.inner.pending);
+            self.inner.flush_locked(&mut pending);
+        }
         let coordinator = lock(&self.inner.coordinator).take();
         let Some(coordinator) = coordinator else {
             return Err(Error::Store(atomic_470m1::store::Error::Worker {
@@ -226,4 +284,32 @@ impl Db {
 
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(PoisonError::into_inner)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Pending;
+    use std::time::{Duration, Instant};
+
+    #[test]
+    fn pending_batches_at_the_record_limit_or_after_the_wait() {
+        let start = Instant::now();
+        let fact = atomic_470m1::store::Fact {
+            m: None,
+            length: 1,
+            limit: 99,
+        };
+        let mut limit = Pending::new(2, Duration::from_secs(100));
+        assert!(!limit.push(start, 1, fact));
+        assert!(limit.push(start + Duration::from_millis(1), 2, fact));
+        assert_eq!(limit.take().len(), 2);
+        assert!(limit.is_empty());
+
+        let mut timed = Pending::new(10, Duration::from_millis(100));
+        assert!(!timed.push(start + Duration::from_secs(1), 3, fact));
+        assert!(!timed.push(start + Duration::from_millis(1099), 4, fact));
+        assert!(timed.push(start + Duration::from_millis(1100), 5, fact));
+        assert_eq!(timed.take().len(), 3);
+        assert!(timed.is_empty());
+    }
 }

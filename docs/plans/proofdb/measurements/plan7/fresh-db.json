@@ -1,0 +1,304 @@
+{
+  "binary": "/tmp/470M1-bins/plan7-cand/470MI",
+  "binary_sha256": "00b3cc9ab1f7c7e5ec2fc942a0adcedf17bb175cd4460f93574163025b4e70e9",
+  "provari": "/tmp/470M1-oracle/provari/target/release/provari",
+  "cells": {
+    "4445f150cfad": {
+      "fen": "rnbq1bnr/pp1ppkpp/2p2p2/1N6/8/5N2/PPPPPPPP/R1BQKB1R w KQ - 0 1",
+      "no_db": {
+        "found": true,
+        "mate": 14,
+        "nodes": 11631,
+        "child_evals": 128079,
+        "expansions": 7177,
+        "seed": 0,
+        "memo_mb": 1,
+        "wall_s": 0.0522,
+        "proof_sha256": "729e6f9198c7c0c6f7f54662985239576f2bc92468a0c880d021a18f1ad68f61"
+      },
+      "fresh_db": {
+        "found": true,
+        "mate": 14,
+        "nodes": 11631,
+        "child_evals": 128079,
+        "expansions": 7177,
+        "seed": 0,
+        "memo_mb": 1,
+        "wall_s": 0.0491,
+        "proof_sha256": "729e6f9198c7c0c6f7f54662985239576f2bc92468a0c880d021a18f1ad68f61",
+        "db": {
+          "compacted": false,
+          "entries_added": 2705,
+          "entries_loaded": 0,
+          "entries_used": 0,
+          "hits": 0,
+          "ignored_tail_bytes": 0,
+          "inner_hits": 0,
+          "inner_lookups": 0,
+          "lookups": 1,
+          "path": "/tmp/tmpnk520qqk/fresh.proofdb",
+          "root_hits": 0,
+          "root_lookups": 1
+        }
+      },
+      "counters_equal": true,
+      "proof_bytes_equal": true,
+      "stats": {
+        "bytes": 54124,
+        "config": {
+          "json": true,
+          "log": "info",
+          "path": "/tmp/tmpnk520qqk/fresh.proofdb"
+        },
+        "dead_records": 0,
+        "entries": 2705,
+        "frames": 1,
+        "health": {
+          "ignored_tail_bytes": 0,
+          "status": "ok"
+        },
+        "length": {
+          "max": 14,
+          "min": 1
+        },
+        "limit": {
+          "any": 0,
+          "max": 99,
+          "min": 91
+        },
+        "live_keys": 2705,
+        "records": 2705,
+        "version": 1
+      },
+      "verify": {
+        "bytes": 54124,
+        "checks": {
+          "checksums": true,
+          "frames": true,
+          "magic": true,
+          "records": true,
+          "version": true
+        },
+        "config": {
+          "json": true,
+          "log": "info",
+          "path": "/tmp/tmpnk520qqk/fresh.proofdb"
+        },
+        "entries": 2705,
+        "frames": 1,
+        "ignored_tail_bytes": 0,
+        "ok": true,
+        "records": 2705,
+        "version": 1
+      },
+      "check": {
+        "ours": {
+          "exit": 0,
+          "valid": true
+        },
+        "provari": {
+          "exit": 0,
+          "valid": true
+        }
+      }
+    },
+    "8ac94bdaadd9": {
+      "fen": "rnb1kbnr/pppp2pp/8/4pp2/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+      "no_db": {
+        "found": true,
+        "mate": 37,
+        "nodes": 3206543,
+        "child_evals": 42635332,
+        "expansions": 2030999,
+        "seed": 0,
+        "memo_mb": 1,
+        "wall_s": 7.6282,
+        "proof_sha256": "d47ca734ada305c6e0bbb49657d0ddfd1e52a4fa263ee499b0f21c2b84bc4478"
+      },
+      "fresh_db": {
+        "found": true,
+        "mate": 37,
+        "nodes": 3206543,
+        "child_evals": 42635332,
+        "expansions": 2030999,
+        "seed": 0,
+        "memo_mb": 1,
+        "wall_s": 7.9248,
+        "proof_sha256": "d47ca734ada305c6e0bbb49657d0ddfd1e52a4fa263ee499b0f21c2b84bc4478",
+        "db": {
+          "compacted": false,
+          "entries_added": 710524,
+          "entries_loaded": 0,
+          "entries_used": 0,
+          "hits": 0,
+          "ignored_tail_bytes": 0,
+          "inner_hits": 0,
+          "inner_lookups": 0,
+          "lookups": 1,
+          "path": "/tmp/tmplpie3b8q/fresh.proofdb",
+          "root_hits": 0,
+          "root_lookups": 1
+        }
+      },
+      "counters_equal": true,
+      "proof_bytes_equal": true,
+      "stats": {
+        "bytes": 14212592,
+        "config": {
+          "json": true,
+          "log": "info",
+          "path": "/tmp/tmplpie3b8q/fresh.proofdb"
+        },
+        "dead_records": 0,
+        "entries": 710524,
+        "frames": 175,
+        "health": {
+          "ignored_tail_bytes": 0,
+          "status": "ok"
+        },
+        "length": {
+          "max": 37,
+          "min": 1
+        },
+        "limit": {
+          "any": 0,
+          "max": 99,
+          "min": 57
+        },
+        "live_keys": 710524,
+        "records": 710524,
+        "version": 1
+      },
+      "verify": {
+        "bytes": 14212592,
+        "checks": {
+          "checksums": true,
+          "frames": true,
+          "magic": true,
+          "records": true,
+          "version": true
+        },
+        "config": {
+          "json": true,
+          "log": "info",
+          "path": "/tmp/tmplpie3b8q/fresh.proofdb"
+        },
+        "entries": 710524,
+        "frames": 175,
+        "ignored_tail_bytes": 0,
+        "ok": true,
+        "records": 710524,
+        "version": 1
+      },
+      "check": {
+        "ours": {
+          "exit": 0,
+          "valid": true
+        },
+        "provari": {
+          "exit": 0,
+          "valid": true
+        }
+      }
+    },
+    "c2bf494a61e0": {
+      "fen": "rnb1kbnr/ppppq1pp/8/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+      "no_db": {
+        "found": true,
+        "mate": 34,
+        "nodes": 3480266,
+        "child_evals": 45817373,
+        "expansions": 2159827,
+        "seed": 0,
+        "memo_mb": 1,
+        "wall_s": 8.2885,
+        "proof_sha256": "67634a2f6bb2eccf13fe5bccd3097910685e8429140318c7bd8a0c0527767d6e"
+      },
+      "fresh_db": {
+        "found": true,
+        "mate": 34,
+        "nodes": 3480266,
+        "child_evals": 45817373,
+        "expansions": 2159827,
+        "seed": 0,
+        "memo_mb": 1,
+        "wall_s": 8.6405,
+        "proof_sha256": "67634a2f6bb2eccf13fe5bccd3097910685e8429140318c7bd8a0c0527767d6e",
+        "db": {
+          "compacted": false,
+          "entries_added": 809325,
+          "entries_loaded": 0,
+          "entries_used": 0,
+          "hits": 0,
+          "ignored_tail_bytes": 0,
+          "inner_hits": 0,
+          "inner_lookups": 0,
+          "lookups": 1,
+          "path": "/tmp/tmpquetx72n/fresh.proofdb",
+          "root_hits": 0,
+          "root_lookups": 1
+        }
+      },
+      "counters_equal": true,
+      "proof_bytes_equal": true,
+      "stats": {
+        "bytes": 16188900,
+        "config": {
+          "json": true,
+          "log": "info",
+          "path": "/tmp/tmpquetx72n/fresh.proofdb"
+        },
+        "dead_records": 0,
+        "entries": 809325,
+        "frames": 199,
+        "health": {
+          "ignored_tail_bytes": 0,
+          "status": "ok"
+        },
+        "length": {
+          "max": 34,
+          "min": 1
+        },
+        "limit": {
+          "any": 0,
+          "max": 99,
+          "min": 71
+        },
+        "live_keys": 809325,
+        "records": 809325,
+        "version": 1
+      },
+      "verify": {
+        "bytes": 16188900,
+        "checks": {
+          "checksums": true,
+          "frames": true,
+          "magic": true,
+          "records": true,
+          "version": true
+        },
+        "config": {
+          "json": true,
+          "log": "info",
+          "path": "/tmp/tmpquetx72n/fresh.proofdb"
+        },
+        "entries": 809325,
+        "frames": 199,
+        "ignored_tail_bytes": 0,
+        "ok": true,
+        "records": 809325,
+        "version": 1
+      },
+      "check": {
+        "ours": {
+          "exit": 0,
+          "valid": true
+        },
+        "provari": {
+          "exit": 0,
+          "valid": true
+        }
+      }
+    }
+  }
+}

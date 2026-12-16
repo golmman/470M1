@@ -1,0 +1,24 @@
+{
+  "name": "plan7-ab-base",
+  "date": "2026-12-16T20:40:51+00:00",
+  "source": {
+    "rev": "HEAD",
+    "commit": "50f25c6f5efba4ab0b2df0860ad9d5dca9ea01a2"
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": "-Cprofile-use=/tmp/plan7-profile/aarch64.profdata",
+  "pgo": {
+    "mode": "use",
+    "path": "/tmp/plan7-profile/aarch64.profdata",
+    "sha256": "473bcf2de72d3167e4b321c425f9862231fc4a55bfd1f76bc198f979a65dcbd5"
+  },
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "fae4273835d752bf486e1cd2182f0aceab88a5e400555c2d95f27179dd1fc8ce",
+  "binary_bytes": 74161480,
+  "build_seconds": 31
+}

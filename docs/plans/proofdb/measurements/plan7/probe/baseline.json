@@ -1,0 +1,324 @@
+{
+  "label": "base",
+  "binary": "/tmp/470M1-bins/plan7-base/470MI",
+  "binary_sha256": "fdec2a3044addb6734a95a43357c94c39066a15ce03fa3375a6e4e4661c866b3",
+  "cpu": "4",
+  "repeats": 2,
+  "seconds": 10,
+  "memory": 192,
+  "seed": 0,
+  "runs": [
+    {
+      "id": "8ac94bdaadd9",
+      "mode": "no-db",
+      "repeat": 0,
+      "wall_s": 7.2166,
+      "utime_s": 7.1699,
+      "stime_s": 0.0149,
+      "user_sys_s": 7.1848,
+      "minflt": 10178,
+      "returncode": 0,
+      "found": true,
+      "mate": 37,
+      "nodes": 3206543,
+      "child_evals": 42635332,
+      "expansions": 2030999,
+      "db": null,
+      "stderr": "1.0s info prove: 445k nodes 443k/s root 3571/50152 table 2% proofs 2%\n2.0s info prove: 892k nodes 444k/s root 4043/99537 table 5% proofs 5%\n3.0s info prove: 1.3M nodes 442k/s root 4043/99537 table 7% proofs 6%\n4.0s info prove: 1.8M nodes 440k/s root 4043/99537 table 10% proofs 8%\n5.0s info prove: 2.2M nodes 441k/s root 4043/99537 table 12% proofs 10%\n6.0s info prove: 2.6M nodes 438k/s root 4043/99537 table 15% proofs 11%\n7.0s info prove: 3.1M nodes 443k/s root 4043/99537 table 17% proofs 13%\n7.2s info prove: win in 37, 3206543 nodes, 42635332 child evals"
+    },
+    {
+      "id": "8ac94bdaadd9",
+      "mode": "no-db",
+      "repeat": 1,
+      "wall_s": 7.1993,
+      "utime_s": 7.1665,
+      "stime_s": 0.0159,
+      "user_sys_s": 7.1824,
+      "minflt": 10138,
+      "returncode": 0,
+      "found": true,
+      "mate": 37,
+      "nodes": 3206543,
+      "child_evals": 42635332,
+      "expansions": 2030999,
+      "db": null,
+      "stderr": "1.0s info prove: 439k nodes 439k/s root 3571/50152 table 2% proofs 2%\n2.0s info prove: 886k nodes 442k/s root 4043/99537 table 5% proofs 4%\n3.0s info prove: 1.3M nodes 442k/s root 4043/99537 table 7% proofs 6%\n4.0s info prove: 1.8M nodes 440k/s root 4043/99537 table 10% proofs 8%\n5.0s info prove: 2.2M nodes 441k/s root 4043/99537 table 12% proofs 10%\n6.0s info prove: 2.6M nodes 439k/s root 4043/99537 table 15% proofs 12%\n7.0s info prove: 3.1M nodes 444k/s root 4043/99537 table 17% proofs 13%\n7.2s info prove: win in 37, 3206543 nodes, 42635332 child evals"
+    },
+    {
+      "id": "8ac94bdaadd9",
+      "mode": "fresh-db",
+      "repeat": 0,
+      "wall_s": 10.0448,
+      "utime_s": 8.3751,
+      "stime_s": 1.6362,
+      "user_sys_s": 10.0113,
+      "minflt": 15697,
+      "returncode": 0,
+      "found": false,
+      "mate": null,
+      "nodes": 3151872,
+      "child_evals": 42099190,
+      "expansions": 1987789,
+      "db": {
+        "compacted": false,
+        "entries_added": 703690,
+        "entries_loaded": 0,
+        "entries_used": 0,
+        "hits": 0,
+        "ignored_tail_bytes": 0,
+        "inner_hits": 0,
+        "inner_lookups": 0,
+        "lookups": 1,
+        "path": "/tmp/470M1-plan7-scratch/base/db/8ac94bdaadd9-fresh-db-0.proofdb",
+        "root_hits": 0,
+        "root_lookups": 1
+      },
+      "stderr": "1.0s info prove: 296k nodes 295k/s root 3571/50152 table 1% proofs 2%\n2.0s info prove: 594k nodes 296k/s root 4043/99537 table 3% proofs 3%\n3.0s info prove: 895k nodes 298k/s root 4043/99537 table 5% proofs 5%\n4.0s info prove: 1.2M nodes 301k/s root 4043/99537 table 6% proofs 6%\n5.0s info prove: 1.5M nodes 302k/s root 4043/99537 table 8% proofs 7%\n6.0s info prove: 1.8M nodes 304k/s root 4043/99537 table 10% proofs 8%\n7.0s info prove: 2.1M nodes 305k/s root 4043/99537 table 12% proofs 10%\n8.0s info prove: 2.5M nodes 306k/s root 4043/99537 table 14% proofs 11%\n9.0s info prove: 2.8M nodes 307k/s root 4043/99537 table 15% proofs 12%\n10.0s info prove: no win, 3151872 nodes, 42099190 child evals",
+      "db_bytes": 14075900,
+      "db_sha256": "7f6b842669ae6d258e8acb903b9c40e68a72101686a7f3723ff97ecbc004411c",
+      "stats": {
+        "bytes": 14075900,
+        "config": {
+          "json": true,
+          "log": "info",
+          "path": "/tmp/470M1-plan7-scratch/base/db/8ac94bdaadd9-fresh-db-0.proofdb"
+        },
+        "dead_records": 0,
+        "entries": 703690,
+        "frames": 174,
+        "health": {
+          "ignored_tail_bytes": 0,
+          "status": "ok"
+        },
+        "length": {
+          "max": 26,
+          "min": 1
+        },
+        "limit": {
+          "any": 0,
+          "max": 99,
+          "min": 63
+        },
+        "live_keys": 703690,
+        "records": 703690,
+        "version": 1
+      }
+    },
+    {
+      "id": "8ac94bdaadd9",
+      "mode": "fresh-db",
+      "repeat": 1,
+      "wall_s": 10.0476,
+      "utime_s": 8.3694,
+      "stime_s": 1.6533,
+      "user_sys_s": 10.0227,
+      "minflt": 9559,
+      "returncode": 0,
+      "found": false,
+      "mate": null,
+      "nodes": 3158016,
+      "child_evals": 42156621,
+      "expansions": 1992776,
+      "db": {
+        "compacted": false,
+        "entries_added": 704031,
+        "entries_loaded": 0,
+        "entries_used": 0,
+        "hits": 0,
+        "ignored_tail_bytes": 0,
+        "inner_hits": 0,
+        "inner_lookups": 0,
+        "lookups": 1,
+        "path": "/tmp/470M1-plan7-scratch/base/db/8ac94bdaadd9-fresh-db-1.proofdb",
+        "root_hits": 0,
+        "root_lookups": 1
+      },
+      "stderr": "1.0s info prove: 300k nodes 298k/s root 3571/50152 table 1% proofs 2%\n2.0s info prove: 601k nodes 299k/s root 4043/99537 table 3% proofs 3%\n3.0s info prove: 903k nodes 300k/s root 4043/99537 table 5% proofs 5%\n4.0s info prove: 1.2M nodes 302k/s root 4043/99537 table 6% proofs 6%\n5.0s info prove: 1.5M nodes 304k/s root 4043/99537 table 8% proofs 7%\n6.0s info prove: 1.8M nodes 305k/s root 4043/99537 table 10% proofs 8%\n7.0s info prove: 2.1M nodes 306k/s root 4043/99537 table 12% proofs 10%\n8.0s info prove: 2.5M nodes 307k/s root 4043/99537 table 14% proofs 11%\n9.0s info prove: 2.8M nodes 307k/s root 4043/99537 table 15% proofs 12%\n10.0s info prove: no win, 3158016 nodes, 42156621 child evals",
+      "db_bytes": 14082720,
+      "db_sha256": "97dc67b34e95e6ca2a272a6970101f55de16bac94ac1000bf6c2080f6ee1e07f",
+      "stats": {
+        "bytes": 14082720,
+        "config": {
+          "json": true,
+          "log": "info",
+          "path": "/tmp/470M1-plan7-scratch/base/db/8ac94bdaadd9-fresh-db-1.proofdb"
+        },
+        "dead_records": 0,
+        "entries": 704031,
+        "frames": 174,
+        "health": {
+          "ignored_tail_bytes": 0,
+          "status": "ok"
+        },
+        "length": {
+          "max": 26,
+          "min": 1
+        },
+        "limit": {
+          "any": 0,
+          "max": 99,
+          "min": 63
+        },
+        "live_keys": 704031,
+        "records": 704031,
+        "version": 1
+      }
+    },
+    {
+      "id": "c2bf494a61e0",
+      "mode": "no-db",
+      "repeat": 0,
+      "wall_s": 7.7855,
+      "utime_s": 7.7454,
+      "stime_s": 0.0119,
+      "user_sys_s": 7.7573,
+      "minflt": 10141,
+      "returncode": 0,
+      "found": true,
+      "mate": 34,
+      "nodes": 3480266,
+      "child_evals": 45817373,
+      "expansions": 2159827,
+      "db": null,
+      "stderr": "1.0s info prove: 462k nodes 461k/s root 4929/32751 table 2% proofs 3%\n2.0s info prove: 905k nodes 452k/s root 4929/32751 table 4% proofs 5%\n3.0s info prove: 1.4M nodes 449k/s root 4929/32751 table 7% proofs 7%\n4.0s info prove: 1.8M nodes 445k/s root 4929/32751 table 9% proofs 9%\n5.0s info prove: 2.2M nodes 444k/s root 4929/32751 table 12% proofs 11%\n6.0s info prove: 2.7M nodes 442k/s root 4929/32751 table 14% proofs 12%\n7.0s info prove: 3.1M nodes 442k/s root 4929/32751 table 17% proofs 14%\n7.8s info prove: win in 34, 3480266 nodes, 45817373 child evals"
+    },
+    {
+      "id": "c2bf494a61e0",
+      "mode": "no-db",
+      "repeat": 1,
+      "wall_s": 7.794,
+      "utime_s": 7.7495,
+      "stime_s": 0.0159,
+      "user_sys_s": 7.7654,
+      "minflt": 10141,
+      "returncode": 0,
+      "found": true,
+      "mate": 34,
+      "nodes": 3480266,
+      "child_evals": 45817373,
+      "expansions": 2159827,
+      "db": null,
+      "stderr": "1.0s info prove: 463k nodes 462k/s root 4929/32751 table 2% proofs 3%\n2.0s info prove: 909k nodes 454k/s root 4929/32751 table 4% proofs 5%\n3.0s info prove: 1.4M nodes 451k/s root 4929/32751 table 7% proofs 7%\n4.0s info prove: 1.8M nodes 445k/s root 4929/32751 table 9% proofs 9%\n5.0s info prove: 2.2M nodes 444k/s root 4929/32751 table 12% proofs 11%\n6.0s info prove: 2.7M nodes 442k/s root 4929/32751 table 14% proofs 12%\n7.0s info prove: 3.1M nodes 441k/s root 4929/32751 table 17% proofs 14%\n7.8s info prove: win in 34, 3480266 nodes, 45817373 child evals"
+    },
+    {
+      "id": "c2bf494a61e0",
+      "mode": "fresh-db",
+      "repeat": 0,
+      "wall_s": 10.0513,
+      "utime_s": 8.3164,
+      "stime_s": 1.6932,
+      "user_sys_s": 10.0097,
+      "minflt": 15853,
+      "returncode": 0,
+      "found": false,
+      "mate": null,
+      "nodes": 3061760,
+      "child_evals": 41299147,
+      "expansions": 1825362,
+      "db": {
+        "compacted": false,
+        "entries_added": 768176,
+        "entries_loaded": 0,
+        "entries_used": 0,
+        "hits": 0,
+        "ignored_tail_bytes": 0,
+        "inner_hits": 0,
+        "inner_lookups": 0,
+        "lookups": 1,
+        "path": "/tmp/470M1-plan7-scratch/base/db/c2bf494a61e0-fresh-db-0.proofdb",
+        "root_hits": 0,
+        "root_lookups": 1
+      },
+      "stderr": "1.0s info prove: 305k nodes 305k/s root 4355/30341 table 1% proofs 2%\n2.0s info prove: 606k nodes 302k/s root 4929/32751 table 3% proofs 3%\n3.0s info prove: 908k nodes 301k/s root 4929/32751 table 4% proofs 5%\n4.0s info prove: 1.2M nodes 301k/s root 4929/32751 table 6% proofs 7%\n5.0s info prove: 1.5M nodes 302k/s root 4929/32751 table 8% proofs 8%\n6.0s info prove: 1.8M nodes 303k/s root 4929/32751 table 9% proofs 9%\n7.0s info prove: 2.1M nodes 304k/s root 4929/32751 table 11% proofs 10%\n8.0s info prove: 2.4M nodes 304k/s root 4929/32751 table 13% proofs 12%\n9.1s info prove: 2.8M nodes 305k/s root 4929/32751 table 15% proofs 13%\n10.0s info prove: no win, 3061760 nodes, 41299147 child evals",
+      "db_bytes": 15365788,
+      "db_sha256": "a65ec60f8090f5fe1fa8f3def9f029eade5b9068c8808c551073146929511d54",
+      "stats": {
+        "bytes": 15365788,
+        "config": {
+          "json": true,
+          "log": "info",
+          "path": "/tmp/470M1-plan7-scratch/base/db/c2bf494a61e0-fresh-db-0.proofdb"
+        },
+        "dead_records": 0,
+        "entries": 768176,
+        "frames": 188,
+        "health": {
+          "ignored_tail_bytes": 0,
+          "status": "ok"
+        },
+        "length": {
+          "max": 14,
+          "min": 1
+        },
+        "limit": {
+          "any": 0,
+          "max": 99,
+          "min": 77
+        },
+        "live_keys": 768176,
+        "records": 768176,
+        "version": 1
+      }
+    },
+    {
+      "id": "c2bf494a61e0",
+      "mode": "fresh-db",
+      "repeat": 1,
+      "wall_s": 10.0537,
+      "utime_s": 8.3184,
+      "stime_s": 1.7012,
+      "user_sys_s": 10.0196,
+      "minflt": 15820,
+      "returncode": 0,
+      "found": false,
+      "mate": null,
+      "nodes": 3077120,
+      "child_evals": 41503493,
+      "expansions": 1835885,
+      "db": {
+        "compacted": false,
+        "entries_added": 771722,
+        "entries_loaded": 0,
+        "entries_used": 0,
+        "hits": 0,
+        "ignored_tail_bytes": 0,
+        "inner_hits": 0,
+        "inner_lookups": 0,
+        "lookups": 1,
+        "path": "/tmp/470M1-plan7-scratch/base/db/c2bf494a61e0-fresh-db-1.proofdb",
+        "root_hits": 0,
+        "root_lookups": 1
+      },
+      "stderr": "1.0s info prove: 306k nodes 306k/s root 4355/30341 table 1% proofs 2%\n2.0s info prove: 607k nodes 303k/s root 4929/32751 table 3% proofs 3%\n3.0s info prove: 908k nodes 302k/s root 4929/32751 table 4% proofs 5%\n4.0s info prove: 1.2M nodes 302k/s root 4929/32751 table 6% proofs 7%\n5.0s info prove: 1.5M nodes 303k/s root 4929/32751 table 8% proofs 8%\n6.0s info prove: 1.8M nodes 304k/s root 4929/32751 table 9% proofs 9%\n7.0s info prove: 2.1M nodes 305k/s root 4929/32751 table 11% proofs 10%\n8.0s info prove: 2.5M nodes 306k/s root 4929/32751 table 13% proofs 12%\n9.1s info prove: 2.8M nodes 307k/s root 4929/32751 table 15% proofs 13%\n10.0s info prove: no win, 3077120 nodes, 41503493 child evals",
+      "db_bytes": 15436720,
+      "db_sha256": "18122ce6cf931b2fffec96122b7a9894b9e909ad484bd0b18be9d0f8b8ef064d",
+      "stats": {
+        "bytes": 15436720,
+        "config": {
+          "json": true,
+          "log": "info",
+          "path": "/tmp/470M1-plan7-scratch/base/db/c2bf494a61e0-fresh-db-1.proofdb"
+        },
+        "dead_records": 0,
+        "entries": 771722,
+        "frames": 189,
+        "health": {
+          "ignored_tail_bytes": 0,
+          "status": "ok"
+        },
+        "length": {
+          "max": 14,
+          "min": 1
+        },
+        "limit": {
+          "any": 0,
+          "max": 99,
+          "min": 77
+        },
+        "live_keys": 771722,
+        "records": 771722,
+        "version": 1
+      }
+    }
+  ]
+}

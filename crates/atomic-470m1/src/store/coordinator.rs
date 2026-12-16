@@ -1,7 +1,5 @@
-//! One writer thread owning a `Store`: it opens and compacts the database,
-//! batches accepted facts into frames of at most 4096 records or 100 ms
-//! after the first pending entry, drains before a result is printed, and
-//! reports the first store error while stopping the search.
+//! One writer thread owning a `Store`: it opens, compacts, batches facts or
+//! commits a queued batch, drains before the result, and reports errors.
 
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -10,6 +8,7 @@ use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
 
+use super::batch::{Batch, Policy};
 use super::{Error, Fact, Snapshot, Store};
 
 /// The most records one batch frame commits.
@@ -35,27 +34,13 @@ pub struct Report {
 
 enum Message {
     Fact(u64, Fact),
+    Facts(Vec<(u64, Fact)>),
     Finish(Sender<Report>),
     #[cfg(test)]
     Inspect(Sender<super::Stats>),
 }
 
-struct Policy {
-    records: usize,
-    wait: Duration,
-}
-
-impl Default for Policy {
-    fn default() -> Policy {
-        Policy {
-            records: BATCH_RECORDS,
-            wait: BATCH_WAIT,
-        }
-    }
-}
-
-/// A single owner of the writer thread; clones are not made. All search
-/// threads reach it through an app-owned handle.
+/// The single writer owner; clones are not made.
 pub struct Coordinator {
     sender: Option<Sender<Message>>,
     handle: Option<JoinHandle<Report>>,
@@ -64,8 +49,8 @@ pub struct Coordinator {
 }
 
 impl Coordinator {
-    /// Opens `path` (missing is an empty database), compacts it when the B1
-    /// trigger says so, snapshots its live facts and starts the writer.
+    /// Opens `path` (missing is empty), compacts when due, snapshots its
+    /// live facts and starts the writer.
     pub fn open(path: impl AsRef<Path>) -> Result<Opened, Error> {
         Self::open_with(path.as_ref(), Policy::default())
     }
@@ -115,6 +100,19 @@ impl Coordinator {
         }
     }
 
+    /// Sends one batch of accepted facts to the writer; the writer commits
+    /// the batch as one frame, so the caller owns the batching window.
+    pub fn add_batch(&self, facts: Vec<(u64, Fact)>) {
+        if facts.is_empty() {
+            return;
+        }
+        if let Some(sender) = &self.sender
+            && sender.send(Message::Facts(facts)).is_err()
+        {
+            self.failed.store(true, Ordering::Release);
+        }
+    }
+
     /// Whether the writer has hit an error and the search should stop.
     pub fn failed(&self) -> bool {
         self.failed.load(Ordering::Acquire)
@@ -125,7 +123,7 @@ impl Coordinator {
         Arc::clone(&self.failed)
     }
 
-    /// Drains the writer, commits any pending batch and joins the thread.
+    /// Drains the writer, commits any pending batch and joins it.
     pub fn finish(mut self) -> Report {
         self.finish_inner()
     }
@@ -189,51 +187,6 @@ impl Drop for Coordinator {
     }
 }
 
-/// Batches accepted facts: a commit is due at `records` or `wait` after the
-/// first pending entry. Time is passed in, so tests inject it.
-struct Batch {
-    records: usize,
-    wait: Duration,
-    since: usize,
-    first: Option<Instant>,
-}
-
-impl Batch {
-    fn new(records: usize, wait: Duration) -> Batch {
-        Batch {
-            records,
-            wait,
-            since: 0,
-            first: None,
-        }
-    }
-
-    fn note(&mut self, now: Instant) {
-        if self.since == 0 {
-            self.first = Some(now);
-        }
-        self.since += 1;
-    }
-
-    fn due(&self, now: Instant) -> bool {
-        self.since > 0
-            && (self.since >= self.records
-                || self
-                    .first
-                    .is_some_and(|first| now.duration_since(first) >= self.wait))
-    }
-
-    fn timeout(&self, now: Instant) -> Option<Duration> {
-        let first = self.first?;
-        Some((first + self.wait).saturating_duration_since(now))
-    }
-
-    fn reset(&mut self) {
-        self.since = 0;
-        self.first = None;
-    }
-}
-
 fn run(
     mut store: Store,
     receiver: Receiver<Message>,
@@ -288,6 +241,37 @@ fn run(
                     }
                 }
             }
+            Message::Facts(facts) => {
+                if error.is_some() {
+                    continue;
+                }
+                let mut accepted = false;
+                for (key, fact) in facts {
+                    if error.is_some() {
+                        break;
+                    }
+                    match store.add(key, fact) {
+                        Ok(true) => {
+                            added += 1;
+                            accepted = true;
+                        }
+                        Ok(false) => {}
+                        Err(found) => {
+                            error = Some(found);
+                            failed.store(true, Ordering::Release);
+                        }
+                    }
+                }
+                if accepted && error.is_none() {
+                    match store.commit() {
+                        Ok(()) => batch.reset(),
+                        Err(found) => {
+                            error = Some(found);
+                            failed.store(true, Ordering::Release);
+                        }
+                    }
+                }
+            }
             Message::Finish(reply) => {
                 commit(&mut store, &mut error, &mut batch, &failed);
                 let report = Report {
@@ -317,7 +301,7 @@ fn commit(
     if error.is_some() {
         return;
     }
-    if batch.since == 0 {
+    if !batch.pending() {
         return;
     }
     match store.commit() {

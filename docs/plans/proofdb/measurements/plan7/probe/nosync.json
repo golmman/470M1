@@ -1,0 +1,132 @@
+{
+  "label": "nosync",
+  "binary": "/tmp/470M1-bins/plan7-nosync/470MI",
+  "binary_sha256": "81556abd9aec042ac56da34c543444dbf48be2121d157dbd39528ca6ba1419a6",
+  "cpu": "4",
+  "repeats": 1,
+  "seconds": 10,
+  "memory": 192,
+  "seed": 0,
+  "runs": [
+    {
+      "id": "8ac94bdaadd9",
+      "mode": "fresh-db",
+      "repeat": 0,
+      "wall_s": 10.0456,
+      "utime_s": 8.3302,
+      "stime_s": 1.6911,
+      "user_sys_s": 10.0213,
+      "minflt": 19795,
+      "returncode": 0,
+      "found": false,
+      "mate": null,
+      "nodes": 3137536,
+      "child_evals": 41983338,
+      "expansions": 1975898,
+      "db": {
+        "compacted": false,
+        "entries_added": 702472,
+        "entries_loaded": 0,
+        "entries_used": 0,
+        "hits": 0,
+        "ignored_tail_bytes": 0,
+        "inner_hits": 0,
+        "inner_lookups": 0,
+        "lookups": 1,
+        "path": "/tmp/470M1-plan7-scratch/nosync/db/8ac94bdaadd9-fresh-db-0.proofdb",
+        "root_hits": 0,
+        "root_lookups": 1
+      },
+      "stderr": "1.0s info prove: 296k nodes 296k/s root 3571/50152 table 1% proofs 2%\n2.0s info prove: 597k nodes 298k/s root 4043/99537 table 3% proofs 3%\n3.0s info prove: 899k nodes 299k/s root 4043/99537 table 5% proofs 5%\n4.0s info prove: 1.2M nodes 301k/s root 4043/99537 table 6% proofs 6%\n5.0s info prove: 1.5M nodes 302k/s root 4043/99537 table 8% proofs 7%\n6.0s info prove: 1.8M nodes 303k/s root 4043/99537 table 10% proofs 8%\n7.0s info prove: 2.1M nodes 304k/s root 4043/99537 table 12% proofs 10%\n8.0s info prove: 2.5M nodes 305k/s root 4043/99537 table 14% proofs 11%\n9.0s info prove: 2.8M nodes 306k/s root 4043/99537 table 15% proofs 12%\n10.0s info prove: no win, 3137536 nodes, 41983338 child evals",
+      "db_bytes": 14051528,
+      "db_sha256": "bb6d6dc83a6f73448e3b9d8bbb81da7fd21c945e565895ac6e3033c107c6aa79",
+      "stats": {
+        "bytes": 14051528,
+        "config": {
+          "json": true,
+          "log": "info",
+          "path": "/tmp/470M1-plan7-scratch/nosync/db/8ac94bdaadd9-fresh-db-0.proofdb"
+        },
+        "dead_records": 0,
+        "entries": 702472,
+        "frames": 173,
+        "health": {
+          "ignored_tail_bytes": 0,
+          "status": "ok"
+        },
+        "length": {
+          "max": 26,
+          "min": 1
+        },
+        "limit": {
+          "any": 0,
+          "max": 99,
+          "min": 63
+        },
+        "live_keys": 702472,
+        "records": 702472,
+        "version": 1
+      }
+    },
+    {
+      "id": "c2bf494a61e0",
+      "mode": "fresh-db",
+      "repeat": 0,
+      "wall_s": 10.0552,
+      "utime_s": 8.2953,
+      "stime_s": 1.7349,
+      "user_sys_s": 10.0302,
+      "minflt": 19901,
+      "returncode": 0,
+      "found": false,
+      "mate": null,
+      "nodes": 3052544,
+      "child_evals": 41175822,
+      "expansions": 1819435,
+      "db": {
+        "compacted": false,
+        "entries_added": 765308,
+        "entries_loaded": 0,
+        "entries_used": 0,
+        "hits": 0,
+        "ignored_tail_bytes": 0,
+        "inner_hits": 0,
+        "inner_lookups": 0,
+        "lookups": 1,
+        "path": "/tmp/470M1-plan7-scratch/nosync/db/c2bf494a61e0-fresh-db-0.proofdb",
+        "root_hits": 0,
+        "root_lookups": 1
+      },
+      "stderr": "1.0s info prove: 302k nodes 302k/s root 4355/30341 table 1% proofs 2%\n2.0s info prove: 602k nodes 301k/s root 4929/32751 table 3% proofs 3%\n3.0s info prove: 898k nodes 299k/s root 4929/32751 table 4% proofs 5%\n4.0s info prove: 1.2M nodes 299k/s root 4929/32751 table 6% proofs 6%\n5.0s info prove: 1.5M nodes 300k/s root 4929/32751 table 8% proofs 8%\n6.0s info prove: 1.8M nodes 302k/s root 4929/32751 table 9% proofs 9%\n7.0s info prove: 2.1M nodes 302k/s root 4929/32751 table 11% proofs 10%\n8.0s info prove: 2.4M nodes 303k/s root 4929/32751 table 13% proofs 12%\n9.0s info prove: 2.7M nodes 304k/s root 4929/32751 table 15% proofs 13%\n10.0s info prove: no win, 3052544 nodes, 41175822 child evals",
+      "db_bytes": 15308416,
+      "db_sha256": "55730da2763a815d3ddfa955328e813ad42689017f3da51322a1e974d3f18187",
+      "stats": {
+        "bytes": 15308416,
+        "config": {
+          "json": true,
+          "log": "info",
+          "path": "/tmp/470M1-plan7-scratch/nosync/db/c2bf494a61e0-fresh-db-0.proofdb"
+        },
+        "dead_records": 0,
+        "entries": 765308,
+        "frames": 187,
+        "health": {
+          "ignored_tail_bytes": 0,
+          "status": "ok"
+        },
+        "length": {
+          "max": 14,
+          "min": 1
+        },
+        "limit": {
+          "any": 0,
+          "max": 99,
+          "min": 77
+        },
+        "live_keys": 765308,
+        "records": 765308,
+        "version": 1
+      }
+    }
+  ]
+}

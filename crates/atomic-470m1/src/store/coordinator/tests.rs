@@ -185,3 +185,35 @@ fn raw_keys_zero_and_max_survive_the_snapshot_lookup() {
     let _ = fs::remove_file(&path);
     let _ = fs::remove_dir(path.parent().unwrap());
 }
+
+#[test]
+fn add_batch_commits_each_batch_as_one_frame_and_drains() {
+    let path = temp_path("added-batch");
+    let opened = Coordinator::open_with(
+        &path,
+        Policy {
+            records: 1000,
+            wait: Duration::from_secs(60),
+        },
+    )
+    .unwrap();
+    let coordinator = opened.coordinator;
+    coordinator.add_batch(vec![(1, fact(2, 99)), (2, fact(3, 99))]);
+    let stats = coordinator.inspect();
+    assert_eq!((stats.entries, stats.records, stats.frames), (2, 2, 1));
+    assert!(stats.bytes > 0);
+    // A dominated duplicate in a later batch is not added or recorded.
+    coordinator.add_batch(vec![(1, fact(3, 99)), (3, fact(4, 99))]);
+    let stats = coordinator.inspect();
+    assert_eq!((stats.entries, stats.records, stats.frames), (3, 3, 2));
+    let report = coordinator.finish();
+    assert!(report.error.is_none());
+    assert_eq!(report.entries_added, 3);
+    let store = Store::open(&path).unwrap();
+    assert_eq!(store.stats().entries, 3);
+    assert_eq!(store.stats().frames, 2);
+    assert_eq!(store.get(1, 0), Some(fact(2, 99)));
+    assert_eq!(store.get(3, 0), Some(fact(4, 99)));
+    let _ = fs::remove_file(&path);
+    let _ = fs::remove_dir(path.parent().unwrap());
+}
