@@ -1,0 +1,115 @@
+{
+  "binary": "/tmp/470M1-bins/plan6-plain/470MI",
+  "binary_sha256": "fdec2a3044addb6734a95a43357c94c39066a15ce03fa3375a6e4e4661c866b3",
+  "provari": "/tmp/470M1-oracle/provari/target/release/provari",
+  "id": "4445f150cfad",
+  "fen": "rnbq1bnr/pp1ppkpp/2p2p2/1N6/8/5N2/PPPPPPPP/R1BQKB1R w KQ - 0 1",
+  "counters_equal": true,
+  "proof_bytes_equal": true,
+  "no_db": {
+    "found": true,
+    "mate": 14,
+    "nodes": 11631,
+    "child_evals": 128079,
+    "expansions": 7177,
+    "seed": 0,
+    "memo_mb": 1,
+    "proof_sha256": "729e6f9198c7c0c6f7f54662985239576f2bc92468a0c880d021a18f1ad68f61",
+    "check": {
+      "ours": {
+        "exit": 0,
+        "valid": true,
+        "error": null
+      },
+      "provari": {
+        "exit": 0,
+        "valid": true,
+        "error": null
+      }
+    }
+  },
+  "fresh_db": {
+    "found": true,
+    "mate": 14,
+    "nodes": 11631,
+    "child_evals": 128079,
+    "expansions": 7177,
+    "seed": 0,
+    "memo_mb": 1,
+    "proof_sha256": "729e6f9198c7c0c6f7f54662985239576f2bc92468a0c880d021a18f1ad68f61",
+    "db": {
+      "compacted": false,
+      "entries_added": 2705,
+      "entries_loaded": 0,
+      "entries_used": 0,
+      "hits": 0,
+      "ignored_tail_bytes": 0,
+      "inner_hits": 0,
+      "inner_lookups": 0,
+      "lookups": 1,
+      "path": "/tmp/470m1-plan6-fresh-dufz2o65/fresh.proofdb",
+      "root_hits": 0,
+      "root_lookups": 1
+    },
+    "stats": {
+      "bytes": 54124,
+      "config": {
+        "json": true,
+        "log": "info",
+        "path": "/tmp/470m1-plan6-fresh-dufz2o65/fresh.proofdb"
+      },
+      "dead_records": 0,
+      "entries": 2705,
+      "frames": 1,
+      "health": {
+        "ignored_tail_bytes": 0,
+        "status": "ok"
+      },
+      "length": {
+        "max": 14,
+        "min": 1
+      },
+      "limit": {
+        "any": 0,
+        "max": 99,
+        "min": 91
+      },
+      "live_keys": 2705,
+      "records": 2705,
+      "version": 1
+    },
+    "verify": {
+      "bytes": 54124,
+      "checks": {
+        "checksums": true,
+        "frames": true,
+        "magic": true,
+        "records": true,
+        "version": true
+      },
+      "config": {
+        "json": true,
+        "log": "info",
+        "path": "/tmp/470m1-plan6-fresh-dufz2o65/fresh.proofdb"
+      },
+      "entries": 2705,
+      "frames": 1,
+      "ignored_tail_bytes": 0,
+      "ok": true,
+      "records": 2705,
+      "version": 1
+    },
+    "check": {
+      "ours": {
+        "exit": 0,
+        "valid": true,
+        "error": null
+      },
+      "provari": {
+        "exit": 0,
+        "valid": true,
+        "error": null
+      }
+    }
+  }
+}

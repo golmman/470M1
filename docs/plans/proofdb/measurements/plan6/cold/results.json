@@ -1,0 +1,3960 @@
+{
+  "binary": "/tmp/470M1-bins/plan6-plain/470MI",
+  "binary_sha256": "fdec2a3044addb6734a95a43357c94c39066a15ce03fa3375a6e4e4661c866b3",
+  "provari": "/tmp/470M1-oracle/provari/target/release/provari",
+  "set": "bench/sets/goal-v1.json",
+  "set_sha256": "0129ff7c2f8d4ceebffda316985d8d99b3ae302ff66028293701572ab8516e9f",
+  "split": "strong",
+  "workload": "cold",
+  "seconds": 10,
+  "memory": 192,
+  "seed": 0,
+  "configs": {
+    "defaults": {
+      "expected_threads": 8,
+      "cpu": null,
+      "cells": [
+        {
+          "id": "1051b3d28a27",
+          "fen": "rnbq1rk1/p2p2pp/2p1pp1n/1p6/3PP1PP/2NB4/PPP2P2/R1BQK2R w KQ - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 35,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 2.2832,
+          "ms": 1953,
+          "nodes": 3894601,
+          "child_evals": 54592449,
+          "expansions": 2910648,
+          "minflt": 10119,
+          "utime_s": 14.156813,
+          "stime_s": 0.181777,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 511161,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/1051b3d28a27.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/1051b3d28a27.pvr",
+          "proof_sha256": "b88ff6a5aec17a9385fa371ef6e4e3a36d1072633fa2e2e6e05ac17c9866ce12",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/1051b3d28a27.proofdb",
+          "db_bytes": 10224732,
+          "db_sha256": "4046e86013c8c3ce8aebdf9d30e2cfdbc01706710900bdafe2501aaf8cf17ef5",
+          "stats": {
+            "bytes": 10224732,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/1051b3d28a27.proofdb"
+            },
+            "dead_records": 80,
+            "entries": 511081,
+            "frames": 125,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 35,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 53
+            },
+            "live_keys": 511079,
+            "records": 511161,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 10224732,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/1051b3d28a27.proofdb"
+            },
+            "entries": 511081,
+            "frames": 125,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 511161,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "18985b7b1ff9",
+          "fen": "rnbqk1nr/p2pp2p/2p3p1/1p2Pp2/3P4/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 23,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 0.6084,
+          "ms": 474,
+          "nodes": 1023143,
+          "child_evals": 11826089,
+          "expansions": 800767,
+          "minflt": 20356,
+          "utime_s": 3.518650000000001,
+          "stime_s": 0.07720799999999997,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 103104,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/18985b7b1ff9.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/18985b7b1ff9.pvr",
+          "proof_sha256": "ac9c162635e1b363c2aa333784d5b40f1920a64723667faf84e65bd49237b459",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/18985b7b1ff9.proofdb",
+          "db_bytes": 2062404,
+          "db_sha256": "ed264280ea28a9624f69dcc9988351ff5feda4b64e161fabb4a18531b43eae22",
+          "stats": {
+            "bytes": 2062404,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/18985b7b1ff9.proofdb"
+            },
+            "dead_records": 22,
+            "entries": 103082,
+            "frames": 26,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 23,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 81
+            },
+            "live_keys": 103081,
+            "records": 103104,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 2062404,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/18985b7b1ff9.proofdb"
+            },
+            "entries": 103082,
+            "frames": 26,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 103104,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "1afa6ba696a7",
+          "fen": "rnbqkb1r/pppp2pp/5n2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 35,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 1.242,
+          "ms": 1006,
+          "nodes": 2076467,
+          "child_evals": 26167318,
+          "expansions": 1303565,
+          "minflt": 20883,
+          "utime_s": 7.290763999999999,
+          "stime_s": 0.18836800000000004,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 479734,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/1afa6ba696a7.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/1afa6ba696a7.pvr",
+          "proof_sha256": "ae1d261a68b34b2a95b69a4884907338ed62f0e7f99623bcc05316085de5be1c",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/1afa6ba696a7.proofdb",
+          "db_bytes": 9596108,
+          "db_sha256": "d11f0900af3add2037575079741c0ad6cc739425d7d2050e8fae4c3e6ccfea2d",
+          "stats": {
+            "bytes": 9596108,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/1afa6ba696a7.proofdb"
+            },
+            "dead_records": 47,
+            "entries": 479687,
+            "frames": 118,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 35,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 77
+            },
+            "live_keys": 479686,
+            "records": 479734,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 9596108,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/1afa6ba696a7.proofdb"
+            },
+            "entries": 479687,
+            "frames": 118,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 479734,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "1eb80b92f92c",
+          "fen": "rnbq1b1r/pp1p1kpp/2p1pp1n/8/3PP1P1/2N2N2/PPP2P1P/R1BQKB1R w KQ - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 14,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 0.0324,
+          "ms": 21,
+          "nodes": 15908,
+          "child_evals": 194012,
+          "expansions": 9503,
+          "minflt": 6065,
+          "utime_s": 0.08175299999999908,
+          "stime_s": 0.06925500000000001,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 2875,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/1eb80b92f92c.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/1eb80b92f92c.pvr",
+          "proof_sha256": "1254e5ea018b7f00f7ae699c7a68693a9cfd149709811a75bbed49990677d8cb",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/1eb80b92f92c.proofdb",
+          "db_bytes": 57524,
+          "db_sha256": "19cb225f4bc4c9a50a1a232f5c8a2a9c33d9491e87b56d52039b3f4ea5cf5043",
+          "stats": {
+            "bytes": 57524,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/1eb80b92f92c.proofdb"
+            },
+            "dead_records": 1,
+            "entries": 2874,
+            "frames": 1,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 14,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 90
+            },
+            "live_keys": 2872,
+            "records": 2875,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 57524,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/1eb80b92f92c.proofdb"
+            },
+            "entries": 2874,
+            "frames": 1,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 2875,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "3f93a07c874f",
+          "fen": "rnbqkbnr/pppp2p1/8/3P1pNp/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 18,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 0.1793,
+          "ms": 122,
+          "nodes": 216669,
+          "child_evals": 2666470,
+          "expansions": 133242,
+          "minflt": 15545,
+          "utime_s": 0.8090890000000002,
+          "stime_s": 0.07908599999999999,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 47515,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/3f93a07c874f.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/3f93a07c874f.pvr",
+          "proof_sha256": "7a345a026f53214d750217aa2ab6479dc59a5b66258cfd01d8b72027611a2b64",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/3f93a07c874f.proofdb",
+          "db_bytes": 950456,
+          "db_sha256": "28637be3e39d4bf082b42e057ba8796eacdddb7234098d9da521ce33f32e6e33",
+          "stats": {
+            "bytes": 950456,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/3f93a07c874f.proofdb"
+            },
+            "dead_records": 21,
+            "entries": 47494,
+            "frames": 12,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 18,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 83
+            },
+            "live_keys": 47493,
+            "records": 47515,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 950456,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/3f93a07c874f.proofdb"
+            },
+            "entries": 47494,
+            "frames": 12,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 47515,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "4445f150cfad",
+          "fen": "rnbq1bnr/pp1ppkpp/2p2p2/1N6/8/5N2/PPPPPPPP/R1BQKB1R w KQ - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 14,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 0.0406,
+          "ms": 24,
+          "nodes": 20529,
+          "child_evals": 209431,
+          "expansions": 11595,
+          "minflt": 1925,
+          "utime_s": 0.084541999999999,
+          "stime_s": 0.09446399999999999,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 3713,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/4445f150cfad.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/4445f150cfad.pvr",
+          "proof_sha256": "a0f9c344a3c26fe01361caa17b329fb73b7ae121e2438893558581b9ca719ed2",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/4445f150cfad.proofdb",
+          "db_bytes": 74284,
+          "db_sha256": "18b51f4b16fd13e1797330410ccd9d2d12f0fdcd227359bff5b9ffcbd34d0b79",
+          "stats": {
+            "bytes": 74284,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/4445f150cfad.proofdb"
+            },
+            "dead_records": 2,
+            "entries": 3711,
+            "frames": 1,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 14,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 91
+            },
+            "live_keys": 3711,
+            "records": 3713,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 74284,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/4445f150cfad.proofdb"
+            },
+            "entries": 3711,
+            "frames": 1,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 3713,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "4610032faa96",
+          "fen": "rnbqkb1r/pppp2pp/7n/3P1pN1/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 15,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 0.112,
+          "ms": 68,
+          "nodes": 123693,
+          "child_evals": 1319278,
+          "expansions": 67267,
+          "minflt": 11292,
+          "utime_s": 0.47926100000000105,
+          "stime_s": 0.05708599999999997,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 32020,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/4610032faa96.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/4610032faa96.pvr",
+          "proof_sha256": "8c3a925260503f1385574b9d983fb72516a07e574c170934c720e18c699303af",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/4610032faa96.proofdb",
+          "db_bytes": 640508,
+          "db_sha256": "463eb57f43562ce179be04e992b584b94ece7bb496cee95e25b5721daf7c9fb6",
+          "stats": {
+            "bytes": 640508,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/4610032faa96.proofdb"
+            },
+            "dead_records": 54,
+            "entries": 31966,
+            "frames": 8,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 15,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 89
+            },
+            "live_keys": 31965,
+            "records": 32020,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 640508,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/4610032faa96.proofdb"
+            },
+            "entries": 31966,
+            "frames": 8,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 32020,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "61e7a0c5244b",
+          "fen": "r1bqkbnr/pppp2pp/n7/3P1pN1/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 25,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 0.551,
+          "ms": 406,
+          "nodes": 830969,
+          "child_evals": 10280702,
+          "expansions": 527407,
+          "minflt": 12479,
+          "utime_s": 2.9211339999999986,
+          "stime_s": 0.09193499999999999,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 147068,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/61e7a0c5244b.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/61e7a0c5244b.pvr",
+          "proof_sha256": "fd2c58f9865bd70891b77edf7c12beafede10160c92dca2e8f80ba289e74decb",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/61e7a0c5244b.proofdb",
+          "db_bytes": 2941804,
+          "db_sha256": "45cb52cb9867a8a04ec61ea142e0af3b215a028f0859735ae6845b66a4639a41",
+          "stats": {
+            "bytes": 2941804,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/61e7a0c5244b.proofdb"
+            },
+            "dead_records": 21,
+            "entries": 147047,
+            "frames": 36,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 25,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 83
+            },
+            "live_keys": 147046,
+            "records": 147068,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 2941804,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/61e7a0c5244b.proofdb"
+            },
+            "entries": 147047,
+            "frames": 36,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 147068,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "69b38a99ef0a",
+          "fen": "rnb1kbnr/pp2p1pp/2pq1p2/3p2N1/3PP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 16,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 0.2469,
+          "ms": 156,
+          "nodes": 293473,
+          "child_evals": 3913813,
+          "expansions": 187382,
+          "minflt": 7218,
+          "utime_s": 1.155663000000004,
+          "stime_s": 0.029612000000000083,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 58312,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/69b38a99ef0a.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/69b38a99ef0a.pvr",
+          "proof_sha256": "62e1639d374423dab5e9042c08b3b4b3bcb978b02ff3a2616f186ebc87f748ba",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/69b38a99ef0a.proofdb",
+          "db_bytes": 1166432,
+          "db_sha256": "cf6fb2e0bda5464908c18955a18e99c671de42e43e468c9134edbd77f962614f",
+          "stats": {
+            "bytes": 1166432,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/69b38a99ef0a.proofdb"
+            },
+            "dead_records": 28,
+            "entries": 58284,
+            "frames": 15,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 16,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 82
+            },
+            "live_keys": 58282,
+            "records": 58312,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 1166432,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/69b38a99ef0a.proofdb"
+            },
+            "entries": 58284,
+            "frames": 15,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 58312,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "889610a7f3d7",
+          "fen": "rnbqkbnr/pppp3p/6p1/3P1pN1/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 24,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 1.1501,
+          "ms": 839,
+          "nodes": 1677355,
+          "child_evals": 19374077,
+          "expansions": 997658,
+          "minflt": 18271,
+          "utime_s": 5.9588640000000055,
+          "stime_s": 0.1563150000000001,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 336429,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/889610a7f3d7.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/889610a7f3d7.pvr",
+          "proof_sha256": "a94465be72c8cd0f99222b16d1060c1cfabbdba7e09ca586b8848d191b0f84f4",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/889610a7f3d7.proofdb",
+          "db_bytes": 6729588,
+          "db_sha256": "e997196370e4d1986b86cc11e0608ddb7db53b0eb96fe055a132213ba82108c3",
+          "stats": {
+            "bytes": 6729588,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/889610a7f3d7.proofdb"
+            },
+            "dead_records": 76,
+            "entries": 336353,
+            "frames": 83,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 24,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 75
+            },
+            "live_keys": 336347,
+            "records": 336429,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 6729588,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/889610a7f3d7.proofdb"
+            },
+            "entries": 336353,
+            "frames": 83,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 336429,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "8ac94bdaadd9",
+          "fen": "rnb1kbnr/pppp2pp/8/4pp2/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 31,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 1.8977,
+          "ms": 1467,
+          "nodes": 2966023,
+          "child_evals": 39118177,
+          "expansions": 1860456,
+          "minflt": 20985,
+          "utime_s": 10.705107000000005,
+          "stime_s": 0.21346300000000018,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 664923,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/8ac94bdaadd9.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/8ac94bdaadd9.pvr",
+          "proof_sha256": "3c744b6e837f2d90e6694d98e84693ef72a4489117beaf21f1cc797ec7018008",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/8ac94bdaadd9.proofdb",
+          "db_bytes": 13300428,
+          "db_sha256": "0caaff7cc9e026f5f7841cc0796b6ca9b2405c7ad67851cde12257dae583514a",
+          "stats": {
+            "bytes": 13300428,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/8ac94bdaadd9.proofdb"
+            },
+            "dead_records": 73,
+            "entries": 664850,
+            "frames": 163,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 31,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 71
+            },
+            "live_keys": 664846,
+            "records": 664923,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 13300428,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/8ac94bdaadd9.proofdb"
+            },
+            "entries": 664850,
+            "frames": 163,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 664923,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "9a8566095b1f",
+          "fen": "rnbqkb1r/pp1pp1pp/5p1n/2p5/3P2P1/2N2N2/PPP1PP1P/R1BQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 11,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 0.0367,
+          "ms": 15,
+          "nodes": 9300,
+          "child_evals": 124614,
+          "expansions": 5673,
+          "minflt": 5197,
+          "utime_s": 0.06520500000000595,
+          "stime_s": 0.05620899999999995,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 1538,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/9a8566095b1f.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/9a8566095b1f.pvr",
+          "proof_sha256": "f737d4a985aa99e9948f9e02cbb89e72f37ea7094fc1323c068c8f66b6d73fc1",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/9a8566095b1f.proofdb",
+          "db_bytes": 30784,
+          "db_sha256": "1634fb9a8551ef1b5b884bbe780b5ae44c7b65aa9f2eef6b42f6d79fec397bd7",
+          "stats": {
+            "bytes": 30784,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/9a8566095b1f.proofdb"
+            },
+            "dead_records": 1,
+            "entries": 1537,
+            "frames": 1,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 11,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 88
+            },
+            "live_keys": 1537,
+            "records": 1538,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 30784,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/9a8566095b1f.proofdb"
+            },
+            "entries": 1537,
+            "frames": 1,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 1538,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "ae8763570b09",
+          "fen": "rnbqkbnr/pp2p1p1/2pp1p1p/6N1/4P3/2N5/PPPP1PPP/R1BQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 7,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 0.0122,
+          "ms": 7,
+          "nodes": 2589,
+          "child_evals": 33208,
+          "expansions": 1821,
+          "minflt": 2874,
+          "utime_s": 0.023308000000000106,
+          "stime_s": 0.029116999999999837,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 350,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/ae8763570b09.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/ae8763570b09.pvr",
+          "proof_sha256": "52fde7aae01e7f6bf15731486cd74e10c492862f0e2d35ffee2fdc62b2e0b7e2",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/ae8763570b09.proofdb",
+          "db_bytes": 7024,
+          "db_sha256": "4131316c62d5f8582ea8f7f3faa5f84976c3ea8da2b48fb4fb6bacf36b24b7b0",
+          "stats": {
+            "bytes": 7024,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/ae8763570b09.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 350,
+            "frames": 1,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 7,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 95
+            },
+            "live_keys": 350,
+            "records": 350,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 7024,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/ae8763570b09.proofdb"
+            },
+            "entries": 350,
+            "frames": 1,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 350,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "b9a7ed7eb368",
+          "fen": "rnbqkbnr/p1pp2pp/8/1p1P1pN1/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 30,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 1.3339,
+          "ms": 1003,
+          "nodes": 2091343,
+          "child_evals": 24139451,
+          "expansions": 1425040,
+          "minflt": 14302,
+          "utime_s": 7.116023999999996,
+          "stime_s": 0.21706399999999992,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 391551,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/b9a7ed7eb368.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/b9a7ed7eb368.pvr",
+          "proof_sha256": "9eb4674b074cb7dd2119852604a4fe50f66f0664c2fb6a15de78bf34c39a645a",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/b9a7ed7eb368.proofdb",
+          "db_bytes": 7832184,
+          "db_sha256": "30169e2f61122e59cdb10dea3d881f89a84f637cf3b83eb60b96cf20655d37a9",
+          "stats": {
+            "bytes": 7832184,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/b9a7ed7eb368.proofdb"
+            },
+            "dead_records": 35,
+            "entries": 391516,
+            "frames": 96,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 30,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 70
+            },
+            "live_keys": 391514,
+            "records": 391551,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 7832184,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/b9a7ed7eb368.proofdb"
+            },
+            "entries": 391516,
+            "frames": 96,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 391551,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "c2bf494a61e0",
+          "fen": "rnb1kbnr/ppppq1pp/8/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 40,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 2.5559,
+          "ms": 2000,
+          "nodes": 4007287,
+          "child_evals": 52362490,
+          "expansions": 2514514,
+          "minflt": 17564,
+          "utime_s": 14.446833999999996,
+          "stime_s": 0.23517100000000002,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 883768,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/c2bf494a61e0.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/c2bf494a61e0.pvr",
+          "proof_sha256": "ce99f56a7cb99c774e68fa80ef8f736bca097b51eb321ed524152aeacfad5860",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/c2bf494a61e0.proofdb",
+          "db_bytes": 17677964,
+          "db_sha256": "577b9bca1b1857e23ccd41e354a60d1ce3255e44d1c2b0a1cdc6a47a9bf80c96",
+          "stats": {
+            "bytes": 17677964,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/c2bf494a61e0.proofdb"
+            },
+            "dead_records": 116,
+            "entries": 883652,
+            "frames": 216,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 40,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 63
+            },
+            "live_keys": 883651,
+            "records": 883768,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 17677964,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/c2bf494a61e0.proofdb"
+            },
+            "entries": 883652,
+            "frames": 216,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 883768,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "c5809c3fdba1",
+          "fen": "rnb1kb1r/pp1p3p/2p1ppp1/3P4/4PB2/8/PPP2P1P/R2QKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 13,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 0.0653,
+          "ms": 40,
+          "nodes": 60041,
+          "child_evals": 1006263,
+          "expansions": 48410,
+          "minflt": 5091,
+          "utime_s": 0.26739200000000096,
+          "stime_s": 0.04917300000000013,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 4807,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/c5809c3fdba1.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/c5809c3fdba1.pvr",
+          "proof_sha256": "b5ccaf16dd0e4f7cfea573a35a80a2cfffe798ac234514a1690c61b8e04cf722",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/c5809c3fdba1.proofdb",
+          "db_bytes": 96176,
+          "db_sha256": "463ef31189e2399d53b1262dec6310ff0edaa70edac1933d26a2c27bb9a2bfc0",
+          "stats": {
+            "bytes": 96176,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/c5809c3fdba1.proofdb"
+            },
+            "dead_records": 1,
+            "entries": 4806,
+            "frames": 2,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 13,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 89
+            },
+            "live_keys": 4805,
+            "records": 4807,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 96176,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/c5809c3fdba1.proofdb"
+            },
+            "entries": 4806,
+            "frames": 2,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 4807,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "db6a741c723f",
+          "fen": "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 20,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 0.5161,
+          "ms": 342,
+          "nodes": 640233,
+          "child_evals": 8029823,
+          "expansions": 390478,
+          "minflt": 8202,
+          "utime_s": 2.3878030000000052,
+          "stime_s": 0.09545899999999996,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 163167,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/db6a741c723f.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/db6a741c723f.pvr",
+          "proof_sha256": "bcef2229a85ec3b3dd7f5f36b18b6cf4aeed60d8ce845f325eb33e1a94f95d8c",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/db6a741c723f.proofdb",
+          "db_bytes": 3263832,
+          "db_sha256": "f20b0b37aaa4e41df209de63ea3aa0a5ad0c0ed31d5fe6b086e17d68c292e23b",
+          "stats": {
+            "bytes": 3263832,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/db6a741c723f.proofdb"
+            },
+            "dead_records": 65,
+            "entries": 163102,
+            "frames": 40,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 20,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 73
+            },
+            "live_keys": 163100,
+            "records": 163167,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 3263832,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/db6a741c723f.proofdb"
+            },
+            "entries": 163102,
+            "frames": 40,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 163167,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "dd3f89766a40",
+          "fen": "rnbqkbnr/pp1p2pp/2p5/3P1pN1/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 23,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 0.9642,
+          "ms": 692,
+          "nodes": 1371442,
+          "child_evals": 15861572,
+          "expansions": 816175,
+          "minflt": 18064,
+          "utime_s": 4.927802999999997,
+          "stime_s": 0.1632229999999999,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 260206,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/dd3f89766a40.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/dd3f89766a40.pvr",
+          "proof_sha256": "081abedb466f16c0d508bf9444433bcb32fb08b04e9c65e9b31418910f20eb4d",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/dd3f89766a40.proofdb",
+          "db_bytes": 5204900,
+          "db_sha256": "a1f0721d018b7422b75a55d20e284b15092b5a58030430fbc22f04a1056546a7",
+          "stats": {
+            "bytes": 5204900,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/dd3f89766a40.proofdb"
+            },
+            "dead_records": 63,
+            "entries": 260143,
+            "frames": 64,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 23,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 75
+            },
+            "live_keys": 260130,
+            "records": 260206,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 5204900,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/dd3f89766a40.proofdb"
+            },
+            "entries": 260143,
+            "frames": 64,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 260206,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "dfc0cc9f9cf8",
+          "fen": "rnbqkb1r/pp2p2p/2p2pp1/3P1n2/4P1P1/2N5/PPP2P1P/R1BQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 30,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 1.218,
+          "ms": 1103,
+          "nodes": 2221152,
+          "child_evals": 31856593,
+          "expansions": 1529696,
+          "minflt": 9501,
+          "utime_s": 7.888716000000002,
+          "stime_s": 0.1180340000000002,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 254604,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/dfc0cc9f9cf8.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/dfc0cc9f9cf8.pvr",
+          "proof_sha256": "18f4b9fd5a30f8454fa77d3d97467e847cefedc0a52450e8c51804fa1a9b4eff",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/dfc0cc9f9cf8.proofdb",
+          "db_bytes": 5092848,
+          "db_sha256": "ba708da0fa58e9947f61389534d5f05b444db73cdcaa6e10be08856a64a827e5",
+          "stats": {
+            "bytes": 5092848,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/dfc0cc9f9cf8.proofdb"
+            },
+            "dead_records": 58,
+            "entries": 254546,
+            "frames": 63,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 31,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 77
+            },
+            "live_keys": 254545,
+            "records": 254604,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 5092848,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/dfc0cc9f9cf8.proofdb"
+            },
+            "entries": 254546,
+            "frames": 63,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 254604,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "e026f93c8241",
+          "fen": "rnbqkbnr/pp2p1pp/2p5/3p1pN1/4P3/2N5/PPPP1PPP/R1BQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 7,
+          "seed": 0,
+          "memo_mb": 0,
+          "threads": 8,
+          "wall_s": 0.0087,
+          "ms": 4,
+          "nodes": 419,
+          "child_evals": 5564,
+          "expansions": 269,
+          "minflt": 1492,
+          "utime_s": 0.002563000000009197,
+          "stime_s": 0.011581000000000063,
+          "pinned": false,
+          "cpu": null,
+          "db": {
+            "compacted": false,
+            "entries_added": 44,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/defaults/e026f93c8241.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/defaults/e026f93c8241.pvr",
+          "proof_sha256": "2e5975fbdd0c2f224bba7191b4bb372ddd574ee0750b609e35a76e8ad21beebf",
+          "db_path": "/tmp/plan6-scratch/cold/defaults/e026f93c8241.proofdb",
+          "db_bytes": 904,
+          "db_sha256": "895dd697329bd83f403c45124593bbd944cb07626afbd406f70140e9253ed84a",
+          "stats": {
+            "bytes": 904,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/e026f93c8241.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 44,
+            "frames": 1,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 7,
+              "min": 2
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 95
+            },
+            "live_keys": 44,
+            "records": 44,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 904,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/defaults/e026f93c8241.proofdb"
+            },
+            "entries": 44,
+            "frames": 1,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 44,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        }
+      ]
+    },
+    "one-thread": {
+      "expected_threads": 1,
+      "cpu": "4",
+      "cells": [
+        {
+          "id": "1051b3d28a27",
+          "fen": "rnbq1rk1/p2p2pp/2p1pp1n/1p6/3PP1PP/2NB4/PPP2P2/R1BQK2R w KQ - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 35,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 7.9324,
+          "ms": 7634,
+          "nodes": 2584018,
+          "child_evals": 36038814,
+          "expansions": 1959339,
+          "minflt": 11075,
+          "utime_s": 6.946579,
+          "stime_s": 0.832179,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 329756,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/1051b3d28a27.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/one-thread/1051b3d28a27.pvr",
+          "proof_sha256": "ccf306ab1ef2d6915a9427a50e4692337f980b0435baeee42e1241dee38cd234",
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/1051b3d28a27.proofdb",
+          "db_bytes": 6596212,
+          "db_sha256": "c4709f95bfad07c57e3feba8644b1b25a17b4eee9560dd7fb98649707f8fc635",
+          "stats": {
+            "bytes": 6596212,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/1051b3d28a27.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 329756,
+            "frames": 90,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 35,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 63
+            },
+            "live_keys": 329756,
+            "records": 329756,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 6596212,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/1051b3d28a27.proofdb"
+            },
+            "entries": 329756,
+            "frames": 90,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 329756,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "18985b7b1ff9",
+          "fen": "rnbqk1nr/p2pp2p/2p3p1/1p2Pp2/3P4/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 26,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 3.1664,
+          "ms": 3029,
+          "nodes": 1159378,
+          "child_evals": 12996735,
+          "expansions": 919637,
+          "minflt": 10964,
+          "utime_s": 2.7508030000000048,
+          "stime_s": 0.35496300000000014,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 108504,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/18985b7b1ff9.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/one-thread/18985b7b1ff9.pvr",
+          "proof_sha256": "67d0eeef73cd5e71d3305b83e20ec6447fb65bbe83c976e4b4cd6a407b46f899",
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/18985b7b1ff9.proofdb",
+          "db_bytes": 2170464,
+          "db_sha256": "d9e6736d4a46c92712adfce00795e4418139825e342f4d520965264cdafd96a8",
+          "stats": {
+            "bytes": 2170464,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/18985b7b1ff9.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 108504,
+            "frames": 31,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 26,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 76
+            },
+            "live_keys": 108504,
+            "records": 108504,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 2170464,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/18985b7b1ff9.proofdb"
+            },
+            "entries": 108504,
+            "frames": 31,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 108504,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "1afa6ba696a7",
+          "fen": "rnbqkb1r/pppp2pp/5n2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 35,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 6.9069,
+          "ms": 6642,
+          "nodes": 2150149,
+          "child_evals": 26228053,
+          "expansions": 1411188,
+          "minflt": 9371,
+          "utime_s": 5.754674999999992,
+          "stime_s": 1.023707,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 469447,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/1afa6ba696a7.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/one-thread/1afa6ba696a7.pvr",
+          "proof_sha256": "b41e52b1c83e51444299117b595940ddf7351b11f0d4d276173a0ba12b04d613",
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/1afa6ba696a7.proofdb",
+          "db_bytes": 9390344,
+          "db_sha256": "8de88ec5f71b66d18bacb326927d08ca7dc9b4a880f75e70e5cd1747e9ae0239",
+          "stats": {
+            "bytes": 9390344,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/1afa6ba696a7.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 469447,
+            "frames": 116,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 35,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 59
+            },
+            "live_keys": 469447,
+            "records": 469447,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 9390344,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/1afa6ba696a7.proofdb"
+            },
+            "entries": 469447,
+            "frames": 116,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 469447,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "1eb80b92f92c",
+          "fen": "rnbq1b1r/pp1p1kpp/2p1pp1n/8/3PP1P1/2N2N2/PPP2P1P/R1BQKB1R w KQ - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 23,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 0.0452,
+          "ms": 32,
+          "nodes": 8255,
+          "child_evals": 92469,
+          "expansions": 5052,
+          "minflt": 3364,
+          "utime_s": 0.03194299999999828,
+          "stime_s": 0.01159299999999952,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 1923,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/1eb80b92f92c.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/one-thread/1eb80b92f92c.pvr",
+          "proof_sha256": "a4af9fe31520927cd903f4dd1f85d47c9cdb665b1a40f140c8f079893dde8612",
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/1eb80b92f92c.proofdb",
+          "db_bytes": 38484,
+          "db_sha256": "7bcd06b7b0826a3ae1221b538aac5ba7d762491102a23ec885d1a8fa35eb37a6",
+          "stats": {
+            "bytes": 38484,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/1eb80b92f92c.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 1923,
+            "frames": 1,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 23,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 87
+            },
+            "live_keys": 1923,
+            "records": 1923,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 38484,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/1eb80b92f92c.proofdb"
+            },
+            "entries": 1923,
+            "frames": 1,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 1923,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "3f93a07c874f",
+          "fen": "rnbqkbnr/pppp2p1/8/3P1pNp/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 18,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 0.6436,
+          "ms": 586,
+          "nodes": 184344,
+          "child_evals": 2223382,
+          "expansions": 112430,
+          "minflt": 8446,
+          "utime_s": 0.49923599999999624,
+          "stime_s": 0.13135600000000025,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 45872,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/3f93a07c874f.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/one-thread/3f93a07c874f.pvr",
+          "proof_sha256": "e4e0a700f1a1c1c708fee9f17bc85d4690edbfa794f7712bfa55c614e0c75690",
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/3f93a07c874f.proofdb",
+          "db_bytes": 917596,
+          "db_sha256": "f8c3b480f1819a34172feb67bbe157640f17dfbd85f0ae6cfa94238f6c5d912b",
+          "stats": {
+            "bytes": 917596,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/3f93a07c874f.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 45872,
+            "frames": 12,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 18,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 84
+            },
+            "live_keys": 45872,
+            "records": 45872,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 917596,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/3f93a07c874f.proofdb"
+            },
+            "entries": 45872,
+            "frames": 12,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 45872,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "4445f150cfad",
+          "fen": "rnbq1bnr/pp1ppkpp/2p2p2/1N6/8/5N2/PPPPPPPP/R1BQKB1R w KQ - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 14,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 0.0561,
+          "ms": 41,
+          "nodes": 11631,
+          "child_evals": 128079,
+          "expansions": 7177,
+          "minflt": 3827,
+          "utime_s": 0.04377199999998993,
+          "stime_s": 0.010180000000000078,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 2705,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/4445f150cfad.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/one-thread/4445f150cfad.pvr",
+          "proof_sha256": "729e6f9198c7c0c6f7f54662985239576f2bc92468a0c880d021a18f1ad68f61",
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/4445f150cfad.proofdb",
+          "db_bytes": 54124,
+          "db_sha256": "f363cc0ef513fbe8e92d3b90dd97dde08eb86d89d7f1852a40b9bb0b8af6e900",
+          "stats": {
+            "bytes": 54124,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/4445f150cfad.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 2705,
+            "frames": 1,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 14,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 91
+            },
+            "live_keys": 2705,
+            "records": 2705,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 54124,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/4445f150cfad.proofdb"
+            },
+            "entries": 2705,
+            "frames": 1,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 2705,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "4610032faa96",
+          "fen": "rnbqkb1r/pppp2pp/7n/3P1pN1/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 15,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 0.2678,
+          "ms": 225,
+          "nodes": 67184,
+          "child_evals": 710414,
+          "expansions": 36527,
+          "minflt": 10295,
+          "utime_s": 0.2058799999999934,
+          "stime_s": 0.05523699999999998,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 21836,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/4610032faa96.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/one-thread/4610032faa96.pvr",
+          "proof_sha256": "06758bb697cff7e67eb28ddd417de6ceaf33f8f51fd488c828bd5fd3478d78d3",
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/4610032faa96.proofdb",
+          "db_bytes": 436804,
+          "db_sha256": "73bf77b442b9d7bc9a8568a8ba3002bc45aacd67956f12473a6be44de034ed2a",
+          "stats": {
+            "bytes": 436804,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/4610032faa96.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 21836,
+            "frames": 6,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 15,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 90
+            },
+            "live_keys": 21836,
+            "records": 21836,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 436804,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/4610032faa96.proofdb"
+            },
+            "entries": 21836,
+            "frames": 6,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 21836,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "61e7a0c5244b",
+          "fen": "r1bqkbnr/pppp2pp/n7/3P1pN1/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 26,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 2.1484,
+          "ms": 2008,
+          "nodes": 657708,
+          "child_evals": 8015237,
+          "expansions": 411975,
+          "minflt": 9490,
+          "utime_s": 1.7843790000000013,
+          "stime_s": 0.320786,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 130924,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/61e7a0c5244b.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/one-thread/61e7a0c5244b.pvr",
+          "proof_sha256": "8c11b2bc81d18a1c41cd025e95be758b25bc23efed5b68076661bc587fa419f3",
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/61e7a0c5244b.proofdb",
+          "db_bytes": 2618876,
+          "db_sha256": "f699bc9f508e2e1ebe56f312b247a1844623e0f837466ce2f1d97e2c1cd4771f",
+          "stats": {
+            "bytes": 2618876,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/61e7a0c5244b.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 130924,
+            "frames": 32,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 26,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 79
+            },
+            "live_keys": 130924,
+            "records": 130924,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 2618876,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/61e7a0c5244b.proofdb"
+            },
+            "entries": 130924,
+            "frames": 32,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 130924,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "69b38a99ef0a",
+          "fen": "rnb1kbnr/pp2p1pp/2pq1p2/3p2N1/3PP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 16,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 0.9479,
+          "ms": 858,
+          "nodes": 267947,
+          "child_evals": 3512593,
+          "expansions": 170887,
+          "minflt": 8466,
+          "utime_s": 0.7875379999999979,
+          "stime_s": 0.13894699999999993,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 55545,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/69b38a99ef0a.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/one-thread/69b38a99ef0a.pvr",
+          "proof_sha256": "003c99bdb1d8931db86469de8f28d9994d89b5ce4d8a06a9a0959d90b02d9fff",
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/69b38a99ef0a.proofdb",
+          "db_bytes": 1111080,
+          "db_sha256": "ca9ece949320a5ccf7c603e3f39f968f6cc3828fd7204221df5cac8101b17338",
+          "stats": {
+            "bytes": 1111080,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/69b38a99ef0a.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 55545,
+            "frames": 14,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 16,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 82
+            },
+            "live_keys": 55545,
+            "records": 55545,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 1111080,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/69b38a99ef0a.proofdb"
+            },
+            "entries": 55545,
+            "frames": 14,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 55545,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "889610a7f3d7",
+          "fen": "rnbqkbnr/pppp3p/6p1/3P1pN1/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 27,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 4.4213,
+          "ms": 4125,
+          "nodes": 1301782,
+          "child_evals": 14546387,
+          "expansions": 784543,
+          "minflt": 10977,
+          "utime_s": 3.668545000000009,
+          "stime_s": 0.6695609999999999,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 279031,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/889610a7f3d7.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/one-thread/889610a7f3d7.pvr",
+          "proof_sha256": "099da459bcda37124182a72fbb2667d799d820160c4d6fe0b8cca73b4b55b3f1",
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/889610a7f3d7.proofdb",
+          "db_bytes": 5581460,
+          "db_sha256": "f2fe5df161cdcb480285f34d1fb166ffa1adceec8674f41ee77d5fea03907bc7",
+          "stats": {
+            "bytes": 5581460,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/889610a7f3d7.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 279031,
+            "frames": 69,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 27,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 73
+            },
+            "live_keys": 279031,
+            "records": 279031,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 5581460,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/889610a7f3d7.proofdb"
+            },
+            "entries": 279031,
+            "frames": 69,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 279031,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "8ac94bdaadd9",
+          "fen": "rnb1kbnr/pppp2pp/8/4pp2/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": false,
+          "mate": null,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 10.0604,
+          "ms": 10002,
+          "nodes": 3089408,
+          "child_evals": 41488544,
+          "expansions": 1936818,
+          "minflt": 15705,
+          "utime_s": 8.244750999999994,
+          "stime_s": 1.62866,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 698929,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/8ac94bdaadd9.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/8ac94bdaadd9.proofdb",
+          "db_bytes": 13980656,
+          "db_sha256": "6937b79db6f248a14bc5696830ea2a50405ddd69e13a3d1d77d6caeebe1118a3",
+          "stats": {
+            "bytes": 13980656,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/8ac94bdaadd9.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 698929,
+            "frames": 172,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 26,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 63
+            },
+            "live_keys": 698929,
+            "records": 698929,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 13980656,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/8ac94bdaadd9.proofdb"
+            },
+            "entries": 698929,
+            "frames": 172,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 698929,
+            "version": 1
+          },
+          "check": null
+        },
+        {
+          "id": "9a8566095b1f",
+          "fen": "rnbqkb1r/pp1pp1pp/5p1n/2p5/3P2P1/2N2N2/PPP1PP1P/R1BQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 11,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 0.0359,
+          "ms": 20,
+          "nodes": 4670,
+          "child_evals": 64889,
+          "expansions": 2819,
+          "minflt": 2774,
+          "utime_s": 0.0211829999999793,
+          "stime_s": 0.01007300000000022,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 1182,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/9a8566095b1f.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/one-thread/9a8566095b1f.pvr",
+          "proof_sha256": "79b6a2cb4e62757e05a68e7242c4e3ded9098a47df3f7db02514def46c3d0b2a",
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/9a8566095b1f.proofdb",
+          "db_bytes": 23664,
+          "db_sha256": "6d7d5d6e549620df57107f11d2bb22dcaf2441e0309f0afa8ae82dbaf3a20682",
+          "stats": {
+            "bytes": 23664,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/9a8566095b1f.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 1182,
+            "frames": 1,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 11,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 92
+            },
+            "live_keys": 1182,
+            "records": 1182,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 23664,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/9a8566095b1f.proofdb"
+            },
+            "entries": 1182,
+            "frames": 1,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 1182,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "ae8763570b09",
+          "fen": "rnbqkbnr/pp2p1p1/2pp1p1p/6N1/4P3/2N5/PPPP1PPP/R1BQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 7,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 0.0156,
+          "ms": 8,
+          "nodes": 1282,
+          "child_evals": 18506,
+          "expansions": 987,
+          "minflt": 739,
+          "utime_s": 0.006995000000017626,
+          "stime_s": 0.0069910000000001915,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 230,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/ae8763570b09.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/one-thread/ae8763570b09.pvr",
+          "proof_sha256": "52fde7aae01e7f6bf15731486cd74e10c492862f0e2d35ffee2fdc62b2e0b7e2",
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/ae8763570b09.proofdb",
+          "db_bytes": 4624,
+          "db_sha256": "2e88123a087d8179d9c2df0b8d98c7ee9d07a32e2c131223c9e880d496caf1dc",
+          "stats": {
+            "bytes": 4624,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/ae8763570b09.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 230,
+            "frames": 1,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 7,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 95
+            },
+            "live_keys": 230,
+            "records": 230,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 4624,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/ae8763570b09.proofdb"
+            },
+            "entries": 230,
+            "frames": 1,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 230,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "b9a7ed7eb368",
+          "fen": "rnbqkbnr/p1pp2pp/8/1p1P1pN1/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 28,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 6.024,
+          "ms": 5718,
+          "nodes": 1889924,
+          "child_evals": 21503145,
+          "expansions": 1287858,
+          "minflt": 13209,
+          "utime_s": 5.003039000000001,
+          "stime_s": 0.9100039999999989,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 374555,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/b9a7ed7eb368.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/one-thread/b9a7ed7eb368.pvr",
+          "proof_sha256": "3c42365ee8953d377cd6b05e2b762cb10426310cc125888144e7628a0b855d27",
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/b9a7ed7eb368.proofdb",
+          "db_bytes": 7492216,
+          "db_sha256": "a103a9d4e333adcd3791c4b178840a1d5b450e813476ce64c83f3f4ad360f700",
+          "stats": {
+            "bytes": 7492216,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/b9a7ed7eb368.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 374555,
+            "frames": 92,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 28,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 72
+            },
+            "live_keys": 374555,
+            "records": 374555,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 7492216,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/b9a7ed7eb368.proofdb"
+            },
+            "entries": 374555,
+            "frames": 92,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 374555,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "c2bf494a61e0",
+          "fen": "rnb1kbnr/ppppq1pp/8/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": false,
+          "mate": null,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 10.0568,
+          "ms": 10003,
+          "nodes": 3016704,
+          "child_evals": 40648854,
+          "expansions": 1794219,
+          "minflt": 15795,
+          "utime_s": 8.06487899999999,
+          "stime_s": 1.7974879999999995,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 759040,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/c2bf494a61e0.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/c2bf494a61e0.proofdb",
+          "db_bytes": 15183044,
+          "db_sha256": "2dbc6b5298659be947a6652ae1887f388903f3802bec55d7de226b941852a7c3",
+          "stats": {
+            "bytes": 15183044,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/c2bf494a61e0.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 759040,
+            "frames": 186,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 14,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 77
+            },
+            "live_keys": 759040,
+            "records": 759040,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 15183044,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/c2bf494a61e0.proofdb"
+            },
+            "entries": 759040,
+            "frames": 186,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 759040,
+            "version": 1
+          },
+          "check": null
+        },
+        {
+          "id": "c5809c3fdba1",
+          "fen": "rnb1kb1r/pp1p3p/2p1ppp1/3P4/4PB2/8/PPP2P1P/R2QKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 13,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 0.1241,
+          "ms": 110,
+          "nodes": 34030,
+          "child_evals": 549141,
+          "expansions": 27802,
+          "minflt": 9122,
+          "utime_s": 0.0917400000000157,
+          "stime_s": 0.025603999999999516,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 2692,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/c5809c3fdba1.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/one-thread/c5809c3fdba1.pvr",
+          "proof_sha256": "8dd7c18c11dbddbb6c1d83e71f94209fda4a3b5ea327ec9a321f53f7731b29f4",
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/c5809c3fdba1.proofdb",
+          "db_bytes": 53876,
+          "db_sha256": "0047512eba76477f353d751a624775e75758a85e967f9b277264dbe4238c53ba",
+          "stats": {
+            "bytes": 53876,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/c5809c3fdba1.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 2692,
+            "frames": 2,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 13,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 86
+            },
+            "live_keys": 2692,
+            "records": 2692,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 53876,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/c5809c3fdba1.proofdb"
+            },
+            "entries": 2692,
+            "frames": 2,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 2692,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "db6a741c723f",
+          "fen": "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 20,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 1.9494,
+          "ms": 1787,
+          "nodes": 537086,
+          "child_evals": 6672482,
+          "expansions": 324986,
+          "minflt": 9517,
+          "utime_s": 1.5651169999999865,
+          "stime_s": 0.3453690000000016,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 146646,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/db6a741c723f.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/one-thread/db6a741c723f.pvr",
+          "proof_sha256": "cc283a8dbae7232643aeeb04e084a9201a8421407c897b6faed667fb103db2ad",
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/db6a741c723f.proofdb",
+          "db_bytes": 2933364,
+          "db_sha256": "ba10094ae5b295e51f4f67557af20f3cdc5302893640c584bdd49e763508e370",
+          "stats": {
+            "bytes": 2933364,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/db6a741c723f.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 146646,
+            "frames": 36,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 20,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 84
+            },
+            "live_keys": 146646,
+            "records": 146646,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 2933364,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/db6a741c723f.proofdb"
+            },
+            "entries": 146646,
+            "frames": 36,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 146646,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "dd3f89766a40",
+          "fen": "rnbqkbnr/pp1p2pp/2p5/3P1pN1/4p3/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 24,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 3.7412,
+          "ms": 3465,
+          "nodes": 1086448,
+          "child_evals": 12635948,
+          "expansions": 648111,
+          "minflt": 11855,
+          "utime_s": 3.1099629999999934,
+          "stime_s": 0.5688330000000015,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 226368,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/dd3f89766a40.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/one-thread/dd3f89766a40.pvr",
+          "proof_sha256": "94b66fad5e54c79c1dc67ce4dcc30762f791367dcfb5be65e5e4789631c1bc17",
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/dd3f89766a40.proofdb",
+          "db_bytes": 4528044,
+          "db_sha256": "0cb3a5bda2f4a2e72a0485559ac94300e76c350cdd9137be1659623e580529a9",
+          "stats": {
+            "bytes": 4528044,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/dd3f89766a40.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 226368,
+            "frames": 56,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 24,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 75
+            },
+            "live_keys": 226368,
+            "records": 226368,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 4528044,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/dd3f89766a40.proofdb"
+            },
+            "entries": 226368,
+            "frames": 56,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 226368,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "dfc0cc9f9cf8",
+          "fen": "rnbqkb1r/pp2p2p/2p2pp1/3P1n2/4P1P1/2N5/PPP2P1P/R1BQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 31,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 3.6758,
+          "ms": 3587,
+          "nodes": 1241427,
+          "child_evals": 18031017,
+          "expansions": 864218,
+          "minflt": 11505,
+          "utime_s": 3.219109000000003,
+          "stime_s": 0.43393499999999996,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 145773,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/dfc0cc9f9cf8.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/one-thread/dfc0cc9f9cf8.pvr",
+          "proof_sha256": "3bd0817473c568d0d96db037b37e4ced5456145842dbe380af6be1d76b97ac5a",
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/dfc0cc9f9cf8.proofdb",
+          "db_bytes": 2915940,
+          "db_sha256": "2144368022ced30b36610f585fedeeacec2a219612b36b5e9d412819df2406e8",
+          "stats": {
+            "bytes": 2915940,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/dfc0cc9f9cf8.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 145773,
+            "frames": 39,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 31,
+              "min": 1
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 79
+            },
+            "live_keys": 145773,
+            "records": 145773,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 2915940,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/dfc0cc9f9cf8.proofdb"
+            },
+            "entries": 145773,
+            "frames": 39,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 145773,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        },
+        {
+          "id": "e026f93c8241",
+          "fen": "rnbqkbnr/pp2p1pp/2p5/3p1pN1/4P3/2N5/PPPP1PPP/R1BQKB1R w KQkq - 0 1",
+          "exit": 0,
+          "found": true,
+          "mate": 7,
+          "seed": 0,
+          "memo_mb": 1,
+          "threads": 1,
+          "wall_s": 0.0111,
+          "ms": 4,
+          "nodes": 170,
+          "child_evals": 2988,
+          "expansions": 112,
+          "minflt": 639,
+          "utime_s": 0.004534000000006699,
+          "stime_s": 0.005436999999998804,
+          "pinned": true,
+          "cpu": "4",
+          "db": {
+            "compacted": false,
+            "entries_added": 40,
+            "entries_loaded": 0,
+            "entries_used": 0,
+            "hits": 0,
+            "ignored_tail_bytes": 0,
+            "inner_hits": 0,
+            "inner_lookups": 0,
+            "lookups": 1,
+            "path": "/tmp/plan6-scratch/cold/one-thread/e026f93c8241.proofdb",
+            "root_hits": 0,
+            "root_lookups": 1
+          },
+          "proof": "proofs/one-thread/e026f93c8241.pvr",
+          "proof_sha256": "518966a4f44e17c1a588392a44c333a6b80aa2c28cc465ccd98b1ff78cc683f0",
+          "db_path": "/tmp/plan6-scratch/cold/one-thread/e026f93c8241.proofdb",
+          "db_bytes": 824,
+          "db_sha256": "9515cc2a8811537a9c72e67c05b082032a343509213ebb1f5253e3b9e34d1c6a",
+          "stats": {
+            "bytes": 824,
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/e026f93c8241.proofdb"
+            },
+            "dead_records": 0,
+            "entries": 40,
+            "frames": 1,
+            "health": {
+              "ignored_tail_bytes": 0,
+              "status": "ok"
+            },
+            "length": {
+              "max": 7,
+              "min": 2
+            },
+            "limit": {
+              "any": 0,
+              "max": 99,
+              "min": 95
+            },
+            "live_keys": 40,
+            "records": 40,
+            "version": 1
+          },
+          "verify": {
+            "bytes": 824,
+            "checks": {
+              "checksums": true,
+              "frames": true,
+              "magic": true,
+              "records": true,
+              "version": true
+            },
+            "config": {
+              "json": true,
+              "log": "info",
+              "path": "/tmp/plan6-scratch/cold/one-thread/e026f93c8241.proofdb"
+            },
+            "entries": 40,
+            "frames": 1,
+            "ignored_tail_bytes": 0,
+            "ok": true,
+            "records": 40,
+            "version": 1
+          },
+          "check": {
+            "ours": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            },
+            "provari": {
+              "exit": 0,
+              "valid": true,
+              "error": null
+            }
+          }
+        }
+      ]
+    }
+  }
+}

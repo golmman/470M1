@@ -1,0 +1,31 @@
+{
+  "name": "plan6-plain",
+  "date": "2026-12-16T17:37:37+00:00",
+  "source": {
+    "rev": "worktree",
+    "commit": "d9752d64e67b560d88d0773bc32b838c3a4511ee",
+    "dirty": 0
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": null,
+  "pgo": null,
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "fdec2a3044addb6734a95a43357c94c39066a15ce03fa3375a6e4e4661c866b3",
+  "binary_bytes": 74255352,
+  "build_seconds": 31,
+  "binary_path": "/tmp/470M1-bins/plan6-plain/470MI",
+  "data_digests": {
+    "network_nnue_sha256": "3d76258c556ce216d088f89ff094dadab4310e3838110c64f66049b6ab5c40b1",
+    "model_json_sha256": "51be8f472304ce535a385ad88906c75a976e5c8d2b267162bd9818a59231882b"
+  },
+  "oracle": {
+    "path": "/tmp/470M1-oracle/provari/target/release/provari",
+    "version": "provari 0.5.0, with its network and model built in",
+    "binary_sha256": "19816d03f5a700d029ecaa120e2d5e2bfeb6836965b30c7d20cb62ff27504fec"
+  }
+}

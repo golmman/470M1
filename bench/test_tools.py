@@ -25,6 +25,7 @@ import decompose  # noqa: E402
 import divergence  # noqa: E402
 import identity  # noqa: E402
 import profile  # noqa: E402
+import proofdb  # noqa: E402
 import run_bench  # noqa: E402
 import runs  # noqa: E402
 import stress  # noqa: E402
@@ -64,6 +65,76 @@ if os.environ.get("STUB_EXIT"):
     sys.exit(1)
 print("noise")
 print(json.dumps(row))
+"""
+
+PROOFDB_STUB = """#!{py}
+import json, os, sys
+log = os.environ.get("STUB_LOG")
+if log:
+    with open(log, "a") as fh:
+        fh.write(json.dumps(sys.argv[1:]) + "\\n")
+cmd = sys.argv[1]
+if cmd == "check":
+    is_prov = "provari" in os.path.basename(sys.argv[0])
+    key = "STUB_PROVARI_VALID" if is_prov else "STUB_OURS_VALID"
+    valid = os.environ.get(key, "1") == "1"
+    print(json.dumps({"valid": valid}))
+    sys.exit(0 if valid else 1)
+if cmd == "db":
+    sub = sys.argv[2]
+    if sub == "verify":
+        print(json.dumps({"ok": True, "version": 1, "entries": 1,
+                          "records": 1, "frames": 1, "bytes": 32,
+                          "ignored_tail_bytes": 0,
+                          "checks": {"magic": True, "version": True,
+                                     "frames": True, "records": True,
+                                     "checksums": True}}))
+    elif sub == "stats":
+        print(json.dumps({"version": 1, "entries": 1, "records": 1,
+                          "dead_records": 0, "live_keys": 1, "frames": 1,
+                          "bytes": 32,
+                          "length": {"min": 0, "max": 3},
+                          "limit": {"min": 99, "max": 99, "any": 1},
+                          "health": {"status": "ok",
+                                     "ignored_tail_bytes": 0}}))
+    elif sub == "compact":
+        print(json.dumps({"compacted": True, "entries": 1,
+                          "records_before": 1, "records_after": 1,
+                          "dead_dropped": 0, "bytes_before": 32,
+                          "bytes_after": 32}))
+    sys.exit(0)
+if cmd == "prove":
+    fen = sys.argv[2]
+    args = sys.argv[3:]
+    n = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (os.cpu_count() or 1)
+    threads = int(os.environ.get("STUB_DEFAULT_THREADS", str(n)))
+    if "--threads" in args:
+        threads = int(args[args.index("--threads") + 1])
+    if os.environ.get("STUB_THREADS_OVERRIDE"):
+        threads = int(os.environ["STUB_THREADS_OVERRIDE"])
+    db_path = args[args.index("--db") + 1] if "--db" in args else None
+    if "--proofs" in args:
+        open(args[args.index("--proofs") + 1], "w").write("proof")
+    loaded = bool(db_path) and os.path.isfile(db_path)
+    root_hit = int(os.environ.get("STUB_ROOT_HIT", "0") == "1" and loaded)
+    added = 0 if root_hit else 2
+    if db_path and not loaded:
+        open(db_path, "wb").write(b"470M1PDB" + (1).to_bytes(2, "little")
+                                  + (0).to_bytes(2, "little"))
+    db = {"path": db_path, "entries_loaded": 1 if loaded else 0,
+          "entries_added": added, "entries_used": 1 if root_hit else 0,
+          "lookups": 1, "hits": int(root_hit),
+          "root_lookups": 1, "root_hits": int(root_hit),
+          "inner_lookups": 0, "inner_hits": 0,
+          "ignored_tail_bytes": 0, "compacted": False}
+    row = {"found": True, "mate": 3, "nodes": 10, "child_evals": 20,
+           "expansions": 5, "seed": 0, "memo_mb": 1, "ms": 7,
+           "config": {"threads": threads, "db": db_path}, "db": db}
+    if os.environ.get("STUB_NOT_FOUND"):
+        row["found"] = False
+    print(json.dumps(row))
+    sys.exit(0)
+sys.exit(2)
 """
 
 LINE_STUB = """#!{py}
@@ -1002,6 +1073,162 @@ class DivergenceTests(unittest.TestCase):
         self.assertTrue(str(ours).endswith(".pvr"))
         with self.assertRaises(SystemExit):
             divergence.from_row(row, "1")
+
+
+class ProofdbTests(unittest.TestCase):
+    def _bins(self, root):
+        (root / "bin").mkdir()
+        (root / "oracle").mkdir()
+        return (stub(PROOFDB_STUB, root / "bin", "470MI"),
+                stub(PROOFDB_STUB, root / "oracle", "provari"))
+
+    def _set(self, root):
+        path = root / "set.json"
+        path.write_text(json.dumps({
+            "cells": [{"id": "a", "fen": "FEN A"},
+                      {"id": "b", "fen": "FEN B"}],
+            "strong": ["a", "b"], "held_out": []}))
+        return path
+
+    def test_cold_argv_pinning_json_and_checkers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ours, prov = self._bins(root)
+            setfile = self._set(root)
+            log = root / "log.jsonl"
+            out = root / "cold"
+            scratch = root / "scratch"
+            env = {"STUB_LOG": str(log),
+                   "STUB_DEFAULT_THREADS": str(proofdb.available_cpus())}
+            with mock.patch.dict(os.environ, env, clear=False):
+                rc = proofdb.main([
+                    "cold", "--bin", ours, "--provari", prov,
+                    "--set", str(setfile), "--split", "strong",
+                    "--out", str(out), "--scratch", str(scratch),
+                    "--configs", "defaults,one-thread"])
+            self.assertEqual(rc, 0)
+            calls = [json.loads(line) for line in log.read_text().splitlines()]
+            prove = [c for c in calls if c and c[0] == "prove"]
+            self.assertEqual(len(prove), 4)
+            defaults = [c for c in prove if "--threads" not in c]
+            ones = [c for c in prove if "--threads" in c]
+            self.assertEqual(len(defaults), 2)
+            self.assertEqual(len(ones), 2)
+            for call in defaults + ones:
+                self.assertEqual(call[call.index("--seconds") + 1], "10")
+                self.assertEqual(call[call.index("--memory") + 1], "192")
+                self.assertEqual(call[call.index("--seed") + 1], "0")
+                self.assertIn("--json", call)
+                self.assertIn("--db", call)
+                self.assertIn("--proofs", call)
+            for call in ones:
+                self.assertEqual(call[call.index("--threads") + 1], "1")
+            checks = [c for c in calls if c and c[0] == "check"]
+            self.assertEqual(len(checks), 8)
+            data = json.loads((out / "results.json").read_text())
+            self.assertEqual(set(data["configs"]), {"defaults", "one-thread"})
+            for name in ("defaults", "one-thread"):
+                self.assertEqual(data["configs"][name]["expected_threads"],
+                                 proofdb.expected_threads(name))
+                cells = data["configs"][name]["cells"]
+                self.assertEqual([c["id"] for c in cells], ["a", "b"])
+                db_paths = set()
+                for cell in cells:
+                    self.assertTrue(cell["found"])
+                    self.assertEqual(cell["exit"], 0)
+                    self.assertIsNotNone(cell["stats"])
+                    self.assertIsNotNone(cell["verify"])
+                    self.assertTrue(cell["check"]["ours"]["valid"])
+                    self.assertTrue(cell["check"]["provari"]["valid"])
+                    self.assertTrue((out / cell["proof"]).is_file())
+                    self.assertTrue(Path(cell["db_path"]).is_file())
+                    db_paths.add(cell["db_path"])
+                    if name == "one-thread":
+                        self.assertTrue(cell["pinned"])
+                        self.assertEqual(cell["cpu"], "4")
+                    else:
+                        self.assertFalse(cell["pinned"])
+                        self.assertIsNone(cell["cpu"])
+                self.assertEqual(len(db_paths), 2)
+
+            def keys(value):
+                if isinstance(value, dict):
+                    for key, item in value.items():
+                        yield key
+                        yield from keys(item)
+                elif isinstance(value, list):
+                    for item in value:
+                        yield from keys(item)
+
+            self.assertFalse(any("factor" in key.lower()
+                                 or "geomean" in key.lower()
+                                 for key in keys(data)))
+            pinned = proofdb.build_argv(
+                "BIN", "FEN", ["--threads", "1"], "4",
+                which=lambda _: "/usr/bin/taskset")
+            self.assertEqual(pinned[:4], ["taskset", "-c", "4", "BIN"])
+            free = proofdb.build_argv(
+                "BIN", "FEN", [], None,
+                which=lambda _: "/usr/bin/taskset")
+            self.assertEqual(free[0], "BIN")
+
+    def test_thread_mismatch_and_checker_disagreement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ours, prov = self._bins(root)
+            setfile = self._set(root)
+            base = ["cold", "--bin", ours, "--provari", prov,
+                    "--set", str(setfile), "--split", "strong",
+                    "--configs", "one-thread"]
+            with mock.patch.dict(os.environ,
+                                 {"STUB_THREADS_OVERRIDE": "2"},
+                                 clear=False):
+                with self.assertRaises(SystemExit) as ctx:
+                    proofdb.main(base + ["--out", str(root / "o1"),
+                                         "--scratch", str(root / "s1")])
+            self.assertIn("effective threads", str(ctx.exception))
+            with mock.patch.dict(os.environ,
+                                 {"STUB_OURS_VALID": "1",
+                                  "STUB_PROVARI_VALID": "0"},
+                                 clear=False):
+                with self.assertRaises(SystemExit) as ctx:
+                    proofdb.main(base + ["--out", str(root / "o2"),
+                                         "--scratch", str(root / "s2")])
+            self.assertIn("proof rejected", str(ctx.exception))
+
+    def test_prefill_union_order_and_rejects_non_header(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            header = b"470M1PDB" + (1).to_bytes(2, "little") + b"\x00\x00"
+
+            def frame(byte):
+                return ((1).to_bytes(4, "little")
+                        + (20).to_bytes(4, "little")
+                        + bytes([byte]) * 20 + b"\x00\x00\x00\x00")
+
+            a = root / "a.db"
+            b = root / "b.db"
+            a.write_bytes(header + frame(1))
+            b.write_bytes(header + frame(2))
+            target = root / "union.db"
+            meta = proofdb.union_frames([("b", b), ("a", a)], target)
+            self.assertEqual(meta["order"], ["a", "b"])
+            self.assertEqual(target.read_bytes(),
+                             header + frame(1) + frame(2))
+            bad = root / "bad.db"
+            bad.write_bytes(b"OPAQUE" + frame(3))
+            with self.assertRaises(SystemExit) as ctx:
+                proofdb.union_frames([("b", b), ("x", bad)],
+                                     root / "u2.db")
+            self.assertIn("non-header", str(ctx.exception))
+            (root / "bin").mkdir()
+            ours = stub(PROOFDB_STUB, root / "bin", "470MI")
+            with self.assertRaises(SystemExit):
+                proofdb.main([
+                    "prefill", "--bin", ours,
+                    "--out", str(root / "prefill.json"),
+                    "--target", str(root / "u3.db"),
+                    "--source", f"bad={bad}"])
 
 
 if __name__ == "__main__":

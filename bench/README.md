@@ -20,6 +20,7 @@ pinned `high200` file, the pre-registered sets and the driver.
 | `census.py` | node census of a booked row (longer/wider class excess) |
 | `decompose.py` | splits a booked row's wall factor into tree size and per-node time, by position band (`run_bench.py` writes the same split into each two-sided row's summary) |
 | `divergence.py` | where two proofs of a cell first disagree; `--prove` reruns at `--threads 1` |
+| `proofdb.py` | warm/cold proof-database workloads: `cold` (fresh empty `--db` per cell/configuration), `prefill` (verified frame union + double compact), `warm` (fresh prefill copies, root-hit checks); one process at a time, one-thread CPU 4, both checkers, no factor/geomean fields |
 | `profile.py` | cost by source-file area: `record` (perf cpu-clock), `callgrind` (exact Ir), `report` (us/node per area, side and cell against a plain row); each run also tallies per chosen `files` |
 | `stress.py` | threaded stress claims: every repeat's `.pvr` through both checkers; `--threads` absent measures the defaults |
 | `sweep.py` | counter sweeps over (cell, seed): base first at `--budget-max`, then each `--arm NAME VAR=VALUE...` (env per run) at `budget-factor` × base evals, in parallel over `--cpus` sized by the cgroup memory; wall stops rerun alone, a second drops the pair; writes `results.json` + `ratios.md`, books nothing |
