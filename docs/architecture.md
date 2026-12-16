@@ -82,14 +82,15 @@ notice; `make pgo` re-trains it (rustup `llvm-tools`). Same search;
 
 - **`parallel`** (built): shared `Table`/`ProofTable` and stop flag, after
   provari's (GPL, provenance); one worker keeps identical counters.
-- **`proof-db`** (built B2–B6): `store` persists facts, commits, compacts,
-  serves warm snapshots; `prove --db` writes via one coordinator, batched and reads warm facts; `db` stats/verify/compact/export via
-  `ProofSource`; B7 closure next.
+- **`proof-db`** (closed 2026-12-16): `store` persists facts,
+  commits, compacts, serves warm snapshots; `prove --db` writes via one
+  coordinator, batched and reads warm facts; `db` stats/verify/compact/export
+  via `ProofSource`.
 - **Openings (`nf3-d6`, `start`)**: long runs combine `parallel` and
   `proof-db`: resumable search seeded from the store, periodic checkpoints,
   progress logs, and proofs exported per subtree and checked.
 
-## As-built map (2026-12-16)
+## As-built map
 
 Workspace (plan 7): app at the root (`src/main.rs`, `src/app/`, `tests/`),
 prover at `crates/atomic-470m1/src/`, checker at `crates/atomic-470m1-check/src/`.
@@ -104,7 +105,7 @@ prover at `crates/atomic-470m1/src/`, checker at `crates/atomic-470m1-check/src/
 | `app/` | — | app | conforming: `cli` (clap), `values`, `config`, `dbconfig`, `log`, `error`, `write`, `data`, `digest`, `commands/{prove (+ db),check,line,bench,db}` |
 | `table/` | 3 files + tests, ≤ 9.8 KB | search | conforming (parallel plan 1): `mod`, `filter`, `pages` |
 | `proofs/` | 3 files + tests, ≤ 9.0 KB | search | conforming (parallel plan 1): `mod`, `entry`, `shared` (stretch locks) |
-| `store/` | 9 files, ≤10 KB | store | conforming (plans 2, 4, 7): `mod`, `error`, `crc`, `record`, `frame`, `compact`, `snapshot`, `coordinator`, `batch` |
+| `store/` | 9 files, ≤10.3 KB | store | conforming (plans 2, 4, 7; `error.rs`; audit 15 C1): `mod`, `error`, `crc`, `record`, `frame`, `compact`, `snapshot`, `coordinator`, `batch` |
 | `lines.rs`, `board.rs` | 17–18 KB | — | — |
 | `main.rs` | ≤ 10 KB | app | entry only: parse, dispatch, print error, exit |
 | `progress.rs`, `eval.rs`, `search.rs`, `types.rs`, `lib.rs`, `walk.rs`, `clock.rs` | ≤ 10 KB | — | conforming; `search.rs` is a reference baseline, unused by the CLI |

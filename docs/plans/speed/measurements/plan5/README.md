@@ -80,7 +80,7 @@ crate's own `cargo test --lib --release` passes 196 tests on the patched copy.
 | [`identity/`](identity/) | `tree-v2` 48/48 for both binaries |
 | [`proofs.json`](proofs.json) | three probe cells, bytes and both checkers |
 | [`profile/record-symbol.json`](profile/record-symbol.json) | symbol-only sampled profile; [`profile/symbols.json`](profile/symbols.json) is the `atomic_movegen::*` aggregate |
-| [`census/census.py`](census/census.py) | one-off ten-FEN callgrind census |
+| [`census.py`](census.py) | one-off ten-FEN callgrind census |
 | [`proofs.py`](proofs.py) | one-off proof equality and checker gate |
 
 Blind spots: one host and CPU family; no PMU; the sampled profile cannot see

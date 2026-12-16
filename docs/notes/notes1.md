@@ -251,18 +251,20 @@ Then let's think about where to draft a plan for this change.
 I need an easy way to check the current progress. For e.g. `guided` i am not sure which numbers we are aiming for.
 
 So I propose a new `bench.md` structure:
-* `docs/bench.md` is the "global" bench: "full-feature provari" is measured as `1.0`
-  * we need to clarify first what "full-feature provari" means: e.g. 4 threads, 192MB tt, other options chosen to minimize wall times
-* `bench.md` per initiative (where applicable): set `1.0` as the provari measurement of the intended goal, e.g.:
-  * for `movegen` this would be the measurement of provari with `--guide hand`
-  * for `guided` this would be the measurement of provari with `--guide model`
-  * for `foundation` we don't need a `bench.md` since wall-time reduction is not a primary goal
+
+- `docs/bench.md` is the "global" bench: "full-feature provari" is measured as `1.0`
+  - we need to clarify first what "full-feature provari" means: e.g. 4 threads, 192MB tt, other options chosen to minimize wall times
+- `bench.md` per initiative (where applicable): set `1.0` as the provari measurement of the intended goal, e.g.:
+  - for `movegen` this would be the measurement of provari with `--guide hand`
+  - for `guided` this would be the measurement of provari with `--guide model`
+  - for `foundation` we don't need a `bench.md` since wall-time reduction is not a primary goal
 
 Any objections? Propose an alternative if you see a better way.
 
 ---
 
 I would decide like this:
+
 1. "Best provari against best 470MI" is the more precise formulation.
 2. scoreboard yes, plan not now, let's finish the discussion first
 3. no, too much redundancy
@@ -275,17 +277,19 @@ Please also give an example of the proposed scoreboard, i find your description 
 
 Recommendations 1-6: mostly agreed, i follow your proposals here
 minor exceptions/proposals:
-* the update to v0.6.0: let's freeze at v0.5.0 and an upgraded is deliberately planned if wanted or needed
-* "best provari against best 470M1": maybe we should have a single-thread score and a multi-thread score?
+
+- the update to v0.6.0: let's freeze at v0.5.0 and an upgraded is deliberately planned if wanted or needed
+- "best provari against best 470M1": maybe we should have a single-thread score and a multi-thread score?
 
 ---
 
 We observe recurring challenges with the collaboration between human and ai:
-* human does not understand reports and outcomes in a reasonable amount of effort
-* decisions given to humans to decide are sometimes too low-level
-* low-level and high-level decisions are mixed and the level of importance is not communicated
-* ai produces verbose documentation and descriptions, sometimes too technical for humans
-* moving flagpole: humans and ai have different understanding of the goals
+
+- human does not understand reports and outcomes in a reasonable amount of effort
+- decisions given to humans to decide are sometimes too low-level
+- low-level and high-level decisions are mixed and the level of importance is not communicated
+- ai produces verbose documentation and descriptions, sometimes too technical for humans
+- moving flagpole: humans and ai have different understanding of the goals
 
 Can we improve human collaboration via engagement rules, expectations management, etc.?
 Can we improve ai collaboration with improved context management (AGENTS.md) etc.?
@@ -296,8 +300,9 @@ Is https://www.slopmanifesto.com/ helpful?
 Last session we finished with `docs/plans/guided/report9.md`.
 
 My understanding:
-* `guided` goal says we want to have wall-time parity with provari
-* currently `470MI` takes 1.58x `provari`'s time
+
+- `guided` goal says we want to have wall-time parity with provari
+- currently `470MI` takes 1.58x `provari`'s time
 
 My questions:
 Why is provari faster?
@@ -321,11 +326,11 @@ Why does it work in `470MI` and not in `atomic_solver`?
 
 Before we start with the `proofdb` or `tune` initiatives i want you to investigate missed performance opportunities.
 
-* don't shy away from proposed algorithm changes.
-* Look at `atomi` and `atomic_solver` for ideas
-* Analyze where we can squeeze out more performance by optimizing `atomic-movgen`
-* maybe a generalized profiling shows some opportunities
-* feel free to propose other approaches as well
+- don't shy away from proposed algorithm changes.
+- Look at `atomi` and `atomic_solver` for ideas
+- Analyze where we can squeeze out more performance by optimizing `atomic-movgen`
+- maybe a generalized profiling shows some opportunities
+- feel free to propose other approaches as well
 
 Let's put all findings on the table and decide if this warrants a new dedicated initiative.
 
@@ -336,8 +341,9 @@ Last session we finished with `docs/plans/speed/report4.md` and updated the PGO 
 The old PGO data was based on an apple m4 host, the new PGO is based on this machine (apple m1 host). Testing and development is done on different recurring host machines, mostly on 3 hosts: the m4 and the m1 but also an x86_64 machine.
 
 Let's discuss the following questions to decide the direction of the upcoming tasks:
+
 1. Should we store distinct PGOs of the different hosts instead of only one profile?
-1.1. If so, should we restore the old PGO which was based on the apple m4?
+   1.1. If so, should we restore the old PGO which was based on the apple m4?
 2. Should we revisit plan2 and plan3 with the updated profile?
 
 ---
@@ -349,3 +355,7 @@ Right?
 ---
 
 Please check if the most recent release of `provari` has a more efficient way to store proofs and if we could benefit for the `proofdb` initiative.
+
+---
+
+Execute proofdb B7 closure: run the three audits, write the closing report, and update status and warm/cold evidence.

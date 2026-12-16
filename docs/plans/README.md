@@ -11,8 +11,9 @@ The fastest Atomic chess win prover, every win checked by two independent
 checkers ([`product.md`](../product.md)).
 
 - **Met 2026-12-09 (`beat-provari`):** faster than provari, both on one
-  thread. Next: `proofdb` (opened 2026-12-15); V3 filed `W11`, and plan 6
-  integrated it as `atomic-movegen` 2.11.1.
+  thread. `proof-db` closed 2026-12-16 ([report8](proofdb/report8.md)); next:
+  `nf3-d6` (openings). V3 filed `W11`, and plan 6 integrated it as
+  `atomic-movegen` 2.11.1.
 - **Goal:** twice as fast as provari at its best.
 
 ## Where we are
@@ -49,11 +50,16 @@ upstream only because its absolute child-effect target was missed.
   adopted as a speed win: the long band is **0.9909** (12/12 cells better,
   counters and `.pvr` bytes equal), so no owner choice remains. `W11` stays
   open upstream only because its absolute child-effect target was missed.
-  If you say nothing, `proofdb` closure (B7) is next; plan 7 reached cold 20/20 both configs and root-hit 20/20 both ([report7](proofdb/report7.md)). Question 18 is answered by
-  execution: the profile refresh is booked ([report4](speed/report4.md)).
-  Question 17
-  (Direction) is answered: re-read with 8 after 16 failed the keep rule
-  ([report2](tune/report2.md)); question 16 is in
+- **Direction — standing-document budgets (carried).** `decisions.md`
+  (28.3 KB), `bench.md` (34.1 KB without the ledger) and `gotchas.md`
+  (9.3 KB) are over the 8 KB budget; recommendation: a documentation
+  session that makes decisions an append-only log with an 8 KB index,
+  exempts bench footnotes/history with the ledger, and trims gotchas. If you
+  say nothing, they stay carried for that session. Next is the openings
+  initiative (`nf3-d6`); `proofdb` closed 2026-12-16
+  ([report8](proofdb/report8.md)). Question 18 is answered by execution:
+  the profile refresh is booked ([report4](speed/report4.md)); question 17
+  (Direction) is answered ([report2](tune/report2.md)); question 16 is in
   [plan2](tune/plan2.md). Questions 6–14 are in `solo`'s plans, reports and
   [history](solo/initiative.md#history); 1–5 and earlier answers in the
   closed initiatives' reports and [`decisions.md`](../decisions.md)
@@ -70,15 +76,15 @@ upstream only because its absolute child-effect target was missed.
 | [`parallel`](parallel/initiative.md) | goal score, `nf3-d6` | closed 2026-12-08: all cores by default, goal score 0.245x on 8 cores ([report3](parallel/report3.md)) |
 | [`solo`](solo/initiative.md) | `beat-provari` | closed 2026-12-09: **`beat-provari` met**, one thread 0.979x, re-read 0.986x ([report5](solo/report5.md)) |
 | [`tune`](tune/initiative.md) | one-thread margin, before `proof-db` | closed 2026-12-10: `EF_B` 8, one thread 0.738x; audits and backlog ([report3](tune/report3.md)) |
-| [`speed`](speed/initiative.md) | one-thread margin, goal score | open 2026-12-09: cheaper nodes, same search; plan 1 adopted (one thread 0.887); plan 2 negative, lines re-baselined (0.826, guard 1.10); plan 3 V4 negative; plan 4 V7 adopted (one thread 0.755, goal 0.240, guard 0.955); plan 5 V3 closed with `W11` filed; plan 6 adopted `atomic-movegen` 2.11.1 (one thread 0.735, goal 0.235, guard 0.940); plan 7 V5 child-list cache negative at its probe (4 MB hit 49–58%, bar 60%); next `proofdb` ([report7](speed/report7.md)) |
-| [`proofdb`](proofdb/initiative.md) | `proof-db` milestone, openings | open 2026-12-15: durable proof database, crash-safe, exports checkable `.pvr`; plans 1–7 executed (plan 7: batched sink removes cold-store channel cost; cold 20/20 both configs, prefill 3,110,837 live, root-hit 20/20 both, held-out 5/5, no factor); B7 closure next ([report7](proofdb/report7.md)) |
+| [`speed`](speed/initiative.md) | one-thread margin, goal score | open 2026-12-09: cheaper nodes, same search; plan 1 adopted (one thread 0.887); plan 2 negative, lines re-baselined (0.826, guard 1.10); plan 3 V4 negative; plan 4 V7 adopted (one thread 0.755, goal 0.240, guard 0.955); plan 5 V3 closed with `W11` filed; plan 6 adopted `atomic-movegen` 2.11.1 (one thread 0.735, goal 0.235, guard 0.940); plan 7 V5 child-list cache negative at its probe (4 MB hit 49–58%, bar 60%); next openings (`proofdb` closed); plan 8 drafted ([plan8](speed/plan8.md)) |
+| [`proofdb`](proofdb/initiative.md) | `proof-db` milestone, openings | closed 2026-12-16 **met**: durable crash-safe proof database, exports checkable `.pvr`; plans 1–7; cold 20/20 both configs, prefill 3,110,837 live, warm root-hit 20/20 both, held-out 5/5, no factor ([report8](proofdb/report8.md)) |
 
 ## Milestone map
 
 | Milestone | Planned initiatives (`PD4`) |
 | --- | --- |
 | `beat-provari` | **met 2026-12-09** by `solo` ([report5](solo/report5.md)): `foundation` -> `guided` (learned guide, default `G11`) -> `solo` (`PD26`), at `N = 1`; best provari via `G12` (`PD16`), no re-pin (`PD17`) |
-| `proof-db` | `speed` plan 1 (done), plan 2 (negative), plan 3 (negative), plan 4 (profile refresh, done), the `tune` probe (done, GO), `tune` T2 (done, `EF_B` 8), `speed` V3 (ask filed), `speed` plan 6 (pin 2.11.1, done), `speed` plan 7 (V5 negative at probe), then `proofdb` (`PD27`, `PD28`) |
+| `proof-db` | **met 2026-12-16** by `proofdb` ([report8](proofdb/report8.md)): `speed` plan 1, plan 4 (profile refresh), `tune` probe/T2, `speed` plan 6 (2.11.1), `speed` plan 7 (V5 negative), then `proofdb` plans 1–7 (`PD27`, `PD28`) |
 | `nf3-d6` | `parallel` (shared-table threads, closed 2026-12-08; also the goal score), then an openings initiative on `parallel` + `proofdb` |
 | `start` | continues `nf3-d6` |
 

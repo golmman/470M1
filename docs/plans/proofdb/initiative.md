@@ -4,7 +4,7 @@
 `atomic_solver`, where runs add to it, it survives restarts and crashes, it
 exports checkable `.pvr`, and warm and cold runs are reported apart
 ([`product.md`](../../product.md#milestones)).
-**Opened:** 2026-12-15. **Status:** open; plans 1–7 executed, B7 closure next (plan 7 cold 20/20 both, root-hit 20/20 both).
+**Opened:** 2026-12-15. **Status:** closed 2026-12-16 **met**; plans 1–7, B7 closure ([report8](report8.md)); cold/root-hit 20/20 both.
 **Naming:** the initiative is `proofdb` (owner), not `proof-db`; the product
 milestone keeps its `product.md` name.
 
@@ -130,3 +130,4 @@ path dependency of `atomic-movegen` (asks go in a `wishlistN.md`, `M7`).
 | 2026-12-15 | plan 5 | db stats/verify/compact/export commands; guard 3 + strong exports 4/4 both checkers; identity 48/48; gates green ([report5](report5.md)) |
 | 2026-12-16 | plan 6 | warm/cold readings; cold 20/20 defaults, 18/20 one thread; prefill 3,085,165 live entries, double compact byte-identical; held-out 5/5 both; root-hit 18/20 each config (bar 20/20, recorded); no factor ([report6](report6.md)) |
 | 2026-12-16 | plan 7 | probe found per-fact sink channel cost; batched sink facts before one send; B6 re-read cold 20/20 both configs, prefill 3,110,837 live, root-hit 20/20 both, held-out 5/5; gates green ([report7](report7.md)) |
+| 2026-12-16 | plan 8 | B7 closure: audits 15–17, closing report, status and warm/cold evidence; done definition 1–7 met; 90/90 evidence proofs rechecked; no product/score change ([report8](report8.md)) |

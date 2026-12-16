@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-16",
+  "product_tree": "be41c51baad623fac63cfc7d9ded06161790e5f0",
+  "check_binary": {
+    "path": "target/release/470MI",
+    "sha256": "ca73cb69fe0216097f1c7e74ff16f66cceb92aeca04dd5101d036c2756d7091c",
+    "bytes": 74210320
+  },
+  "provari": {
+    "version": "v0.5.0",
+    "sha256": "19816d03f5a700d029ecaa120e2d5e2bfeb6836965b30c7d20cb62ff27504fec",
+    "bytes": 72384528
+  },
+  "plan7_evidence_binary_sha256": "00b3cc9ab1f7c7e5ec2fc942a0adcedf17bb175cd4460f93574163025b4e70e9",
+  "plan7_proofs": {
+    "total": 90,
+    "accepted_by_both_checkers": 90,
+    "failed": []
+  },
+  "tests": {
+    "rust_fast_passed": 241,
+    "rust_ignored_passed": 5,
+    "python_passed": 86,
+    "unsafe_feature": true,
+    "veto": true,
+    "doc": true
+  },
+  "warm_cold": {
+    "cold": {
+      "defaults_found": 20,
+      "defaults_total": 20,
+      "one_thread_found": 20,
+      "one_thread_total": 20
+    },
+    "prefill": {
+      "source_records_sum": 3862878,
+      "union_entries": 3110837,
+      "compact_entries": 3110837,
+      "dead_dropped": 752041,
+      "bytes_before": 77269128,
+      "bytes_after": 62216788,
+      "second_compact_byte_identical": true,
+      "base_sha256": "2dec210755c6f85125fa0983f835ac5aa64348cbc492ecc766106ffcb71a45ea"
+    },
+    "warm_held_out": {
+      "defaults_found": 5,
+      "defaults_total": 5,
+      "one_thread_found": 5,
+      "one_thread_total": 5
+    },
+    "warm_root_hit": {
+      "defaults_found": 20,
+      "defaults_total": 20,
+      "one_thread_found": 20,
+      "one_thread_total": 20,
+      "violations": []
+    },
+    "base_unchanged": true,
+    "factor": null,
+    "ledger_row": false
+  }
+}

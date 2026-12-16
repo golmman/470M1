@@ -3,7 +3,7 @@
 **Item:** V7 refresh follow-up ([initiative](initiative.md), [proofdb
 report 6](../proofdb/report6.md) Problems). **Session:** plan 2026-12-16,
 HEAD `33bb5bf` (after proofdb plan 7). **Status:** drafted.
-**Report:** [`report8.md`](report8.md); evidence in `measurements/plan8/`.
+**Report:** `report8.md` (when executed); evidence in `measurements/plan8/`.
 
 ## Goal
 
