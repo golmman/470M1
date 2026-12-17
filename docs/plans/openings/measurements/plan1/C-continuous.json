@@ -1,0 +1,4323 @@
+{
+  "name": "C-continuous",
+  "label": "Probe C continuous",
+  "fen": "rnbqkbnr/ppp1pppp/3p4/8/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 0 2",
+  "seconds": 300.0,
+  "memory_mb": 1024,
+  "cpu": "0-7",
+  "argv": [
+    "taskset",
+    "-c",
+    "0-7",
+    "/workspace/470M1/target/release/470MI",
+    "prove",
+    "rnbqkbnr/ppp1pppp/3p4/8/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 0 2",
+    "--seconds",
+    "300.0",
+    "--memory",
+    "1024",
+    "--db",
+    "/tmp/470m1-plan1-probe/C-cont/probe.proofdb",
+    "--proofs",
+    "/tmp/470m1-plan1-probe/C-cont/probe.pvr",
+    "--json"
+  ],
+  "wall_s": 302.8033,
+  "exit_code": 0,
+  "series": [
+    {
+      "elapsed_s": 1.0,
+      "nodes": 2100000,
+      "nodes_lower": 2050000,
+      "rate": 2000000,
+      "root": [
+        121966,
+        35365
+      ],
+      "table_fill": 0.07,
+      "proofs_fill": 0.0,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 2.0,
+      "nodes": 4200000,
+      "nodes_lower": 4150000,
+      "rate": 2100000,
+      "root": [
+        180259,
+        53235
+      ],
+      "table_fill": 0.14,
+      "proofs_fill": 0.01,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 3.0,
+      "nodes": 6400000,
+      "nodes_lower": 6350000,
+      "rate": 2100000,
+      "root": [
+        214803,
+        63834
+      ],
+      "table_fill": 0.21,
+      "proofs_fill": 0.01,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 4.0,
+      "nodes": 8500000,
+      "nodes_lower": 8450000,
+      "rate": 2100000,
+      "root": [
+        258021,
+        78799
+      ],
+      "table_fill": 0.29,
+      "proofs_fill": 0.01,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 5.0,
+      "nodes": 10600000,
+      "nodes_lower": 10550000,
+      "rate": 2100000,
+      "root": [
+        261804,
+        79463
+      ],
+      "table_fill": 0.36,
+      "proofs_fill": 0.01,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 6.0,
+      "nodes": 12700000,
+      "nodes_lower": 12650000,
+      "rate": 2100000,
+      "root": [
+        318429,
+        99511
+      ],
+      "table_fill": 0.42,
+      "proofs_fill": 0.02,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 7.0,
+      "nodes": 14700000,
+      "nodes_lower": 14650000,
+      "rate": 2100000,
+      "root": [
+        318429,
+        99511
+      ],
+      "table_fill": 0.48,
+      "proofs_fill": 0.02,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 8.0,
+      "nodes": 16800000,
+      "nodes_lower": 16750000,
+      "rate": 2100000,
+      "root": [
+        351289,
+        109168
+      ],
+      "table_fill": 0.54,
+      "proofs_fill": 0.02,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 9.0,
+      "nodes": 18800000,
+      "nodes_lower": 18750000,
+      "rate": 2100000,
+      "root": [
+        373135,
+        113577
+      ],
+      "table_fill": 0.59,
+      "proofs_fill": 0.02,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 10.0,
+      "nodes": 20800000,
+      "nodes_lower": 20750000,
+      "rate": 2100000,
+      "root": [
+        392426,
+        125380
+      ],
+      "table_fill": 0.64,
+      "proofs_fill": 0.03,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 11.0,
+      "nodes": 22800000,
+      "nodes_lower": 22750000,
+      "rate": 2100000,
+      "root": [
+        392426,
+        125380
+      ],
+      "table_fill": 0.68,
+      "proofs_fill": 0.03,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 12.0,
+      "nodes": 24900000,
+      "nodes_lower": 24850000,
+      "rate": 2100000,
+      "root": [
+        392426,
+        125380
+      ],
+      "table_fill": 0.72,
+      "proofs_fill": 0.03,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 13.0,
+      "nodes": 26800000,
+      "nodes_lower": 26750000,
+      "rate": 2100000,
+      "root": [
+        392426,
+        125380
+      ],
+      "table_fill": 0.75,
+      "proofs_fill": 0.04,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 14.0,
+      "nodes": 28700000,
+      "nodes_lower": 28650000,
+      "rate": 2000000,
+      "root": [
+        441136,
+        140504
+      ],
+      "table_fill": 0.78,
+      "proofs_fill": 0.04,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 15.1,
+      "nodes": 30600000,
+      "nodes_lower": 30550000,
+      "rate": 2000000,
+      "root": [
+        463919,
+        149071
+      ],
+      "table_fill": 0.81,
+      "proofs_fill": 0.04,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 16.1,
+      "nodes": 32400000,
+      "nodes_lower": 32350000,
+      "rate": 2000000,
+      "root": [
+        476676,
+        150859
+      ],
+      "table_fill": 0.83,
+      "proofs_fill": 0.04,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 17.1,
+      "nodes": 34100000,
+      "nodes_lower": 34050000,
+      "rate": 2000000,
+      "root": [
+        480690,
+        152173
+      ],
+      "table_fill": 0.85,
+      "proofs_fill": 0.04,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 18.1,
+      "nodes": 35900000,
+      "nodes_lower": 35850000,
+      "rate": 2000000,
+      "root": [
+        480690,
+        152173
+      ],
+      "table_fill": 0.87,
+      "proofs_fill": 0.05,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 19.1,
+      "nodes": 37500000,
+      "nodes_lower": 37450000,
+      "rate": 2000000,
+      "root": [
+        488610,
+        153252
+      ],
+      "table_fill": 0.88,
+      "proofs_fill": 0.05,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 20.1,
+      "nodes": 39200000,
+      "nodes_lower": 39150000,
+      "rate": 2000000,
+      "root": [
+        488610,
+        153252
+      ],
+      "table_fill": 0.9,
+      "proofs_fill": 0.05,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 21.1,
+      "nodes": 40900000,
+      "nodes_lower": 40850000,
+      "rate": 1900000,
+      "root": [
+        531300,
+        171992
+      ],
+      "table_fill": 0.91,
+      "proofs_fill": 0.05,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 22.1,
+      "nodes": 42500000,
+      "nodes_lower": 42450000,
+      "rate": 1900000,
+      "root": [
+        532408,
+        172000
+      ],
+      "table_fill": 0.92,
+      "proofs_fill": 0.06,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 23.1,
+      "nodes": 44000000,
+      "nodes_lower": 43950000,
+      "rate": 1900000,
+      "root": [
+        532408,
+        172000
+      ],
+      "table_fill": 0.93,
+      "proofs_fill": 0.06,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 24.1,
+      "nodes": 45500000,
+      "nodes_lower": 45450000,
+      "rate": 1900000,
+      "root": [
+        539314,
+        172364
+      ],
+      "table_fill": 0.93,
+      "proofs_fill": 0.06,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 25.1,
+      "nodes": 47100000,
+      "nodes_lower": 47050000,
+      "rate": 1900000,
+      "root": [
+        539314,
+        172364
+      ],
+      "table_fill": 0.94,
+      "proofs_fill": 0.06,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 26.1,
+      "nodes": 48600000,
+      "nodes_lower": 48550000,
+      "rate": 1900000,
+      "root": [
+        539314,
+        172364
+      ],
+      "table_fill": 0.95,
+      "proofs_fill": 0.06,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 27.1,
+      "nodes": 50100000,
+      "nodes_lower": 50050000,
+      "rate": 1800000,
+      "root": [
+        539314,
+        172364
+      ],
+      "table_fill": 0.95,
+      "proofs_fill": 0.06,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 28.1,
+      "nodes": 51600000,
+      "nodes_lower": 51550000,
+      "rate": 1800000,
+      "root": [
+        563072,
+        182528
+      ],
+      "table_fill": 0.96,
+      "proofs_fill": 0.07,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 29.1,
+      "nodes": 53100000,
+      "nodes_lower": 53050000,
+      "rate": 1800000,
+      "root": [
+        570302,
+        184738
+      ],
+      "table_fill": 0.96,
+      "proofs_fill": 0.07,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 30.1,
+      "nodes": 54600000,
+      "nodes_lower": 54550000,
+      "rate": 1800000,
+      "root": [
+        570302,
+        184738
+      ],
+      "table_fill": 0.97,
+      "proofs_fill": 0.07,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 31.1,
+      "nodes": 56000000,
+      "nodes_lower": 55950000,
+      "rate": 1800000,
+      "root": [
+        570302,
+        184738
+      ],
+      "table_fill": 0.97,
+      "proofs_fill": 0.07,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 32.1,
+      "nodes": 57400000,
+      "nodes_lower": 57350000,
+      "rate": 1800000,
+      "root": [
+        586057,
+        190522
+      ],
+      "table_fill": 0.97,
+      "proofs_fill": 0.07,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 33.1,
+      "nodes": 58800000,
+      "nodes_lower": 58750000,
+      "rate": 1800000,
+      "root": [
+        591266,
+        191238
+      ],
+      "table_fill": 0.97,
+      "proofs_fill": 0.08,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 34.1,
+      "nodes": 60100000,
+      "nodes_lower": 60050000,
+      "rate": 1800000,
+      "root": [
+        591266,
+        191238
+      ],
+      "table_fill": 0.98,
+      "proofs_fill": 0.08,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 35.1,
+      "nodes": 61500000,
+      "nodes_lower": 61450000,
+      "rate": 1800000,
+      "root": [
+        591266,
+        191238
+      ],
+      "table_fill": 0.98,
+      "proofs_fill": 0.08,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 36.1,
+      "nodes": 62900000,
+      "nodes_lower": 62850000,
+      "rate": 1700000,
+      "root": [
+        591266,
+        191238
+      ],
+      "table_fill": 0.98,
+      "proofs_fill": 0.08,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 37.1,
+      "nodes": 64300000,
+      "nodes_lower": 64250000,
+      "rate": 1700000,
+      "root": [
+        591266,
+        191238
+      ],
+      "table_fill": 0.98,
+      "proofs_fill": 0.08,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 38.1,
+      "nodes": 65600000,
+      "nodes_lower": 65550000,
+      "rate": 1700000,
+      "root": [
+        591266,
+        191238
+      ],
+      "table_fill": 0.98,
+      "proofs_fill": 0.08,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 39.1,
+      "nodes": 66900000,
+      "nodes_lower": 66850000,
+      "rate": 1700000,
+      "root": [
+        591266,
+        191238
+      ],
+      "table_fill": 0.99,
+      "proofs_fill": 0.09,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 40.1,
+      "nodes": 68100000,
+      "nodes_lower": 68050000,
+      "rate": 1700000,
+      "root": [
+        591266,
+        191238
+      ],
+      "table_fill": 0.99,
+      "proofs_fill": 0.09,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 41.1,
+      "nodes": 69400000,
+      "nodes_lower": 69350000,
+      "rate": 1700000,
+      "root": [
+        591266,
+        191238
+      ],
+      "table_fill": 0.99,
+      "proofs_fill": 0.09,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 42.1,
+      "nodes": 70700000,
+      "nodes_lower": 70650000,
+      "rate": 1700000,
+      "root": [
+        591266,
+        191238
+      ],
+      "table_fill": 0.99,
+      "proofs_fill": 0.09,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 43.1,
+      "nodes": 71900000,
+      "nodes_lower": 71850000,
+      "rate": 1700000,
+      "root": [
+        681466,
+        218733
+      ],
+      "table_fill": 0.99,
+      "proofs_fill": 0.09,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 44.1,
+      "nodes": 73100000,
+      "nodes_lower": 73050000,
+      "rate": 1700000,
+      "root": [
+        681466,
+        218733
+      ],
+      "table_fill": 0.99,
+      "proofs_fill": 0.09,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 45.1,
+      "nodes": 74400000,
+      "nodes_lower": 74350000,
+      "rate": 1600000,
+      "root": [
+        681466,
+        218733
+      ],
+      "table_fill": 0.99,
+      "proofs_fill": 0.09,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 46.1,
+      "nodes": 75600000,
+      "nodes_lower": 75550000,
+      "rate": 1600000,
+      "root": [
+        681466,
+        218733
+      ],
+      "table_fill": 0.99,
+      "proofs_fill": 0.09,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 47.1,
+      "nodes": 76800000,
+      "nodes_lower": 76750000,
+      "rate": 1600000,
+      "root": [
+        697071,
+        220892
+      ],
+      "table_fill": 0.99,
+      "proofs_fill": 0.1,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 48.1,
+      "nodes": 78000000,
+      "nodes_lower": 77950000,
+      "rate": 1600000,
+      "root": [
+        697071,
+        220892
+      ],
+      "table_fill": 0.99,
+      "proofs_fill": 0.1,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 49.1,
+      "nodes": 79200000,
+      "nodes_lower": 79150000,
+      "rate": 1600000,
+      "root": [
+        697071,
+        220892
+      ],
+      "table_fill": 0.99,
+      "proofs_fill": 0.1,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 50.1,
+      "nodes": 80400000,
+      "nodes_lower": 80350000,
+      "rate": 1600000,
+      "root": [
+        697071,
+        220892
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.1,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 51.1,
+      "nodes": 81600000,
+      "nodes_lower": 81550000,
+      "rate": 1600000,
+      "root": [
+        697071,
+        220892
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.1,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 52.1,
+      "nodes": 82700000,
+      "nodes_lower": 82650000,
+      "rate": 1600000,
+      "root": [
+        697071,
+        220892
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.1,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 53.2,
+      "nodes": 83900000,
+      "nodes_lower": 83850000,
+      "rate": 1600000,
+      "root": [
+        697071,
+        220892
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.1,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 54.2,
+      "nodes": 85100000,
+      "nodes_lower": 85050000,
+      "rate": 1600000,
+      "root": [
+        697071,
+        220892
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.11,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 55.2,
+      "nodes": 86200000,
+      "nodes_lower": 86150000,
+      "rate": 1600000,
+      "root": [
+        697071,
+        220892
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.11,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 56.2,
+      "nodes": 87300000,
+      "nodes_lower": 87250000,
+      "rate": 1600000,
+      "root": [
+        697071,
+        220892
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.11,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 57.2,
+      "nodes": 88400000,
+      "nodes_lower": 88350000,
+      "rate": 1500000,
+      "root": [
+        697071,
+        220892
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.11,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 58.2,
+      "nodes": 89600000,
+      "nodes_lower": 89550000,
+      "rate": 1500000,
+      "root": [
+        697071,
+        220892
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.11,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 59.2,
+      "nodes": 90700000,
+      "nodes_lower": 90650000,
+      "rate": 1500000,
+      "root": [
+        697071,
+        220892
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.11,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 60.2,
+      "nodes": 91900000,
+      "nodes_lower": 91850000,
+      "rate": 1500000,
+      "root": [
+        697071,
+        220892
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.11,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 61.2,
+      "nodes": 93000000,
+      "nodes_lower": 92950000,
+      "rate": 1500000,
+      "root": [
+        697071,
+        220892
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.12,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 62.2,
+      "nodes": 94200000,
+      "nodes_lower": 94150000,
+      "rate": 1500000,
+      "root": [
+        697071,
+        220892
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.12,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 63.2,
+      "nodes": 95400000,
+      "nodes_lower": 95350000,
+      "rate": 1500000,
+      "root": [
+        697071,
+        220892
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.12,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 64.2,
+      "nodes": 96500000,
+      "nodes_lower": 96450000,
+      "rate": 1500000,
+      "root": [
+        697071,
+        220892
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.12,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 65.2,
+      "nodes": 97700000,
+      "nodes_lower": 97650000,
+      "rate": 1500000,
+      "root": [
+        697071,
+        220892
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.12,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 66.2,
+      "nodes": 98900000,
+      "nodes_lower": 98850000,
+      "rate": 1500000,
+      "root": [
+        750749,
+        208705
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.12,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 67.2,
+      "nodes": 100000000,
+      "nodes_lower": 99950000,
+      "rate": 1500000,
+      "root": [
+        750749,
+        208705
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.12,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 68.2,
+      "nodes": 101100000,
+      "nodes_lower": 101050000,
+      "rate": 1500000,
+      "root": [
+        750749,
+        208705
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.12,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 69.2,
+      "nodes": 102200000,
+      "nodes_lower": 102150000,
+      "rate": 1500000,
+      "root": [
+        750749,
+        208705
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.13,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 70.2,
+      "nodes": 103300000,
+      "nodes_lower": 103250000,
+      "rate": 1500000,
+      "root": [
+        750749,
+        208705
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.13,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 71.2,
+      "nodes": 104500000,
+      "nodes_lower": 104450000,
+      "rate": 1500000,
+      "root": [
+        750749,
+        208705
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.13,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 72.2,
+      "nodes": 105600000,
+      "nodes_lower": 105550000,
+      "rate": 1500000,
+      "root": [
+        750749,
+        208705
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.13,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 73.3,
+      "nodes": 106700000,
+      "nodes_lower": 106650000,
+      "rate": 1500000,
+      "root": [
+        803300,
+        217994
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.13,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 74.3,
+      "nodes": 107900000,
+      "nodes_lower": 107850000,
+      "rate": 1500000,
+      "root": [
+        803300,
+        217994
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.13,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 75.3,
+      "nodes": 109000000,
+      "nodes_lower": 108950000,
+      "rate": 1400000,
+      "root": [
+        803300,
+        217994
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.13,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 76.3,
+      "nodes": 110100000,
+      "nodes_lower": 110050000,
+      "rate": 1400000,
+      "root": [
+        803300,
+        217994
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.13,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 77.3,
+      "nodes": 111200000,
+      "nodes_lower": 111150000,
+      "rate": 1400000,
+      "root": [
+        803300,
+        217994
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.14,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 78.3,
+      "nodes": 112400000,
+      "nodes_lower": 112350000,
+      "rate": 1400000,
+      "root": [
+        803300,
+        217994
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.14,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 79.3,
+      "nodes": 113500000,
+      "nodes_lower": 113450000,
+      "rate": 1400000,
+      "root": [
+        803300,
+        217994
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.14,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 80.3,
+      "nodes": 114600000,
+      "nodes_lower": 114550000,
+      "rate": 1400000,
+      "root": [
+        803300,
+        217994
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.14,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 81.3,
+      "nodes": 115700000,
+      "nodes_lower": 115650000,
+      "rate": 1400000,
+      "root": [
+        803300,
+        217994
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.14,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 82.3,
+      "nodes": 116700000,
+      "nodes_lower": 116650000,
+      "rate": 1400000,
+      "root": [
+        803300,
+        217994
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.14,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 83.3,
+      "nodes": 117900000,
+      "nodes_lower": 117850000,
+      "rate": 1400000,
+      "root": [
+        803300,
+        217994
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.14,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 84.3,
+      "nodes": 119000000,
+      "nodes_lower": 118950000,
+      "rate": 1400000,
+      "root": [
+        803300,
+        217994
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.14,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 85.4,
+      "nodes": 120100000,
+      "nodes_lower": 120050000,
+      "rate": 1400000,
+      "root": [
+        803300,
+        217994
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.15,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 86.4,
+      "nodes": 121100000,
+      "nodes_lower": 121050000,
+      "rate": 1400000,
+      "root": [
+        803300,
+        217994
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.15,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 87.4,
+      "nodes": 122200000,
+      "nodes_lower": 122150000,
+      "rate": 1400000,
+      "root": [
+        803300,
+        217994
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.15,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 88.4,
+      "nodes": 123300000,
+      "nodes_lower": 123250000,
+      "rate": 1400000,
+      "root": [
+        803300,
+        217994
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.15,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 89.4,
+      "nodes": 124300000,
+      "nodes_lower": 124250000,
+      "rate": 1400000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.15,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 90.4,
+      "nodes": 125400000,
+      "nodes_lower": 125350000,
+      "rate": 1400000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.15,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 91.4,
+      "nodes": 126400000,
+      "nodes_lower": 126350000,
+      "rate": 1400000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.15,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 92.4,
+      "nodes": 127500000,
+      "nodes_lower": 127450000,
+      "rate": 1400000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.16,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 93.4,
+      "nodes": 128600000,
+      "nodes_lower": 128550000,
+      "rate": 1400000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.16,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 94.4,
+      "nodes": 129600000,
+      "nodes_lower": 129550000,
+      "rate": 1400000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.16,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 95.4,
+      "nodes": 130700000,
+      "nodes_lower": 130650000,
+      "rate": 1400000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.16,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 96.4,
+      "nodes": 131700000,
+      "nodes_lower": 131650000,
+      "rate": 1400000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.16,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 97.4,
+      "nodes": 132800000,
+      "nodes_lower": 132750000,
+      "rate": 1400000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.16,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 98.4,
+      "nodes": 133800000,
+      "nodes_lower": 133750000,
+      "rate": 1400000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.16,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 99.4,
+      "nodes": 134800000,
+      "nodes_lower": 134750000,
+      "rate": 1400000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.16,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 100.4,
+      "nodes": 135700000,
+      "nodes_lower": 135650000,
+      "rate": 1400000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.16,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 101.4,
+      "nodes": 136600000,
+      "nodes_lower": 136550000,
+      "rate": 1300000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.17,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 102.4,
+      "nodes": 137600000,
+      "nodes_lower": 137550000,
+      "rate": 1300000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.17,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 103.5,
+      "nodes": 138400000,
+      "nodes_lower": 138350000,
+      "rate": 1300000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.17,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 104.5,
+      "nodes": 139400000,
+      "nodes_lower": 139350000,
+      "rate": 1300000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.17,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 105.5,
+      "nodes": 140400000,
+      "nodes_lower": 140350000,
+      "rate": 1300000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.17,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 106.5,
+      "nodes": 141400000,
+      "nodes_lower": 141350000,
+      "rate": 1300000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.17,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 107.5,
+      "nodes": 142500000,
+      "nodes_lower": 142450000,
+      "rate": 1300000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.17,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 108.5,
+      "nodes": 143500000,
+      "nodes_lower": 143450000,
+      "rate": 1300000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.17,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 109.5,
+      "nodes": 144500000,
+      "nodes_lower": 144450000,
+      "rate": 1300000,
+      "root": [
+        838611,
+        255087
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.17,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 110.5,
+      "nodes": 145600000,
+      "nodes_lower": 145550000,
+      "rate": 1300000,
+      "root": [
+        883387,
+        289843
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.18,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 111.5,
+      "nodes": 146600000,
+      "nodes_lower": 146550000,
+      "rate": 1300000,
+      "root": [
+        883387,
+        289843
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.18,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 112.5,
+      "nodes": 147600000,
+      "nodes_lower": 147550000,
+      "rate": 1300000,
+      "root": [
+        883387,
+        289843
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.18,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 113.5,
+      "nodes": 148600000,
+      "nodes_lower": 148550000,
+      "rate": 1300000,
+      "root": [
+        883387,
+        289843
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.18,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 114.5,
+      "nodes": 149700000,
+      "nodes_lower": 149650000,
+      "rate": 1300000,
+      "root": [
+        883387,
+        289843
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.18,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 115.5,
+      "nodes": 150700000,
+      "nodes_lower": 150650000,
+      "rate": 1300000,
+      "root": [
+        925296,
+        295098
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.18,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 116.5,
+      "nodes": 151800000,
+      "nodes_lower": 151750000,
+      "rate": 1300000,
+      "root": [
+        925296,
+        295098
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.18,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 117.5,
+      "nodes": 152800000,
+      "nodes_lower": 152750000,
+      "rate": 1300000,
+      "root": [
+        925296,
+        295098
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.18,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 118.5,
+      "nodes": 153900000,
+      "nodes_lower": 153850000,
+      "rate": 1300000,
+      "root": [
+        925296,
+        295098
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.18,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 119.5,
+      "nodes": 155000000,
+      "nodes_lower": 154950000,
+      "rate": 1300000,
+      "root": [
+        925296,
+        295098
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.18,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 120.5,
+      "nodes": 156000000,
+      "nodes_lower": 155950000,
+      "rate": 1300000,
+      "root": [
+        940775,
+        296712
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.19,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 121.6,
+      "nodes": 157000000,
+      "nodes_lower": 156950000,
+      "rate": 1300000,
+      "root": [
+        940775,
+        296712
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.19,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 122.6,
+      "nodes": 158100000,
+      "nodes_lower": 158050000,
+      "rate": 1300000,
+      "root": [
+        940775,
+        296712
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.19,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 123.6,
+      "nodes": 159100000,
+      "nodes_lower": 159050000,
+      "rate": 1300000,
+      "root": [
+        945031,
+        289918
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.19,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 124.6,
+      "nodes": 160100000,
+      "nodes_lower": 160050000,
+      "rate": 1300000,
+      "root": [
+        945031,
+        289918
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.19,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 125.6,
+      "nodes": 161200000,
+      "nodes_lower": 161150000,
+      "rate": 1300000,
+      "root": [
+        945031,
+        289918
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.19,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 126.6,
+      "nodes": 162200000,
+      "nodes_lower": 162150000,
+      "rate": 1300000,
+      "root": [
+        945031,
+        289918
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.19,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 127.6,
+      "nodes": 163200000,
+      "nodes_lower": 163150000,
+      "rate": 1300000,
+      "root": [
+        945031,
+        289918
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.19,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 128.6,
+      "nodes": 164200000,
+      "nodes_lower": 164150000,
+      "rate": 1300000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.2,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 129.6,
+      "nodes": 165200000,
+      "nodes_lower": 165150000,
+      "rate": 1300000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.2,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 130.6,
+      "nodes": 166200000,
+      "nodes_lower": 166150000,
+      "rate": 1300000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.2,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 131.6,
+      "nodes": 167300000,
+      "nodes_lower": 167250000,
+      "rate": 1300000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.2,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 132.6,
+      "nodes": 168300000,
+      "nodes_lower": 168250000,
+      "rate": 1300000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.2,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 133.6,
+      "nodes": 169200000,
+      "nodes_lower": 169150000,
+      "rate": 1300000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.2,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 134.6,
+      "nodes": 170200000,
+      "nodes_lower": 170150000,
+      "rate": 1300000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.2,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 135.6,
+      "nodes": 171200000,
+      "nodes_lower": 171150000,
+      "rate": 1300000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.2,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 136.6,
+      "nodes": 172200000,
+      "nodes_lower": 172150000,
+      "rate": 1300000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.2,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 137.6,
+      "nodes": 173300000,
+      "nodes_lower": 173250000,
+      "rate": 1300000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.21,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 138.6,
+      "nodes": 174300000,
+      "nodes_lower": 174250000,
+      "rate": 1300000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.21,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 139.6,
+      "nodes": 175300000,
+      "nodes_lower": 175250000,
+      "rate": 1300000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.21,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 140.6,
+      "nodes": 176200000,
+      "nodes_lower": 176150000,
+      "rate": 1300000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.21,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 141.6,
+      "nodes": 177200000,
+      "nodes_lower": 177150000,
+      "rate": 1300000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.21,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 142.6,
+      "nodes": 178200000,
+      "nodes_lower": 178150000,
+      "rate": 1200000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.21,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 143.6,
+      "nodes": 179200000,
+      "nodes_lower": 179150000,
+      "rate": 1200000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.21,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 144.6,
+      "nodes": 180200000,
+      "nodes_lower": 180150000,
+      "rate": 1200000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.21,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 145.6,
+      "nodes": 181200000,
+      "nodes_lower": 181150000,
+      "rate": 1200000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.22,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 146.7,
+      "nodes": 182300000,
+      "nodes_lower": 182250000,
+      "rate": 1200000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.22,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 147.7,
+      "nodes": 183300000,
+      "nodes_lower": 183250000,
+      "rate": 1200000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.22,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 148.7,
+      "nodes": 184300000,
+      "nodes_lower": 184250000,
+      "rate": 1200000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.22,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 149.7,
+      "nodes": 185300000,
+      "nodes_lower": 185250000,
+      "rate": 1200000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.22,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 150.7,
+      "nodes": 186300000,
+      "nodes_lower": 186250000,
+      "rate": 1200000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.22,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 151.7,
+      "nodes": 187300000,
+      "nodes_lower": 187250000,
+      "rate": 1200000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.22,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 152.7,
+      "nodes": 188400000,
+      "nodes_lower": 188350000,
+      "rate": 1200000,
+      "root": [
+        959979,
+        295139
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.22,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 153.7,
+      "nodes": 189400000,
+      "nodes_lower": 189350000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.22,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 154.7,
+      "nodes": 190400000,
+      "nodes_lower": 190350000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.23,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 155.7,
+      "nodes": 191400000,
+      "nodes_lower": 191350000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.23,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 156.7,
+      "nodes": 192400000,
+      "nodes_lower": 192350000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.23,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 157.7,
+      "nodes": 193300000,
+      "nodes_lower": 193250000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.23,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 158.7,
+      "nodes": 194300000,
+      "nodes_lower": 194250000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.23,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 159.7,
+      "nodes": 195200000,
+      "nodes_lower": 195150000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.23,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 160.7,
+      "nodes": 196200000,
+      "nodes_lower": 196150000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.23,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 161.7,
+      "nodes": 197200000,
+      "nodes_lower": 197150000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.23,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 162.7,
+      "nodes": 198200000,
+      "nodes_lower": 198150000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.23,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 163.7,
+      "nodes": 199200000,
+      "nodes_lower": 199150000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.23,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 164.7,
+      "nodes": 200100000,
+      "nodes_lower": 200050000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.24,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 165.7,
+      "nodes": 201100000,
+      "nodes_lower": 201050000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.24,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 166.7,
+      "nodes": 202100000,
+      "nodes_lower": 202050000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.24,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 167.7,
+      "nodes": 203100000,
+      "nodes_lower": 203050000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.24,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 168.7,
+      "nodes": 204100000,
+      "nodes_lower": 204050000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.24,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 169.7,
+      "nodes": 205100000,
+      "nodes_lower": 205050000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.24,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 170.8,
+      "nodes": 206000000,
+      "nodes_lower": 205950000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.24,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 171.8,
+      "nodes": 207000000,
+      "nodes_lower": 206950000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.24,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 172.8,
+      "nodes": 208000000,
+      "nodes_lower": 207950000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.24,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 173.8,
+      "nodes": 208900000,
+      "nodes_lower": 208850000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.24,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 174.8,
+      "nodes": 209900000,
+      "nodes_lower": 209850000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.25,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 175.8,
+      "nodes": 210900000,
+      "nodes_lower": 210850000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.25,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 176.8,
+      "nodes": 211900000,
+      "nodes_lower": 211850000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.25,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 177.8,
+      "nodes": 212800000,
+      "nodes_lower": 212750000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.25,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 178.8,
+      "nodes": 213800000,
+      "nodes_lower": 213750000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.25,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 179.8,
+      "nodes": 214700000,
+      "nodes_lower": 214650000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.25,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 180.8,
+      "nodes": 215600000,
+      "nodes_lower": 215550000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.25,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 181.8,
+      "nodes": 216600000,
+      "nodes_lower": 216550000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.25,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 182.8,
+      "nodes": 217600000,
+      "nodes_lower": 217550000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.25,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 183.8,
+      "nodes": 218500000,
+      "nodes_lower": 218450000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.25,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 184.8,
+      "nodes": 219500000,
+      "nodes_lower": 219450000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.26,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 185.8,
+      "nodes": 220500000,
+      "nodes_lower": 220450000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.26,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 186.8,
+      "nodes": 221400000,
+      "nodes_lower": 221350000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.26,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 187.8,
+      "nodes": 222400000,
+      "nodes_lower": 222350000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.26,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 188.8,
+      "nodes": 223300000,
+      "nodes_lower": 223250000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.26,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 189.8,
+      "nodes": 224200000,
+      "nodes_lower": 224150000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.26,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 190.8,
+      "nodes": 225200000,
+      "nodes_lower": 225150000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.26,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 191.9,
+      "nodes": 226100000,
+      "nodes_lower": 226050000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.26,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 192.9,
+      "nodes": 227100000,
+      "nodes_lower": 227050000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.26,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 193.9,
+      "nodes": 228100000,
+      "nodes_lower": 228050000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.26,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 194.9,
+      "nodes": 229100000,
+      "nodes_lower": 229050000,
+      "rate": 1200000,
+      "root": [
+        1010778,
+        323638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.26,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 195.9,
+      "nodes": 230000000,
+      "nodes_lower": 229950000,
+      "rate": 1200000,
+      "root": [
+        1062247,
+        361967
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.26,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 196.9,
+      "nodes": 231000000,
+      "nodes_lower": 230950000,
+      "rate": 1200000,
+      "root": [
+        1062247,
+        361967
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.27,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 197.9,
+      "nodes": 232000000,
+      "nodes_lower": 231950000,
+      "rate": 1200000,
+      "root": [
+        1062247,
+        361967
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.27,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 198.9,
+      "nodes": 233000000,
+      "nodes_lower": 232950000,
+      "rate": 1200000,
+      "root": [
+        1062247,
+        361967
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.27,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 199.9,
+      "nodes": 234000000,
+      "nodes_lower": 233950000,
+      "rate": 1200000,
+      "root": [
+        1095268,
+        366536
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.27,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 200.9,
+      "nodes": 235000000,
+      "nodes_lower": 234950000,
+      "rate": 1200000,
+      "root": [
+        1095268,
+        366536
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.27,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 201.9,
+      "nodes": 236000000,
+      "nodes_lower": 235950000,
+      "rate": 1200000,
+      "root": [
+        1095268,
+        366536
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.27,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 202.9,
+      "nodes": 237000000,
+      "nodes_lower": 236950000,
+      "rate": 1200000,
+      "root": [
+        1095268,
+        366536
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.27,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 203.9,
+      "nodes": 238000000,
+      "nodes_lower": 237950000,
+      "rate": 1200000,
+      "root": [
+        1095268,
+        366536
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.27,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 204.9,
+      "nodes": 239000000,
+      "nodes_lower": 238950000,
+      "rate": 1200000,
+      "root": [
+        1104744,
+        367738
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.27,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 205.9,
+      "nodes": 240000000,
+      "nodes_lower": 239950000,
+      "rate": 1200000,
+      "root": [
+        1104744,
+        367738
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.28,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 206.9,
+      "nodes": 241000000,
+      "nodes_lower": 240950000,
+      "rate": 1200000,
+      "root": [
+        1104744,
+        367738
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.28,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 207.9,
+      "nodes": 241900000,
+      "nodes_lower": 241850000,
+      "rate": 1200000,
+      "root": [
+        1104744,
+        367738
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.28,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 208.9,
+      "nodes": 242900000,
+      "nodes_lower": 242850000,
+      "rate": 1200000,
+      "root": [
+        1104744,
+        367738
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.28,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 209.9,
+      "nodes": 243900000,
+      "nodes_lower": 243850000,
+      "rate": 1200000,
+      "root": [
+        1104744,
+        367738
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.28,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 211.0,
+      "nodes": 244900000,
+      "nodes_lower": 244850000,
+      "rate": 1200000,
+      "root": [
+        1104744,
+        367738
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.28,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 212.0,
+      "nodes": 245800000,
+      "nodes_lower": 245750000,
+      "rate": 1200000,
+      "root": [
+        1104744,
+        367738
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.28,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 213.0,
+      "nodes": 246800000,
+      "nodes_lower": 246750000,
+      "rate": 1200000,
+      "root": [
+        1104744,
+        367738
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.28,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 214.0,
+      "nodes": 247800000,
+      "nodes_lower": 247750000,
+      "rate": 1200000,
+      "root": [
+        1104744,
+        367738
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.28,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 215.0,
+      "nodes": 248800000,
+      "nodes_lower": 248750000,
+      "rate": 1200000,
+      "root": [
+        1104744,
+        367738
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.29,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 216.0,
+      "nodes": 249700000,
+      "nodes_lower": 249650000,
+      "rate": 1200000,
+      "root": [
+        1104744,
+        367738
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.29,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 217.0,
+      "nodes": 250700000,
+      "nodes_lower": 250650000,
+      "rate": 1200000,
+      "root": [
+        1104744,
+        367738
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.29,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 218.0,
+      "nodes": 251700000,
+      "nodes_lower": 251650000,
+      "rate": 1200000,
+      "root": [
+        1104744,
+        367738
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.29,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 219.0,
+      "nodes": 252600000,
+      "nodes_lower": 252550000,
+      "rate": 1200000,
+      "root": [
+        1104744,
+        367738
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.29,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 220.0,
+      "nodes": 253600000,
+      "nodes_lower": 253550000,
+      "rate": 1200000,
+      "root": [
+        1104744,
+        367738
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.29,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 221.0,
+      "nodes": 254600000,
+      "nodes_lower": 254550000,
+      "rate": 1200000,
+      "root": [
+        1129161,
+        373101
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.29,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 222.0,
+      "nodes": 255600000,
+      "nodes_lower": 255550000,
+      "rate": 1200000,
+      "root": [
+        1148724,
+        381697
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.29,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 223.0,
+      "nodes": 256600000,
+      "nodes_lower": 256550000,
+      "rate": 1200000,
+      "root": [
+        1148724,
+        381697
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.29,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 224.0,
+      "nodes": 257600000,
+      "nodes_lower": 257550000,
+      "rate": 1100000,
+      "root": [
+        1148724,
+        381697
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.3,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 225.0,
+      "nodes": 258500000,
+      "nodes_lower": 258450000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.3,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 226.0,
+      "nodes": 259500000,
+      "nodes_lower": 259450000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.3,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 227.0,
+      "nodes": 260400000,
+      "nodes_lower": 260350000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.3,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 228.0,
+      "nodes": 261400000,
+      "nodes_lower": 261350000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.3,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 229.0,
+      "nodes": 262300000,
+      "nodes_lower": 262250000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.3,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 230.0,
+      "nodes": 263300000,
+      "nodes_lower": 263250000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.3,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 231.0,
+      "nodes": 264200000,
+      "nodes_lower": 264150000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.3,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 232.0,
+      "nodes": 265100000,
+      "nodes_lower": 265050000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.3,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 233.0,
+      "nodes": 266000000,
+      "nodes_lower": 265950000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.3,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 234.1,
+      "nodes": 267000000,
+      "nodes_lower": 266950000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.3,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 235.1,
+      "nodes": 268000000,
+      "nodes_lower": 267950000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.3,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 236.1,
+      "nodes": 268900000,
+      "nodes_lower": 268850000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.31,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 237.1,
+      "nodes": 269800000,
+      "nodes_lower": 269750000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.31,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 238.1,
+      "nodes": 270800000,
+      "nodes_lower": 270750000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.31,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 239.1,
+      "nodes": 271700000,
+      "nodes_lower": 271650000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.31,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 240.1,
+      "nodes": 272700000,
+      "nodes_lower": 272650000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.31,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 241.1,
+      "nodes": 273700000,
+      "nodes_lower": 273650000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.31,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 242.1,
+      "nodes": 274600000,
+      "nodes_lower": 274550000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.31,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 243.1,
+      "nodes": 275600000,
+      "nodes_lower": 275550000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.31,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 244.1,
+      "nodes": 276500000,
+      "nodes_lower": 276450000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.31,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 245.1,
+      "nodes": 277500000,
+      "nodes_lower": 277450000,
+      "rate": 1100000,
+      "root": [
+        1165702,
+        382456
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.31,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 246.1,
+      "nodes": 278500000,
+      "nodes_lower": 278450000,
+      "rate": 1100000,
+      "root": [
+        1183411,
+        392814
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.32,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 247.1,
+      "nodes": 279400000,
+      "nodes_lower": 279350000,
+      "rate": 1100000,
+      "root": [
+        1183411,
+        392814
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.32,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 248.1,
+      "nodes": 280400000,
+      "nodes_lower": 280350000,
+      "rate": 1100000,
+      "root": [
+        1183411,
+        392814
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.32,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 249.1,
+      "nodes": 281300000,
+      "nodes_lower": 281250000,
+      "rate": 1100000,
+      "root": [
+        1183411,
+        392814
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.32,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 250.1,
+      "nodes": 282300000,
+      "nodes_lower": 282250000,
+      "rate": 1100000,
+      "root": [
+        1183411,
+        392814
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.32,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 251.1,
+      "nodes": 283200000,
+      "nodes_lower": 283150000,
+      "rate": 1100000,
+      "root": [
+        1183411,
+        392814
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.32,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 252.1,
+      "nodes": 284200000,
+      "nodes_lower": 284150000,
+      "rate": 1100000,
+      "root": [
+        1183411,
+        392814
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.32,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 253.1,
+      "nodes": 285100000,
+      "nodes_lower": 285050000,
+      "rate": 1100000,
+      "root": [
+        1183411,
+        392814
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.32,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 254.1,
+      "nodes": 286000000,
+      "nodes_lower": 285950000,
+      "rate": 1100000,
+      "root": [
+        1183411,
+        392814
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.32,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 255.2,
+      "nodes": 286900000,
+      "nodes_lower": 286850000,
+      "rate": 1100000,
+      "root": [
+        1183411,
+        392814
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.32,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 256.2,
+      "nodes": 287900000,
+      "nodes_lower": 287850000,
+      "rate": 1100000,
+      "root": [
+        1183411,
+        392814
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.32,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 257.2,
+      "nodes": 288800000,
+      "nodes_lower": 288750000,
+      "rate": 1100000,
+      "root": [
+        1183411,
+        392814
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.33,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 258.2,
+      "nodes": 289800000,
+      "nodes_lower": 289750000,
+      "rate": 1100000,
+      "root": [
+        1183411,
+        392814
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.33,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 259.2,
+      "nodes": 290700000,
+      "nodes_lower": 290650000,
+      "rate": 1100000,
+      "root": [
+        1183411,
+        392814
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.33,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 260.2,
+      "nodes": 291700000,
+      "nodes_lower": 291650000,
+      "rate": 1100000,
+      "root": [
+        1183411,
+        392814
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.33,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 261.2,
+      "nodes": 292600000,
+      "nodes_lower": 292550000,
+      "rate": 1100000,
+      "root": [
+        1183411,
+        392814
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.33,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 262.2,
+      "nodes": 293500000,
+      "nodes_lower": 293450000,
+      "rate": 1100000,
+      "root": [
+        1183411,
+        392814
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.33,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 263.2,
+      "nodes": 294500000,
+      "nodes_lower": 294450000,
+      "rate": 1100000,
+      "root": [
+        1214169,
+        401638
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.33,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 264.2,
+      "nodes": 295500000,
+      "nodes_lower": 295450000,
+      "rate": 1100000,
+      "root": [
+        1215388,
+        401764
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.33,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 265.2,
+      "nodes": 296500000,
+      "nodes_lower": 296450000,
+      "rate": 1100000,
+      "root": [
+        1218459,
+        401990
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.33,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 266.2,
+      "nodes": 297400000,
+      "nodes_lower": 297350000,
+      "rate": 1100000,
+      "root": [
+        1218459,
+        401990
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.33,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 267.2,
+      "nodes": 298400000,
+      "nodes_lower": 298350000,
+      "rate": 1100000,
+      "root": [
+        1223241,
+        401777
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.34,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 268.3,
+      "nodes": 299300000,
+      "nodes_lower": 299250000,
+      "rate": 1100000,
+      "root": [
+        1223241,
+        401777
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.34,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 269.3,
+      "nodes": 300300000,
+      "nodes_lower": 300250000,
+      "rate": 1100000,
+      "root": [
+        1223241,
+        401777
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.34,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 270.3,
+      "nodes": 301200000,
+      "nodes_lower": 301150000,
+      "rate": 1100000,
+      "root": [
+        1223241,
+        401777
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.34,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 271.3,
+      "nodes": 302100000,
+      "nodes_lower": 302050000,
+      "rate": 1100000,
+      "root": [
+        1223241,
+        401777
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.34,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 272.3,
+      "nodes": 303100000,
+      "nodes_lower": 303050000,
+      "rate": 1100000,
+      "root": [
+        1223241,
+        401777
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.34,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 273.3,
+      "nodes": 304000000,
+      "nodes_lower": 303950000,
+      "rate": 1100000,
+      "root": [
+        1223241,
+        401777
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.34,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 274.3,
+      "nodes": 305000000,
+      "nodes_lower": 304950000,
+      "rate": 1100000,
+      "root": [
+        1223241,
+        401777
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.34,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 275.3,
+      "nodes": 305900000,
+      "nodes_lower": 305850000,
+      "rate": 1100000,
+      "root": [
+        1223241,
+        401777
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.34,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 276.3,
+      "nodes": 306800000,
+      "nodes_lower": 306750000,
+      "rate": 1100000,
+      "root": [
+        1223241,
+        401777
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.34,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 277.3,
+      "nodes": 307700000,
+      "nodes_lower": 307650000,
+      "rate": 1100000,
+      "root": [
+        1223241,
+        401777
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.35,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 278.3,
+      "nodes": 308600000,
+      "nodes_lower": 308550000,
+      "rate": 1100000,
+      "root": [
+        1235943,
+        403889
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.35,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 279.3,
+      "nodes": 309500000,
+      "nodes_lower": 309450000,
+      "rate": 1100000,
+      "root": [
+        1235943,
+        403889
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.35,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 280.3,
+      "nodes": 310400000,
+      "nodes_lower": 310350000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.35,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 281.3,
+      "nodes": 311300000,
+      "nodes_lower": 311250000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.35,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 282.4,
+      "nodes": 312200000,
+      "nodes_lower": 312150000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.35,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 283.4,
+      "nodes": 313100000,
+      "nodes_lower": 313050000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.35,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 284.4,
+      "nodes": 314000000,
+      "nodes_lower": 313950000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.35,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 285.4,
+      "nodes": 314900000,
+      "nodes_lower": 314850000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.35,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 286.4,
+      "nodes": 315800000,
+      "nodes_lower": 315750000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.35,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 287.4,
+      "nodes": 316700000,
+      "nodes_lower": 316650000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.36,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 288.4,
+      "nodes": 317600000,
+      "nodes_lower": 317550000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.36,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 289.4,
+      "nodes": 318500000,
+      "nodes_lower": 318450000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.36,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 290.4,
+      "nodes": 319400000,
+      "nodes_lower": 319350000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.36,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 291.4,
+      "nodes": 320300000,
+      "nodes_lower": 320250000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.36,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 292.4,
+      "nodes": 321200000,
+      "nodes_lower": 321150000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.36,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 293.4,
+      "nodes": 322100000,
+      "nodes_lower": 322050000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.36,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 294.4,
+      "nodes": 323000000,
+      "nodes_lower": 322950000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.36,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 295.4,
+      "nodes": 324000000,
+      "nodes_lower": 323950000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.36,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 296.4,
+      "nodes": 324900000,
+      "nodes_lower": 324850000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.36,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 297.4,
+      "nodes": 325900000,
+      "nodes_lower": 325850000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.36,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 298.4,
+      "nodes": 326900000,
+      "nodes_lower": 326850000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.37,
+      "iteration": null,
+      "proofs_full": false
+    },
+    {
+      "elapsed_s": 299.4,
+      "nodes": 327800000,
+      "nodes_lower": 327750000,
+      "rate": 1100000,
+      "root": [
+        1237071,
+        403807
+      ],
+      "table_fill": 1.0,
+      "proofs_fill": 0.37,
+      "iteration": null,
+      "proofs_full": false
+    }
+  ],
+  "final_json": {
+    "child_evals": 5115294216,
+    "config": {
+      "data_digest": false,
+      "db": "/tmp/470m1-plan1-probe/C-cont/probe.proofdb",
+      "evals": null,
+      "grade": false,
+      "guide": "model",
+      "json": true,
+      "log": "info",
+      "memo": null,
+      "memory": 1024,
+      "model": "data/model.json",
+      "network": "data/network.nnue",
+      "proofs": "/tmp/470m1-plan1-probe/C-cont/probe.pvr",
+      "seconds": 300.0,
+      "seed": 0,
+      "threads": 8
+    },
+    "db": {
+      "compacted": false,
+      "entries_added": 24605104,
+      "entries_loaded": 0,
+      "entries_used": 0,
+      "hits": 0,
+      "ignored_tail_bytes": 0,
+      "inner_hits": 0,
+      "inner_lookups": 0,
+      "lookups": 1,
+      "path": "/tmp/470m1-plan1-probe/C-cont/probe.proofdb",
+      "root_hits": 0,
+      "root_lookups": 1
+    },
+    "expansions": 257681833,
+    "found": false,
+    "grade": false,
+    "guide": "model",
+    "mate": null,
+    "memo_hits": 0,
+    "memo_lookups": 0,
+    "memo_mb": 0,
+    "ms": 300005,
+    "nodes": 328314213,
+    "root": [
+      1242841,
+      428390
+    ],
+    "seed": 0
+  },
+  "log_tail": [
+    "302.8s info prove: no win, 328314213 nodes, 5115294216 child evals"
+  ],
+  "samples": 298,
+  "proofs_full_seen": false,
+  "first_proofs_full_s": null,
+  "proofs_full_hit": false,
+  "proofs_full_time_s": null,
+  "db": {
+    "path": "/tmp/470m1-plan1-probe/C-cont/probe.proofdb",
+    "existed": true,
+    "file_bytes": 492174380,
+    "deleted_after_stats": true,
+    "stats": {
+      "exit": 0,
+      "row": {
+        "bytes": 492174380,
+        "config": {
+          "json": true,
+          "log": "info",
+          "path": "/tmp/470m1-plan1-probe/C-cont/probe.proofdb"
+        },
+        "dead_records": 77,
+        "entries": 24605027,
+        "frames": 6024,
+        "health": {
+          "ignored_tail_bytes": 0,
+          "status": "ok"
+        },
+        "length": {
+          "max": 11,
+          "min": 1
+        },
+        "limit": {
+          "any": 0,
+          "max": 99,
+          "min": 89
+        },
+        "live_keys": 24605027,
+        "records": 24605104,
+        "version": 1
+      },
+      "stderr": null
+    },
+    "verify": {
+      "exit": 0,
+      "row": {
+        "bytes": 492174380,
+        "checks": {
+          "checksums": true,
+          "frames": true,
+          "magic": true,
+          "records": true,
+          "version": true
+        },
+        "config": {
+          "json": true,
+          "log": "info",
+          "path": "/tmp/470m1-plan1-probe/C-cont/probe.proofdb"
+        },
+        "entries": 24605027,
+        "frames": 6024,
+        "ignored_tail_bytes": 0,
+        "ok": true,
+        "records": 24605104,
+        "version": 1
+      },
+      "stderr": null
+    }
+  },
+  "proof": null,
+  "proof_copy": null,
+  "errors": []
+}
