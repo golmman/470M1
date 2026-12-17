@@ -359,3 +359,19 @@ Please check if the most recent release of `provari` has a more efficient way to
 ---
 
 Execute proofdb B7 closure: run the three audits, write the closing report, and update status and warm/cold evidence.
+
+---
+
+I see `nf3-d6` as an intermediate towards solving the starting position where we will need checkpoints.
+
+So i think we need:
+* measurement and estimate of the size of this endevour
+* resumable checkpoints
+* interruptable runs
+* statistics and inspection
+
+What's your recommendation?
+
+---
+
+let's name the initiative `nf3_d6` though so we keep it aligned with rust's naming schema.

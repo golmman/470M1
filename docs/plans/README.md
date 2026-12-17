@@ -11,9 +11,9 @@ The fastest Atomic chess win prover, every win checked by two independent
 checkers ([`product.md`](../product.md)).
 
 - **Met 2026-12-09 (`beat-provari`):** faster than provari, both on one
-  thread. `proof-db` closed 2026-12-16 ([report8](proofdb/report8.md)); next:
-  `nf3-d6` (openings). V3 filed `W11`, and plan 6 integrated it as
-  `atomic-movegen` 2.11.1.
+  thread. `proof-db` closed 2026-12-16 ([report8](proofdb/report8.md));
+  `openings` opened 2026-12-17 for `nf3-d6`, then `start`. V3 filed `W11`,
+  and plan 6 integrated it as `atomic-movegen` 2.11.1.
 - **Goal:** twice as fast as provari at its best.
 
 ## Where we are
@@ -55,9 +55,9 @@ upstream only because its absolute child-effect target was missed.
   (9.3 KB) are over the 8 KB budget; recommendation: a documentation
   session that makes decisions an append-only log with an 8 KB index,
   exempts bench footnotes/history with the ledger, and trims gotchas. If you
-  say nothing, they stay carried for that session. Next is the openings
-  initiative (`nf3-d6`); `proofdb` closed 2026-12-16
-  ([report8](proofdb/report8.md)). Question 18 is answered by execution:
+  say nothing, they stay carried for that session. `openings` is open;
+  plan 1 is the scale probe and estimate ([plan1](openings/plan1.md)).
+  Question 18 is answered by execution:
   the profile refresh is booked ([report4](speed/report4.md)); question 17
   (Direction) is answered ([report2](tune/report2.md)); question 16 is in
   [plan2](tune/plan2.md). Questions 6–14 are in `solo`'s plans, reports and
@@ -78,6 +78,7 @@ upstream only because its absolute child-effect target was missed.
 | [`tune`](tune/initiative.md) | one-thread margin, before `proof-db` | closed 2026-12-10: `EF_B` 8, one thread 0.738x; audits and backlog ([report3](tune/report3.md)) |
 | [`speed`](speed/initiative.md) | one-thread margin, goal score | open 2026-12-09: cheaper nodes, same search; plan 1 adopted (one thread 0.887); plan 2 negative, lines re-baselined (0.826, guard 1.10); plan 3 V4 negative; plan 4 V7 adopted (one thread 0.755, goal 0.240, guard 0.955); plan 5 V3 closed with `W11` filed; plan 6 adopted `atomic-movegen` 2.11.1 (one thread 0.735, goal 0.235, guard 0.940); plan 7 V5 child-list cache negative at its probe (4 MB hit 49–58%, bar 60%); plan 8 V7 refresh negative (long 0.9512 vs bar 0.95; `pgo/` untouched, no row); next openings (`proofdb` closed) ([report8](speed/report8.md)) |
 | [`proofdb`](proofdb/initiative.md) | `proof-db` milestone, openings | closed 2026-12-16 **met**: durable crash-safe proof database, exports checkable `.pvr`; plans 1–7; cold 20/20 both configs, prefill 3,110,837 live, warm root-hit 20/20 both, held-out 5/5, no factor ([report8](proofdb/report8.md)) |
+| [`openings`](openings/initiative.md) | `nf3-d6`, `start` | opened 2026-12-17: scale probe and estimate first ([plan1](openings/plan1.md)) |
 
 ## Milestone map
 
@@ -85,8 +86,8 @@ upstream only because its absolute child-effect target was missed.
 | --- | --- |
 | `beat-provari` | **met 2026-12-09** by `solo` ([report5](solo/report5.md)): `foundation` -> `guided` (learned guide, default `G11`) -> `solo` (`PD26`), at `N = 1`; best provari via `G12` (`PD16`), no re-pin (`PD17`) |
 | `proof-db` | **met 2026-12-16** by `proofdb` ([report8](proofdb/report8.md)): `speed` plan 1, plan 4 (profile refresh), `tune` probe/T2, `speed` plan 6 (2.11.1), `speed` plan 7 (V5 negative), then `proofdb` plans 1–7 (`PD27`, `PD28`) |
-| `nf3-d6` | `parallel` (shared-table threads, closed 2026-12-08; also the goal score), then an openings initiative on `parallel` + `proofdb` |
-| `start` | continues `nf3-d6` |
+| `nf3-d6` | `parallel` (shared-table threads, closed 2026-12-08; also the goal score), `proofdb` (closed 2026-12-16), then [`openings`](openings/initiative.md) open 2026-12-17 |
+| `start` | continues `nf3-d6` through [`openings`](openings/initiative.md) |
 
 Initiatives after `foundation` are candidates, not commitments; their
 evidence and cheapest decisive experiments are in
