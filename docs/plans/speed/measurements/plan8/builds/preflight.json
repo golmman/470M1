@@ -1,0 +1,23 @@
+{
+  "test_full_rc": 0,
+  "test_full_log": "/tmp/plan8-testfull.log",
+  "release_sha256": "065cf6d2cd0b760e55fd097ad011c12242e9bd073bf87c3418a41f125f9fb042",
+  "expected_digest": "065cf6d2cd0b760e55fd097ad011c12242e9bd073bf87c3418a41f125f9fb042",
+  "release_mismatch_warnings": 49,
+  "differential": {
+    "label": "full",
+    "fen_accepted": 84,
+    "fen_rejected": 11,
+    "positions": 27088,
+    "legal_moves": 540383,
+    "key_mismatches": 0,
+    "ep_child": 87,
+    "ep_threats_verdicts": 0,
+    "ep_threats_difference": 0,
+    "mismatches": 0
+  },
+  "identity": "docs/plans/speed/measurements/plan8/identity/tree-v2-release-cpu4.json",
+  "identity_matched": 48,
+  "identity_total": 48,
+  "date": "2026-12-16T21:45:18Z"
+}

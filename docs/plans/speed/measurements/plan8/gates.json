@@ -1,0 +1,151 @@
+{
+  "gate1": {
+    "test_full_rc": 0,
+    "differential_mismatches": 0,
+    "identity_release": "48/48",
+    "identity_base": "48/48",
+    "identity_cand": "48/48",
+    "proofs_all_accepted": true,
+    "proofs_all_bytes_equal": true,
+    "proofs_all_counters_equal": true,
+    "proofs_cells": 18,
+    "threaded_claims_ok": true,
+    "rebased_claims_ok": true,
+    "pass": true
+  },
+  "gate2": {
+    "long_cells": 12,
+    "short_cells": 4,
+    "long_counters_identical": true,
+    "short_counters_identical": true,
+    "proof_bytes_equal": true,
+    "pass": true
+  },
+  "gate3": {
+    "profile_commit": "495a606080142c2bd8216da5caa4d1d9fd1bf760",
+    "head": "495a606080142c2bd8216da5caa4d1d9fd1bf760",
+    "dirty_field": false,
+    "train_sha256": "c110f8445d3e366005d7ec4483afc29ffe830642705baf73b8ff1160407de952",
+    "train_expected": "c110f8445d3e366005d7ec4483afc29ffe830642705baf73b8ff1160407de952",
+    "runs": 10,
+    "profraw_files": 10,
+    "llvm": "23.1.5",
+    "rustc_llvm": "23.1.5",
+    "fresh_profile_sha256": "805dbb6b4a25df80ad0909b77457e34713d60af76c840ca20ab97f1468f419cb",
+    "old_profile_sha256": "72a4722e76461e316b3a4eeaf1f9756552b0a1bcb33409a40eab479c4fb8bb98",
+    "fresh_differs_from_old": true,
+    "base_warnings": 49,
+    "cand_warnings": 0,
+    "base_profile": "72a4722e76461e316b3a4eeaf1f9756552b0a1bcb33409a40eab479c4fb8bb98",
+    "cand_profile": "805dbb6b4a25df80ad0909b77457e34713d60af76c840ca20ab97f1468f419cb",
+    "note": "The baseline uses the stale committed profile and shows the 49 mismatch warnings recorded in plan 8's probe table; the refreshed candidate build shows 0. The plan's gate wording 'both build.json's show 0' is incompatible with its own baseline design; the refreshed profile is gated at 0.",
+    "pass": true
+  },
+  "gate4": {
+    "host": "2dfe37a03b4b",
+    "cpu_map": {
+      "0": "Icestorm",
+      "1": "Icestorm",
+      "2": "Icestorm",
+      "3": "Icestorm",
+      "4": "Firestorm",
+      "5": "Firestorm",
+      "6": "Firestorm",
+      "7": "Firestorm"
+    },
+    "pins": {
+      "single_thread": "taskset -c 4 (Firestorm; cpu 0-3 are Icestorm here)",
+      "defaults": "--threads 8, taskset -c 0-7"
+    },
+    "aa_long": 1.0004766089267316,
+    "aa_long_abs_error": 0.00047660892673162536,
+    "aa_short": 1.0277704576552,
+    "aa_short_resized": 1.0479313822141338,
+    "aa_short_resized_misses_0.02": true,
+    "pass": true
+  },
+  "gate5": {
+    "long_band": 0.9511932956225755,
+    "long_bar": 0.95,
+    "long_worst_cell": 0.9576256813778197,
+    "long_worst_id": "889610a7f3d7",
+    "short_band": 0.9224978917623827,
+    "short_worst_cell": 1.0662047841349203,
+    "guard_cand_base": 0.9279655766900345,
+    "guard_cand_provari": 0.9319599887743601,
+    "defaults_cand_base": 0.9539,
+    "stalls": {
+      "base": 0,
+      "cand": 0
+    },
+    "long_ok": false,
+    "worst_ok": true,
+    "short_ok": true,
+    "guard_ok": true,
+    "defaults_ok": true,
+    "pass": false
+  },
+  "gate6": {
+    "status": "not run: refresh negative at gate 5, no adoption"
+  },
+  "gate7": {
+    "status": "no row: refresh negative at gate 5",
+    "guard_diagnostic": 0.9279655766900345,
+    "guard_vs_provari_diagnostic": 0.9319599887743601,
+    "profile_stale_long_band": 0.9511932956225755
+  },
+  "rebased_diagnostics": {
+    "goal-strong-old": {
+      "geomean": 0.7904,
+      "coverage": "17/20",
+      "claimed": 17,
+      "unstable": [
+        "1eb80b92f92c",
+        "9a8566095b1f",
+        "e026f93c8241"
+      ],
+      "censored": [],
+      "claims_ok": true
+    },
+    "guard-old": {
+      "geomean": 1.0262,
+      "coverage": "3/3",
+      "claimed": 3,
+      "unstable": [],
+      "censored": [],
+      "claims_ok": true
+    },
+    "best-strong-old": {
+      "geomean": 0.2397,
+      "coverage": "16/24",
+      "claimed": 16,
+      "unstable": [
+        "1eb80b92f92c",
+        "ae8763570b09",
+        "e026f93c8241",
+        "faee216ab7f0"
+      ],
+      "censored": [
+        "3004d09cef79",
+        "9c659792e468",
+        "ca6a718431cc",
+        "d5fc1d4aa522"
+      ],
+      "claims_ok": true
+    }
+  },
+  "host_rebaseline": {
+    "plan6_host": "0aa5dec9aa8f",
+    "this_host": "2dfe37a03b4b",
+    "note": "PD19 host re-read: baseline binary 065cf6d2 on this host, no candidate row"
+  },
+  "pgo_untouched": {
+    "old_sha256": "72a4722e76461e316b3a4eeaf1f9756552b0a1bcb33409a40eab479c4fb8bb98",
+    "now": {
+      "profdata_sha256": "72a4722e76461e316b3a4eeaf1f9756552b0a1bcb33409a40eab479c4fb8bb98",
+      "json_sha256": "4dc66806eaa8225effc287a7d810e2d5e645c0723548e9d1be64086fd09c4fae"
+    }
+  },
+  "all_pass": false,
+  "verdict": "V7 refresh negative (gate 5: long band 0.95119 > 0.95); pgo/ untouched; no row"
+}

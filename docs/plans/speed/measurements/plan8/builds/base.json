@@ -1,0 +1,24 @@
+{
+  "name": "plan8-base",
+  "date": "2026-12-16T21:50:31+00:00",
+  "source": {
+    "rev": "HEAD",
+    "commit": "495a606080142c2bd8216da5caa4d1d9fd1bf760"
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": "-Cprofile-use=/workspace/470M1/pgo/aarch64.profdata",
+  "pgo": {
+    "mode": "use",
+    "path": "/workspace/470M1/pgo/aarch64.profdata",
+    "sha256": "72a4722e76461e316b3a4eeaf1f9756552b0a1bcb33409a40eab479c4fb8bb98"
+  },
+  "pgo_mismatch_warnings": 49,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "065cf6d2cd0b760e55fd097ad011c12242e9bd073bf87c3418a41f125f9fb042",
+  "binary_bytes": 74210712,
+  "build_seconds": 30
+}

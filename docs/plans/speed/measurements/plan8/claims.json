@@ -1,0 +1,29 @@
+{
+  "goal-strong-old": {
+    "reference_claims": 17,
+    "candidate_claims": 17,
+    "all_pass": true
+  },
+  "guard-old": {
+    "reference_claims": 3,
+    "candidate_claims": 3,
+    "all_pass": true
+  },
+  "best-strong-old": {
+    "reference_claims": 16,
+    "candidate_claims": 16,
+    "all_pass": true
+  },
+  "threaded": {
+    "reference_claims": 0,
+    "candidate_claims": 11,
+    "all_pass": true
+  },
+  "proofs": {
+    "cells": 18,
+    "all_accepted": true,
+    "all_bytes_equal": true,
+    "all_counters_equal": true
+  },
+  "all_pass": true
+}

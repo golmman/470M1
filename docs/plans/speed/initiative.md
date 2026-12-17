@@ -2,7 +2,7 @@
 
 **Serves:** the one-thread margin and the goal score, before `proof-db`
 ([`PD28`](../../decisions.md#pd28--speed-first-ε-into-tune)).
-**Opened:** 2026-12-09. **Status:** open; V1 adopted, V2/V4 negative, V5 negative at plan 7 probe, V7 adopted (0.7551/0.9549), V3 integrated by plan 6 (2.11.1; 0.7345/0.9396).
+**Opened:** 2026-12-09. **Status:** open; V1 adopted, V2/V4 negative, V5 negative at plan 7 probe, V7 adopted (0.7551/0.9549), V3 integrated by plan 6 (2.11.1; 0.7345/0.9396), V7 refresh negative at plan 8 (long 0.9512 vs bar 0.95; `pgo/` untouched).
 
 ## Goal
 
@@ -88,3 +88,4 @@ in a `wishlistN.md`, `M7`); x86-specific tuning.
 | 2026-12-13 | report 5 | **V3 closes with one ask**: `W11` in [`../movegen/wishlist4.md`](../movegen/wishlist4.md); `castling_rights_after` **18.32 Ir/call** at **13.26 calls/node** (**1.16%** of `dfc0`), `child_effect_with_occupancy` **35.48** at **81.20**; a local prototype removes the out-of-line helper and reads **-13.84%** on the two functions; probe build wall gate missed (1.1052), symbol-only profile fallback; no row, pin or profile change; next `proof-db` ([report5](report5.md)) |
 | 2026-12-13 | report 6 | **V3 integrated**: `atomic-movegen` **2.11.1** (`W11`) is pinned and adopted; the two crate functions' census instructions fall **-14.01%** (castling inlined, child effect 30.55 Ir/call), the 20-repeat long band is **0.99094** (12/12 cells better; counters, `tree-v2` and `.pvr` bytes identical), the profile is retrained (`72a4722e…`), `make release` reproduces `4a5d7e5b…`; one thread **0.7345** (18/20; same-session old 0.7442), goal **0.2354** (17/24; old 0.2326), guard **0.9396** (3/3), held-out 0.8832; next `proof-db` ([report6](report6.md)) |
 | 2026-12-14 | report 7 | **V5 negative at probe**: on host `59e85b8531f6` the three probe cells revisit 28–31% with median 12–14 and max 44–51 scored moves; a 16 B header + 12 B/move cap-32 direct-mapped template slot (400 B) gives 8,192 slots at 4 MB and hits only **51.3 / 48.8 / 58.1%** of re-expansions (bar 60%), so gate 3 misses and the candidate is reverted; host re-baseline diagnostics (baseline `4a5d7e5b…`) read one thread **0.7464** (17/20), guard **0.9395** (3/3), goal **0.2210** (15/24); no row, `pgo/` untouched; next `proof-db` ([report7](report7.md)) |
+| 2026-12-16 | report 8 | **V7 refresh negative at gate 5**: profile retrained on HEAD (`805dbb6b…`) differs from committed (`72a4722e…`), 0 warnings; 20-repeat long band **0.95119** (bar 0.95, miss 0.00119), 12/12 cells better, counters and `.pvr` bytes identical; guard 0.928, defaults 0.954, 0 stalls; host re-read 0.7904/1.0262/0.2397; `pgo/` untouched, no row; next openings ([report8](report8.md)) |

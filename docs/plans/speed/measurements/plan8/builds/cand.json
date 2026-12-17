@@ -1,0 +1,24 @@
+{
+  "name": "plan8-cand",
+  "date": "2026-12-16T21:53:25+00:00",
+  "source": {
+    "rev": "HEAD",
+    "commit": "495a606080142c2bd8216da5caa4d1d9fd1bf760"
+  },
+  "patches": [],
+  "features": [
+    "bundled-data"
+  ],
+  "rustflags": "-Cprofile-use=/tmp/470M1-plan8-pgo/aarch64.profdata",
+  "pgo": {
+    "mode": "use",
+    "path": "/tmp/470M1-plan8-pgo/aarch64.profdata",
+    "sha256": "805dbb6b4a25df80ad0909b77457e34713d60af76c840ca20ab97f1468f419cb"
+  },
+  "pgo_mismatch_warnings": 0,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "binary_sha256": "0eb4443d7d81aac0bae4eea6c22f80116a9626653c3c628786a18a3b6a6a11a7",
+  "binary_bytes": 74161968,
+  "build_seconds": 29
+}
