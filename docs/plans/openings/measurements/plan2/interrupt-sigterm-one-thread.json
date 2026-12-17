@@ -1,0 +1,324 @@
+{
+  "name": "interrupt-sigterm-one-thread",
+  "signal": "SIGTERM",
+  "threads_arg": 1,
+  "argv": [
+    "/workspace/470M1/target/release/470MI",
+    "prove",
+    "rnbqkbnr/ppp1pppp/3p4/8/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 0 2",
+    "--seconds",
+    "60",
+    "--memory",
+    "192",
+    "--progress-seconds",
+    "0.25",
+    "--db",
+    "/tmp/470m1-plan2-driver/interrupt-sigterm-one-thread.proofdb",
+    "--proofs",
+    "/tmp/470m1-plan2-driver/interrupt-sigterm-one-thread.pvr",
+    "--json",
+    "--threads",
+    "1"
+  ],
+  "wall_s": 1.6,
+  "returncode": 0,
+  "interrupted_series": [
+    {
+      "elapsed_s": 0.3,
+      "nodes": 102000,
+      "rate": 407000,
+      "root": [
+        21839,
+        6444
+      ],
+      "table_fill": 0.01,
+      "proofs_fill": 0.0,
+      "evals": 1500000,
+      "expansions": 77000,
+      "db": {
+        "facts_added": 7000,
+        "entries": 5000,
+        "bytes": 109000
+      },
+      "iteration": null,
+      "proofs_full": false,
+      "stop": null
+    },
+    {
+      "elapsed_s": 0.5,
+      "nodes": 214000,
+      "rate": 424000,
+      "root": [
+        35749,
+        9534
+      ],
+      "table_fill": 0.02,
+      "proofs_fill": 0.0,
+      "evals": 3000000,
+      "expansions": 161000,
+      "db": {
+        "facts_added": 17000,
+        "entries": 16000,
+        "bytes": 320000
+      },
+      "iteration": null,
+      "proofs_full": false,
+      "stop": null
+    },
+    {
+      "elapsed_s": 0.8,
+      "nodes": 326000,
+      "rate": 429000,
+      "root": [
+        44813,
+        12339
+      ],
+      "table_fill": 0.03,
+      "proofs_fill": 0.0,
+      "evals": 4600000,
+      "expansions": 243000,
+      "db": {
+        "facts_added": 25000,
+        "entries": 23000,
+        "bytes": 459000
+      },
+      "iteration": null,
+      "proofs_full": false,
+      "stop": null
+    },
+    {
+      "elapsed_s": 1.0,
+      "nodes": 435000,
+      "rate": 430000,
+      "root": [
+        51477,
+        13692
+      ],
+      "table_fill": 0.04,
+      "proofs_fill": 0.0,
+      "evals": 6200000,
+      "expansions": 326000,
+      "db": {
+        "facts_added": 35000,
+        "entries": 34000,
+        "bytes": 689000
+      },
+      "iteration": null,
+      "proofs_full": false,
+      "stop": null
+    },
+    {
+      "elapsed_s": 1.3,
+      "nodes": 543000,
+      "rate": 429000,
+      "root": [
+        58289,
+        16060
+      ],
+      "table_fill": 0.05,
+      "proofs_fill": 0.01,
+      "evals": 7800000,
+      "expansions": 407000,
+      "db": {
+        "facts_added": 43000,
+        "entries": 42000,
+        "bytes": 843000
+      },
+      "iteration": null,
+      "proofs_full": false,
+      "stop": null
+    },
+    {
+      "elapsed_s": 1.5,
+      "nodes": 653000,
+      "rate": 431000,
+      "root": [
+        65337,
+        18162
+      ],
+      "table_fill": 0.05,
+      "proofs_fill": 0.01,
+      "evals": 9400000,
+      "expansions": 489000,
+      "db": {
+        "facts_added": 51000,
+        "entries": 50000,
+        "bytes": 1000000
+      },
+      "iteration": null,
+      "proofs_full": false,
+      "stop": null
+    },
+    {
+      "elapsed_s": 1.6,
+      "nodes": 682000,
+      "rate": 431000,
+      "root": [
+        65714,
+        18531
+      ],
+      "table_fill": 0.06,
+      "proofs_fill": 0.01,
+      "evals": 9800000,
+      "expansions": 510000,
+      "db": {
+        "facts_added": 54000,
+        "entries": 54000,
+        "bytes": 1100000
+      },
+      "iteration": null,
+      "proofs_full": false,
+      "stop": "interrupted"
+    }
+  ],
+  "final_json": {
+    "child_evals": 9783630,
+    "config": {
+      "data_digest": false,
+      "db": "/tmp/470m1-plan2-driver/interrupt-sigterm-one-thread.proofdb",
+      "evals": null,
+      "grade": false,
+      "guide": "model",
+      "json": true,
+      "log": "info",
+      "memo": null,
+      "memory": 192,
+      "model": "data/model.json",
+      "network": "data/network.nnue",
+      "progress_seconds": 0.25,
+      "proofs": "/tmp/470m1-plan2-driver/interrupt-sigterm-one-thread.pvr",
+      "seconds": 60.0,
+      "seed": 0,
+      "threads": 1
+    },
+    "db": {
+      "bytes": 1082844,
+      "compacted": false,
+      "entries": 54132,
+      "entries_added": 54132,
+      "entries_loaded": 0,
+      "entries_used": 0,
+      "facts_added": 54132,
+      "hits": 0,
+      "ignored_tail_bytes": 0,
+      "inner_hits": 0,
+      "inner_lookups": 0,
+      "lookups": 1,
+      "path": "/tmp/470m1-plan2-driver/interrupt-sigterm-one-thread.proofdb",
+      "root_hits": 0,
+      "root_lookups": 1
+    },
+    "expansions": 510172,
+    "found": false,
+    "grade": false,
+    "guide": "model",
+    "interrupted": true,
+    "iteration": null,
+    "mate": null,
+    "memo_hits": 0,
+    "memo_lookups": 0,
+    "memo_mb": 0,
+    "ms": 1580,
+    "nodes": 681984,
+    "proofs_fill": 0.00688323974609375,
+    "root": [
+      65714,
+      18531
+    ],
+    "seed": 0,
+    "stop": "interrupted",
+    "table_fill": 0.056396484375
+  },
+  "proof_exists": false,
+  "live_stats": {
+    "exit": 0,
+    "row": {
+      "bytes": 1010172,
+      "config": {
+        "json": true,
+        "log": "info",
+        "path": "/tmp/470m1-plan2-driver/interrupt-sigterm-one-thread.proofdb"
+      },
+      "dead_records": 0,
+      "entries": 50499,
+      "frames": 15,
+      "health": {
+        "ignored_tail_bytes": 0,
+        "status": "ok"
+      },
+      "length": {
+        "max": 7,
+        "min": 1
+      },
+      "limit": {
+        "any": 0,
+        "max": 99,
+        "min": 93
+      },
+      "live_keys": 50499,
+      "records": 50499,
+      "version": 1
+    },
+    "stderr": null
+  },
+  "post_stats": {
+    "exit": 0,
+    "row": {
+      "bytes": 1082844,
+      "config": {
+        "json": true,
+        "log": "info",
+        "path": "/tmp/470m1-plan2-driver/interrupt-sigterm-one-thread.proofdb"
+      },
+      "dead_records": 0,
+      "entries": 54132,
+      "frames": 16,
+      "health": {
+        "ignored_tail_bytes": 0,
+        "status": "ok"
+      },
+      "length": {
+        "max": 7,
+        "min": 1
+      },
+      "limit": {
+        "any": 0,
+        "max": 99,
+        "min": 93
+      },
+      "live_keys": 54132,
+      "records": 54132,
+      "version": 1
+    },
+    "stderr": null
+  },
+  "post_verify": {
+    "exit": 0,
+    "row": {
+      "bytes": 1082844,
+      "checks": {
+        "checksums": true,
+        "frames": true,
+        "magic": true,
+        "records": true,
+        "version": true
+      },
+      "config": {
+        "json": true,
+        "log": "info",
+        "path": "/tmp/470m1-plan2-driver/interrupt-sigterm-one-thread.proofdb"
+      },
+      "entries": 54132,
+      "frames": 16,
+      "ignored_tail_bytes": 0,
+      "ok": true,
+      "records": 54132,
+      "version": 1
+    },
+    "stderr": null
+  },
+  "log_tail": [
+    "1.6s info prove: no win, 681984 nodes, 9783630 child evals"
+  ],
+  "errors": []
+}

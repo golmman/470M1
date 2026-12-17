@@ -109,6 +109,11 @@ fn prove_flags_land_in_config() {
         (&["--json"], "json", serde_json::json!(true)),
         (&["--seed", "7"], "seed", serde_json::json!(7)),
         (&["--evals", "1000"], "evals", serde_json::json!(1000)),
+        (
+            &["--progress-seconds", "0.5"],
+            "progress_seconds",
+            serde_json::json!(0.5),
+        ),
         (&["--threads", "2"], "threads", serde_json::json!(2)),
         (&["--threads", "1"], "threads", serde_json::json!(1)),
     ];
@@ -201,6 +206,26 @@ fn bad_flag_values_are_usage_errors() {
         (&["prove", CORE, "--memo", "1048577"], "--memo"),
         (&["prove", CORE, "--seed", "x"], "--seed"),
         (&["prove", CORE, "--evals", "0"], "--evals"),
+        (
+            &["prove", CORE, "--progress-seconds", "0"],
+            "--progress-seconds",
+        ),
+        (
+            &["prove", CORE, "--progress-seconds", "-1"],
+            "--progress-seconds",
+        ),
+        (
+            &["prove", CORE, "--progress-seconds", "NaN"],
+            "--progress-seconds",
+        ),
+        (
+            &["prove", CORE, "--progress-seconds", "inf"],
+            "--progress-seconds",
+        ),
+        (
+            &["prove", CORE, "--progress-seconds", "x"],
+            "--progress-seconds",
+        ),
         (&["prove", CORE, "--threads", "0"], "--threads"),
         (&["prove", CORE, "--threads", "65"], "--threads"),
         (&["prove", CORE, "--threads", "x"], "--threads"),

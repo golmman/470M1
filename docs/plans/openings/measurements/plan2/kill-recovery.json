@@ -1,0 +1,332 @@
+{
+  "name": "kill-recovery",
+  "argv": [
+    "/workspace/470M1/target/release/470MI",
+    "prove",
+    "rnbqkbnr/ppp1pppp/3p4/8/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 0 2",
+    "--seconds",
+    "60",
+    "--memory",
+    "192",
+    "--threads",
+    "1",
+    "--progress-seconds",
+    "0.25",
+    "--db",
+    "/tmp/470m1-plan2-driver/kill.proofdb",
+    "--proofs",
+    "/tmp/470m1-plan2-driver/kill.pvr",
+    "--json"
+  ],
+  "returncode": -9,
+  "series": [
+    {
+      "elapsed_s": 0.3,
+      "nodes": 102000,
+      "rate": 404000,
+      "root": [
+        21839,
+        6444
+      ],
+      "table_fill": 0.01,
+      "proofs_fill": 0.0,
+      "evals": 1500000,
+      "expansions": 77000,
+      "db": {
+        "facts_added": 7000,
+        "entries": 5000,
+        "bytes": 109000
+      },
+      "iteration": null,
+      "proofs_full": false,
+      "stop": null
+    },
+    {
+      "elapsed_s": 0.5,
+      "nodes": 214000,
+      "rate": 423000,
+      "root": [
+        35749,
+        9534
+      ],
+      "table_fill": 0.02,
+      "proofs_fill": 0.0,
+      "evals": 3000000,
+      "expansions": 161000,
+      "db": {
+        "facts_added": 17000,
+        "entries": 16000,
+        "bytes": 321000
+      },
+      "iteration": null,
+      "proofs_full": false,
+      "stop": null
+    },
+    {
+      "elapsed_s": 0.8,
+      "nodes": 326000,
+      "rate": 429000,
+      "root": [
+        44813,
+        12339
+      ],
+      "table_fill": 0.03,
+      "proofs_fill": 0.0,
+      "evals": 4600000,
+      "expansions": 243000,
+      "db": {
+        "facts_added": 25000,
+        "entries": 23000,
+        "bytes": 461000
+      },
+      "iteration": null,
+      "proofs_full": false,
+      "stop": null
+    },
+    {
+      "elapsed_s": 1.0,
+      "nodes": 435000,
+      "rate": 430000,
+      "root": [
+        51477,
+        13692
+      ],
+      "table_fill": 0.04,
+      "proofs_fill": 0.0,
+      "evals": 6200000,
+      "expansions": 326000,
+      "db": {
+        "facts_added": 35000,
+        "entries": 35000,
+        "bytes": 694000
+      },
+      "iteration": null,
+      "proofs_full": false,
+      "stop": null
+    }
+  ],
+  "stats_before_kill": {
+    "exit": 0,
+    "row": {
+      "bytes": 694472,
+      "config": {
+        "json": true,
+        "log": "info",
+        "path": "/tmp/470m1-plan2-driver/kill.proofdb"
+      },
+      "dead_records": 0,
+      "entries": 34717,
+      "frames": 10,
+      "health": {
+        "ignored_tail_bytes": 0,
+        "status": "ok"
+      },
+      "length": {
+        "max": 7,
+        "min": 1
+      },
+      "limit": {
+        "any": 0,
+        "max": 99,
+        "min": 93
+      },
+      "live_keys": 34717,
+      "records": 34717,
+      "version": 1
+    },
+    "stderr": null
+  },
+  "stats_after_kill": {
+    "exit": 0,
+    "row": {
+      "bytes": 694472,
+      "config": {
+        "json": true,
+        "log": "info",
+        "path": "/tmp/470m1-plan2-driver/kill.proofdb"
+      },
+      "dead_records": 0,
+      "entries": 34717,
+      "frames": 10,
+      "health": {
+        "ignored_tail_bytes": 0,
+        "status": "ok"
+      },
+      "length": {
+        "max": 7,
+        "min": 1
+      },
+      "limit": {
+        "any": 0,
+        "max": 99,
+        "min": 93
+      },
+      "live_keys": 34717,
+      "records": 34717,
+      "version": 1
+    },
+    "stderr": null
+  },
+  "verify_after_kill": {
+    "exit": 0,
+    "row": {
+      "bytes": 694472,
+      "checks": {
+        "checksums": true,
+        "frames": true,
+        "magic": true,
+        "records": true,
+        "version": true
+      },
+      "config": {
+        "json": true,
+        "log": "info",
+        "path": "/tmp/470m1-plan2-driver/kill.proofdb"
+      },
+      "entries": 34717,
+      "frames": 10,
+      "ignored_tail_bytes": 0,
+      "ok": true,
+      "records": 34717,
+      "version": 1
+    },
+    "stderr": null
+  },
+  "follow_up": {
+    "argv": [
+      "/workspace/470M1/target/release/470MI",
+      "prove",
+      "rnbqkbnr/ppp1pppp/3p4/8/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 0 2",
+      "--seconds",
+      "1.0",
+      "--memory",
+      "192",
+      "--threads",
+      "1",
+      "--progress-seconds",
+      "1",
+      "--db",
+      "/tmp/470m1-plan2-driver/kill.proofdb",
+      "--json"
+    ],
+    "returncode": 0,
+    "final_json": {
+      "child_evals": 5310180,
+      "config": {
+        "data_digest": false,
+        "db": "/tmp/470m1-plan2-driver/kill.proofdb",
+        "evals": null,
+        "grade": false,
+        "guide": "model",
+        "json": true,
+        "log": "info",
+        "memo": null,
+        "memory": 192,
+        "model": "data/model.json",
+        "network": "data/network.nnue",
+        "progress_seconds": 1.0,
+        "proofs": null,
+        "seconds": 1.0,
+        "seed": 0,
+        "threads": 1
+      },
+      "db": {
+        "bytes": 810812,
+        "compacted": false,
+        "entries": 40528,
+        "entries_added": 5811,
+        "entries_loaded": 34717,
+        "entries_used": 22522,
+        "facts_added": 5811,
+        "hits": 141349,
+        "ignored_tail_bytes": 0,
+        "inner_hits": 141349,
+        "inner_lookups": 1399926,
+        "lookups": 1399927,
+        "path": "/tmp/470m1-plan2-driver/kill.proofdb",
+        "root_hits": 0,
+        "root_lookups": 1
+      },
+      "expansions": 278804,
+      "found": false,
+      "grade": false,
+      "guide": "model",
+      "interrupted": false,
+      "iteration": null,
+      "mate": null,
+      "memo_hits": 42175,
+      "memo_lookups": 278804,
+      "memo_mb": 1,
+      "ms": 1000,
+      "nodes": 423936,
+      "proofs_fill": 0.0010555812290736607,
+      "root": [
+        47180,
+        10907
+      ],
+      "seed": 0,
+      "stop": "deadline",
+      "table_fill": 0.02734375
+    },
+    "stderr": "1.0s info prove: no win, 423936 nodes, 5310180 child evals\n1.0s info prove: 424k nodes 423k/s root 47180/10907 table 3% proofs 0% evals 5.3M expansions 279k db facts_added 6k entries 41k bytes 811k stop deadline"
+  },
+  "stats_after_follow_up": {
+    "exit": 0,
+    "row": {
+      "bytes": 810812,
+      "config": {
+        "json": true,
+        "log": "info",
+        "path": "/tmp/470m1-plan2-driver/kill.proofdb"
+      },
+      "dead_records": 0,
+      "entries": 40528,
+      "frames": 20,
+      "health": {
+        "ignored_tail_bytes": 0,
+        "status": "ok"
+      },
+      "length": {
+        "max": 7,
+        "min": 1
+      },
+      "limit": {
+        "any": 0,
+        "max": 99,
+        "min": 93
+      },
+      "live_keys": 40528,
+      "records": 40528,
+      "version": 1
+    },
+    "stderr": null
+  },
+  "verify_after_follow_up": {
+    "exit": 0,
+    "row": {
+      "bytes": 810812,
+      "checks": {
+        "checksums": true,
+        "frames": true,
+        "magic": true,
+        "records": true,
+        "version": true
+      },
+      "config": {
+        "json": true,
+        "log": "info",
+        "path": "/tmp/470m1-plan2-driver/kill.proofdb"
+      },
+      "entries": 40528,
+      "frames": 20,
+      "ignored_tail_bytes": 0,
+      "ok": true,
+      "records": 40528,
+      "version": 1
+    },
+    "stderr": null
+  },
+  "proof_exists": false,
+  "log_tail": [],
+  "errors": []
+}

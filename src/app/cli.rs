@@ -108,6 +108,9 @@ pub(crate) struct ProveArgs {
     /// stop after N child evaluations
     #[arg(long, value_name = "N", allow_hyphen_values = true)]
     pub(crate) evals: Option<Evals>,
+    /// seconds between progress lines
+    #[arg(long, value_name = "S", allow_hyphen_values = true)]
+    pub(crate) progress_seconds: Option<Seconds>,
     /// search threads sharing one table (default: the available cores); 1 repeats exactly
     #[arg(long, value_name = "N", allow_hyphen_values = true)]
     pub(crate) threads: Option<Threads>,

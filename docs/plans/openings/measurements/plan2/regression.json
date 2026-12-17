@@ -1,0 +1,333 @@
+{
+  "baseline": "/tmp/470MI-plan2-base",
+  "candidate": "target/release/470MI",
+  "baseline_sha256": "065cf6d2cd0b760e55fd097ad011c12242e9bd073bf87c3418a41f125f9fb042",
+  "candidate_sha256": "bec60ba996486bbab8f5b86cccf592a824921aa7a011872b6e8f747d8de76241",
+  "rows": [
+    {
+      "id": "core",
+      "guide": "hand",
+      "pass": true,
+      "same_counters": true,
+      "same_proof_bytes": true,
+      "baseline": {
+        "label": "baseline",
+        "argv": [
+          "taskset",
+          "-c",
+          "4",
+          "/tmp/470MI-plan2-base",
+          "prove",
+          "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--threads",
+          "1",
+          "--json",
+          "--proofs",
+          "/tmp/tmp6737zwf3/core-baseline.pvr",
+          "--guide",
+          "hand"
+        ],
+        "returncode": 0,
+        "counters": {
+          "found": true,
+          "mate": 14,
+          "nodes": 373304,
+          "child_evals": 4060157,
+          "expansions": 197492
+        },
+        "root": null,
+        "stop": null,
+        "interrupted": null,
+        "stderr": "0.5s info prove: win in 14, 373304 nodes, 4060157 child evals",
+        "proof_bytes": 652,
+        "proof_sha256": "11252bc37338917740b84f893f6a145c7288d43ec9c66f728f4690889889db6b"
+      },
+      "candidate": {
+        "label": "candidate",
+        "argv": [
+          "taskset",
+          "-c",
+          "4",
+          "target/release/470MI",
+          "prove",
+          "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--threads",
+          "1",
+          "--json",
+          "--proofs",
+          "/tmp/tmp6737zwf3/core-candidate.pvr",
+          "--guide",
+          "hand"
+        ],
+        "returncode": 0,
+        "counters": {
+          "found": true,
+          "mate": 14,
+          "nodes": 373304,
+          "child_evals": 4060157,
+          "expansions": 197492
+        },
+        "root": [
+          0,
+          1073741824
+        ],
+        "stop": "win",
+        "interrupted": false,
+        "stderr": "0.5s info prove: win in 14, 373304 nodes, 4060157 child evals\n0.5s info prove: 373k nodes 693k/s root 0/1073741824 table 2% proofs 2% evals 4.1M expansions 197k db - stop win",
+        "proof_bytes": 652,
+        "proof_sha256": "11252bc37338917740b84f893f6a145c7288d43ec9c66f728f4690889889db6b"
+      }
+    },
+    {
+      "id": "1eb80b92f92c",
+      "guide": "hand",
+      "pass": true,
+      "same_counters": true,
+      "same_proof_bytes": true,
+      "baseline": {
+        "label": "baseline",
+        "argv": [
+          "taskset",
+          "-c",
+          "4",
+          "/tmp/470MI-plan2-base",
+          "prove",
+          "rnbq1b1r/pp1p1kpp/2p1pp1n/8/3PP1P1/2N2N2/PPP2P1P/R1BQKB1R w KQ - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--threads",
+          "1",
+          "--json",
+          "--proofs",
+          "/tmp/tmp6737zwf3/1eb80b92f92c-baseline.pvr",
+          "--guide",
+          "hand"
+        ],
+        "returncode": 0,
+        "counters": {
+          "found": true,
+          "mate": 18,
+          "nodes": 80171,
+          "child_evals": 1092094,
+          "expansions": 62627
+        },
+        "root": null,
+        "stop": null,
+        "interrupted": null,
+        "stderr": "0.1s info prove: win in 18, 80171 nodes, 1092094 child evals",
+        "proof_bytes": 326,
+        "proof_sha256": "475af335706deca737a18719a8c815c406dca129320095dc098d70380c087b85"
+      },
+      "candidate": {
+        "label": "candidate",
+        "argv": [
+          "taskset",
+          "-c",
+          "4",
+          "target/release/470MI",
+          "prove",
+          "rnbq1b1r/pp1p1kpp/2p1pp1n/8/3PP1P1/2N2N2/PPP2P1P/R1BQKB1R w KQ - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--threads",
+          "1",
+          "--json",
+          "--proofs",
+          "/tmp/tmp6737zwf3/1eb80b92f92c-candidate.pvr",
+          "--guide",
+          "hand"
+        ],
+        "returncode": 0,
+        "counters": {
+          "found": true,
+          "mate": 18,
+          "nodes": 80171,
+          "child_evals": 1092094,
+          "expansions": 62627
+        },
+        "root": [
+          0,
+          1073741824
+        ],
+        "stop": "win",
+        "interrupted": false,
+        "stderr": "0.1s info prove: win in 18, 80171 nodes, 1092094 child evals\n0.1s info prove: 80k nodes 539k/s root 0/1073741824 table 0% proofs 0% evals 1.1M expansions 63k db - stop win",
+        "proof_bytes": 326,
+        "proof_sha256": "475af335706deca737a18719a8c815c406dca129320095dc098d70380c087b85"
+      }
+    },
+    {
+      "id": "db6a741c723f",
+      "guide": "hand",
+      "pass": true,
+      "same_counters": true,
+      "same_proof_bytes": true,
+      "baseline": {
+        "label": "baseline",
+        "argv": [
+          "taskset",
+          "-c",
+          "4",
+          "/tmp/470MI-plan2-base",
+          "prove",
+          "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--threads",
+          "1",
+          "--json",
+          "--proofs",
+          "/tmp/tmp6737zwf3/db6a741c723f-baseline.pvr",
+          "--guide",
+          "hand"
+        ],
+        "returncode": 0,
+        "counters": {
+          "found": true,
+          "mate": 21,
+          "nodes": 4278284,
+          "child_evals": 55087727,
+          "expansions": 2911051
+        },
+        "root": null,
+        "stop": null,
+        "interrupted": null,
+        "stderr": "1.0s info prove: 716k nodes 714k/s root 773/35867 table 3% proofs 2%\n2.0s info prove: 1.4M nodes 711k/s root 877/185810 table 8% proofs 4%\n3.0s info prove: 2.1M nodes 711k/s root 877/185810 table 12% proofs 6%\n4.0s info prove: 2.8M nodes 711k/s root 877/185810 table 16% proofs 8%\n5.0s info prove: 3.6M nodes 716k/s root 877/185810 table 19% proofs 10%\n6.1s info prove: win in 21, 4278284 nodes, 55087727 child evals",
+        "proof_bytes": 2359,
+        "proof_sha256": "0e72e6a0eb2213b41016f4274a66cba5ba4b1ba30b6583f512ec5aee9cf528a6"
+      },
+      "candidate": {
+        "label": "candidate",
+        "argv": [
+          "taskset",
+          "-c",
+          "4",
+          "target/release/470MI",
+          "prove",
+          "rnb1kbnr/pppp2pp/5q2/4ppN1/3P4/8/PPP1PPPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--threads",
+          "1",
+          "--json",
+          "--proofs",
+          "/tmp/tmp6737zwf3/db6a741c723f-candidate.pvr",
+          "--guide",
+          "hand"
+        ],
+        "returncode": 0,
+        "counters": {
+          "found": true,
+          "mate": 21,
+          "nodes": 4278284,
+          "child_evals": 55087727,
+          "expansions": 2911051
+        },
+        "root": [
+          0,
+          1073741824
+        ],
+        "stop": "win",
+        "interrupted": false,
+        "stderr": "s 961k db -\n3.0s info prove: 2.2M nodes 723k/s root 877/185810 table 12% proofs 6% evals 28M expansions 1.5M db -\n4.0s info prove: 2.9M nodes 721k/s root 877/185810 table 16% proofs 8% evals 37.4M expansions 2M db -\n5.0s info prove: 3.6M nodes 727k/s root 877/185810 table 20% proofs 11% evals 46.5M expansions 2.5M db -\n6.1s info prove: win in 21, 4278284 nodes, 55087727 child evals\n6.1s info prove: 4.3M nodes 707k/s root 0/1073741824 table 23% proofs 12% evals 55.1M expansions 2.9M db - stop win",
+        "proof_bytes": 2359,
+        "proof_sha256": "0e72e6a0eb2213b41016f4274a66cba5ba4b1ba30b6583f512ec5aee9cf528a6"
+      }
+    },
+    {
+      "id": "core-default-model",
+      "guide": "default",
+      "pass": true,
+      "same_counters": true,
+      "same_proof_bytes": true,
+      "baseline": {
+        "label": "baseline",
+        "argv": [
+          "taskset",
+          "-c",
+          "4",
+          "/tmp/470MI-plan2-base",
+          "prove",
+          "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--threads",
+          "1",
+          "--json",
+          "--proofs",
+          "/tmp/tmp6737zwf3/core-default-model-baseline.pvr"
+        ],
+        "returncode": 0,
+        "counters": {
+          "found": true,
+          "mate": 15,
+          "nodes": 373869,
+          "child_evals": 4757305,
+          "expansions": 229298
+        },
+        "root": null,
+        "stop": null,
+        "interrupted": null,
+        "stderr": "0.9s info prove: win in 15, 373869 nodes, 4757305 child evals",
+        "proof_bytes": 1213,
+        "proof_sha256": "7ece4c6d3a49a1f5111d4820bf62ac95aca1644d45357d0e2f579ad0f14becbc"
+      },
+      "candidate": {
+        "label": "candidate",
+        "argv": [
+          "taskset",
+          "-c",
+          "4",
+          "target/release/470MI",
+          "prove",
+          "r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1",
+          "--seconds",
+          "10",
+          "--memory",
+          "192",
+          "--threads",
+          "1",
+          "--json",
+          "--proofs",
+          "/tmp/tmp6737zwf3/core-default-model-candidate.pvr"
+        ],
+        "returncode": 0,
+        "counters": {
+          "found": true,
+          "mate": 15,
+          "nodes": 373869,
+          "child_evals": 4757305,
+          "expansions": 229298
+        },
+        "root": [
+          0,
+          1073741824
+        ],
+        "stop": "win",
+        "interrupted": false,
+        "stderr": "0.9s info prove: win in 15, 373869 nodes, 4757305 child evals\n0.9s info prove: 374k nodes 418k/s root 0/1073741824 table 2% proofs 2% evals 4.8M expansions 229k db - stop win",
+        "proof_bytes": 1213,
+        "proof_sha256": "7ece4c6d3a49a1f5111d4820bf62ac95aca1644d45357d0e2f579ad0f14becbc"
+      }
+    }
+  ],
+  "pass": true
+}

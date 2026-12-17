@@ -69,7 +69,7 @@ use std::collections::TryReserveError;
 
 use crate::clock::Instant;
 use std::sync::Arc;
-use std::sync::atomic::Ordering::Relaxed;
+use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 
 use crate::board::{Effect, Move, Position};
 use crate::moves::{self, Mover};
@@ -161,6 +161,12 @@ pub struct Dfpn<G: Guide = Hand, O: Observer = Noop, S: ProofSink = NoSink> {
     started: Instant,
     /// The next wall tick that samples progress.
     next_progress: Instant,
+    /// How often the wall tick samples progress.
+    progress_every: std::time::Duration,
+    /// An external stop latch checked only at the wall tick; absent is never.
+    external_stop: Option<Arc<AtomicBool>>,
+    /// Whether the external stop ended the search.
+    interrupted: bool,
     /// The root's current numbers, from its latest combine; reset by `solve`.
     live_root: Option<(u32, u32)>,
     /// The pass `shorten` is running, for progress.
@@ -257,6 +263,9 @@ impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
             seed: 0,
             started,
             next_progress: started + PROGRESS_EVERY,
+            progress_every: PROGRESS_EVERY,
+            external_stop: None,
+            interrupted: false,
             live_root: None,
             iteration: None,
             observer,
@@ -309,6 +318,30 @@ impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
     /// Whether the search stopped because its proofs filled their memory.
     pub fn proofs_full(&self) -> bool {
         self.full
+    }
+
+    /// Sets the external stop latch, read only at the wall tick; absent (the
+    /// default) never stops.
+    pub fn set_stop(&mut self, stop: Arc<AtomicBool>) {
+        self.external_stop = Some(stop);
+    }
+
+    /// Whether the external stop latch ended this search.
+    pub fn interrupted(&self) -> bool {
+        self.interrupted
+    }
+
+    /// Sets how often the wall tick samples progress; one second by default.
+    pub fn set_progress_every(&mut self, every: std::time::Duration) {
+        self.progress_every = every;
+        self.next_progress = self.started + every;
+    }
+
+    /// Whether the external stop latch asks the search to stop.
+    fn external_stop_requested(&self) -> bool {
+        self.external_stop
+            .as_ref()
+            .is_some_and(|stop| stop.load(Relaxed))
     }
 
     /// The learned guide's memo counters, if it has a memo; output only.

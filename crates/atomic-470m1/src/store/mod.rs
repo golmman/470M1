@@ -23,7 +23,7 @@ use std::path::Path;
 
 use crate::board::Move;
 
-pub use coordinator::{BATCH_RECORDS, BATCH_WAIT, Coordinator, Opened, Report};
+pub use coordinator::{BATCH_RECORDS, BATCH_WAIT, Coordinator, Live, Opened, Report};
 pub use error::{Error, IoOp};
 pub use snapshot::Snapshot;
 
@@ -193,6 +193,11 @@ impl Store {
         self.frames += 1;
         self.pending.clear();
         Ok(())
+    }
+
+    /// Committed live entries and file bytes, without scanning the live map.
+    fn committed_counts(&self) -> (u64, u64) {
+        (self.live_entries, self.bytes)
     }
 
     /// Current counts, ranges, health and compaction trigger report.

@@ -628,3 +628,105 @@ fn a_no_hit_warm_source_keeps_the_one_thread_counters() {
         )
     );
 }
+
+#[test]
+fn an_external_stop_latches_interrupted_at_the_wall_tick() {
+    use std::sync::Arc;
+    use std::sync::atomic::AtomicBool;
+
+    let root = core_root();
+    let stop = Arc::new(AtomicBool::new(false));
+    let mut search = Dfpn::try_new(
+        &root,
+        Hand,
+        Instant::now() + Duration::from_secs(60),
+        (16, 16),
+        Noop,
+    )
+    .expect("the test's memory");
+    search.set_stop(Arc::clone(&stop));
+    stop.store(true, Relaxed);
+    assert_eq!(search.solve(&root), None);
+    assert!(search.interrupted());
+    assert!(search.stopped());
+    assert!(search.nodes <= 4096, "stopped at {} nodes", search.nodes);
+}
+
+#[test]
+fn an_external_stop_ends_a_threaded_search() {
+    use std::sync::Arc;
+    use std::sync::atomic::AtomicBool;
+
+    let root = core_root();
+    let stop = Arc::new(AtomicBool::new(false));
+    let mut search = Dfpn::try_with_threads(
+        &root,
+        Hand,
+        Instant::now() + Duration::from_secs(60),
+        (16, 16),
+        Noop,
+        2,
+    )
+    .expect("the test's memory");
+    search.set_stop(Arc::clone(&stop));
+    stop.store(true, Relaxed);
+    assert_eq!(search.solve(&root), None);
+    assert!(search.interrupted());
+    assert!(search.stopped());
+    assert!(search.nodes < 100_000, "stopped at {} nodes", search.nodes);
+}
+
+#[test]
+fn a_false_stop_does_not_move_the_tree() {
+    use std::sync::Arc;
+    use std::sync::atomic::AtomicBool;
+
+    let root = core_root();
+    let mut search = Dfpn::try_new(
+        &root,
+        Hand,
+        Instant::now() + Duration::from_secs(10),
+        (16, 16),
+        Noop,
+    )
+    .expect("the test's memory");
+    search.set_stop(Arc::new(AtomicBool::new(false)));
+    search.set_limit(100_000);
+    let moves = search.solve(&root);
+    assert_eq!(
+        (
+            moves,
+            search.nodes,
+            search.evals,
+            search.expansions,
+            search.root_numbers
+        ),
+        (None, 100_008, 1_172_228, 55_607, Some((383, 30_173)))
+    );
+    assert!(!search.interrupted());
+}
+
+#[test]
+fn the_progress_cadence_is_settable() {
+    let root = core_root();
+    let mut search = Dfpn::try_new(
+        &root,
+        Hand,
+        Instant::now() + Duration::from_secs(10),
+        (16, 16),
+        Noop,
+    )
+    .expect("the test's memory");
+    assert_eq!(search.progress_every, Duration::from_secs(1));
+    search.set_progress_every(Duration::from_millis(250));
+    assert_eq!(search.progress_every, Duration::from_millis(250));
+    assert_eq!(
+        search.next_progress,
+        search.started + Duration::from_millis(250)
+    );
+    // The snapshot carries the same counters and fills the search reports.
+    let snapshot = search.snapshot();
+    assert_eq!(snapshot.nodes, search.nodes);
+    assert_eq!(snapshot.evals, search.evals);
+    assert_eq!(snapshot.expansions, search.expansions);
+}

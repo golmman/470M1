@@ -2,11 +2,14 @@
 
 mod db;
 
+use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
 use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
 
 use atomic_470m1::board::Position;
+use atomic_470m1::progress::{Observer, Progress};
 use atomic_470m1::proofs::{NoSink, ProofSink};
 use atomic_470m1::{dfpn, format, position};
 
@@ -16,6 +19,7 @@ use crate::app::config::{self, ConfigFile};
 use crate::app::data;
 use crate::app::error::Error;
 use crate::app::log::{self, Level, Logger};
+use crate::app::signal;
 use crate::app::values::Guide;
 use crate::app::{Status, write};
 
@@ -37,6 +41,7 @@ pub(crate) fn run(file: &ConfigFile, args: &ProveArgs, log: Level) -> Result<Sta
     let threads = config.threads.0;
     // The proofs are counted per thread, as each keeps its own candidates.
     let needed = dfpn::proofs_needed(config.seconds.map(|s| s.0), None) * threads;
+    let stop = signal::Stop::install()?.flag();
     // The guide is a type parameter of the search, not a value it branches on:
     // each arm monomorphises the same body. Only the learned guide takes a
     // memo from the proof share; the hand guide and the control keep the
@@ -44,11 +49,11 @@ pub(crate) fn run(file: &ConfigFile, args: &ProveArgs, log: Level) -> Result<Sta
     match config.guide {
         Guide::Hand => {
             let memory = dfpn::split(config.memory.0, needed);
-            prove_with(dfpn::Hand, &config, args, None, memory, 0)
+            prove_with(dfpn::Hand, &config, args, None, memory, 0, stop)
         }
         Guide::None => {
             let memory = dfpn::split(config.memory.0, needed);
-            prove_with(dfpn::NoGuide, &config, args, None, memory, 0)
+            prove_with(dfpn::NoGuide, &config, args, None, memory, 0, stop)
         }
         Guide::Model => {
             let (model, network) = data::load(&config)?;
@@ -74,6 +79,7 @@ pub(crate) fn run(file: &ConfigFile, args: &ProveArgs, log: Level) -> Result<Sta
                 digests,
                 (memory.table_mb, memory.proofs_mb),
                 memory.memo_mb,
+                stop,
             )
         }
     }
@@ -89,6 +95,7 @@ fn prev_power_of_two(bytes: usize) -> usize {
 }
 
 /// `run`'s body, for one guide: the search and the proof it writes.
+#[allow(clippy::too_many_arguments)]
 fn prove_with<G: dfpn::Guide + Send>(
     guide: G,
     config: &config::ProveConfig,
@@ -96,6 +103,7 @@ fn prove_with<G: dfpn::Guide + Send>(
     digests: Option<(String, String)>,
     memory: (usize, usize),
     plan_memo_mb: usize,
+    stop: Arc<AtomicBool>,
 ) -> Result<Status, Error> {
     let root = position(&args.fen).map_err(Error::Position)?;
     if let Some(path) = &config.proofs {
@@ -144,6 +152,7 @@ fn prove_with<G: dfpn::Guide + Send>(
                 &mut logger,
                 sink,
                 Some(&database),
+                stop,
             )
         }
         None => run_search(
@@ -159,6 +168,7 @@ fn prove_with<G: dfpn::Guide + Send>(
             &mut logger,
             NoSink,
             None,
+            stop,
         ),
     }
 }
@@ -178,20 +188,31 @@ fn run_search<G: dfpn::Guide + Send, S: ProofSink + Clone>(
     logger: &mut Logger,
     sink: S,
     database: Option<&db::Db>,
+    stop: Arc<AtomicBool>,
 ) -> Result<Status, Error> {
     let shown = config_value(config)?;
     let grade = guide.grades();
+    let progress_every = Duration::try_from_secs_f64(config.progress_seconds.0).map_err(|_| {
+        Error::Usage(format!(
+            "--progress-seconds is too large: {}",
+            config.progress_seconds.0
+        ))
+    })?;
+    let live = database.map(db::Db::live);
+    let mut observer = ProveObserver { logger, live };
     let mut search = dfpn::Dfpn::try_with_sink(
         root,
         guide,
         deadline,
         (table, proof_mb),
-        &mut *logger,
+        &mut observer,
         threads,
         sink,
     )
     .map_err(Error::Memory)?;
     search.set_seed(config.seed);
+    search.set_stop(stop);
+    search.set_progress_every(progress_every);
     if let Some(evals) = config.evals {
         search.set_eval_limit(evals.0);
     }
@@ -214,11 +235,34 @@ fn run_search<G: dfpn::Guide + Send, S: ProofSink + Clone>(
         })?;
         written = Some(header);
     }
-    let db_value = match (database, drained) {
-        (Some(database), Some(drained)) => database.counts(drained).to_json(),
-        _ => Value::Null,
+    let (db_value, final_marks) = match (database, drained) {
+        (Some(database), Some(drained)) => {
+            let counts = database.counts(drained);
+            let marks = database.live().marks();
+            (
+                counts.to_json(),
+                Some(log::DbMarks {
+                    facts_added: marks.facts_added,
+                    entries: marks.entries,
+                    bytes: marks.bytes,
+                }),
+            )
+        }
+        _ => (Value::Null, None),
     };
     let mate = written.as_ref().map_or(moves, |header| Some(header.moves));
+    let final_progress = search.snapshot();
+    let root_numbers = search.root_numbers;
+    let interrupted = search.interrupted();
+    let proofs_full = search.proofs_full();
+    let reason = stop_reason(
+        moves,
+        root_numbers,
+        interrupted,
+        proofs_full,
+        config,
+        search.evals,
+    );
     let mut result = json!({
         "found": moves.is_some(),
         "mate": mate,
@@ -226,6 +270,12 @@ fn run_search<G: dfpn::Guide + Send, S: ProofSink + Clone>(
         "child_evals": search.evals,
         "expansions": search.expansions,
         "ms": elapsed,
+        "stop": reason,
+        "interrupted": interrupted,
+        "root": root_json(root_numbers),
+        "table_fill": final_progress.table_fill,
+        "proofs_fill": final_progress.proofs_fill,
+        "iteration": final_progress.iteration,
         "guide": config.guide,
         "grade": grade,
         "seed": config.seed,
@@ -240,20 +290,16 @@ fn run_search<G: dfpn::Guide + Send, S: ProofSink + Clone>(
         result["model_sha256"] = json!(model);
         result["network_sha256"] = json!(network);
     }
-    if let Some((proof, disproof)) = search.root_numbers
-        && moves.is_none()
-    {
-        result["root"] = json!([proof, disproof]);
-        if disproof == 0 {
-            result["refuted"] = json!(true);
-        }
+    if root_numbers.is_some_and(|(_, disproof)| disproof == 0) && moves.is_none() {
+        result["refuted"] = json!(true);
     }
-    if search.proofs_full() && moves.is_none() {
+    if proofs_full && moves.is_none() {
         result["error"] = json!("the proofs filled their memory: give more --memory");
     }
-    let (nodes, evals, root_numbers) = (search.nodes, search.evals, search.root_numbers);
+    let (nodes, evals) = (search.nodes, search.evals);
     let memo = search.memo_stats();
     drop(search);
+    drop(observer);
     // `memo_mb` reports the plan's share regardless of threads; the
     // counters stay thread 0's own.
     let (memo_hits, memo_lookups) = memo.map_or((0, 0), |stats| (stats.hits, stats.lookups));
@@ -262,6 +308,7 @@ fn run_search<G: dfpn::Guide + Send, S: ProofSink + Clone>(
     result["memo_lookups"] = json!(memo_lookups);
     logger.info(&log::summary_message(mate, nodes, evals));
     logger.debug(&log::root_message(root_numbers));
+    logger.progress_with_db(&final_progress, final_marks, Some(reason));
     if config.json {
         print_line(&result.to_string())?;
     } else {
@@ -280,12 +327,71 @@ fn run_search<G: dfpn::Guide + Send, S: ProofSink + Clone>(
             ))?;
         } else {
             print_line(&format!(
-                "no win found after {} nodes, {} ms",
+                "no win found after {} nodes, {} ms (stop: {reason})",
                 nodes, elapsed
             ))?;
         }
     }
     Ok(Status::Ok)
+}
+
+/// The app observer: the logger plus the lock-free live database counters.
+struct ProveObserver<'a> {
+    logger: &'a mut Logger,
+    live: Option<db::Live>,
+}
+
+impl Observer for ProveObserver<'_> {
+    fn progress(&mut self, progress: &Progress) {
+        if !self.logger.active() {
+            return;
+        }
+        let marks = self.live.as_ref().map(|live| {
+            let marks = live.marks();
+            log::DbMarks {
+                facts_added: marks.facts_added,
+                entries: marks.entries,
+                bytes: marks.bytes,
+            }
+        });
+        self.logger.progress_with_db(progress, marks, None);
+    }
+
+    fn active(&self) -> bool {
+        self.logger.active()
+    }
+}
+
+fn root_json(root: Option<(u32, u32)>) -> Value {
+    match root {
+        Some((proof, disproof)) => json!([proof, disproof]),
+        None => Value::Null,
+    }
+}
+
+fn stop_reason(
+    moves: Option<u32>,
+    root: Option<(u32, u32)>,
+    interrupted: bool,
+    proofs_full: bool,
+    config: &config::ProveConfig,
+    evals: u64,
+) -> &'static str {
+    if moves.is_some() {
+        "win"
+    } else if root.is_some_and(|(_, disproof)| disproof == 0) {
+        "refuted"
+    } else if interrupted {
+        "interrupted"
+    } else if proofs_full {
+        "proofs full"
+    } else if config.evals.is_some_and(|limit| evals >= limit.0) {
+        "evals"
+    } else if config.seconds.is_some() {
+        "deadline"
+    } else {
+        "stopped"
+    }
 }
 
 /// `k=v` pairs in the config's key order: null is `none`, strings raw.
@@ -305,4 +411,48 @@ fn text_config(config: &Value) -> String {
         }
     }
     pairs.join(" ")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::stop_reason;
+    use crate::app::config::ProveConfig;
+    use crate::app::values::{Evals, Seconds};
+
+    #[test]
+    fn stop_reason_names_every_stop() {
+        let config = ProveConfig::default();
+        assert_eq!(
+            stop_reason(Some(3), Some((0, 7)), false, false, &config, 100),
+            "win"
+        );
+        assert_eq!(
+            stop_reason(None, Some((9, 0)), false, false, &config, 100),
+            "refuted"
+        );
+        assert_eq!(
+            stop_reason(None, Some((9, 7)), true, true, &config, 100),
+            "interrupted"
+        );
+        assert_eq!(
+            stop_reason(None, Some((9, 7)), false, true, &config, 100),
+            "proofs full"
+        );
+        let evals = ProveConfig {
+            evals: Some(Evals(100)),
+            ..Default::default()
+        };
+        assert_eq!(
+            stop_reason(None, Some((9, 7)), false, false, &evals, 100),
+            "evals"
+        );
+        let deadline = ProveConfig {
+            seconds: Some(Seconds(1.0)),
+            ..Default::default()
+        };
+        assert_eq!(
+            stop_reason(None, Some((9, 7)), false, false, &deadline, 100),
+            "deadline"
+        );
+    }
 }

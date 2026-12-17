@@ -124,19 +124,32 @@ fn info_prints_one_summary_and_debug_adds_lines() {
     assert_eq!(info.status.code(), Some(0));
     let stderr = String::from_utf8_lossy(&info.stderr);
     let lines: Vec<&str> = stderr.lines().collect();
-    // A mate in one finishes before any tick: one summary, no progress.
-    assert_eq!(lines.len(), 1, "{stderr}");
+    // A mate in one finishes before any tick: the summary and the final
+    // stop line, no running progress.
+    assert_eq!(lines.len(), 2, "{stderr}");
     // The elapsed field is one decimal and a loaded host can read 0.1 s for
     // this mate in one; the line's level and command are what F4 pins.
     assert!(lines[0].contains(" info prove: "), "{stderr}");
     assert!(lines[0].contains("win in"), "{stderr}");
     assert!(lines[0].contains(" child evals"), "{stderr}");
+    assert!(lines[1].contains(" info prove: "), "{stderr}");
+    assert!(lines[1].contains(" stop win"), "{stderr}");
+    assert!(lines[1].contains(" evals "), "{stderr}");
+    assert!(lines[1].contains(" expansions "), "{stderr}");
+    assert!(lines[1].contains(" db -"), "{stderr}");
 
     let debug = run(&["prove", MATE1, "--guide", "hand", "--json", "-v"]);
     let stderr = String::from_utf8_lossy(&debug.stderr);
     assert!(stderr.contains("debug prove: searching "), "{stderr}");
     assert!(stderr.contains("info prove: win in "), "{stderr}");
     assert!(stderr.contains("debug prove: root "), "{stderr}");
+    assert!(
+        stderr
+            .lines()
+            .last()
+            .is_some_and(|line| line.contains(" stop win")),
+        "{stderr}"
+    );
 }
 
 #[test]
@@ -160,6 +173,131 @@ fn progress_is_on_stderr_and_json_stdout_is_one_line() {
     assert!(stderr.contains(" nodes "), "{stderr}");
     assert!(stderr.contains("/s root "), "{stderr}");
     assert!(stderr.contains("table "), "{stderr}");
+    assert!(stderr.contains(" evals "), "{stderr}");
+    assert!(stderr.contains(" expansions "), "{stderr}");
+    assert!(stderr.contains(" db -"), "{stderr}");
+    assert!(stderr.contains(" stop deadline"), "{stderr}");
+}
+
+#[test]
+fn final_stop_line_covers_every_reason() {
+    // win
+    let win = run(&["prove", MATE1, "--guide", "hand", "--json"]);
+    let stderr = String::from_utf8_lossy(&win.stderr);
+    assert!(
+        stderr.lines().last().unwrap().contains(" stop win"),
+        "{stderr}"
+    );
+
+    // refuted
+    let over = "4k3/8/8/8/8/8/4P3/4K3 w - - 100 80";
+    let refuted = run(&["prove", over, "--guide", "hand", "--json"]);
+    let stderr = String::from_utf8_lossy(&refuted.stderr);
+    assert!(
+        stderr.lines().last().unwrap().contains(" stop refuted"),
+        "{stderr}"
+    );
+    let json = json_line(&refuted);
+    assert_eq!(json["stop"], "refuted");
+    assert_eq!(json["interrupted"], false);
+
+    // evals
+    let evals = run(&[
+        "prove",
+        CORE,
+        "--guide",
+        "hand",
+        "--threads",
+        "1",
+        "--evals",
+        "1000",
+        "--json",
+    ]);
+    let stderr = String::from_utf8_lossy(&evals.stderr);
+    assert!(
+        stderr.lines().last().unwrap().contains(" stop evals"),
+        "{stderr}"
+    );
+    let json = json_line(&evals);
+    assert_eq!(json["stop"], "evals");
+    assert!(json["root"].is_array());
+    assert!(json["table_fill"].as_f64().is_some());
+    assert!(json["proofs_fill"].as_f64().is_some());
+    assert!(json.get("iteration").is_some());
+
+    // deadline
+    let deadline = run(&[
+        "prove",
+        CORE,
+        "--guide",
+        "hand",
+        "--threads",
+        "1",
+        "--seconds",
+        "0.2",
+        "--json",
+    ]);
+    let stderr = String::from_utf8_lossy(&deadline.stderr);
+    assert!(
+        stderr.lines().last().unwrap().contains(" stop deadline"),
+        "{stderr}"
+    );
+    assert_eq!(json_line(&deadline)["stop"], "deadline");
+
+    // proofs full: a tiny proof share fills on the core search.
+    let full = run(&[
+        "prove",
+        CORE,
+        "--guide",
+        "hand",
+        "--threads",
+        "1",
+        "--memory",
+        "1",
+        "--seconds",
+        "1",
+        "--json",
+    ]);
+    let json = json_line(&full);
+    let stderr = String::from_utf8_lossy(&full.stderr);
+    if json["stop"] == "proofs full" {
+        assert_eq!(json["interrupted"], false);
+        assert!(json["error"].as_str().unwrap().contains("proofs filled"));
+        assert!(
+            stderr.lines().last().unwrap().contains(" stop proofs full"),
+            "{stderr}"
+        );
+    } else {
+        // The tiny search may finish by deadline before the table fills.
+        assert!(json["stop"].is_string(), "{json}");
+    }
+
+    // A database adds its live counters to the final line and the result.
+    let dir = tmp("logging-db");
+    fs::create_dir_all(&dir).unwrap();
+    let db = format!("{dir}/logging.proofdb");
+    let _ = fs::remove_file(&db);
+    let with_db = run(&[
+        "prove",
+        MATE1,
+        "--guide",
+        "hand",
+        "--threads",
+        "1",
+        "--db",
+        &db,
+        "--json",
+    ]);
+    assert_eq!(with_db.status.code(), Some(0));
+    let json = json_line(&with_db);
+    let stderr = String::from_utf8_lossy(&with_db.stderr);
+    assert!(stderr.contains("db facts_added "), "{stderr}");
+    assert!(stderr.contains(" entries "), "{stderr}");
+    assert!(stderr.contains(" bytes "), "{stderr}");
+    assert!(json["db"]["facts_added"].as_u64().unwrap() > 0);
+    assert!(json["db"]["entries"].as_u64().unwrap() > 0);
+    assert!(json["db"]["bytes"].as_u64().unwrap() > 0);
+    assert_eq!(json["db"]["entries"], json["db"]["entries_added"]);
 }
 
 fn counters(output: &Output) -> serde_json::Value {
@@ -203,4 +341,38 @@ fn logging_never_moves_the_search() {
         assert_eq!(runs[0], runs[1], "{fen}: logging off moved the search");
         assert_eq!(runs[0], runs[2], "{fen}: debug moved the search");
     }
+}
+
+#[test]
+fn progress_cadence_never_moves_the_search() {
+    let mut runs = Vec::new();
+    for cadence in ["1", "0.05", "10"] {
+        let output = run(&[
+            "prove",
+            CORE,
+            "--guide",
+            "hand",
+            "--threads",
+            "1",
+            "--evals",
+            "200000",
+            "--progress-seconds",
+            cadence,
+            "--json",
+        ]);
+        assert_eq!(
+            output.status.code(),
+            Some(0),
+            "{cadence}: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        let json = json_line(&output);
+        assert_eq!(json["config"]["progress_seconds"], {
+            let value: f64 = cadence.parse().unwrap();
+            serde_json::json!(value)
+        });
+        runs.push(counters(&output));
+    }
+    assert_eq!(runs[0], runs[1], "0.05 s cadence moved the search");
+    assert_eq!(runs[0], runs[2], "10 s cadence moved the search");
 }

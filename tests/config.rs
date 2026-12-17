@@ -151,6 +151,12 @@ fn every_toml_key_lands_in_config() {
         ("prove", "data_digest", "data_digest = true", json!(true)),
         ("prove", "seed", "seed = 7", json!(7)),
         ("prove", "evals", "evals = 500", json!(500)),
+        (
+            "prove",
+            "progress_seconds",
+            "progress_seconds = 0.5",
+            json!(0.5),
+        ),
         ("prove", "threads", "threads = 3", json!(3)),
         ("check", "workers", "workers = 2", json!(2)),
         ("check", "seconds", "seconds = 5.0", json!(5.0)),
@@ -241,6 +247,9 @@ fn bad_toml_values_are_usage_errors() {
         ("prove", "json", "json = \"yes\""),
         ("prove", "seed", "seed = -1"),
         ("prove", "evals", "evals = 0"),
+        ("prove", "progress_seconds", "progress_seconds = 0"),
+        ("prove", "progress_seconds", "progress_seconds = -1"),
+        ("prove", "progress_seconds", "progress_seconds = \"x\""),
         ("prove", "threads", "threads = 0"),
         ("prove", "threads", "threads = 65"),
         ("prove", "threads", "threads = -1"),
@@ -287,6 +296,14 @@ fn flag_beats_file_beats_default() {
     assert_eq!(config["memory"], json!(64));
     let config = effective("prove", None, &[]);
     assert_eq!(config["memory"], json!(192));
+
+    let cadence = toml("prove-cadence", "[prove]\nprogress_seconds = 2.5\n");
+    let config = effective("prove", Some(&cadence), &["--progress-seconds", "0.5"]);
+    assert_eq!(config["progress_seconds"], json!(0.5));
+    let config = effective("prove", Some(&cadence), &[]);
+    assert_eq!(config["progress_seconds"], json!(2.5));
+    let config = effective("prove", None, &[]);
+    assert_eq!(config["progress_seconds"], json!(1.0));
 
     let file3 = toml("prove-threads-3", "[prove]\nthreads = 3\n");
     let config = effective("prove", Some(&file3), &["--threads", "2"]);
@@ -374,7 +391,7 @@ fn prove_defaults_with_no_flags_at_all() {
     // defaults table, spelled out. `threads` is the host's available count.
     const MATE1: &str = "6rk/8/8/8/8/8/8/6QK w - - 0 1";
     let want = format!(
-        "config: data_digest=false evals=none grade=false guide=model json=false log=info memo=none memory=192 model=data/model.json network=data/network.nnue proofs=none seconds=none seed=0 threads={}",
+        "config: data_digest=false evals=none grade=false guide=model json=false log=info memo=none memory=192 model=data/model.json network=data/network.nnue progress_seconds=1.0 proofs=none seconds=none seed=0 threads={}",
         available_threads()
     );
     for file in [None, Some(DEFAULTS)] {
@@ -416,6 +433,7 @@ fn defaults_match_the_table() {
                 ("proofs", Value::Null),
                 ("data_digest", json!(false)),
                 ("seed", json!(0)),
+                ("progress_seconds", json!(1.0)),
                 ("threads", json!(available_threads())),
             ] {
                 assert_eq!(prove[key], want, "prove {key} {file:?}");

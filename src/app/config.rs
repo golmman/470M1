@@ -90,6 +90,7 @@ struct ProveTable {
     data_digest: Option<bool>,
     seed: Option<u64>,
     evals: Option<Evals>,
+    progress_seconds: Option<Seconds>,
     threads: Option<Threads>,
 }
 
@@ -145,6 +146,7 @@ pub(crate) struct ProveConfig {
     pub(crate) data_digest: bool,
     pub(crate) seed: u64,
     pub(crate) evals: Option<Evals>,
+    pub(crate) progress_seconds: Seconds,
     pub(crate) threads: Threads,
     /// `Some(reason)` only when the thread default fell back on a failed probe.
     #[serde(skip)]
@@ -171,6 +173,7 @@ impl Default for ProveConfig {
             data_digest: false,
             seed: 0,
             evals: None,
+            progress_seconds: Seconds(1.0),
             threads,
             threads_note,
         }
@@ -267,6 +270,10 @@ pub(crate) fn prove(file: &ConfigFile, args: &ProveArgs, log: Level) -> ProveCon
             .or(table.and_then(|t| t.seed))
             .unwrap_or(default.seed),
         evals: args.evals.or(table.and_then(|t| t.evals)),
+        progress_seconds: args
+            .progress_seconds
+            .or(table.and_then(|t| t.progress_seconds))
+            .unwrap_or(default.progress_seconds),
         // A flag or a key answers for itself; only an absent one inherits the
         // resolved default and, on a failed probe, its note.
         threads: threads.unwrap_or(default.threads),
@@ -356,6 +363,7 @@ mod tests {
             data_digest: false,
             seed: None,
             evals: None,
+            progress_seconds: None,
             threads: None,
         }
     }

@@ -1,0 +1,280 @@
+{
+  "name": "interrupt-sigint-defaults",
+  "signal": "SIGINT",
+  "threads_arg": null,
+  "argv": [
+    "/workspace/470M1/target/release/470MI",
+    "prove",
+    "rnbqkbnr/ppp1pppp/3p4/8/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 0 2",
+    "--seconds",
+    "60",
+    "--memory",
+    "192",
+    "--progress-seconds",
+    "0.5",
+    "--db",
+    "/tmp/470m1-plan2-driver/interrupt-sigint-defaults.proofdb",
+    "--proofs",
+    "/tmp/470m1-plan2-driver/interrupt-sigint-defaults.pvr",
+    "--json"
+  ],
+  "wall_s": 2.2,
+  "returncode": 0,
+  "interrupted_series": [
+    {
+      "elapsed_s": 0.5,
+      "nodes": 1100000,
+      "rate": 2200000,
+      "root": [
+        82992,
+        24321
+      ],
+      "table_fill": 0.18,
+      "proofs_fill": 0.01,
+      "evals": 15200000,
+      "expansions": 794000,
+      "db": {
+        "facts_added": 80000,
+        "entries": 78000,
+        "bytes": 1600000
+      },
+      "iteration": null,
+      "proofs_full": false,
+      "stop": null
+    },
+    {
+      "elapsed_s": 1.0,
+      "nodes": 2200000,
+      "rate": 2200000,
+      "root": [
+        116032,
+        36410
+      ],
+      "table_fill": 0.37,
+      "proofs_fill": 0.01,
+      "evals": 31100000,
+      "expansions": 1600000,
+      "db": {
+        "facts_added": 169000,
+        "entries": 168000,
+        "bytes": 3400000
+      },
+      "iteration": null,
+      "proofs_full": false,
+      "stop": null
+    },
+    {
+      "elapsed_s": 1.5,
+      "nodes": 3300000,
+      "rate": 2200000,
+      "root": [
+        143101,
+        41444
+      ],
+      "table_fill": 0.54,
+      "proofs_fill": 0.02,
+      "evals": 47300000,
+      "expansions": 2400000,
+      "db": {
+        "facts_added": 260000,
+        "entries": 258000,
+        "bytes": 5200000
+      },
+      "iteration": null,
+      "proofs_full": false,
+      "stop": null
+    },
+    {
+      "elapsed_s": 2.0,
+      "nodes": 4400000,
+      "rate": 2200000,
+      "root": [
+        169352,
+        45854
+      ],
+      "table_fill": 0.68,
+      "proofs_fill": 0.03,
+      "evals": 63000000,
+      "expansions": 3200000,
+      "db": {
+        "facts_added": 342000,
+        "entries": 340000,
+        "bytes": 6800000
+      },
+      "iteration": null,
+      "proofs_full": false,
+      "stop": null
+    },
+    {
+      "elapsed_s": 2.2,
+      "nodes": 4800000,
+      "rate": 2100000,
+      "root": [
+        169650,
+        49171
+      ],
+      "table_fill": 0.72,
+      "proofs_fill": 0.03,
+      "evals": 68800000,
+      "expansions": 3500000,
+      "db": {
+        "facts_added": 380000,
+        "entries": 380000,
+        "bytes": 7600000
+      },
+      "iteration": null,
+      "proofs_full": false,
+      "stop": "interrupted"
+    }
+  ],
+  "final_json": {
+    "child_evals": 68821666,
+    "config": {
+      "data_digest": false,
+      "db": "/tmp/470m1-plan2-driver/interrupt-sigint-defaults.proofdb",
+      "evals": null,
+      "grade": false,
+      "guide": "model",
+      "json": true,
+      "log": "info",
+      "memo": null,
+      "memory": 192,
+      "model": "data/model.json",
+      "network": "data/network.nnue",
+      "progress_seconds": 0.5,
+      "proofs": "/tmp/470m1-plan2-driver/interrupt-sigint-defaults.pvr",
+      "seconds": 60.0,
+      "seed": 0,
+      "threads": 8
+    },
+    "db": {
+      "bytes": 7610788,
+      "compacted": false,
+      "entries": 380477,
+      "entries_added": 380483,
+      "entries_loaded": 0,
+      "entries_used": 0,
+      "facts_added": 380483,
+      "hits": 0,
+      "ignored_tail_bytes": 0,
+      "inner_hits": 0,
+      "inner_lookups": 0,
+      "lookups": 1,
+      "path": "/tmp/470m1-plan2-driver/interrupt-sigint-defaults.proofdb",
+      "root_hits": 0,
+      "root_lookups": 1
+    },
+    "expansions": 3502249,
+    "found": false,
+    "grade": false,
+    "guide": "model",
+    "interrupted": true,
+    "iteration": null,
+    "mate": null,
+    "memo_hits": 0,
+    "memo_lookups": 0,
+    "memo_mb": 0,
+    "ms": 2209,
+    "nodes": 4754500,
+    "proofs_fill": 0.030237595240275066,
+    "root": [
+      169650,
+      49171
+    ],
+    "seed": 0,
+    "stop": "interrupted",
+    "table_fill": 0.71502685546875
+  },
+  "proof_exists": false,
+  "live_stats": {
+    "exit": 0,
+    "row": {
+      "bytes": 6882300,
+      "config": {
+        "json": true,
+        "log": "info",
+        "path": "/tmp/470m1-plan2-driver/interrupt-sigint-defaults.proofdb"
+      },
+      "dead_records": 6,
+      "entries": 344058,
+      "frames": 84,
+      "health": {
+        "ignored_tail_bytes": 0,
+        "status": "ok"
+      },
+      "length": {
+        "max": 7,
+        "min": 1
+      },
+      "limit": {
+        "any": 0,
+        "max": 99,
+        "min": 93
+      },
+      "live_keys": 344058,
+      "records": 344064,
+      "version": 1
+    },
+    "stderr": null
+  },
+  "post_stats": {
+    "exit": 0,
+    "row": {
+      "bytes": 7610788,
+      "config": {
+        "json": true,
+        "log": "info",
+        "path": "/tmp/470m1-plan2-driver/interrupt-sigint-defaults.proofdb"
+      },
+      "dead_records": 6,
+      "entries": 380477,
+      "frames": 93,
+      "health": {
+        "ignored_tail_bytes": 0,
+        "status": "ok"
+      },
+      "length": {
+        "max": 7,
+        "min": 1
+      },
+      "limit": {
+        "any": 0,
+        "max": 99,
+        "min": 93
+      },
+      "live_keys": 380477,
+      "records": 380483,
+      "version": 1
+    },
+    "stderr": null
+  },
+  "post_verify": {
+    "exit": 0,
+    "row": {
+      "bytes": 7610788,
+      "checks": {
+        "checksums": true,
+        "frames": true,
+        "magic": true,
+        "records": true,
+        "version": true
+      },
+      "config": {
+        "json": true,
+        "log": "info",
+        "path": "/tmp/470m1-plan2-driver/interrupt-sigint-defaults.proofdb"
+      },
+      "entries": 380477,
+      "frames": 93,
+      "ignored_tail_bytes": 0,
+      "ok": true,
+      "records": 380483,
+      "version": 1
+    },
+    "stderr": null
+  },
+  "log_tail": [
+    "2.2s info prove: no win, 4754500 nodes, 68821666 child evals"
+  ],
+  "errors": []
+}

@@ -68,6 +68,14 @@ impl Serialize for Level {
     }
 }
 
+/// The live database counters shown in the progress line.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) struct DbMarks {
+    pub facts_added: u64,
+    pub entries: u64,
+    pub bytes: u64,
+}
+
 /// A command's stderr logger: it knows its level, name and start instant.
 pub(crate) struct Logger {
     level: Level,
@@ -92,6 +100,19 @@ impl Logger {
         self.write(Level::Info, message);
     }
 
+    /// Writes one progress sample, optionally with DB marks and a stop reason.
+    pub(crate) fn progress_with_db(
+        &mut self,
+        progress: &Progress,
+        db: Option<DbMarks>,
+        stop: Option<&str>,
+    ) {
+        if !self.active() {
+            return;
+        }
+        self.write(Level::Info, &progress_message(progress, db, stop));
+    }
+
     fn write(&self, level: Level, message: &str) {
         if self.level < level {
             return;
@@ -107,7 +128,7 @@ impl Observer for Logger {
         if !self.active() {
             return;
         }
-        self.write(Level::Info, &progress_message(progress));
+        self.write(Level::Info, &progress_message(progress, None, None));
     }
 
     fn active(&self) -> bool {
@@ -121,7 +142,11 @@ pub(crate) fn line(elapsed: Duration, level: Level, command: &str, message: &str
 }
 
 /// The progress line's message, with compact counts and rounded percentages.
-pub(crate) fn progress_message(progress: &Progress) -> String {
+pub(crate) fn progress_message(
+    progress: &Progress,
+    db: Option<DbMarks>,
+    stop: Option<&str>,
+) -> String {
     let seconds = progress.elapsed.as_secs_f64();
     let rate = if seconds > 0.0 {
         (progress.nodes as f64 / seconds).round() as u64
@@ -132,18 +157,32 @@ pub(crate) fn progress_message(progress: &Progress) -> String {
         Some((proof, disproof)) => format!("{proof}/{disproof}"),
         None => "-".to_owned(),
     };
+    let db = match db {
+        Some(marks) => format!(
+            "db facts_added {} entries {} bytes {}",
+            compact(marks.facts_added),
+            compact(marks.entries),
+            compact(marks.bytes)
+        ),
+        None => "db -".to_owned(),
+    };
     let mut message = format!(
-        "{} nodes {}/s root {root} table {}% proofs {}%",
+        "{} nodes {}/s root {root} table {}% proofs {}% evals {} expansions {} {db}",
         compact(progress.nodes),
         compact(rate),
         percent(progress.table_fill),
         percent(progress.proofs_fill),
+        compact(progress.evals),
+        compact(progress.expansions),
     );
     if let Some(iteration) = progress.iteration {
         message.push_str(&format!(" iteration {iteration}"));
     }
     if progress.proofs_full {
         message.push_str(" proofs full");
+    }
+    if let Some(reason) = stop {
+        message.push_str(&format!(" stop {reason}"));
     }
     message
 }
@@ -187,7 +226,9 @@ fn percent(fill: f64) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::{Level, Logger, Observer, line, progress_message, root_message, summary_message};
+    use super::{
+        DbMarks, Level, Logger, Observer, line, progress_message, root_message, summary_message,
+    };
     use atomic_470m1::progress::Progress;
     use std::time::Duration;
 
@@ -233,17 +274,25 @@ mod tests {
                 progress.elapsed,
                 Level::Info,
                 "prove",
-                &progress_message(&progress)
+                &progress_message(&progress, None, None)
             ),
-            "12.3s info prove: 4.1M nodes 332k/s root 31/1288 table 62% proofs 3%"
+            "12.3s info prove: 4.1M nodes 332k/s root 31/1288 table 62% proofs 3% \
+             evals 12M expansions 2M db -"
         );
         progress.root = None;
-        assert!(progress_message(&progress).contains("root -"));
+        assert!(progress_message(&progress, None, None).contains("root -"));
         progress.iteration = Some(2);
         progress.proofs_full = true;
+        let marks = DbMarks {
+            facts_added: 14_200_000,
+            entries: 14_100_000,
+            bytes: 284_000_000,
+        };
         assert_eq!(
-            progress_message(&progress),
-            "4.1M nodes 332k/s root - table 62% proofs 3% iteration 2 proofs full"
+            progress_message(&progress, Some(marks), Some("proofs full")),
+            "4.1M nodes 332k/s root - table 62% proofs 3% evals 12M expansions 2M \
+             db facts_added 14.2M entries 14.1M bytes 284M iteration 2 proofs full \
+             stop proofs full"
         );
     }
 

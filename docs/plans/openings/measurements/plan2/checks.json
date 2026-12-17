@@ -1,0 +1,89 @@
+{
+  "binary": "/workspace/470M1/target/release/470MI",
+  "driver": {
+    "interrupt-sigint-defaults": {
+      "errors": [],
+      "pass": true
+    },
+    "interrupt-sigterm-one-thread": {
+      "errors": [],
+      "pass": true
+    },
+    "kill-recovery": {
+      "errors": [],
+      "pass": true
+    }
+  },
+  "regression": {
+    "pass": true,
+    "cells": {
+      "core": {
+        "pass": true,
+        "same_counters": true,
+        "same_proof_bytes": true,
+        "mate": 14,
+        "nodes": 373304,
+        "child_evals": 4060157
+      },
+      "1eb80b92f92c": {
+        "pass": true,
+        "same_counters": true,
+        "same_proof_bytes": true,
+        "mate": 18,
+        "nodes": 80171,
+        "child_evals": 1092094
+      },
+      "db6a741c723f": {
+        "pass": true,
+        "same_counters": true,
+        "same_proof_bytes": true,
+        "mate": 21,
+        "nodes": 4278284,
+        "child_evals": 55087727
+      },
+      "core-default-model": {
+        "pass": true,
+        "same_counters": true,
+        "same_proof_bytes": true,
+        "mate": 15,
+        "nodes": 373869,
+        "child_evals": 4757305
+      }
+    },
+    "baseline_sha256": "065cf6d2cd0b760e55fd097ad011c12242e9bd073bf87c3418a41f125f9fb042",
+    "candidate_sha256": "bec60ba996486bbab8f5b86cccf592a824921aa7a011872b6e8f747d8de76241"
+  },
+  "identity_tree_v2": {
+    "total": 48,
+    "matched": 48,
+    "mismatches": 0,
+    "censored": 0,
+    "pass": true
+  },
+  "gates": {
+    "make_test": {
+      "exit": 0,
+      "pass": true
+    },
+    "make_test_full": {
+      "exit": 0,
+      "pass": true,
+      "veto": "9 accepted, 1 control rejected"
+    },
+    "make_doc": {
+      "exit": 0,
+      "pass": true
+    },
+    "licence": {
+      "exit": 0,
+      "pass": true
+    },
+    "signal_dependency": {
+      "pin": "=0.4.6",
+      "age_days": 47,
+      "license": "MIT OR Apache-2.0",
+      "pass": true
+    }
+  },
+  "pass": true
+}

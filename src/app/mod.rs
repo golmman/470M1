@@ -9,6 +9,7 @@ mod dbconfig;
 mod digest;
 mod error;
 mod log;
+mod signal;
 mod values;
 mod write;
 

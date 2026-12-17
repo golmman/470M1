@@ -12,7 +12,9 @@ use serde_json::{Value, json};
 
 use atomic_470m1::board::Move;
 use atomic_470m1::proofs::{Proof, ProofSink};
-use atomic_470m1::store::{BATCH_RECORDS, BATCH_WAIT, Coordinator, Fact, Opened, Snapshot};
+use atomic_470m1::store::{
+    BATCH_RECORDS, BATCH_WAIT, Coordinator, Fact, Live as StoreLive, Opened, Snapshot,
+};
 
 use crate::app::error::Error;
 
@@ -32,11 +34,38 @@ pub(super) struct Drained {
     entries_added: u64,
 }
 
+/// A lock-free view of the live database counters for progress lines.
+#[derive(Clone)]
+pub(super) struct Live {
+    inner: Arc<Inner>,
+}
+
+/// The counters one progress sample reads.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) struct Marks {
+    pub facts_added: u64,
+    pub entries: u64,
+    pub bytes: u64,
+}
+
+impl Live {
+    pub(super) fn marks(&self) -> Marks {
+        Marks {
+            facts_added: self.inner.facts_added.load(Ordering::Relaxed),
+            entries: self.inner.committed.entries(),
+            bytes: self.inner.committed.bytes(),
+        }
+    }
+}
+
 /// The per-run counters, in the result's order.
 pub(super) struct DbCounts {
     path: String,
     entries_loaded: u64,
     entries_added: u64,
+    facts_added: u64,
+    entries: u64,
+    bytes: u64,
     entries_used: u64,
     lookups: u64,
     hits: u64,
@@ -54,6 +83,9 @@ impl DbCounts {
             "path": self.path,
             "entries_loaded": self.entries_loaded,
             "entries_added": self.entries_added,
+            "facts_added": self.facts_added,
+            "entries": self.entries,
+            "bytes": self.bytes,
             "entries_used": self.entries_used,
             "lookups": self.lookups,
             "hits": self.hits,
@@ -71,6 +103,8 @@ struct Inner {
     coordinator: Mutex<Option<Coordinator>>,
     pending: Mutex<Pending>,
     failed: Arc<AtomicBool>,
+    committed: StoreLive,
+    facts_added: AtomicU64,
     snapshot: Option<Snapshot>,
     root_lookups: AtomicU64,
     root_hits: AtomicU64,
@@ -166,6 +200,7 @@ impl ProofSink for Sink {
             length: proof.length,
             limit: proof.limit,
         };
+        self.inner.facts_added.fetch_add(1, Ordering::Relaxed);
         let mut pending = lock(&self.inner.pending);
         if pending.push(Instant::now(), hash, fact) {
             self.inner.flush_locked(&mut pending);
@@ -193,6 +228,7 @@ impl Db {
             ignored_tail_bytes,
         } = Coordinator::open(path).map_err(Error::Store)?;
         let failed = coordinator.failed_flag();
+        let committed = coordinator.live();
         let snapshot = if snapshot.is_empty() {
             None
         } else {
@@ -203,6 +239,8 @@ impl Db {
                 coordinator: Mutex::new(Some(coordinator)),
                 pending: Mutex::new(Pending::new(BATCH_RECORDS, BATCH_WAIT)),
                 failed,
+                committed,
+                facts_added: AtomicU64::new(0),
                 snapshot,
                 root_lookups: AtomicU64::new(0),
                 root_hits: AtomicU64::new(0),
@@ -220,6 +258,13 @@ impl Db {
     /// The sink handle handed to the search.
     pub(super) fn sink(&self) -> Sink {
         Sink {
+            inner: Arc::clone(&self.inner),
+        }
+    }
+
+    /// The lock-free live counters the observer reads at wall ticks.
+    pub(super) fn live(&self) -> Live {
+        Live {
             inner: Arc::clone(&self.inner),
         }
     }
@@ -269,6 +314,9 @@ impl Db {
             path: self.path.display().to_string(),
             entries_loaded: self.entries_loaded,
             entries_added: drained.entries_added,
+            facts_added: self.inner.facts_added.load(Ordering::Relaxed),
+            entries: self.inner.committed.entries(),
+            bytes: self.inner.committed.bytes(),
             entries_used: lock(&self.inner.used).len() as u64,
             lookups: root_lookups.saturating_add(inner_lookups),
             hits: root_hits.saturating_add(inner_hits),

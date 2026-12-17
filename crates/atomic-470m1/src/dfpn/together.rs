@@ -103,6 +103,9 @@ impl<G: Guide + Send, O: Observer, S: ProofSink + Clone> Dfpn<G, O, S> {
             seed,
             started: self.started,
             next_progress: self.next_progress,
+            progress_every: self.progress_every,
+            external_stop: self.external_stop.clone(),
+            interrupted: false,
             live_root: None,
             iteration: self.iteration,
             observer: Noop,
@@ -168,9 +171,15 @@ impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
         let now = Instant::now();
         self.guide.wall_tick(now.duration_since(self.started));
         let store = &*self.store;
-        if self.budget.reached(nodes, evals) || self.budget.passed(now) || store.full.load(Relaxed)
-        {
+        let reached = self.budget.reached(nodes, evals);
+        let passed = self.budget.passed(now);
+        let full = store.full.load(Relaxed);
+        let external = self.external_stop_requested();
+        if reached || passed || full || external {
             store.stop.store(true, Relaxed);
+        }
+        if external && !reached && !passed && !full {
+            self.interrupted = true;
         }
         if store.stop.load(Relaxed) {
             self.budget.stop();
@@ -179,7 +188,7 @@ impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
             self.change_filter_alone();
         }
         if now >= self.next_progress {
-            self.next_progress = now + PROGRESS_EVERY;
+            self.next_progress = now + self.progress_every;
             if self.observer.active() {
                 let progress = self.progress(now, nodes, evals, store.expansions.load(Relaxed));
                 self.observer.progress(&progress);

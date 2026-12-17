@@ -4,9 +4,9 @@
 White to move, accepted by both checkers) and then `start`; the growth path
 combines `parallel` and `proofdb`
 ([`architecture.md`](../../architecture.md#growth-paths)).
-**Opened:** 2026-12-17. **Status:** open; plan 1 executed (scale probe and
-estimate, [report1](report1.md)); next plan 2 (O2 interruptible runs and
-inspection).
+**Opened:** 2026-12-17. **Status:** open; plans 1–2 executed (scale probe
+and estimate, [report1](report1.md); interruptible runs and inspection,
+[report2](report2.md)); next plan 3 (O3 resumable long runs).
 **Direction (2026-12-17, owner):** `nf3-d6` is an intermediate towards
 solving the starting position, where checkpoints will be needed. The
 workstreams are a measurement and estimate of the size of the endeavour,
@@ -121,3 +121,4 @@ scheduler or corpus features.
 | --- | --- | --- |
 | 2026-12-17 | opening | opened on the owner's Direction; `nf3-d6` is an intermediate toward `start`; probe-first order approved; plan 1 drafted ([plan1](plan1.md)) |
 | 2026-12-17 | execution | plan 1 executed: no win found; 192 MB hits `proofs_full` at 229 s / 290 s, 4096 MB not full in 600 s (proofs 19% / 22%); warm segments cut work ~33% but change the trajectory; hybrid resume recommended; no finite solve estimate; next plan 2 (O2) ([report1](report1.md)) |
+| 2026-12-17 | execution | plan 2 executed: signals stop/drain/result exit 0; progress fields and final stop line; `--progress-seconds`; kill safe; tree-v2 48/48 and counters/proof bytes equal; no score moved; next plan 3 (O3) ([report2](report2.md)) |

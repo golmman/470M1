@@ -33,14 +33,23 @@ impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
             self.guide.wall_tick(now.duration_since(self.started));
             if self.budget.passed(now) {
                 self.budget.stop();
+            } else if self.external_stop_requested() {
+                self.budget.stop();
+                self.interrupted = true;
             } else if now >= self.next_progress {
-                self.next_progress = now + PROGRESS_EVERY;
+                self.next_progress = now + self.progress_every;
                 if self.observer.active() {
                     let progress = self.progress(now, self.nodes, self.evals, self.expansions);
                     self.observer.progress(&progress);
                 }
             }
         }
+    }
+
+    /// The search's current snapshot, for the final stop line.
+    pub fn snapshot(&self) -> Progress {
+        let now = Instant::now();
+        self.progress(now, self.nodes, self.evals, self.expansions)
     }
 
     /// The snapshot a wall tick hands the observer: the store's totals when

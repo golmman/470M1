@@ -217,3 +217,35 @@ fn add_batch_commits_each_batch_as_one_frame_and_drains() {
     let _ = fs::remove_file(&path);
     let _ = fs::remove_dir(path.parent().unwrap());
 }
+
+#[test]
+fn live_counts_follow_commits_and_finish() {
+    let path = temp_path("live");
+    let opened = Coordinator::open_with(
+        &path,
+        Policy {
+            records: 2,
+            wait: Duration::from_secs(60),
+        },
+    )
+    .unwrap();
+    let live = opened.coordinator.live();
+    assert_eq!((live.entries(), live.bytes()), (0, 0));
+    let coordinator = opened.coordinator;
+    coordinator.add(1, fact(2, 99));
+    let _ = coordinator.inspect();
+    assert_eq!(live.entries(), 0, "uncommitted facts are not live counts");
+    coordinator.add(2, fact(2, 99));
+    let _ = coordinator.inspect();
+    let entries = live.entries();
+    let bytes = live.bytes();
+    assert_eq!(entries, 2);
+    assert!(bytes > 0);
+    let report = coordinator.finish();
+    assert!(report.error.is_none());
+    let store = Store::open(&path).unwrap();
+    assert_eq!(live.entries(), store.stats().entries);
+    assert_eq!(live.bytes(), store.stats().bytes);
+    let _ = fs::remove_file(&path);
+    let _ = fs::remove_dir(path.parent().unwrap());
+}
