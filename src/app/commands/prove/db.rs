@@ -17,6 +17,7 @@ use atomic_470m1::store::{
 };
 
 use crate::app::error::Error;
+use atomic_470m1::dfpn::CheckpointError;
 
 type FactId = (u64, u32, u32, u16);
 
@@ -27,6 +28,8 @@ pub(super) struct Db {
     entries_loaded: u64,
     compacted: bool,
     ignored_tail_bytes: u64,
+    prefix_bytes: u64,
+    prefix_entries: u64,
 }
 
 /// What draining the coordinator returned.
@@ -218,15 +221,54 @@ impl ProofSink for Sink {
 
 impl Db {
     /// Opens and validates the database, compacts it when due, and snapshots
-    /// the loaded live facts.
-    pub(super) fn open(path: &Path) -> Result<Db, Error> {
+    /// the loaded live facts. With `resume_prefix` the run started from a
+    /// checkpoint whose warm snapshot was exactly that committed prefix; the
+    /// database is not compacted and extra facts beyond the prefix are
+    /// ignored for warm lookups.
+    pub(super) fn open_with(path: &Path, resume_prefix: Option<(u64, u64)>) -> Result<Db, Error> {
+        let prefix_snapshot = match resume_prefix {
+            Some((bytes, entries)) => {
+                let snapshot =
+                    atomic_470m1::store::Store::snapshot_prefix(path, bytes).map_err(|error| {
+                        Error::Checkpoint(CheckpointError::DbPrefix {
+                            needed_bytes: bytes,
+                            have_bytes: std::fs::metadata(path).map(|meta| meta.len()).unwrap_or(0),
+                            detail: error.to_string(),
+                        })
+                    })?;
+                if snapshot.entries() != entries {
+                    return Err(Error::Checkpoint(CheckpointError::DbPrefix {
+                        needed_bytes: bytes,
+                        have_bytes: std::fs::metadata(path).map(|meta| meta.len()).unwrap_or(0),
+                        detail: format!(
+                            "the prefix holds {} live facts, the checkpoint recorded {entries}",
+                            snapshot.entries()
+                        ),
+                    }));
+                }
+                Some(snapshot)
+            }
+            None => None,
+        };
+        let opened = if resume_prefix.is_some() {
+            Coordinator::open_resume(path)
+        } else {
+            Coordinator::open(path)
+        }
+        .map_err(Error::Store)?;
         let Opened {
             coordinator,
             snapshot,
             entries_loaded,
             compacted,
             ignored_tail_bytes,
-        } = Coordinator::open(path).map_err(Error::Store)?;
+            valid_bytes,
+        } = opened;
+        let (prefix_bytes, prefix_entries) = match resume_prefix {
+            Some(prefix) => prefix,
+            None => (valid_bytes, entries_loaded),
+        };
+        let snapshot = prefix_snapshot.unwrap_or(snapshot);
         let failed = coordinator.failed_flag();
         let committed = coordinator.live();
         let snapshot = if snapshot.is_empty() {
@@ -252,7 +294,14 @@ impl Db {
             entries_loaded,
             compacted,
             ignored_tail_bytes,
+            prefix_bytes,
+            prefix_entries,
         })
+    }
+
+    /// The committed database prefix this run's warm snapshot came from.
+    pub(super) fn prefix(&self) -> (u64, u64) {
+        (self.prefix_bytes, self.prefix_entries)
     }
 
     /// The sink handle handed to the search.

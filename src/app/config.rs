@@ -92,6 +92,9 @@ struct ProveTable {
     evals: Option<Evals>,
     progress_seconds: Option<Seconds>,
     threads: Option<Threads>,
+    checkpoint: Option<PathBuf>,
+    resume: Option<PathBuf>,
+    checkpoint_seconds: Option<Seconds>,
 }
 
 #[derive(Deserialize)]
@@ -148,6 +151,9 @@ pub(crate) struct ProveConfig {
     pub(crate) evals: Option<Evals>,
     pub(crate) progress_seconds: Seconds,
     pub(crate) threads: Threads,
+    pub(crate) checkpoint: Option<PathBuf>,
+    pub(crate) resume: Option<PathBuf>,
+    pub(crate) checkpoint_seconds: Seconds,
     /// `Some(reason)` only when the thread default fell back on a failed probe.
     #[serde(skip)]
     pub(crate) threads_note: Option<String>,
@@ -176,6 +182,9 @@ impl Default for ProveConfig {
             progress_seconds: Seconds(1.0),
             threads,
             threads_note,
+            checkpoint: None,
+            resume: None,
+            checkpoint_seconds: Seconds(300.0),
         }
     }
 }
@@ -278,6 +287,15 @@ pub(crate) fn prove(file: &ConfigFile, args: &ProveArgs, log: Level) -> ProveCon
         // resolved default and, on a failed probe, its note.
         threads: threads.unwrap_or(default.threads),
         threads_note: threads.map_or(default.threads_note, |_| None),
+        checkpoint: args
+            .checkpoint
+            .clone()
+            .or(table.and_then(|t| t.checkpoint.clone())),
+        resume: args.resume.clone().or(table.and_then(|t| t.resume.clone())),
+        checkpoint_seconds: args
+            .checkpoint_seconds
+            .or(table.and_then(|t| t.checkpoint_seconds))
+            .unwrap_or(default.checkpoint_seconds),
     }
 }
 
@@ -365,6 +383,9 @@ mod tests {
             evals: None,
             progress_seconds: None,
             threads: None,
+            checkpoint: None,
+            resume: None,
+            checkpoint_seconds: None,
         }
     }
 

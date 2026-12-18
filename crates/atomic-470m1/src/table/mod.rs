@@ -33,6 +33,54 @@ use filter::{Filter, add};
 pub use pages::prefetch;
 pub(crate) use pages::{Pages, Zeroed, large};
 
+impl Table {
+    /// The number of clusters, for a checkpoint's shape check.
+    pub(crate) fn cluster_count(&self) -> usize {
+        self.clusters.len()
+    }
+
+    /// One slot's raw words, for a checkpoint.
+    pub(crate) fn snapshot_slot(&self, cluster: usize, slot: usize) -> (u64, u64) {
+        let slot = &self.clusters[cluster].slots[slot];
+        (slot.head.load(Relaxed), slot.tail.load(Relaxed))
+    }
+
+    /// Restores one slot's raw words from a checkpoint.
+    pub(crate) fn restore_slot(&self, cluster: usize, slot: usize, head: u64, tail: u64) {
+        let slot = &self.clusters[cluster].slots[slot];
+        slot.head.store(head, Relaxed);
+        slot.tail.store(tail, Relaxed);
+    }
+
+    /// The table's filter words, set count and filtering flag.
+    pub(crate) fn snapshot_filter(&self) -> (Vec<u64>, usize, bool) {
+        let (words, set) = self.filter.snapshot();
+        (words, set, self.filtering.load(Relaxed))
+    }
+
+    /// Restores the filter words, set count, filtering flag and insertion
+    /// count, validating the shape against the fresh table.
+    pub(crate) fn restore_filter(
+        &self,
+        words: &[u64],
+        set: usize,
+        filtering: bool,
+        inserted: usize,
+    ) -> bool {
+        if !self.filter.restore(words, set) {
+            return false;
+        }
+        self.filtering.store(filtering, Relaxed);
+        self.inserted.store(inserted, Relaxed);
+        true
+    }
+
+    /// The filter's insertion count, for a checkpoint.
+    pub(crate) fn snapshot_inserted(&self) -> usize {
+        self.inserted.load(Relaxed)
+    }
+}
+
 #[cfg(test)]
 mod tests;
 

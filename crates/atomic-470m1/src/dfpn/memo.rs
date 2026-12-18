@@ -16,6 +16,8 @@
 use std::mem::size_of;
 
 use super::memory::AUTO_MEMO_MB;
+use crate::guide::Error;
+use crate::guide::state::{Reader, Writer};
 
 /// One position: its full hash, the network's value for the side to move and
 /// the first layer's dot for the model's arm. 16 bytes; the empty slot's hash
@@ -107,6 +109,48 @@ impl Memo {
             hits: self.hits,
             lookups: self.lookups,
         }
+    }
+}
+
+impl Memo {
+    /// Appends the memo's entries and counters for a checkpoint.
+    pub(crate) fn save_state(&self, out: &mut Writer) {
+        out.u64(self.entries.len() as u64);
+        for entry in &self.entries {
+            out.u64(entry.hash);
+            out.i32(entry.value);
+            out.f32(entry.dot);
+        }
+        out.u64(self.hits);
+        out.u64(self.lookups);
+    }
+
+    /// Reads a memo saved by `save_state`.
+    pub(crate) fn load_state(input: &mut Reader<'_>) -> Result<Memo, Error> {
+        let count = input.u64()?;
+        if count == 0 || count > (1u64 << 32) || !count.is_power_of_two() {
+            return Err(Error::State(format!("memo entry count {count} is invalid")));
+        }
+        let count = count as usize;
+        let mut entries = Vec::new();
+        entries
+            .try_reserve_exact(count)
+            .map_err(|_| Error::State("the memo state is too large to restore".into()))?;
+        for _ in 0..count {
+            entries.push(Entry {
+                hash: input.u64()?,
+                value: input.i32()?,
+                dot: input.f32()?,
+            });
+        }
+        let hits = input.u64()?;
+        let lookups = input.u64()?;
+        Ok(Memo {
+            entries,
+            mask: count - 1,
+            hits,
+            lookups,
+        })
     }
 }
 

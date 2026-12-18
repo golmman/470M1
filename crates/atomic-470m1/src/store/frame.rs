@@ -139,9 +139,46 @@ pub(super) struct Loaded {
 
 /// Reads all complete frames from `path`; `None` means the path is absent.
 pub(super) fn load(path: &Path) -> Result<Option<Loaded>, Error> {
+    load_limited(path, None)
+}
+
+/// Reads the committed frames up to exactly `limit` bytes, validating them;
+/// a prefix that ends inside a frame or past the file is an error.
+pub(super) fn load_prefix(path: &Path, limit: u64) -> Result<Loaded, Error> {
+    if limit == 0 {
+        if let Some(loaded) = load_limited(path, Some(0))? {
+            return Ok(loaded);
+        }
+        return Ok(Loaded {
+            records: Vec::new(),
+            frames: 0,
+            bytes: 0,
+            ignored_tail_bytes: 0,
+        });
+    }
+    load_limited(path, Some(limit))?.ok_or_else(|| {
+        Error::io(
+            path,
+            0,
+            IoOp::Read,
+            io::Error::new(
+                io::ErrorKind::NotFound,
+                "the database is missing but the checkpoint records a prefix",
+            ),
+        )
+    })
+}
+
+fn load_limited(path: &Path, limit: Option<u64>) -> Result<Option<Loaded>, Error> {
     let bytes = match fs::read(path) {
         Ok(bytes) => bytes,
-        Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(None),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => {
+            return if limit.is_some() {
+                Err(Error::io(path, 0, IoOp::Read, error))
+            } else {
+                Ok(None)
+            };
+        }
         Err(error) => return Err(Error::io(path, 0, IoOp::Read, error)),
     };
     decode_header(&bytes, path)?;
@@ -150,9 +187,36 @@ pub(super) fn load(path: &Path) -> Result<Option<Loaded>, Error> {
     let mut records = Vec::new();
     let mut frames = 0u64;
     let mut ignored_tail_bytes = 0u64;
+    let end = match limit {
+        Some(limit) => {
+            if limit > file_len {
+                return Err(Error::io(
+                    path,
+                    0,
+                    IoOp::Read,
+                    io::Error::new(
+                        io::ErrorKind::UnexpectedEof,
+                        format!(
+                            "the database is {file_len} bytes, shorter than the checkpoint                              prefix {limit}"
+                        ),
+                    ),
+                ));
+            }
+            if limit < HEADER_LEN as u64 {
+                return Err(Error::BadFrameLength {
+                    path: path.to_path_buf(),
+                    offset: limit,
+                    count: 0,
+                    payload: 0,
+                });
+            }
+            limit
+        }
+        None => file_len,
+    };
 
-    while offset < file_len {
-        let remain = file_len - offset;
+    while offset < end {
+        let remain = end - offset;
         // A tail shorter than the full frame header plus checksum minimum is
         // incomplete, not a corrupt frame.
         if remain < FRAME_OVERHEAD {
@@ -186,6 +250,14 @@ pub(super) fn load(path: &Path) -> Result<Option<Loaded>, Error> {
         }
         let total = FRAME_OVERHEAD + u64::from(payload);
         if remain < total {
+            if limit.is_some() {
+                return Err(Error::BadFrameLength {
+                    path: path.to_path_buf(),
+                    offset,
+                    count,
+                    payload,
+                });
+            }
             ignored_tail_bytes = remain;
             break;
         }
@@ -222,11 +294,23 @@ pub(super) fn load(path: &Path) -> Result<Option<Loaded>, Error> {
         offset += total;
     }
 
+    if limit.is_some() && offset != end {
+        return Err(Error::BadFrameLength {
+            path: path.to_path_buf(),
+            offset,
+            count: 0,
+            payload: 0,
+        });
+    }
     Ok(Some(Loaded {
         records,
         frames,
-        bytes: file_len,
-        ignored_tail_bytes,
+        bytes: if limit.is_some() { end } else { file_len },
+        ignored_tail_bytes: if limit.is_some() {
+            0
+        } else {
+            ignored_tail_bytes
+        },
     }))
 }
 

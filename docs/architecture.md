@@ -87,7 +87,8 @@ notice; `make pgo` re-trains it (rustup `llvm-tools`). Same search;
   coordinator, batched and reads warm facts; `db` stats/verify/compact/export
   via `ProofSource`.
 - **Openings (`nf3-d6`, `start`)**: long runs combine `parallel` and
-  `proof-db`: resumable search seeded from the store, periodic checkpoints,
+  `proof-db`: resumable search seeded from the store, periodic checkpoints
+  (exact one-thread `dfpn/checkpoint`, warm DB segments for capacity),
   progress logs, and proofs exported per subtree and checked.
 
 ## As-built map
@@ -97,7 +98,8 @@ prover at `crates/atomic-470m1/src/`, checker at `crates/atomic-470m1-check/src/
 
 | Module | Size | Layer | Conformance |
 | --- | ---: | --- | --- |
-| `dfpn/` | 23 files, ≤ 10 KB each | search | conforming (plan 14; parallel 1): `solve`, `mid`, `expand`, `evaluate`, `simulate`, `replay`, `mates`, `record`, `memory`, `memo`, `numbers`, `tick`, `store`, `together`, `spread`, `pause`; seams `guide`, `model_guide` (+ `grade`, `features`), `budget`; `tests` |
+| `dfpn/` | 23 files, ≤ 10 KB each | search | conforming (plan 14; parallel 1; openings 3): `solve`, `mid`, `expand`, `evaluate`, `simulate`, `replay`, `mates`, `record`, `memory`, `memo`, `numbers`, `tick`, `store`, `together`, `spread`, `pause`; seams `guide`, `model_guide` (+ `grade`, `features`), `budget`; `tests` |
+| `dfpn/checkpoint/` | 6 files, 6–16 KB, larger files carry size notes | search | conforming (openings 3): `mod`/`codec`/`error`/`frame`/`state`/`engine`; versioned checksummed format, explicit descent frames, exact one-thread resume, guide/table/proof state; no default-path use |
 | `guide/` | 21 files, ≤ 8.9 KB each | search | conforming (guided plans 1, 11): `model`, `nnue/{mod,format,weights,shared,board,inputs,threats,accumulator,rows,update,transform,stacks,kernel_tests}`, `nnue/{avx2,neon}/{mod,layer,dense}` |
 | `moves/` | 9 files, ≤ 6.4 KB each | rules | conforming (plan 6): `mod` (`Mover`, construction, `check_squares`), `rules`, `check`, `exposure`, `threat`, `explosion`, `material`, `map`, `tests` |
 | `format/` | 9 files, ≤ 9.6 KB each | proof | conforming (plan 6): `mod` (public surface, `Header`, `Strategy`), `error`, `source`, `order`, `walk`, `encode`, `decode`, `jsonl`, `tests`; `save` in `app::write` |

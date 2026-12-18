@@ -73,6 +73,22 @@ pub trait Guide {
     /// A helper thread's guide: the same read-only data shared, a fresh copy
     /// of everything mutable, including a memo of the same size.
     fn helper(&self) -> Self;
+
+    /// The guide's mutable state, for a checkpoint; empty when it has none.
+    fn save_state(&self) -> Vec<u8> {
+        Vec::new()
+    }
+
+    /// Restores the mutable state saved by `save_state`.
+    fn load_state(&mut self, bytes: &[u8]) -> Result<(), crate::guide::Error> {
+        if bytes.is_empty() {
+            Ok(())
+        } else {
+            Err(crate::guide::Error::State(
+                "this guide has no mutable state to restore".into(),
+            ))
+        }
+    }
 }
 
 /// The hand-crafted evaluation, cheap.

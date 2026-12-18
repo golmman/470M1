@@ -2,6 +2,7 @@
 
 mod db;
 
+use std::fs::File;
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 use std::time::{Duration, Instant};
@@ -13,6 +14,7 @@ use atomic_470m1::progress::{Observer, Progress};
 use atomic_470m1::proofs::{NoSink, ProofSink};
 use atomic_470m1::{dfpn, format, position};
 
+use crate::app::checkpoint as checkpoint_file;
 use crate::app::cli::ProveArgs;
 use crate::app::commands::{config_value, print_line};
 use crate::app::config::{self, ConfigFile};
@@ -61,7 +63,8 @@ pub(crate) fn run(file: &ConfigFile, args: &ProveArgs, log: Level) -> Result<Sta
             // a timed run never pays the two SHA-256 passes over 69 MB. The
             // bench driver hashes the same files out of band, once per
             // session, and `env.json` records them.
-            let digests = if config.json && config.data_digest {
+            let checkpointing = config.checkpoint.is_some() || config.resume.is_some();
+            let digests = if checkpointing || (config.json && config.data_digest) {
                 Some(data::digests(&config)?)
             } else {
                 None
@@ -106,13 +109,49 @@ fn prove_with<G: dfpn::Guide + Send>(
     stop: Arc<AtomicBool>,
 ) -> Result<Status, Error> {
     let root = position(&args.fen).map_err(Error::Position)?;
+    let checkpointing = config.checkpoint.is_some() || config.resume.is_some();
+    if checkpointing && config.threads.0 != 1 {
+        return Err(Error::Usage(
+            "--checkpoint and --resume need --threads 1: exact resume is single-threaded".into(),
+        ));
+    }
     if let Some(path) = &config.proofs {
         write::check_target(path)?;
     }
+    if let Some(path) = &config.checkpoint {
+        write::check_target(path)?;
+    }
+    let resume = match &config.resume {
+        Some(path) => Some(checkpoint_file::choose(path)?),
+        None => None,
+    };
+    if let Some(chosen) = &resume {
+        let current = meta_for(
+            config,
+            &root,
+            digests.as_ref(),
+            memory,
+            plan_memo_mb,
+            (0, 0),
+        );
+        chosen
+            .header
+            .meta
+            .check_config(&current)
+            .map_err(Error::Checkpoint)?;
+    }
+    let resume_prefix = resume.as_ref().and_then(|chosen| {
+        chosen.header.meta.db_path.as_ref().map(|_| {
+            (
+                chosen.header.meta.db_prefix_bytes,
+                chosen.header.meta.db_prefix_entries,
+            )
+        })
+    });
     let database = match &config.db {
         Some(path) => {
             write::check_target(path)?;
-            Some(db::Db::open(path)?)
+            Some(db::Db::open_with(path, resume_prefix)?)
         }
         None => None,
     };
@@ -153,6 +192,7 @@ fn prove_with<G: dfpn::Guide + Send>(
                 sink,
                 Some(&database),
                 stop,
+                resume.as_ref(),
             )
         }
         None => run_search(
@@ -169,7 +209,47 @@ fn prove_with<G: dfpn::Guide + Send>(
             NoSink,
             None,
             stop,
+            resume.as_ref(),
         ),
+    }
+}
+
+/// The checkpoint metadata describing this run; `db_prefix` is the database
+/// committed prefix its warm snapshot came from.
+fn meta_for(
+    config: &config::ProveConfig,
+    root: &Position,
+    digests: Option<&(String, String)>,
+    (table_mb, proofs_mb): (usize, usize),
+    memo_mb: usize,
+    db_prefix: (u64, u64),
+) -> dfpn::CheckpointMeta {
+    let guide = match config.guide {
+        Guide::Hand => "hand",
+        Guide::None => "none",
+        Guide::Model => "model",
+    };
+    let (model_digest, network_digest) = match digests {
+        Some((model, network)) => (model.clone(), network.clone()),
+        None => (String::new(), String::new()),
+    };
+    dfpn::CheckpointMeta {
+        root_fen: root.to_fen(),
+        attacker: dfpn::CheckpointMeta::attacker_name(root),
+        guide: guide.into(),
+        grade: config.grade,
+        seed: config.seed,
+        model_digest,
+        network_digest,
+        memory_mb: config.memory.0,
+        table_mb,
+        proofs_mb,
+        memo_mb,
+        eval_limit: config.evals.map(|evals| evals.0),
+        move_limit: None,
+        db_path: config.db.as_ref().map(|path| path.display().to_string()),
+        db_prefix_bytes: db_prefix.0,
+        db_prefix_entries: db_prefix.1,
     }
 }
 
@@ -189,6 +269,7 @@ fn run_search<G: dfpn::Guide + Send, S: ProofSink + Clone>(
     sink: S,
     database: Option<&db::Db>,
     stop: Arc<AtomicBool>,
+    resume: Option<&checkpoint_file::Chosen>,
 ) -> Result<Status, Error> {
     let shown = config_value(config)?;
     let grade = guide.grades();
@@ -216,7 +297,91 @@ fn run_search<G: dfpn::Guide + Send, S: ProofSink + Clone>(
     if let Some(evals) = config.evals {
         search.set_eval_limit(evals.0);
     }
-    let moves = search.solve(root);
+    let checkpointing = config.checkpoint.is_some() || config.resume.is_some();
+    let db_prefix = database.map(db::Db::prefix).unwrap_or((0, 0));
+    let meta = meta_for(
+        config,
+        root,
+        digests.as_ref(),
+        (table, proof_mb),
+        plan_memo_mb,
+        db_prefix,
+    );
+    let mut checkpoint_logger = Logger::new(config.log, "prove");
+    let mut generation = 0u64;
+    let mut writes = 0u64;
+    let mut last_bytes = 0u64;
+    let mut last_write_ms = 0u64;
+    let mut recovered = false;
+    let mut recovered_tail_bytes = 0u64;
+    if let Some(chosen) = resume {
+        let mut file = File::open(&chosen.path).map_err(|source| {
+            Error::Checkpoint(dfpn::CheckpointError::Io {
+                op: "open resumed checkpoint",
+                path: Some(chosen.path.display().to_string()),
+                source,
+            })
+        })?;
+        let info = search
+            .restore_checkpoint(&meta, &mut file, chosen.file_len)
+            .map_err(Error::Checkpoint)?;
+        generation = info.generation;
+        last_bytes = info.bytes;
+        recovered = chosen.recovered;
+        recovered_tail_bytes = chosen.tail_bytes;
+        if recovered {
+            checkpoint_logger.info(&format!(
+                "checkpoint recovered previous generation {} ({} bytes from a torn tail)",
+                generation, recovered_tail_bytes
+            ));
+        } else {
+            checkpoint_logger.debug(&format!(
+                "checkpoint resumed generation {} ({} bytes)",
+                generation, info.bytes
+            ));
+        }
+    }
+    let moves = if checkpointing {
+        let every = if config.checkpoint.is_some() {
+            Some(
+                Duration::try_from_secs_f64(config.checkpoint_seconds.0).map_err(|_| {
+                    Error::Usage(format!(
+                        "--checkpoint-seconds is too large: {}",
+                        config.checkpoint_seconds.0
+                    ))
+                })?,
+            )
+        } else {
+            None
+        };
+        search.enable_resumable(every);
+        loop {
+            match search.solve_or_pause(root) {
+                dfpn::SolveOutcome::Finished(moves) => break moves,
+                dfpn::SolveOutcome::Paused => {
+                    if let Some(path) = &config.checkpoint {
+                        generation += 1;
+                        let started_write = Instant::now();
+                        let info = checkpoint_file::write(&search, &meta, generation, path)
+                            .map_err(Error::Checkpoint)?;
+                        let ms = started_write.elapsed().as_millis() as u64;
+                        writes += 1;
+                        last_bytes = info.bytes;
+                        last_write_ms = ms;
+                        checkpoint_logger.debug(&format!(
+                            "checkpoint generation {} bytes {} write_ms {} path {}",
+                            info.generation,
+                            info.bytes,
+                            ms,
+                            path.display()
+                        ));
+                    }
+                }
+            }
+        }
+    } else {
+        search.solve(root)
+    };
     let elapsed = started.elapsed().as_millis() as u64;
     let drained = match database {
         Some(database) => Some(database.drain()?),
@@ -306,6 +471,22 @@ fn run_search<G: dfpn::Guide + Send, S: ProofSink + Clone>(
     result["memo_mb"] = json!(plan_memo_mb);
     result["memo_hits"] = json!(memo_hits);
     result["memo_lookups"] = json!(memo_lookups);
+    if checkpointing {
+        let path = config
+            .checkpoint
+            .as_ref()
+            .map(|path| path.display().to_string());
+        result["checkpoint"] = json!({
+            "path": path,
+            "generation": generation,
+            "writes": writes,
+            "bytes": last_bytes,
+            "last_write_ms": last_write_ms,
+            "resumed": config.resume.is_some(),
+            "recovered": recovered,
+            "recovered_tail_bytes": recovered_tail_bytes,
+        });
+    }
     logger.info(&log::summary_message(mate, nodes, evals));
     logger.debug(&log::root_message(root_numbers));
     logger.progress_with_db(&final_progress, final_marks, Some(reason));

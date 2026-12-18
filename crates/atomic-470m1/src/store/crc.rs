@@ -27,14 +27,33 @@ const fn make_table() -> [u32; 256] {
     table
 }
 
-/// The CRC-32C of `bytes`.
-pub(super) fn crc32c(bytes: &[u8]) -> u32 {
-    let mut crc = 0xFFFF_FFFFu32;
-    for &byte in bytes {
-        let index = ((crc ^ u32::from(byte)) & 0xFF) as usize;
-        crc = TABLE[index] ^ (crc >> 8);
+/// A streaming CRC-32C.
+pub(crate) struct Hasher {
+    crc: u32,
+}
+
+impl Hasher {
+    pub(crate) fn new() -> Hasher {
+        Hasher { crc: 0xFFFF_FFFF }
     }
-    !crc
+
+    pub(crate) fn update(&mut self, bytes: &[u8]) {
+        for &byte in bytes {
+            let index = ((self.crc ^ u32::from(byte)) & 0xFF) as usize;
+            self.crc = TABLE[index] ^ (self.crc >> 8);
+        }
+    }
+
+    pub(crate) fn finish(self) -> u32 {
+        !self.crc
+    }
+}
+
+/// The CRC-32C of `bytes`.
+pub(crate) fn crc32c(bytes: &[u8]) -> u32 {
+    let mut hasher = Hasher::new();
+    hasher.update(bytes);
+    hasher.finish()
 }
 
 #[cfg(test)]

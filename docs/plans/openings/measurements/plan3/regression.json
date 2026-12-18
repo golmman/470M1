@@ -1,0 +1,177 @@
+{
+  "baseline": "/tmp/470MI-plan3-baseline",
+  "baseline_sha256": "bec60ba996486bbab8f5b86cccf592a824921aa7a011872b6e8f747d8de76241",
+  "candidate": "/workspace/470M1/target/release/470MI",
+  "candidate_sha256": "4111d68128e6bf9394267fbdd757e13945a0651a39a35b4e9abdbe5ae603df6e",
+  "rows": [
+    {
+      "id": "core",
+      "pass": true,
+      "baseline": {
+        "exit": 0,
+        "counter": {
+          "found": true,
+          "mate": 14,
+          "nodes": 373304,
+          "child_evals": 4060157,
+          "expansions": 197492,
+          "root": [
+            0,
+            1073741824
+          ],
+          "stop": "win",
+          "memo_hits": 0,
+          "memo_lookups": 0
+        },
+        "proof_sha256": "11252bc37338917740b84f893f6a145c7288d43ec9c66f728f4690889889db6b",
+        "proof_bytes": 652
+      },
+      "candidate": {
+        "exit": 0,
+        "counter": {
+          "found": true,
+          "mate": 14,
+          "nodes": 373304,
+          "child_evals": 4060157,
+          "expansions": 197492,
+          "root": [
+            0,
+            1073741824
+          ],
+          "stop": "win",
+          "memo_hits": 0,
+          "memo_lookups": 0
+        },
+        "proof_sha256": "11252bc37338917740b84f893f6a145c7288d43ec9c66f728f4690889889db6b",
+        "proof_bytes": 652
+      }
+    },
+    {
+      "id": "1eb80b92f92c",
+      "pass": true,
+      "baseline": {
+        "exit": 0,
+        "counter": {
+          "found": true,
+          "mate": 18,
+          "nodes": 80171,
+          "child_evals": 1092094,
+          "expansions": 62627,
+          "root": [
+            0,
+            1073741824
+          ],
+          "stop": "win",
+          "memo_hits": 0,
+          "memo_lookups": 0
+        },
+        "proof_sha256": "475af335706deca737a18719a8c815c406dca129320095dc098d70380c087b85",
+        "proof_bytes": 326
+      },
+      "candidate": {
+        "exit": 0,
+        "counter": {
+          "found": true,
+          "mate": 18,
+          "nodes": 80171,
+          "child_evals": 1092094,
+          "expansions": 62627,
+          "root": [
+            0,
+            1073741824
+          ],
+          "stop": "win",
+          "memo_hits": 0,
+          "memo_lookups": 0
+        },
+        "proof_sha256": "475af335706deca737a18719a8c815c406dca129320095dc098d70380c087b85",
+        "proof_bytes": 326
+      }
+    },
+    {
+      "id": "db6a741c723f",
+      "pass": true,
+      "baseline": {
+        "exit": 0,
+        "counter": {
+          "found": true,
+          "mate": 21,
+          "nodes": 4278284,
+          "child_evals": 55087727,
+          "expansions": 2911051,
+          "root": [
+            0,
+            1073741824
+          ],
+          "stop": "win",
+          "memo_hits": 0,
+          "memo_lookups": 0
+        },
+        "proof_sha256": "0e72e6a0eb2213b41016f4274a66cba5ba4b1ba30b6583f512ec5aee9cf528a6",
+        "proof_bytes": 2359
+      },
+      "candidate": {
+        "exit": 0,
+        "counter": {
+          "found": true,
+          "mate": 21,
+          "nodes": 4278284,
+          "child_evals": 55087727,
+          "expansions": 2911051,
+          "root": [
+            0,
+            1073741824
+          ],
+          "stop": "win",
+          "memo_hits": 0,
+          "memo_lookups": 0
+        },
+        "proof_sha256": "0e72e6a0eb2213b41016f4274a66cba5ba4b1ba30b6583f512ec5aee9cf528a6",
+        "proof_bytes": 2359
+      }
+    },
+    {
+      "id": "core-default-model",
+      "pass": true,
+      "baseline": {
+        "exit": 0,
+        "counter": {
+          "found": true,
+          "mate": 15,
+          "nodes": 373869,
+          "child_evals": 4757305,
+          "expansions": 229298,
+          "root": [
+            0,
+            1073741824
+          ],
+          "stop": "win",
+          "memo_hits": 48745,
+          "memo_lookups": 229298
+        },
+        "proof_sha256": "7ece4c6d3a49a1f5111d4820bf62ac95aca1644d45357d0e2f579ad0f14becbc",
+        "proof_bytes": 1213
+      },
+      "candidate": {
+        "exit": 0,
+        "counter": {
+          "found": true,
+          "mate": 15,
+          "nodes": 373869,
+          "child_evals": 4757305,
+          "expansions": 229298,
+          "root": [
+            0,
+            1073741824
+          ],
+          "stop": "win",
+          "memo_hits": 48745,
+          "memo_lookups": 229298
+        },
+        "proof_sha256": "7ece4c6d3a49a1f5111d4820bf62ac95aca1644d45357d0e2f579ad0f14becbc",
+        "proof_bytes": 1213
+      }
+    }
+  ],
+  "pass": true
+}

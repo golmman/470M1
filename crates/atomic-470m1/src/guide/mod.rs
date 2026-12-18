@@ -16,6 +16,7 @@ use std::fmt;
 
 mod model;
 mod nnue;
+pub(crate) mod state;
 
 pub use model::{FEATURES, Model, NAMES};
 pub use nnue::{Accumulator, Network, RefreshCache, Transformed};
@@ -56,6 +57,8 @@ pub enum Error {
     Network { path: String, reason: String },
     /// An accumulator of one network was handed to another.
     Mixed,
+    /// A guide state saved in a checkpoint could not be restored.
+    State(String),
 }
 
 impl Error {
@@ -92,6 +95,7 @@ impl fmt::Display for Error {
             Error::Mixed => out.write_str(
                 "a first layer of another network was used; load one network per search",
             ),
+            Error::State(reason) => write!(out, "the guide checkpoint state: {reason}"),
         }
     }
 }

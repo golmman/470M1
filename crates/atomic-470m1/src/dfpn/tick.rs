@@ -36,11 +36,19 @@ impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
             } else if self.external_stop_requested() {
                 self.budget.stop();
                 self.interrupted = true;
-            } else if now >= self.next_progress {
-                self.next_progress = now + self.progress_every;
-                if self.observer.active() {
-                    let progress = self.progress(now, self.nodes, self.evals, self.expansions);
-                    self.observer.progress(&progress);
+            } else {
+                if now >= self.next_progress {
+                    self.next_progress = now + self.progress_every;
+                    if self.observer.active() {
+                        let progress = self.progress(now, self.nodes, self.evals, self.expansions);
+                        self.observer.progress(&progress);
+                    }
+                }
+                if let Some(_) = self.checkpoint_every
+                    && !self.budget.stopped()
+                    && now >= self.next_checkpoint
+                {
+                    self.paused = true;
                 }
             }
         }

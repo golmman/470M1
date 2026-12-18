@@ -18,6 +18,9 @@ data_digest = false
 seed = 0
 # evals: absent — no evaluation limit
 progress_seconds = 1.0
+checkpoint_seconds = 300.0
+# checkpoint: absent — no checkpoint file is written
+# resume: absent — no checkpoint is resumed
 # threads: absent — the machine's available cores, a count the file cannot spell
 
 [check]

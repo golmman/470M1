@@ -119,6 +119,12 @@ impl<G: Guide + Send, O: Observer, S: ProofSink + Clone> Dfpn<G, O, S> {
             flushed_evals: 0,
             flushed_expansions: 0,
             puts: 0,
+            resumable: false,
+            resumable_started: false,
+            paused: false,
+            checkpoint_every: None,
+            next_checkpoint: self.next_checkpoint,
+            frames: Vec::new(),
         }
     }
 }

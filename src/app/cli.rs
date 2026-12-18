@@ -114,6 +114,15 @@ pub(crate) struct ProveArgs {
     /// search threads sharing one table (default: the available cores); 1 repeats exactly
     #[arg(long, value_name = "N", allow_hyphen_values = true)]
     pub(crate) threads: Option<Threads>,
+    /// write full-state checkpoints here (requires --threads 1)
+    #[arg(long, value_name = "PATH")]
+    pub(crate) checkpoint: Option<PathBuf>,
+    /// resume from a full-state checkpoint here (requires --threads 1)
+    #[arg(long, value_name = "PATH")]
+    pub(crate) resume: Option<PathBuf>,
+    /// seconds between checkpoints while --checkpoint is set
+    #[arg(long, value_name = "S", allow_hyphen_values = true)]
+    pub(crate) checkpoint_seconds: Option<Seconds>,
 }
 
 #[derive(Args)]

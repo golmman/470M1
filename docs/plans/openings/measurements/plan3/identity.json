@@ -1,0 +1,92 @@
+{
+  "cache": {
+    "checkpointed_uninterrupted": {
+      "pass": true,
+      "same_counters": true,
+      "same_proof_bytes": true,
+      "generation": 10,
+      "writes": 10,
+      "counter": {
+        "found": true,
+        "mate": 14,
+        "nodes": 399732,
+        "child_evals": 4393213,
+        "expansions": 214798,
+        "root": [
+          0,
+          1073741824
+        ],
+        "stop": "win",
+        "memo_hits": 0,
+        "memo_lookups": 0
+      }
+    },
+    "stop_and_resume": {
+      "pass": true,
+      "first_stop": "interrupted",
+      "first_nodes": 37888,
+      "first_generation": 1,
+      "same_counters": true,
+      "same_proof_bytes": true
+    },
+    "torn_tail": {
+      "pass": true,
+      "recovered": true,
+      "recovered_tail_bytes": 4271380,
+      "generation": 9,
+      "same_counters": true,
+      "later_generation": 10
+    },
+    "rejections": [
+      {
+        "field": "seed",
+        "exit": 2,
+        "message": "error: checkpoint mismatch on seed: saved 0, current 7: use the same --seed",
+        "pass": true
+      },
+      {
+        "field": "guide",
+        "exit": 2,
+        "message": "error: checkpoint mismatch on guide: saved hand, current none: use the same --guide or start a new checkpoint",
+        "pass": true
+      },
+      {
+        "field": "memory",
+        "exit": 2,
+        "message": "error: checkpoint mismatch on memory: saved 8, current 16: use the same --memory",
+        "pass": true
+      },
+      {
+        "field": "eval limit",
+        "exit": 2,
+        "message": "error: checkpoint mismatch on eval limit: saved Some(100000), current Some(200000): use the same --evals",
+        "pass": true
+      },
+      {
+        "field": "root position",
+        "exit": 2,
+        "message": "error: checkpoint mismatch on root position: saved r1b1kbnr/ppp3pp/n4q2/3pppN1/1P1PP3/8/P1P2PPP/RNBQKB1R w KQkq - 0 1, current 6rk/8/8/8/8/8/8/6QK w - - 0 1: resume the same FEN or start a new checkpoint",
+        "pass": true
+      },
+      {
+        "field": "version",
+        "exit": 2,
+        "message": "error: checkpoint format version 9 at offset 8 (supported: 1): use a checkpoint from this 470MI or start a new checkpoint",
+        "pass": true
+      },
+      {
+        "field": "magic",
+        "exit": 2,
+        "message": "error: checkpoint bad magic [53, 55, 48, 77, 49, 67, 75, 80] at offset 0 (expected 470M1CKP): pass a checkpoint file written by 470MI or start a new checkpoint",
+        "pass": true
+      },
+      {
+        "field": "checksum",
+        "exit": 2,
+        "message": "error: checkpoint section checksum mismatch (expected 0xad38ede6, got 0xe0a3734a): the file is corrupt; use the previous checkpoint or start a new one",
+        "pass": true
+      }
+    ]
+  },
+  "pass": true
+}

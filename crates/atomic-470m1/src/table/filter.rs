@@ -96,6 +96,26 @@ impl Filter {
         self.words[(bit >> 6) as usize].load(Relaxed) & (1 << (bit & 63)) != 0
     }
 
+    /// The filter's words and set count, for a checkpoint.
+    pub(super) fn snapshot(&self) -> (Vec<u64>, usize) {
+        (
+            self.words.iter().map(|word| word.load(Relaxed)).collect(),
+            self.set.load(Relaxed),
+        )
+    }
+
+    /// Restores the filter's words and set count, if the shape matches.
+    pub(super) fn restore(&self, words: &[u64], set: usize) -> bool {
+        if words.len() != self.words.len() || set > self.bits() {
+            return false;
+        }
+        for (word, &value) in self.words.iter().zip(words) {
+            word.store(value, Relaxed);
+        }
+        self.set.store(set, Relaxed);
+        true
+    }
+
     /// Only while no other thread is in the table.
     pub(super) fn clear(&self) {
         for word in self.words.iter() {

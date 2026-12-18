@@ -14,7 +14,8 @@
 //! model branch, feature extraction and `grade`); see `PROVENANCE.md`.
 
 use crate::board::{Color, Position};
-use crate::guide::{Accumulator, Model, Network, RefreshCache, Transformed};
+use crate::guide::state::{Reader, Writer};
+use crate::guide::{Accumulator, Error, Model, Network, RefreshCache, Transformed};
 use crate::moves::Mover;
 
 use std::sync::Arc;
@@ -223,6 +224,61 @@ impl Guide for ModelGuide {
 
     fn memo(&self) -> Option<MemoStats> {
         self.memo.as_ref().map(Memo::stats)
+    }
+
+    fn save_state(&self) -> Vec<u8> {
+        let mut out = Writer::new();
+        out.u64(self.frames.len() as u64);
+        for frame in &self.frames {
+            frame.save_state(&mut out);
+        }
+        match &self.refresh_cache {
+            Some(cache) => {
+                out.bool(true);
+                cache.save_state(&mut out);
+            }
+            None => out.bool(false),
+        }
+        match &self.memo {
+            Some(memo) => {
+                out.bool(true);
+                memo.save_state(&mut out);
+            }
+            None => out.bool(false),
+        }
+        out.bool(self.copied);
+        out.bytes
+    }
+
+    fn load_state(&mut self, bytes: &[u8]) -> Result<(), Error> {
+        let mut input = Reader::new(bytes);
+        let frames = input.u64()?;
+        if frames > 1_000_000 {
+            return Err(Error::State(format!("frame count {frames} is invalid")));
+        }
+        let mut loaded_frames = Vec::with_capacity(frames as usize);
+        for _ in 0..frames {
+            loaded_frames.push(Accumulator::load_state(&mut input)?);
+        }
+        let refresh_cache = if input.bool()? {
+            Some(RefreshCache::load_state(&mut input)?)
+        } else {
+            None
+        };
+        let memo = if input.bool()? {
+            Some(Memo::load_state(&mut input)?)
+        } else {
+            None
+        };
+        let copied = input.bool()?;
+        if !input.done() {
+            return Err(Error::State("trailing bytes after the guide state".into()));
+        }
+        self.frames = loaded_frames;
+        self.refresh_cache = refresh_cache;
+        self.memo = memo;
+        self.copied = copied;
+        Ok(())
     }
 }
 

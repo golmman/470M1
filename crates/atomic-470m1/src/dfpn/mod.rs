@@ -81,6 +81,7 @@ use crate::types::{BitboardExt, Color, Role};
 use crate::{Status, status};
 
 mod budget;
+pub mod checkpoint;
 mod evaluate;
 mod expand;
 mod guide;
@@ -101,6 +102,9 @@ mod tick;
 mod together;
 
 use budget::Budget;
+pub use checkpoint::{
+    CheckpointInfo, CheckpointMeta, Error as CheckpointError, HeaderInfo, SolveOutcome,
+};
 pub use guide::{Guide, Hand, NoGuide};
 pub use memo::MemoStats;
 pub use memory::{AUTO_MEMO_MB, MemoryPlan, plan, proofs_needed, split};
@@ -190,6 +194,18 @@ pub struct Dfpn<G: Guide = Hand, O: Observer = Noop, S: ProofSink = NoSink> {
     flushed_expansions: u64,
     /// Table entries written since the last `count`, together.
     puts: usize,
+    /// Whether the checkpointable descent is active.
+    resumable: bool,
+    /// Whether the checkpointable descent has started its root.
+    resumable_started: bool,
+    /// Whether a wall tick asked the checkpointable descent to pause.
+    paused: bool,
+    /// Pause cadence while checkpointing, absent otherwise.
+    checkpoint_every: Option<std::time::Duration>,
+    /// The next wall tick that pauses for a checkpoint.
+    next_checkpoint: Instant,
+    /// Explicit descent frames used by the checkpointable descent.
+    frames: Vec<checkpoint::Frame>,
 }
 
 /// A move's place in the history tables: its piece and destination.
@@ -279,6 +295,12 @@ impl<G: Guide, O: Observer, S: ProofSink> Dfpn<G, O, S> {
             flushed_evals: 0,
             flushed_expansions: 0,
             puts: 0,
+            resumable: false,
+            resumable_started: false,
+            paused: false,
+            checkpoint_every: None,
+            next_checkpoint: started,
+            frames: Vec::new(),
         })
     }
 

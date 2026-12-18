@@ -18,16 +18,16 @@ use crate::proofs::ProofSink;
 #[derive(Clone)]
 pub(super) struct Budget {
     /// When the search's time is up.
-    deadline: Instant,
+    pub(super) deadline: Instant,
     /// The node budget, checked at every node so that it repeats exactly.
-    limit: u64,
+    pub(super) limit: u64,
     /// The child-evaluation budget, checked at every node.
-    eval_limit: u64,
+    pub(super) eval_limit: u64,
     /// The most attacker moves a win may take, if limited.
-    most: Option<u32>,
+    pub(super) most: Option<u32>,
     /// The search must stop: a limit was reached, the deadline passed, the
     /// external stop came, or the proofs filled.
-    stopped: bool,
+    pub(super) stopped: bool,
 }
 
 impl Budget {

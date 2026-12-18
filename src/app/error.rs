@@ -7,6 +7,7 @@ use std::io;
 use std::path::PathBuf;
 
 use atomic_470m1::board::FenError;
+use atomic_470m1::dfpn::CheckpointError;
 use atomic_470m1::{format, guide, lines, store};
 use atomic_470m1_check as check;
 
@@ -48,6 +49,9 @@ pub(crate) enum Error {
     Proof(format::Error),
     /// The proof database failed (exit 3).
     Store(store::Error),
+    /// A checkpoint was missing, malformed or mismatched (exit 2) or could
+    /// not be read or written (exit 3).
+    Checkpoint(CheckpointError),
     /// A signal handler could not be installed (exit 3).
     Signal(io::Error),
     /// stdout could not be written, e.g. a closed pipe (exit 3).
@@ -65,6 +69,7 @@ impl Error {
             | Error::DbPath { .. }
             | Error::Moves { .. }
             | Error::Guide(_) => 2,
+            Error::Checkpoint(error) if !matches!(error, CheckpointError::Io { .. }) => 2,
             Error::Invalid(_) => 1,
             Error::Read { .. }
             | Error::Write { .. }
@@ -73,6 +78,7 @@ impl Error {
             | Error::Checker(_)
             | Error::Proof(_)
             | Error::Store(_)
+            | Error::Checkpoint(_)
             | Error::Signal(_)
             | Error::Stdout(_) => 3,
         }
@@ -112,6 +118,7 @@ impl fmt::Display for Error {
             Error::Guide(source) => write!(out, "{source}"),
             Error::Proof(source) => write!(out, "{source}"),
             Error::Store(source) => write!(out, "{source}"),
+            Error::Checkpoint(source) => write!(out, "{source}"),
             Error::Signal(source) => write!(out, "cannot install the signal handler: {source}"),
             Error::Stdout(source) => write!(out, "cannot write to stdout: {source}"),
         }
@@ -132,6 +139,7 @@ impl std::error::Error for Error {
             Error::Guide(source) => Some(source),
             Error::Proof(source) => Some(source),
             Error::Store(source) => Some(source),
+            Error::Checkpoint(source) => Some(source),
             Error::Signal(source) => Some(source),
             _ => None,
         }

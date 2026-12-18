@@ -1,0 +1,89 @@
+{
+  "cases": {
+    "1024": {
+      "memory_mb": 1024,
+      "needed_mb": 2,
+      "split": {
+        "table_mb": 512,
+        "proofs_mb": 511,
+        "memo_mb": 1
+      },
+      "runs": [
+        {
+          "repeat": 0,
+          "exit": 0,
+          "stop": "deadline",
+          "nodes": 3072,
+          "found": false,
+          "snapshot_bytes": 1078417198,
+          "write_ms": 3090,
+          "writes": 1,
+          "generation": 1,
+          "result_ms": 3120,
+          "memo_mb": 1,
+          "checkpoint_seconds": 0.001
+        },
+        {
+          "repeat": 1,
+          "exit": 0,
+          "stop": "deadline",
+          "nodes": 3072,
+          "found": false,
+          "snapshot_bytes": 1078417198,
+          "write_ms": 3053,
+          "writes": 1,
+          "generation": 1,
+          "result_ms": 3084,
+          "memo_mb": 1,
+          "checkpoint_seconds": 0.001
+        }
+      ],
+      "max_write_ms": 3090,
+      "default_interval_s": 300.0,
+      "stall_fraction_at_300s": 0.0103
+    },
+    "4096": {
+      "memory_mb": 4096,
+      "needed_mb": 2,
+      "split": {
+        "table_mb": 2048,
+        "proofs_mb": 2047,
+        "memo_mb": 1
+      },
+      "runs": [
+        {
+          "repeat": 0,
+          "exit": 0,
+          "stop": "deadline",
+          "nodes": 3072,
+          "found": false,
+          "snapshot_bytes": 4299642670,
+          "write_ms": 12320,
+          "writes": 1,
+          "generation": 1,
+          "result_ms": 12431,
+          "memo_mb": 1,
+          "checkpoint_seconds": 0.001
+        },
+        {
+          "repeat": 1,
+          "exit": 0,
+          "stop": "deadline",
+          "nodes": 3072,
+          "found": false,
+          "snapshot_bytes": 4299642670,
+          "write_ms": 12252,
+          "writes": 1,
+          "generation": 1,
+          "result_ms": 12330,
+          "memo_mb": 1,
+          "checkpoint_seconds": 0.001
+        }
+      ],
+      "max_write_ms": 12320,
+      "default_interval_s": 300.0,
+      "stall_fraction_at_300s": 0.04106666666666667
+    }
+  },
+  "pass": true
+}

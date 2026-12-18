@@ -10,7 +10,7 @@ mod compact;
 mod coordinator;
 #[cfg(test)]
 mod crash_tests;
-mod crc;
+pub(crate) mod crc;
 mod error;
 mod frame;
 mod record;
@@ -144,6 +144,29 @@ impl Store {
             }
         }
         Ok(store)
+    }
+
+    /// A read-only snapshot of the valid committed facts in `path` up to
+    /// exactly `prefix_bytes`; zero is the empty snapshot.
+    pub fn snapshot_prefix(path: &Path, prefix_bytes: u64) -> Result<Snapshot, Error> {
+        let mut store = Store {
+            path: path.to_path_buf(),
+            live: HashMap::new(),
+            live_entries: 0,
+            records: 0,
+            frames: 0,
+            bytes: 0,
+            ignored_tail_bytes: 0,
+            pending: Vec::new(),
+            temp_counter: 0,
+        };
+        if prefix_bytes > 0 {
+            let loaded = frame::load_prefix(path, prefix_bytes)?;
+            for (key, fact) in loaded.records {
+                let _ = store.insert_live(key, fact);
+            }
+        }
+        Ok(Snapshot::from_store(&store))
     }
 
     /// The database's path.

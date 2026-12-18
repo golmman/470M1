@@ -1,7 +1,8 @@
 //! The binary's application layer: it owns the CLI, the config file, the
 //! error-to-exit-code mapping and every write; the library never sees it.
 
-pub(crate) mod cli;
+pub(crate) mod checkpoint;
+mod cli;
 mod commands;
 mod config;
 mod data;

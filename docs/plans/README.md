@@ -15,8 +15,9 @@ checkers ([`product.md`](../product.md)).
   `openings` opened 2026-12-17 for `nf3-d6`, then `start`; plan 1 measured
   the opening scale (no win found, no finite solve estimate, hybrid resume
   recommended), plan 2 executed interruptible runs and inspection, and plan
-  3 (resumable long runs) is next. V3 filed `W11`, and plan 6 integrated it
-  as `atomic-movegen` 2.11.1.
+  3 built full-state checkpoints and warm segments (exact one-thread resume,
+  torn-tail recovery, 300 s default interval; no win). V3 filed `W11`, and
+  plan 6 integrated it as `atomic-movegen` 2.11.1.
 - **Goal:** twice as fast as provari at its best.
 
 ## Where we are
@@ -53,11 +54,12 @@ upstream only because its absolute child-effect target was missed.
   adopted as a speed win: the long band is **0.9909** (12/12 cells better,
   counters and `.pvr` bytes equal), so no owner choice remains. `W11` stays
   open upstream only because its absolute child-effect target was missed.
-- **Direction — `openings` plan 2 done.** Interruptible runs and inspection
-  are in; both positions still have no finite wall estimate. Recommendation:
-  run plan 3 (resumable long runs) next, starting with snapshot cost
-  measurement as report 1 recommends. If you say nothing, plan 3 starts and
-  `start` stays on the roadmap ([report2](openings/report2.md)).
+- **Direction — `openings` plan 3 done.** Full-state checkpoints resume
+  exactly at one thread, recover from a torn tail, and 4096 MB warm segments
+  chain over a real-disk database; both positions still have no finite wall
+  estimate. Recommendation: run plan 4 (O4 `nf3-d6` proof) next on 4096 MB,
+  a real-disk database and checkpoints. If you say nothing, plan 4 starts and
+  `start` stays on the roadmap ([report3](openings/report3.md)).
 - **Direction — standing-document budgets (carried).** `decisions.md`
   (28.3 KB), `bench.md` (34.1 KB without the ledger) and `gotchas.md`
   (9.3 KB) are over the 8 KB budget; recommendation: a documentation
@@ -85,7 +87,7 @@ upstream only because its absolute child-effect target was missed.
 | [`tune`](tune/initiative.md) | one-thread margin, before `proof-db` | closed 2026-12-10: `EF_B` 8, one thread 0.738x; audits and backlog ([report3](tune/report3.md)) |
 | [`speed`](speed/initiative.md) | one-thread margin, goal score | open 2026-12-09: cheaper nodes, same search; plan 1 adopted (one thread 0.887); plan 2 negative, lines re-baselined (0.826, guard 1.10); plan 3 V4 negative; plan 4 V7 adopted (one thread 0.755, goal 0.240, guard 0.955); plan 5 V3 closed with `W11` filed; plan 6 adopted `atomic-movegen` 2.11.1 (one thread 0.735, goal 0.235, guard 0.940); plan 7 V5 child-list cache negative at its probe (4 MB hit 49–58%, bar 60%); plan 8 V7 refresh negative (long 0.9512 vs bar 0.95; `pgo/` untouched, no row); next openings (`proofdb` closed) ([report8](speed/report8.md)) |
 | [`proofdb`](proofdb/initiative.md) | `proof-db` milestone, openings | closed 2026-12-16 **met**: durable crash-safe proof database, exports checkable `.pvr`; plans 1–7; cold 20/20 both configs, prefill 3,110,837 live, warm root-hit 20/20 both, held-out 5/5, no factor ([report8](proofdb/report8.md)) |
-| [`openings`](openings/initiative.md) | `nf3-d6`, `start` | open 2026-12-17: plans 1–2 executed (192 MB fills at 229/290 s, no finite estimate, hybrid resume recommended; signals stop/drain/inspect, kill safe, tree-v2 48/48, no score move); next plan 3 (O3) ([report2](openings/report2.md)) |
+| [`openings`](openings/initiative.md) | `nf3-d6`, `start` | open 2026-12-17: plans 1–3 executed (192 MB fills, no finite estimate; signals; full-state checkpoints exact at 1 thread, torn-tail + DB-prefix recovery, 300 s interval from 4.30 GB/12.3 s at 4096 MB, two chained warm segments, tree-v2 48/48, no score move); next plan 4 (O4) ([report3](openings/report3.md)) |
 
 ## Milestone map
 

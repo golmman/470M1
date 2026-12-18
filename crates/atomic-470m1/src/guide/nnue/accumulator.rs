@@ -12,6 +12,8 @@ use super::format::PRUNED;
 use super::inputs::BLOCKS;
 use super::shared::HALF;
 use super::stacks::Network;
+use crate::guide::Error;
+use crate::guide::state::{Reader, Writer};
 
 pub struct Accumulator {
     /// The format the accumulator belongs to, so a network of another one is
@@ -66,6 +68,97 @@ impl RefreshCache {
         RefreshCache {
             entries: vec![empty; BLOCKS * 2 * 64],
         }
+    }
+}
+
+impl Accumulator {
+    /// Appends this accumulator's state for a checkpoint.
+    pub(crate) fn save_state(&self, out: &mut Writer) {
+        out.u32(self.version);
+        for side in &self.piece_squares {
+            for &value in side {
+                out.i16(value);
+            }
+        }
+        for side in &self.threats {
+            for &value in side {
+                out.i16(value);
+            }
+        }
+        out.bytes(&self.board.squares);
+        for &role in &self.board.roles {
+            out.u64(role);
+        }
+        out.u64(self.board.white);
+        for &row in &self.rows {
+            out.u64(row);
+        }
+    }
+
+    /// Reads an accumulator saved by `save_state`.
+    pub(crate) fn load_state(input: &mut Reader<'_>) -> Result<Accumulator, Error> {
+        let version = input.u32()?;
+        if version != PRUNED {
+            return Err(Error::State(format!(
+                "network version {version} does not match {}",
+                PRUNED
+            )));
+        }
+        let mut accumulator = Accumulator::default();
+        for side in &mut accumulator.piece_squares {
+            for value in side {
+                *value = input.i16()?;
+            }
+        }
+        for side in &mut accumulator.threats {
+            for value in side {
+                *value = input.i16()?;
+            }
+        }
+        accumulator.board.squares.copy_from_slice(input.bytes(64)?);
+        for role in &mut accumulator.board.roles {
+            *role = input.u64()?;
+        }
+        accumulator.board.white = input.u64()?;
+        for row in &mut accumulator.rows {
+            *row = input.u64()?;
+        }
+        Ok(accumulator)
+    }
+}
+
+impl RefreshCache {
+    /// Appends the refresh cache's entries for a checkpoint.
+    pub(crate) fn save_state(&self, out: &mut Writer) {
+        out.u64(self.entries.len() as u64);
+        for entry in &self.entries {
+            for &value in &entry.values {
+                out.i16(value);
+            }
+            out.bytes(&entry.squares);
+        }
+    }
+
+    /// Reads a refresh cache saved by `save_state`.
+    pub(crate) fn load_state(input: &mut Reader<'_>) -> Result<RefreshCache, Error> {
+        let count = input.u64()?;
+        let expected = BLOCKS * 2 * 64;
+        if count != expected as u64 {
+            return Err(Error::State(format!(
+                "refresh cache has {count} entries, expected {expected}"
+            )));
+        }
+        let mut entries = Vec::with_capacity(expected);
+        for _ in 0..expected {
+            let mut values = [0; HALF];
+            for value in &mut values {
+                *value = input.i16()?;
+            }
+            let mut squares = [0; 64];
+            squares.copy_from_slice(input.bytes(64)?);
+            entries.push(CacheEntry { values, squares });
+        }
+        Ok(RefreshCache { entries })
     }
 }
 

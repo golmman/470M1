@@ -56,6 +56,8 @@ pub struct Opened {
     pub entries_loaded: u64,
     pub compacted: bool,
     pub ignored_tail_bytes: u64,
+    /// The valid committed prefix in bytes, excluding an ignored tail.
+    pub valid_bytes: u64,
 }
 
 /// What draining the writer at the end of a run reports.
@@ -85,15 +87,26 @@ impl Coordinator {
     /// Opens `path` (missing is empty), compacts when due, snapshots its
     /// live facts and starts the writer.
     pub fn open(path: impl AsRef<Path>) -> Result<Opened, Error> {
-        Self::open_with(path.as_ref(), Policy::default())
+        Self::open_inner(path.as_ref(), Policy::default(), true)
     }
 
+    /// Opens `path` for a resumed run without compacting it, so an earlier
+    /// checkpoint's committed byte prefix stays intact in the file.
+    pub fn open_resume(path: impl AsRef<Path>) -> Result<Opened, Error> {
+        Self::open_inner(path.as_ref(), Policy::default(), false)
+    }
+
+    #[cfg(test)]
     fn open_with(path: &Path, policy: Policy) -> Result<Opened, Error> {
+        Self::open_inner(path, policy, true)
+    }
+
+    fn open_inner(path: &Path, policy: Policy, compact: bool) -> Result<Opened, Error> {
         let mut store = Store::open(path)?;
         let stats = store.stats();
         let entries_loaded = stats.entries;
         let ignored_tail_bytes = stats.ignored_tail_bytes;
-        let compacted = if stats.compaction_due {
+        let compacted = if compact && stats.compaction_due {
             store.compact()?;
             true
         } else {
@@ -134,6 +147,7 @@ impl Coordinator {
             entries_loaded,
             compacted,
             ignored_tail_bytes,
+            valid_bytes: current.bytes.saturating_sub(current.ignored_tail_bytes),
         })
     }
 

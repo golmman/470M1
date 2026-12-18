@@ -1,0 +1,54 @@
+{
+  "schema": "prove --db",
+  "memory_mb": 4096,
+  "seconds": 10,
+  "segments": [
+    {
+      "segment": 1,
+      "exit": 0,
+      "stop": "deadline",
+      "found": false,
+      "nodes": 20745711,
+      "child_evals": 304021975,
+      "root": [
+        420702,
+        139901
+      ],
+      "table_fill": 0.087646484375,
+      "proofs_fill": 0.010391744121467176,
+      "ms": 10005,
+      "facts_added": 1858779,
+      "entries_loaded": 0,
+      "entries_added": 1858779,
+      "entries": 1858767,
+      "bytes": 37181052,
+      "verify_ok": true,
+      "ignored_tail_bytes": 0,
+      "proof_written": false
+    },
+    {
+      "segment": 2,
+      "exit": 0,
+      "stop": "deadline",
+      "found": false,
+      "nodes": 11843365,
+      "child_evals": 143574136,
+      "root": [
+        273904,
+        70643
+      ],
+      "table_fill": 0.0426025390625,
+      "proofs_fill": 0.001200550642513077,
+      "ms": 10008,
+      "facts_added": 214742,
+      "entries_loaded": 1858767,
+      "entries_added": 214742,
+      "entries": 2073509,
+      "bytes": 41477080,
+      "verify_ok": true,
+      "ignored_tail_bytes": 0,
+      "proof_written": false
+    }
+  ],
+  "pass": true
+}

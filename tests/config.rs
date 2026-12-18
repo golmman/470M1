@@ -391,7 +391,7 @@ fn prove_defaults_with_no_flags_at_all() {
     // defaults table, spelled out. `threads` is the host's available count.
     const MATE1: &str = "6rk/8/8/8/8/8/8/6QK w - - 0 1";
     let want = format!(
-        "config: data_digest=false evals=none grade=false guide=model json=false log=info memo=none memory=192 model=data/model.json network=data/network.nnue progress_seconds=1.0 proofs=none seconds=none seed=0 threads={}",
+        "config: checkpoint=none checkpoint_seconds=300.0 data_digest=false evals=none grade=false guide=model json=false log=info memo=none memory=192 model=data/model.json network=data/network.nnue progress_seconds=1.0 proofs=none resume=none seconds=none seed=0 threads={}",
         available_threads()
     );
     for file in [None, Some(DEFAULTS)] {
@@ -434,6 +434,9 @@ fn defaults_match_the_table() {
                 ("data_digest", json!(false)),
                 ("seed", json!(0)),
                 ("progress_seconds", json!(1.0)),
+                ("checkpoint", Value::Null),
+                ("checkpoint_seconds", json!(300.0)),
+                ("resume", Value::Null),
                 ("threads", json!(available_threads())),
             ] {
                 assert_eq!(prove[key], want, "prove {key} {file:?}");

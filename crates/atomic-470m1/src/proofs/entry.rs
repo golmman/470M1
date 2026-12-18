@@ -90,6 +90,13 @@ impl Slot {
         self.words[0].store(key as u32, Relaxed);
         self.words[1].store((key >> 32) as u32, Relaxed);
     }
+
+    /// Writes an entry from its key and rest words, for a checkpoint restore.
+    pub(super) fn store_parts(&self, key: u64, rest: u32) {
+        self.words[2].store(rest, Relaxed);
+        self.words[0].store(key as u32, Relaxed);
+        self.words[1].store((key >> 32) as u32, Relaxed);
+    }
 }
 
 impl Entry {

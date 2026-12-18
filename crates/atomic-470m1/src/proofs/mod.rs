@@ -234,6 +234,31 @@ impl Proofs {
         dropped
     }
 
+    /// The number of slots, for a checkpoint's shape check.
+    pub(crate) fn slot_count(&self) -> usize {
+        self.entries.len()
+    }
+
+    /// One slot's raw key and rest words, for a checkpoint.
+    pub(crate) fn snapshot_slot(&self, index: usize) -> (u64, u32) {
+        (self.entries[index].key(), self.entries[index].rest())
+    }
+
+    /// Restores one slot's raw words from a checkpoint.
+    pub(crate) fn restore_slot(&self, index: usize, key: u64, rest: u32) {
+        self.entries[index].store_parts(key, rest);
+    }
+
+    /// The table's used-slot count, for a checkpoint.
+    pub(crate) fn snapshot_used(&self) -> usize {
+        self.used.load(Relaxed)
+    }
+
+    /// Restores the used-slot count from a checkpoint.
+    pub(crate) fn restore_used(&self, used: usize) {
+        self.used.store(used, Relaxed);
+    }
+
     /// Starts loading the first slot of a position's run (see
     /// `table::prefetch`), and the next one, whose line holds the end of the
     /// first where it crosses into another.
