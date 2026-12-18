@@ -375,3 +375,19 @@ What's your recommendation?
 ---
 
 let's name the initiative `nf3_d6` though so we keep it aligned with rust's naming schema.
+
+---
+
+Help me understand the results of `docs/plans/openings/`.
+
+Here is my understanding with an example:
+1. we run a search on `nf3-d6` the first time with a 128mb limit
+2. the tt memory limit is exceeded
+3. a snapshot of roughly 128mb is created
+4. memory is wiped
+5. a new run is seeded with the existing snapshot(s)
+6. search is continued with "warm" memory
+7. memory runs full again
+8. another snapshot of 128mb is created
+9. this continues until we find a win or an interruption signal is received
+

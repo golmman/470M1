@@ -59,6 +59,8 @@ sections below.
 | same search | a change that leaves every one-thread counter and proof file exactly as before; only the time can move |
 | search constants | the ten fixed numbers the search starts every new move's estimate from (nine starting numbers and ε); inherited from provari, probed by `tune` |
 | seed | a number that changes only how the search breaks exact ties; seed 0 is the product's, other seeds give the same position a different but equally valid search |
+| proof table, proof store | the search's in-memory list of proven positions, which ends a run when full; the store keeps them on disk across runs |
+| top tree, job, manager | decomposed proving: the manager keeps the first moves of a proof on disk (the top tree) and hands its unproven ends to separate bounded searches (jobs) |
 
 ## Scoreboard
 

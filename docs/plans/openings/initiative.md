@@ -7,13 +7,20 @@ combines `parallel` and `proofdb`
 **Opened:** 2026-12-17. **Status:** open; plans 1–3 executed (scale probe
 and estimate, [report1](report1.md); interruptible runs and inspection,
 [report2](report2.md); resumable checkpoints and warm segments,
-[report3](report3.md)); next plan 4 (O4 `nf3-d6` proof).
+[report3](report3.md)); decomposed proving chosen (`PD29`); next plan 4
+(O7 feasibility, [plan4](plan4.md)).
 **Direction (2026-12-17, owner):** `nf3-d6` is an intermediate towards
 solving the starting position, where checkpoints will be needed. The
 workstreams are a measurement and estimate of the size of the endeavour,
 resumable checkpoints, interruptible runs, and statistics and inspection.
 Recommended and accepted order: measure first, then interruptible runs and
 inspection, then the resume design sized by the probe, then the proofs.
+**Direction (2026-12-18, owner, `PD29`):** a full proof table ends a run,
+and warm segments do not lift that ceiling, so the proofs go through
+decomposed proving: a manager keeps a top tree on disk and gives its leaves
+to bounded jobs; jobs share a disk-indexed proof store; the root `.pvr` is
+joined through the store and checked by both checkers. Plan 4 is a
+feasibility probe, not the `nf3-d6` run.
 
 ## Goal
 
@@ -69,29 +76,42 @@ a disagreement stops.
    checkpointed completed run has the same total counters and `.pvr` bytes as
    an unchecked run, and resume continues the same trajectory; logging and
    checkpointing never move an uninterrupted trajectory.
-4. **`nf3-d6` (O4).** A `.pvr` for `g1f3 d7d6`, White to move, accepted by
-   both checkers, exported through the store and rechecked; evidence records
-   host, wall, memory, facts and segments. No wall cap for the milestone;
+4. **Decomposed proving (O7–O10).** A feasibility probe (O7) sizes jobs
+   and the top tree and measures RAM per stored fact. Jobs read stored facts
+   from disk with bounded RAM and one writer serves all jobs (O8). A
+   crash-safe manager keeps the top tree (positions, numbers, status), picks
+   leaves by proof-number rules, splits open leaves, runs jobs as child
+   processes, passes each job its path for repetition, resumes from disk and
+   reports progress and an estimate (O9). The root `.pvr` is joined through
+   the store and both checkers can check it at the size it reaches (O10). On
+   a bench position a manager run with jobs too small for a single run gives
+   a `.pvr` both checkers accept; at `--threads 1` with a sequential manager
+   the same inputs give the same counters and `.pvr` bytes.
+5. **`nf3-d6` (O4).** A `.pvr` for `g1f3 d7d6`, White to move, accepted by
+   both checkers, joined through the store and rechecked; evidence records
+   host, wall, memory, facts, jobs and the top tree. No wall cap for the milestone;
    bench rows keep their own caps, and no ledger row is booked unless a speed
    default changes.
-5. **`start` (O5).** A `.pvr` for the starting position, White to move,
+6. **`start` (O5).** A `.pvr` for the starting position, White to move,
    accepted by both checkers, reusing stored facts where valid; evidence as
    O4.
-6. **Regression guard.** Without the new options the program is the current
+7. **Regression guard.** Without the new options the program is the current
    one: `tree-v2` 48/48 at one thread, one-thread counters and `.pvr` bytes
    identical, default and guard searches unchanged, `make test-full` green,
    licence gate green.
-7. **Closure (O6).** Closing report, the three audits, status and evidence;
+8. **Closure (O6).** Closing report, the three audits, status and evidence;
    architecture and growth path updated.
 
 ## Non-goals
 
-Changing the search, node order, defaults, `.pvr`/JSONL, checker, rules or
-`atomic-movegen` (a resume or checkpoint path may add opt-in state, never a
-different search); a speed ledger factor or ruler/set/cap change;
-distributed, network or shared-multi-process search; exact resume of a
-thread interleaving at more than one thread; training-data export;
-scheduler or corpus features.
+Changing `prove` without the new options, node order, defaults,
+`.pvr`/JSONL, the checkers' rules, the rules layer or `atomic-movegen`; the
+manager and jobs are an opt-in path (`PD29`), and O10 may raise only the
+checker's capacity limits, with `provari check` still the veto; a speed
+ledger factor or ruler/set/cap change; several processes sharing one search
+table; multi-host or network distribution (the job protocol must not rule it
+out); exact resume of a thread interleaving at more than one thread;
+training-data export; scheduler or corpus features.
 
 ## Items
 
@@ -100,9 +120,13 @@ scheduler or corpus features.
 | O1 | **Scale probe and estimate** | plan 1: read-only long-run probes of `nf3-d6` and `start`; rates, fills, root trend, database facts, warm-segment comparison; estimate and resume recommendation |
 | O2 | **Interruptible runs and inspection** | graceful stop on signal, drain and partial result, progress fields, tests; no trajectory change |
 | O3 | **Resumable long runs** | design and build the mechanism O1 recommends; format, crash safety, capacity remedy, resume validation, one-thread identity gate |
-| O4 | **`nf3-d6` proof** | long run on the chosen mechanism; export `.pvr`; both checkers; evidence |
+| O4 | **`nf3-d6` proof** | manager run (O9) over the store (O8); join the root `.pvr` (O10); both checkers; evidence |
 | O5 | **`start` proof** | same, reusing stored facts |
 | O6 | **Closure** | audits, docs, status, evidence |
+| O7 | **Decomposition feasibility** | plan 4: report 1 split correction; RAM per stored fact with `--db`; scaled-down manual split on a bench position against one run and warm segments; `nf3-d6` two-ply leaf probe; proof size against the checkers' limits |
+| O8 | **Disk-indexed proof store** | jobs read facts from disk without loading the database into RAM; writer RAM bounded; one writer for all jobs (manager-owned) or per-job stores merged; crash safety and verify kept; a store format version if needed |
+| O9 | **Manager and top tree** | crash-safe top tree on disk; leaf choice by proof/disproof numbers; split rule; jobs as child `prove` processes, sequential (deterministic) or N at once; job path context for repetition; "no win found" kept as a hint, never a fact; resume; progress and estimate |
+| O10 | **Join and claim capacity** | root `.pvr` through the store; cycle and 50-move counter failures sent back as jobs; our checker's position cap raised with a memory option; `provari check --memory` sized; veto |
 
 ## Risks
 
@@ -110,7 +134,10 @@ scheduler or corpus features.
 | --- | --- |
 | A resumed run finds or exports a false win | exports walk stored facts and both checkers decide; an entry or checkpoint is never a claim; one-thread resume identity pinned by counters and `.pvr` bytes |
 | Checkpoint or pause corrupts state or changes the tree | atomic temp-and-rename writes with checksums and recovery tests; snapshot under pause; unchecked and checkpointed trajectories compared at one thread |
-| The proof table fills before the proof is found | O1 measures fill time and memory need; O3 chooses larger memory, reload into larger tables or database-backed segments |
+| The proof table fills before the proof is found | O1 measured it; warm segments do not lift it (the stored facts are reloaded into RAM); decomposed proving bounds memory per job (`PD29`) |
+| Joined subproofs form a cycle or miss a counter | jobs get their path since the last capture or pawn move; the checkers reject a cycle, so the cost is rework, never a false win; O7 counts failures |
+| The root proof exceeds the checkers' limits (20M positions) | O7 bounds the proof size; O10 raises our cap and sizes `provari check --memory`; a proof neither can check is not a claim |
+| Jobs redo each other's work or the manager picks badly | O7 compares split, single-run and warm-segment work on a bench position; O9 tunes job size and split rule against that reading |
 | Snapshot size or write cost stalls the search | measure snapshot bytes and wall at the chosen memory; set the checkpoint interval from that, not a guess |
 | Warm segments redo too much work | O1 compares a continuous run with a chained warm-segment run; the recommendation follows the reading |
 | Long runs cost days with no estimate | O1 is a bounded probe that stops at its cap and reports uncertainty; a longer decisive probe is a new pre-registered plan |
@@ -124,3 +151,4 @@ scheduler or corpus features.
 | 2026-12-17 | execution | plan 1 executed: no win found; 192 MB hits `proofs_full` at 229 s / 290 s, 4096 MB not full in 600 s (proofs 19% / 22%); warm segments cut work ~33% but change the trajectory; hybrid resume recommended; no finite solve estimate; next plan 2 (O2) ([report1](report1.md)) |
 | 2026-12-17 | execution | plan 2 executed: signals stop/drain/result exit 0; progress fields and final stop line; `--progress-seconds`; kill safe; tree-v2 48/48 and counters/proof bytes equal; no score moved; next plan 3 (O3) ([report2](report2.md)) |
 | 2026-12-17 | execution | plan 3 executed: opt-in full-state checkpoint/resume with explicit frames, versioned checksummed format, `.prev` torn-tail recovery, DB prefix validation, typed mismatches, 300 s default interval from 1.08 GB/3.06 s at 1024 MB and 4.30 GB/12.33 s at 4096 MB; exact one-thread identity incl. model memo, stop+resume, 10 generations; two chained 4096 MB real-disk warm segments; no win/score moved; next plan 4 (O4) ([report3](report3.md)) |
+| 2026-12-18 | plan | owner chose decomposed proving (`PD29`): a full proof table ends a run and warm segments reload all facts into RAM; items O7–O10 added; plan 4 is O7 feasibility ([plan4](plan4.md)) |

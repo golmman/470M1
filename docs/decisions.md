@@ -34,6 +34,7 @@ binds only that initiative.
 | PD26 | Goal, Direction | Close `guided`, open `solo` | the goal stays (question 3); `guided` closed, its milestone gates moved to `solo`, which measures where the one-thread run loses before any lever and parks if its levers cannot reach 1.0; supersedes `PD23`'s re-entry, amends `PD4` |
 | PD27 | Goal, Direction | `tune` before `proof-db` | question 15: `proof-db` stays next, after one probe of the search's inherited constants (`tune`); a GO adds one adoption plan; amends `PD4` |
 | PD28 | Direction | `speed` first, ε into `tune` | a new initiative `speed` makes nodes cheaper with the search unchanged; its plan 1 (profile-guided build) runs before `tune` plan 1, which adds ε as a tenth constant; amends `PD4`, `PD27` |
+| PD29 | Direction | Decomposed proving for the openings | `openings` proves through a manager, a top tree on disk and bounded jobs over a disk-indexed proof store, joined into one root `.pvr`; an opt-in path, default search and correctness rules unchanged; amends the `openings` non-goals |
 
 ## PD1 — Reference and goal metric
 
@@ -447,6 +448,29 @@ plan 1, then `speed`'s later plans and `tune` T2 by their results, then
 `proof-db`. `tune` reads counters only, which `speed` never moves, so the
 two do not disturb each other. The goal, milestones and rulers are
 unchanged; no goal-change row.
+
+## PD29 — Decomposed proving for the openings
+
+**Resolution (2026-12-18).** Owner answer (Direction): `openings` proves
+`nf3-d6` and `start` by decomposed proving. A manager keeps a top tree on
+disk, with proof and disproof numbers per leaf, and gives its most promising
+leaves to bounded `prove` jobs; jobs share a disk-indexed proof store; the
+root `.pvr` is joined through the store and claimed only when both checkers
+accept it. Plan 4 as drafted (run `nf3-d6` on warm segments until it
+proves) is replaced by a feasibility probe.
+**Why.** A full proof table ends a run, and proofs cannot be dropped one by
+one without risking wrong lengths. Warm segments do not lift the ceiling:
+opening a store loads every fact into RAM (an estimated 70–94 bytes against
+12 in the proof table), and no position has been shown to prove across
+chained segments. Plan 1 found no finite solve estimate, and a manager's
+leaf counts give the first progress measure.
+**Consequences.** Amends the `openings` non-goals: the manager and jobs are
+an opt-in search path, and several processes may run jobs on one host;
+`prove` without the new options, `.pvr`/JSONL, the rules layer and the
+checkers' rules stay unchanged, and only the checker's capacity limits may
+be raised, with `provari check` still the veto. Items O7–O10 are added. The
+parity rule against a new formulation bound only that closed initiative.
+The goal, milestones and rulers are unchanged; no goal-change row.
 
 ## Carried forward from closed initiatives
 
